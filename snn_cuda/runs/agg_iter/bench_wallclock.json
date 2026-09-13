@@ -1,0 +1,20 @@
+{
+  "config": {
+    "batch": 128,
+    "t_max": 1024,
+    "n_hidden": 256,
+    "stdp_post": 256,
+    "sg_hidden": 256,
+    "iters": 6
+  },
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "tccrp": {
+    "forward_only": 24.78489589691162,
+    "learn_kernels": 0.17475200444459915,
+    "full_step": 26.163887977600098
+  },
+  "stdp_float": 128.60211181640625,
+  "surrogate_bptt": 243.9198760986328,
+  "ratio_stdp_over_tccrp": 4.9152523480649135,
+  "ratio_sg_over_tccrp": 9.322768707290825
+}
