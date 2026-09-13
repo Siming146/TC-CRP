@@ -1,0 +1,111 @@
+{
+  "args": {
+    "n_hidden": 1024,
+    "bounds": [
+      4,
+      16,
+      64
+    ],
+    "lam": 0.001,
+    "max_train": 60000,
+    "max_test": 10000,
+    "batch": 128,
+    "v_th": 24,
+    "v_th_hidden": 8,
+    "seed": 2026,
+    "out": "runs/agg_iter/inject_readout.json"
+  },
+  "base_strict": 0.0928,
+  "rows": [
+    {
+      "sign": "late",
+      "bound": 4,
+      "linear": 0.871999979019165,
+      "strict": 0.0046,
+      "count": 0.0085,
+      "audit": {
+        "max_abs_rowsum": 46,
+        "violating_rows": 10,
+        "max_abs_mu": 4,
+        "out_of_range": 0,
+        "zero_weights": 7318
+      },
+      "max_abs": 4
+    },
+    {
+      "sign": "late",
+      "bound": 16,
+      "linear": 0.8974999785423279,
+      "strict": 0.0037,
+      "count": 0.0023,
+      "audit": {
+        "max_abs_rowsum": 226,
+        "violating_rows": 10,
+        "max_abs_mu": 16,
+        "out_of_range": 0,
+        "zero_weights": 2287
+      },
+      "max_abs": 16
+    },
+    {
+      "sign": "late",
+      "bound": 64,
+      "linear": 0.8950999975204468,
+      "strict": 0.0197,
+      "count": 0.0028,
+      "audit": {
+        "max_abs_rowsum": 360,
+        "violating_rows": 10,
+        "max_abs_mu": 63,
+        "out_of_range": 0,
+        "zero_weights": 579
+      },
+      "max_abs": 63
+    },
+    {
+      "sign": "early",
+      "bound": 4,
+      "linear": 0.00139999995008111,
+      "strict": 0.6552,
+      "count": 0.665,
+      "audit": {
+        "max_abs_rowsum": 46,
+        "violating_rows": 10,
+        "max_abs_mu": 4,
+        "out_of_range": 0,
+        "zero_weights": 7318
+      },
+      "max_abs": 4
+    },
+    {
+      "sign": "early",
+      "bound": 16,
+      "linear": 0.000699999975040555,
+      "strict": 0.609,
+      "count": 0.6914,
+      "audit": {
+        "max_abs_rowsum": 226,
+        "violating_rows": 10,
+        "max_abs_mu": 16,
+        "out_of_range": 0,
+        "zero_weights": 2287
+      },
+      "max_abs": 16
+    },
+    {
+      "sign": "early",
+      "bound": 64,
+      "linear": 0.0010999999940395355,
+      "strict": 0.3824,
+      "count": 0.7882,
+      "audit": {
+        "max_abs_rowsum": 360,
+        "violating_rows": 10,
+        "max_abs_mu": 63,
+        "out_of_range": 0,
+        "zero_weights": 579
+      },
+      "max_abs": 63
+    }
+  ]
+}

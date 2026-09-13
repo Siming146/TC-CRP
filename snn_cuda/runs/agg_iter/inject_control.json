@@ -1,0 +1,30 @@
+{
+  "args": {
+    "n_hidden": 1024,
+    "epochs": 10,
+    "max_train": 60000,
+    "max_test": 10000,
+    "batch": 128,
+    "v_th": 24,
+    "v_th_hidden": 8,
+    "mu_max": 4,
+    "gain_delta": 256,
+    "gain_max": 4,
+    "seed": 2026,
+    "out": "runs/agg_iter/inject_control.json"
+  },
+  "strict_untouched": 0.6834,
+  "count_untouched": 0.7065,
+  "strict_injected": 0.6834,
+  "count_injected": 0.7065,
+  "weights_equal": true,
+  "audit": {
+    "max_abs_rowsum": 0,
+    "violating_rows": 0,
+    "max_abs_mu": 4,
+    "out_of_range": 0,
+    "zero_weights": 3372
+  },
+  "trained_max_abs_mu": 4,
+  "injection_ok": true
+}
