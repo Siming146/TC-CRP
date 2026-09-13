@@ -53,7 +53,8 @@ def arm_configs(arm: str, args) -> list[tuple[int, int, bool]]:
     if arm == "width":
         return [(h, 1, True) for h in args.widths]
     if arm == "graded":
-        return [(args.hidden, 1, g) for g in (False, True)]
+        # --graded_ks 默认为 [1]；传 2 可补齐 §6.46 的 2×2（K=2 × 分级开/关）
+        return [(args.hidden, k, g) for k in args.graded_ks for g in (False, True)]
     if arm == "k":
         return [(args.hidden, k, True) for k in args.ks]
     raise ValueError(f"未知 arm: {arm}（可选 {sorted(ARM_SPECS)}）")
@@ -107,6 +108,8 @@ def main(argv=None) -> int:
     p.add_argument("--seeds", type=int, nargs="+", default=[2026, 1, 2])
     p.add_argument("--widths", type=int, nargs="+", default=[256, 512, 1024])
     p.add_argument("--ks", type=int, nargs="+", default=[1, 2])
+    p.add_argument("--graded_ks", type=int, nargs="+", default=[1],
+                   help="graded arm 用哪些 K（传 2 补齐 2×2）")
     p.add_argument("--hidden", type=int, default=1024)
     p.add_argument("--epochs", type=int, default=10)
     p.add_argument("--max_train", type=int, default=60000)
@@ -169,24 +172,29 @@ def main(argv=None) -> int:
 
     if "graded" in args.arms:
         rows = []
-        for g in (False, True):
-            rs = lookup(args.hidden, 1, g)
-            s, ss = agg([r["strict"] for r in rs])
-            c, cs = agg([r["count"] for r in rs])
-            ap = statistics.mean([r["applied_per_batch"] for r in rs])
-            rows.append({"graded": g, "strict_mean": s, "strict_std": ss,
-                         "count_mean": c, "count_std": cs, "applied_per_batch": ap,
-                         "strict_per_seed": [r["strict"] for r in rs]})
+        for k in args.graded_ks:
+            for g in (False, True):
+                rs = lookup(args.hidden, k, g)
+                s, ss = agg([r["strict"] for r in rs])
+                c, cs = agg([r["count"] for r in rs])
+                ap = statistics.mean([r["applied_per_batch"] for r in rs])
+                rows.append({"k": k, "graded": g, "strict_mean": s,
+                             "strict_std": ss, "count_mean": c, "count_std": cs,
+                             "applied_per_batch": ap,
+                             "strict_per_seed": [r["strict"] for r in rs]})
         tables["graded"] = rows
         print("\n" + "=" * 78)
-        print(f"表 2｜分级转移（隐藏层 {args.hidden}、K=1）")
+        print(f"表 2｜分级转移（隐藏层 {args.hidden}）")
         for r in rows:
             print(f"  分级={'开' if r['graded'] else '关'}: "
                   f"严格 {r['strict_mean']:.4f}±{r['strict_std']:.4f}  "
                   f"计数 {r['count_mean']:.4f}±{r['count_std']:.4f}  "
                   f"搬动/批 {r['applied_per_batch']:.1f}")
-        if len(rows) == 2:
-            print(f"  → 分级带来的差 {rows[1]['strict_mean'] - rows[0]['strict_mean']:+.4f}")
+        for k in args.graded_ks:
+            pair = [r for r in rows if r["k"] == k]
+            if len(pair) == 2:
+                print(f"  → K={k} 分级带来的差 "
+                      f"{pair[1]['strict_mean'] - pair[0]['strict_mean']:+.4f}")
 
     if "k" in args.arms:
         rows = []
