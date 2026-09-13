@@ -243,7 +243,10 @@ def calibrate(trainer: TCCRPTrainer, loader, theta_hiddens: list, theta_outputs:
 # ---------------------------------------------------------------------------
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    torch.manual_seed(args.seed)                       # 全流程唯一随机种子
+    # 全局 RNG。注意：样本顺序由下面 make_image_loaders(seed=1701) 统一设定
+    # （它内部会 torch.manual_seed(1701)），模型初始化走 TCCRPTrainer 自带的 Generator，
+    # 因此本行现在不再影响任何已记录量，保留以维持调用顺序与原脚本一致。
+    torch.manual_seed(args.seed)
     cfg = make_config(args)
 
     loaders = make_image_loaders(

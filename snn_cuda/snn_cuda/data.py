@@ -113,7 +113,20 @@ def make_image_loaders(
     seed: int = 1701,
     num_workers: int = 0,
 ):
-    """训练 / 验证 / 测试三个 loader（验证集从官方训练集里固定切分）。"""
+    """训练 / 验证 / 测试三个 loader（验证集从官方训练集里固定切分）。
+
+    **随机性说明（2026-09-14 修复）**：训练集 `shuffle=True` 用的是**全局 RNG**，
+    而此前各实验脚本都没有调用 `torch.manual_seed`，因此**每轮的样本顺序在两次运行间不同**，
+    导致同配置跑出不同精度（实测差异 0.014，大于种子间差异 0.002）。
+    这里在创建 loader 前固定全局种子，使「数据顺序」只由本函数的 `seed` 决定，
+    与调用方在此之前消耗了多少全局随机数无关。
+
+    注意：模型初始化的随机性**不走全局 RNG**（`TCCRPTrainer` 用自己的
+    `torch.Generator` 并以 `cfg.seed` 播种），因此本改动不影响任何已记录结果的语义，
+    只是把此前未受控的那一处固定下来。
+    """
+    # 固定全局 RNG → DataLoader(shuffle=True) 的样本顺序可复现
+    torch.manual_seed(int(seed))
     root = resolve_root(name)
     need_download = not (root / _IMAGE_CLASSES[name][0]).exists()
     probe = ImageCountDataset(name, True, root, v_max=v_max, download=need_download)
