@@ -1,0 +1,70 @@
+{
+  "args": {
+    "seeds": [
+      2026,
+      1,
+      2,
+      3,
+      4
+    ],
+    "epochs": 15,
+    "max_train": 60000,
+    "max_test": 10000,
+    "batch": 128,
+    "v_th": 24,
+    "max_pairs": 4,
+    "gain_max": 4,
+    "gain_deltas": [
+      16,
+      256
+    ],
+    "out": "runs/agg_iter/graded_transfer.json"
+  },
+  "results": [
+    {
+      "name": "常量 max_pairs=4（旧行为）",
+      "graded": false,
+      "gain_delta": 16,
+      "per_seed": [
+        0.5769,
+        0.5991,
+        0.62,
+        0.579,
+        0.5767
+      ],
+      "mean": 0.59034,
+      "std": 0.019050800508115147,
+      "applied_per_batch_mean": 38.98229934924078
+    },
+    {
+      "name": "分级 Δ=16",
+      "graded": true,
+      "gain_delta": 16,
+      "per_seed": [
+        0.6048,
+        0.5944,
+        0.6076,
+        0.6185,
+        0.5765
+      ],
+      "mean": 0.60036,
+      "std": 0.01585884611187082,
+      "applied_per_batch_mean": 38.55337671728127
+    },
+    {
+      "name": "分级 Δ=256",
+      "graded": true,
+      "gain_delta": 256,
+      "per_seed": [
+        0.6252,
+        0.6052,
+        0.6256,
+        0.6197,
+        0.5987
+      ],
+      "mean": 0.61488,
+      "std": 0.012248959139453454,
+      "applied_per_batch_mean": 28.06137382501808
+    }
+  ]
+}

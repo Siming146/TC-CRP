@@ -172,7 +172,8 @@ tccrp_vote_kernel(
     const int gain_delta,                   // 分级转移的时间常数（越大越保守）
     const int gain_max,                     // 单次转移的分级上限（>= 1）
     const int is_output,                    // 1 = 输出层（用时间竞争立场），0 = 隐藏层（用权重投票）
-    const int k_per_class)                  // 输出层每类几个神经元；神经元按「类外层」排列，第 i 个属于类 i/k
+    const int k_per_class,                  // 输出层每类几个神经元；神经元按「类外层」排列，第 i 个属于类 i/k
+    int32_t* __restrict__ gain_out)         // (N,) 本 batch 内该神经元的最大分级 k（可为 nullptr）
 {
     const int i = blockIdx.x;
     const int b = blockIdx.y;
@@ -272,6 +273,14 @@ tccrp_vote_kernel(
         else continue;                                 // 恰好同刻：不计票
         atomicAdd(&v_row[j], dir * s * k);
     }
+
+    // 把本样本的分级转移量 k 报到 gain_out[i]，取整个 batch 的最大值。
+    // 为什么要这个量：k 目前只在投票里缩放票数幅度（影响的是排序），而「输得越惨一次搬得越多」
+    // 这条设计需要它真正控制**搬动的对数**——那就必须让转移内核看到它。
+    // 投票与转移是两个内核，这里跨 block，因此用原子取最大。
+    if (gain_out != nullptr && s != 0) {
+        atomicMax(&gain_out[i], k);
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -301,7 +310,8 @@ tccrp_transfer_kernel(
     const int n_in,
     const int n_out,
     const int mu_max,
-    const int max_pairs)                    // 每个神经元每个 batch 最多搬动多少对
+    const int max_pairs,                     // 每个神经元每个 batch 最多搬动多少对（上限）
+    const int32_t* __restrict__ gain_row)    // (N,) 分级转移量；为 nullptr 时退化为常量 max_pairs
 {
     const int i = blockIdx.x;
     const int tid = threadIdx.x;
@@ -336,7 +346,14 @@ tccrp_transfer_kernel(
         // 只有当整个 batch 上存在**明确的正向意见**（最高票 > 0）时才搬动预算。
         // 只有负票、或票数全为零时保持不动——这是最保守的选择，避免被噪声驱动。
         if (vmax > 0) {
-            gain_scale = max_pairs;
+            // 分级：本 batch 内该神经元的最大 k 决定搬动多少对，上限 max_pairs。
+            // gain_row 为 nullptr 时退化为常量 max_pairs（保持旧行为可复现）。
+            if (gain_row != nullptr) {
+                gain_scale = min(gain_row[i], max_pairs);
+                if (gain_scale < 1) gain_scale = 1;
+            } else {
+                gain_scale = max_pairs;
+            }
         } else {
             gain_scale = 0;
             atomicAdd(&stats[3], 1);           // 记一次“本 batch 无正向意见”
@@ -389,7 +406,9 @@ tccrp_transfer_kernel(
 // 返回 (n_out, n_in) 的 int32 票数矩阵。调用方拿到票数后可以直接观察“机制是否
 // 产生了有意义的方向”，也可以在转移前做统计（这是 G2 关卡要看的量）。
 // ---------------------------------------------------------------------------
-torch::Tensor tccrp_votes(
+// 返回 {vote, gain}：vote (n_out, n_in) 是整数票数矩阵；gain (n_out,) 是本 batch 内
+// 每个神经元的最大分级转移量 k（供 tccrp_transfer 决定实际搬动多少对）。
+std::vector<torch::Tensor> tccrp_votes(
     torch::Tensor in_first,                    // (B, F) int32
     torch::Tensor first,                       // (B, N) int32
     torch::Tensor labels,                      // (B,)   int32
@@ -467,6 +486,9 @@ torch::Tensor tccrp_votes(
 
     auto opts_i = torch::TensorOptions().dtype(torch::kInt32).device(in_f.device());
     auto vote = torch::zeros({n_out, n_in}, opts_i);
+    // 分级转移量的累加器：本 batch 内每个神经元的最大 k（投票内核用 atomicMax 写入）。
+    // 起始为 0；三元运算符保证即使某个神经元整个 batch 都无立场也不会污染统计。
+    auto gain = torch::zeros({n_out}, opts_i);
 
     dim3 grid((unsigned)n_out, (unsigned)batch);
     const int threads = 256;
@@ -477,9 +499,10 @@ torch::Tensor tccrp_votes(
         next_ptr, vote.data_ptr<int32_t>(),
         tc_ptr, fw_ptr, hthr_ptr, sup_ptr,
         (int)n_steps, batch, n_in, n_out, (int)n_next,
-        (int)gain_delta, (int)gain_max, is_output ? 1 : 0, (int)k_per_class);
+        (int)gain_delta, (int)gain_max, is_output ? 1 : 0, (int)k_per_class,
+        gain.data_ptr<int32_t>());
     C10_CUDA_KERNEL_LAUNCH_CHECK();
-    return vote;
+    return {vote, gain};
 }
 
 // ---------------------------------------------------------------------------
@@ -495,7 +518,8 @@ torch::Tensor tccrp_transfer(
     torch::Tensor vote,
     torch::Tensor mu,
     int64_t mu_max,
-    int64_t max_pairs)
+    int64_t max_pairs,
+    c10::optional<torch::Tensor> gain)     // (N,) int32；为 nullopt 时退化为常量 max_pairs
 {
     TORCH_CHECK(vote.is_cuda() && mu.is_cuda(), "tccrp_transfer 需要 CUDA 张量");
     TORCH_CHECK(vote.dim() == 2 && mu.dim() == 2, "vote / mu 必须是二维");
@@ -517,9 +541,17 @@ torch::Tensor tccrp_transfer(
     const size_t smem_bytes = (size_t)(2 * threads) * sizeof(int32_t);
     auto stream = at::cuda::getCurrentCUDAStream();
 
+    const int32_t* gain_ptr = nullptr;
+    torch::Tensor gain_contig;
+    if (gain.has_value()) {
+        gain_contig = gain->contiguous().to(torch::kInt32);
+        TORCH_CHECK((int)gain_contig.numel() == n_out, "gain 必须有 n_out 个元素");
+        gain_ptr = gain_contig.data_ptr<int32_t>();
+    }
+
     tccrp_transfer_kernel<<<n_out, threads, smem_bytes, stream>>>(
         v.data_ptr<int32_t>(), w.data_ptr<int32_t>(), stats.data_ptr<int32_t>(),
-        n_in, n_out, (int)mu_max, (int)max_pairs);
+        n_in, n_out, (int)mu_max, (int)max_pairs, gain_ptr);
     C10_CUDA_KERNEL_LAUNCH_CHECK();
     return stats;
 }

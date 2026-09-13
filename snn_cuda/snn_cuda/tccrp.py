@@ -146,6 +146,13 @@ class TCCRPConfig:
     max_pairs: int = 1              # 每个神经元每个 batch 最多搬动多少对（1 = 最保守）
     gain_delta: int = 16            # 输出层分级转移的时间常数（越大越保守）
     gain_max: int = 4               # 分级上限
+    # 是否把分级转移量真正接到转移算子上（tc_crp.md 5.3 的设计）。
+    # False = 旧行为：每次固定搬 max_pairs 对，k 只缩放票数幅度（不影响搬动对数）。
+    # True  = 新行为：搬动对数 = min(本 batch 内该神经元的最大 k, max_pairs)。
+    # 默认 False 以保持既有结果可复现；对比实验时显式打开。
+    # 注意：开启后 max_pairs 的含义从"固定值"变成"上限"，因此 max_pairs 必须 >= gain_max
+    # 才有分级空间（否则 k 会被上限截断，退化为常量）。
+    use_graded_transfer: bool = False
 
     # ---- 目标时刻 ----
     t_lo: int | None = None         # 正确类的目标时刻；None -> t_max // 8
@@ -540,7 +547,9 @@ class TCCRPTrainer:
                                  device=self.device, dtype=torch.int32)
             support = torch.where(flip, rand, support)
 
-        vote_out = self.ext.tccrp_votes(
+        # tccrp_votes 返回 {vote, gain}：gain 是本 batch 内每个神经元的最大分级 k。
+        # 它让「输得越惨一次搬得越多」这条设计真正生效——转移内核据此决定搬动多少对。
+        vote_out, gain_out = self.ext.tccrp_votes(
             fwd["first_hidden"], first_out, labels_i32, None,
             t_correct, first_wrong, None, None, 0, c.t_max,
             c.gain_delta, c.gain_max, True, c.k_per_class)
@@ -548,8 +557,9 @@ class TCCRPTrainer:
             # 对照实验：完全冻结隐藏层，只训练输出层。
             # 用来判断“学不动”到底发生在输出层的学习规则上，还是隐藏层把特征破坏了。
             vote_hid = torch.zeros((c.n_hidden, c.n_in), dtype=torch.int32, device=self.device)
+            gain_hid = None
         else:
-            vote_hid = self.ext.tccrp_votes(
+            vote_hid, gain_hid = self.ext.tccrp_votes(
                 in_first, fwd["first_hidden"], labels_i32, self.output.mu,
                 None, None, hid_threshold, support, self.n_units, c.t_max,
                 c.gain_delta, c.gain_max, False, 1)
@@ -558,13 +568,19 @@ class TCCRPTrainer:
         if c.transfer_mode != "conserved":
             stats_out = stab_transfer(vote_out, self.output.mu, c, self._gen, self.device)
         else:
-            stats_out = self.ext.tccrp_transfer(vote_out, self.output.mu, self.output.mu_max, pairs)
+            # use_graded_transfer=True 时 max_pairs 成为**上限**，实际搬动对数由分级 k 决定；
+            # 否则传 None，退化为常量 max_pairs（旧行为，可复现既有结果）。
+            g_out = gain_out if c.use_graded_transfer else None
+            stats_out = self.ext.tccrp_transfer(vote_out, self.output.mu, self.output.mu_max,
+                                                c.max_pairs, g_out)
         if c.freeze_hidden:
             stats_hid = torch.zeros(4, dtype=torch.int32, device=self.device)
         elif c.transfer_mode != "conserved":
             stats_hid = stab_transfer(vote_hid, self.hidden.mu, c, self._gen, self.device)
         else:
-            stats_hid = self.ext.tccrp_transfer(vote_hid, self.hidden.mu, self.hidden.mu_max, pairs)
+            g_hid = gain_hid if c.use_graded_transfer else None
+            stats_hid = self.ext.tccrp_transfer(vote_hid, self.hidden.mu, self.hidden.mu_max,
+                                                c.max_pairs, g_hid)
         self.output.invalidate()
         self.hidden.invalidate()
 

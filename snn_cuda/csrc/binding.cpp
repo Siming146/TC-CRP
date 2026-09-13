@@ -67,7 +67,7 @@ std::vector<torch::Tensor> lif_conv_forward_dense(
 //   把整个 batch 内所有样本、所有神经元的“预算该搬向哪条线”的意见，
 //   累加成 (n_out, n_in) 的整数票数矩阵。只读权重，不修改任何东西。
 // ---------------------------------------------------------------------------
-torch::Tensor tccrp_votes(
+std::vector<torch::Tensor> tccrp_votes(
     torch::Tensor in_first,
     torch::Tensor first,
     torch::Tensor labels,
@@ -82,13 +82,15 @@ torch::Tensor tccrp_votes(
     int64_t gain_max,
     bool is_output,
     int64_t k_per_class);
+// 返回 {vote, gain}：gain (N,) 是每个神经元在本 batch 内的最大分级转移量 k。
 
 // TC-CRP 学习：守恒整数转移（原地修改 mu，返回统计量）
 torch::Tensor tccrp_transfer(
     torch::Tensor vote,
     torch::Tensor mu,
     int64_t mu_max,
-    int64_t max_pairs);
+    int64_t max_pairs,
+    c10::optional<torch::Tensor> gain);
 // ---------------------------------------------------------------------------
 // 生物物理 LIF 前向（参考 Shiu 等 2024 的三方程：膜电位朝 V_rest+g 衰减、
 // 突触电导以 tau 指数衰减、发放时 g += w）。整数定点适配见 csrc/lif_bio.cu 顶部注释。
@@ -156,7 +158,7 @@ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
           pybind11::arg("want_volt"));         // 是否输出膜电位磁带
 
     m.def("tccrp_votes", &snn::tccrp_votes,
-          "TC-CRP 投票聚合：(N, F) 的整数票数矩阵（只读权重）",
+          "TC-CRP 投票聚合：返回 {vote (N,F) 整数票数, gain (N,) 本 batch 最大分级 k}（只读权重）",
           pybind11::arg("in_first"),           // (B, F) int32 输入线首脉冲时刻（无脉冲 = n_steps）
           pybind11::arg("first"),              // (B, N) int32 本层神经元首脉冲时刻（静默 = n_steps）
           pybind11::arg("labels"),             // (B,)   int32 标签
@@ -198,5 +200,6 @@ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
           pybind11::arg("vote"),               // (N, F) int32 票数（来自 tccrp_votes）
           pybind11::arg("mu"),                 // (N, F) int32 权重（原地、必须每行零和）
           pybind11::arg("mu_max"),             // 单突触权重绝对值上限
-          pybind11::arg("max_pairs"));         // 每个神经元最多搬动多少对
+          pybind11::arg("max_pairs"),          // 每个神经元最多搬动多少对（上限）
+          pybind11::arg("gain") = pybind11::none());  // (N,) 分级转移量；None 时退化为常量 max_pairs
 }
