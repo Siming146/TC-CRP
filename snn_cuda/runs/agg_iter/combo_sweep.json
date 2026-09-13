@@ -1,0 +1,114 @@
+{
+  "args": {
+    "seeds": [
+      2026,
+      1,
+      2
+    ],
+    "epochs": 10,
+    "ks": [
+      1,
+      2
+    ],
+    "graded": [
+      0,
+      1
+    ],
+    "max_train": 60000,
+    "max_test": 10000,
+    "batch": 128,
+    "n_hidden": 1024,
+    "v_th": 24,
+    "v_th_hidden": 8,
+    "theta_spread": 4,
+    "hidden_theta_spread": 8,
+    "tau_ticks": 200,
+    "tmbr_ticks": 20,
+    "mu_max": 4,
+    "gain_delta": 256,
+    "gain_max": 4,
+    "out": "runs/agg_iter/combo_sweep.json"
+  },
+  "rows": [
+    {
+      "k": 1,
+      "graded": false,
+      "n_hidden": 1024,
+      "strict_mean": 0.6817333333333333,
+      "strict_std": 0.0020132891827388728,
+      "count_mean": 0.7235333333333334,
+      "count_std": 0.002350177298276328,
+      "applied_per_batch": 9.509544468546636,
+      "strict_per_seed": [
+        0.6796,
+        0.682,
+        0.6836
+      ],
+      "count_per_seed": [
+        0.7212,
+        0.7259,
+        0.7235
+      ]
+    },
+    {
+      "k": 1,
+      "graded": true,
+      "n_hidden": 1024,
+      "strict_mean": 0.6947,
+      "strict_std": 0.0019287301521985687,
+      "count_mean": 0.7159333333333333,
+      "count_std": 0.0053873308171425,
+      "applied_per_batch": 28.640997830802608,
+      "strict_per_seed": [
+        0.6939,
+        0.6933,
+        0.6969
+      ],
+      "count_per_seed": [
+        0.7181,
+        0.7098,
+        0.7199
+      ]
+    },
+    {
+      "k": 2,
+      "graded": false,
+      "n_hidden": 1024,
+      "strict_mean": 0.6391,
+      "strict_std": 0.006843244844370265,
+      "count_mean": 0.6852333333333334,
+      "count_std": 0.011482305227319698,
+      "applied_per_batch": 19.133261026753434,
+      "strict_per_seed": [
+        0.6353,
+        0.647,
+        0.635
+      ],
+      "count_per_seed": [
+        0.6884,
+        0.6948,
+        0.6725
+      ]
+    },
+    {
+      "k": 2,
+      "graded": true,
+      "n_hidden": 1024,
+      "strict_mean": 0.6543666666666667,
+      "strict_std": 0.008690416177222665,
+      "count_mean": 0.6661333333333334,
+      "count_std": 0.014901789601699945,
+      "applied_per_batch": 46.82270426608822,
+      "strict_per_seed": [
+        0.6492,
+        0.6644,
+        0.6495
+      ],
+      "count_per_seed": [
+        0.6647,
+        0.652,
+        0.6817
+      ]
+    }
+  ]
+}
