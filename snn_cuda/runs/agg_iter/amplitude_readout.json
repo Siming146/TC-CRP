@@ -1,0 +1,43 @@
+{
+  "args": {
+    "kmax": 8,
+    "spread_div": 1,
+    "seeds": [
+      2026,
+      1,
+      2
+    ],
+    "epochs": 10,
+    "max_train": 60000,
+    "max_test": 10000,
+    "batch": 128,
+    "n_hidden": 256,
+    "t_max": 1024,
+    "v_th": 24,
+    "v_th_hidden": 8,
+    "theta_spread": 4,
+    "hidden_theta_spread": 8,
+    "tau_ticks": 200,
+    "tmbr_ticks": 20,
+    "mu_max": 4,
+    "out": "runs/agg_iter/amplitude_readout.json"
+  },
+  "rows": [
+    {
+      "seed": 2026,
+      "acc": 0.581,
+      "events_per_line": 4.317514540273932
+    },
+    {
+      "seed": 1,
+      "acc": 0.5736,
+      "events_per_line": 4.214389849312698
+    },
+    {
+      "seed": 2,
+      "acc": 0.614,
+      "events_per_line": 4.2034185868275316
+    }
+  ],
+  "mean": 0.5895333333333334
+}
