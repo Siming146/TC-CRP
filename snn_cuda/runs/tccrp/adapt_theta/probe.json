@@ -1,0 +1,134 @@
+{
+  "config": {
+    "epochs": 10,
+    "v_th": 16,
+    "theta_spread": 4,
+    "adapt_gain": 1,
+    "mu_max": 4,
+    "max_train": 8192
+  },
+  "baseline_accuracy": 0.1082,
+  "best": {
+    "epoch": 8,
+    "acc": 0.4275,
+    "silent": 0.1193,
+    "tie": 0.1322,
+    "adapt": 0,
+    "theta_mean": 17.1,
+    "theta_std": 2.73,
+    "win_max": 0.1381,
+    "win_min": 0.0729
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "acc": 0.1949,
+      "silent": 0.0996,
+      "tie": 0.1201,
+      "adapt": 1,
+      "theta_mean": 16.9,
+      "theta_std": 2.56,
+      "win_max": 0.1667,
+      "win_min": 0.0498
+    },
+    {
+      "epoch": 2,
+      "acc": 0.2445,
+      "silent": 0.2074,
+      "tie": 0.2209,
+      "adapt": 1,
+      "theta_mean": 17.0,
+      "theta_std": 2.62,
+      "win_max": 0.1511,
+      "win_min": 0.0688
+    },
+    {
+      "epoch": 3,
+      "acc": 0.2871,
+      "silent": 0.2324,
+      "tie": 0.2467,
+      "adapt": 0,
+      "theta_mean": 17.0,
+      "theta_std": 2.62,
+      "win_max": 0.1297,
+      "win_min": 0.0706
+    },
+    {
+      "epoch": 4,
+      "acc": 0.3217,
+      "silent": 0.2166,
+      "tie": 0.2299,
+      "adapt": 0,
+      "theta_mean": 17.0,
+      "theta_std": 2.62,
+      "win_max": 0.1473,
+      "win_min": 0.0681
+    },
+    {
+      "epoch": 5,
+      "acc": 0.3617,
+      "silent": 0.1736,
+      "tie": 0.1848,
+      "adapt": 0,
+      "theta_mean": 17.0,
+      "theta_std": 2.62,
+      "win_max": 0.1365,
+      "win_min": 0.0595
+    },
+    {
+      "epoch": 6,
+      "acc": 0.3852,
+      "silent": 0.1695,
+      "tie": 0.1822,
+      "adapt": 1,
+      "theta_mean": 17.1,
+      "theta_std": 2.73,
+      "win_max": 0.1542,
+      "win_min": 0.0759
+    },
+    {
+      "epoch": 7,
+      "acc": 0.4154,
+      "silent": 0.1244,
+      "tie": 0.1383,
+      "adapt": 0,
+      "theta_mean": 17.1,
+      "theta_std": 2.73,
+      "win_max": 0.1406,
+      "win_min": 0.0601
+    },
+    {
+      "epoch": 8,
+      "acc": 0.4275,
+      "silent": 0.1193,
+      "tie": 0.1322,
+      "adapt": 0,
+      "theta_mean": 17.1,
+      "theta_std": 2.73,
+      "win_max": 0.1381,
+      "win_min": 0.0729
+    },
+    {
+      "epoch": 9,
+      "acc": 0.4221,
+      "silent": 0.1375,
+      "tie": 0.1486,
+      "adapt": 0,
+      "theta_mean": 17.1,
+      "theta_std": 2.73,
+      "win_max": 0.1264,
+      "win_min": 0.085
+    },
+    {
+      "epoch": 10,
+      "acc": 0.4162,
+      "silent": 0.1385,
+      "tie": 0.1549,
+      "adapt": 0,
+      "theta_mean": 17.1,
+      "theta_std": 2.73,
+      "win_max": 0.1148,
+      "win_min": 0.0739
+    }
+  ]
+}

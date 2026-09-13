@@ -1,0 +1,149 @@
+{
+  "method": "stidi_bp",
+  "dataset": "fmnist",
+  "seed": 2026,
+  "protocol": "reimpl",
+  "metric_kind": "ttfs",
+  "acc": 0.1432,
+  "silent_rate": 0.0453,
+  "tie_rate": 0.0,
+  "epochs": 100,
+  "t_max": 100,
+  "architecture": "20C5-P2-40C5-P2-1000-10",
+  "cifar_note": "",
+  "history": [
+    {
+      "epoch": 1,
+      "train_acc": 0.07331774222973629,
+      "val": {
+        "acc": 0.103,
+        "silent_rate": 0.032,
+        "tie_rate": 0.0,
+        "n": 1000
+      },
+      "mean_t": 64.1852069552705,
+      "seconds": 19.765677213668823
+    },
+    {
+      "epoch": 2,
+      "train_acc": 0.12126039407355407,
+      "val": {
+        "acc": 0.139,
+        "silent_rate": 0.044,
+        "tie_rate": 0.0,
+        "n": 1000
+      },
+      "mean_t": 67.48883416802661,
+      "seconds": 18.014112949371338
+    },
+    {
+      "epoch": 3,
+      "train_acc": 0.15288322487413689,
+      "val": {
+        "acc": 0.129,
+        "silent_rate": 0.535,
+        "tie_rate": 0.0,
+        "n": 1000
+      },
+      "mean_t": 76.99596311937444,
+      "seconds": 18.051544189453125
+    },
+    {
+      "epoch": 4,
+      "train_acc": 0.0870616413600371,
+      "val": {
+        "acc": 0.064,
+        "silent_rate": 0.809,
+        "tie_rate": 0.0,
+        "n": 1000
+      },
+      "mean_t": 88.12324404768209,
+      "seconds": 18.2239089012146
+    },
+    {
+      "epoch": 5,
+      "train_acc": 0.0488690799001176,
+      "val": {
+        "acc": 0.041,
+        "silent_rate": 0.86,
+        "tie_rate": 0.0,
+        "n": 1000
+      },
+      "mean_t": 89.81973446579146,
+      "seconds": 18.02326011657715
+    },
+    {
+      "epoch": 6,
+      "train_acc": 0.03445295553145336,
+      "val": {
+        "acc": 0.031,
+        "silent_rate": 0.893,
+        "tie_rate": 0.0,
+        "n": 1000
+      },
+      "mean_t": 90.64802496241903,
+      "seconds": 18.134533405303955
+    },
+    {
+      "epoch": 7,
+      "train_acc": 0.028063991323210413,
+      "val": {
+        "acc": 0.024,
+        "silent_rate": 0.912,
+        "tie_rate": 0.0,
+        "n": 1000
+      },
+      "mean_t": 91.27822456856353,
+      "seconds": 19.58148980140686
+    },
+    {
+      "epoch": 8,
+      "train_acc": 0.024183161605206074,
+      "val": {
+        "acc": 0.021,
+        "silent_rate": 0.925,
+        "tie_rate": 0.0,
+        "n": 1000
+      },
+      "mean_t": 91.74446974814326,
+      "seconds": 18.69828772544861
+    },
+    {
+      "epoch": 9,
+      "train_acc": 0.021081887201735358,
+      "val": {
+        "acc": 0.02,
+        "silent_rate": 0.932,
+        "tie_rate": 0.0,
+        "n": 1000
+      },
+      "mean_t": 92.12070745604674,
+      "seconds": 19.944978713989258
+    },
+    {
+      "epoch": 10,
+      "train_acc": 0.019031317787418654,
+      "val": {
+        "acc": 0.017,
+        "silent_rate": 0.94,
+        "tie_rate": 0.0,
+        "n": 1000
+      },
+      "mean_t": 92.66880641531789,
+      "seconds": 17.78037166595459
+    }
+  ],
+  "test": {
+    "acc": 0.1432,
+    "silent_rate": 0.0453,
+    "tie_rate": 0.0,
+    "n": 10000
+  },
+  "elapsed_seconds": 188.56747436523438,
+  "best_val_acc": 0.139,
+  "selection": "best_val",
+  "early_stop_patience": 8,
+  "paper": "Mirsadeghi et al. 2021 / 2023 CSNN extension",
+  "hidden_kwta": 300,
+  "forward_note": "分段线性 PSP 亚时间步首达插值；隐层 k-WTA（MNIST k=150，其余 k=300）；只更新输出层并保持行 L1；测试取验证集最佳轮"
+}

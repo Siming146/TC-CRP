@@ -1,0 +1,87 @@
+{
+  "method": "stidi_bp",
+  "dataset": "mnist",
+  "seed": 2026,
+  "protocol": "reimpl",
+  "metric_kind": "ttfs",
+  "acc": 0.3997,
+  "silent_rate": 0.0273,
+  "tie_rate": 0.0,
+  "epochs": 5,
+  "t_max": 100,
+  "architecture": "40C5-P2-1000-10",
+  "cifar_note": "",
+  "history": [
+    {
+      "epoch": 1,
+      "train_acc": 0.1483154296875,
+      "val": {
+        "acc": 0.203,
+        "silent_rate": 0.0,
+        "tie_rate": 0.0,
+        "n": 1000
+      },
+      "mean_t": 44.72862267494202,
+      "seconds": 4.827001333236694
+    },
+    {
+      "epoch": 2,
+      "train_acc": 0.3056640625,
+      "val": {
+        "acc": 0.404,
+        "silent_rate": 0.025,
+        "tie_rate": 0.0,
+        "n": 1000
+      },
+      "mean_t": 51.87887482345104,
+      "seconds": 3.303666591644287
+    },
+    {
+      "epoch": 3,
+      "train_acc": 0.35693359375,
+      "val": {
+        "acc": 0.28,
+        "silent_rate": 0.429,
+        "tie_rate": 0.0,
+        "n": 1000
+      },
+      "mean_t": 63.529851123690605,
+      "seconds": 3.325023651123047
+    },
+    {
+      "epoch": 4,
+      "train_acc": 0.2572021484375,
+      "val": {
+        "acc": 0.218,
+        "silent_rate": 0.58,
+        "tie_rate": 0.0,
+        "n": 1000
+      },
+      "mean_t": 66.10165917873383,
+      "seconds": 3.301783561706543
+    },
+    {
+      "epoch": 5,
+      "train_acc": 0.2100830078125,
+      "val": {
+        "acc": 0.187,
+        "silent_rate": 0.653,
+        "tie_rate": 0.0,
+        "n": 1000
+      },
+      "mean_t": 67.40666645765305,
+      "seconds": 3.307518482208252
+    }
+  ],
+  "test": {
+    "acc": 0.3997,
+    "silent_rate": 0.0273,
+    "tie_rate": 0.0,
+    "n": 10000
+  },
+  "elapsed_seconds": 21.618831157684326,
+  "best_val_acc": 0.404,
+  "selection": "best_val",
+  "paper": "Mirsadeghi et al. 2021 / 2023 CSNN extension",
+  "forward_note": "分段线性 PSP 亚时间步首达插值；隐层 k-WTA（k=150）；只更新输出层并保持行 L1；测试取验证集最佳轮"
+}

@@ -1,0 +1,108 @@
+{
+  "config": {
+    "v_th_hidden": 8,
+    "tau_ticks": 200,
+    "probe_tmbr_ticks": 20,
+    "mu_max": 4,
+    "n_hidden": 256,
+    "t_max": 1024
+  },
+  "samples_used": 1024,
+  "probe_A_current": {
+    "v_th_disabled": true,
+    "dead_zone_units": 10,
+    "need_g_to_fire": 19,
+    "n_neurons": 256,
+    "n_samples": 1024,
+    "per_neuron_peak": {
+      "q10": 53.0,
+      "q25": 62.75,
+      "q50": 75.0,
+      "q75": 90.0,
+      "q90": 93.0,
+      "min": 32.0,
+      "max": 102.0,
+      "mean": 74.172
+    },
+    "all_sample_neuron_pairs_peak": {
+      "q10": 0.0,
+      "q25": 0.0,
+      "q50": 8.0,
+      "q75": 24.0,
+      "q90": 40.0,
+      "min": 0.0,
+      "max": 102.0,
+      "mean": 14.71
+    },
+    "neurons_can_reach_vth": 256,
+    "neurons_can_reach_vth_rate": 1.0,
+    "neurons_can_reach_vth_without_deadzone": 256
+  },
+  "probe_B_deadzone": [
+    {
+      "tmbr_ticks": 20,
+      "dead_zone_units": 10,
+      "mean_fired_per_sample": 132.72,
+      "median_fired_per_sample": 136.0,
+      "min_fired_per_sample": 67.0,
+      "max_fired_per_sample": 167.0,
+      "all_silent_sample_rate": 0.0,
+      "dead_neuron_rate": 0.0,
+      "dead_neurons": 0,
+      "fire_rate_per_neuron": 0.5184,
+      "global_fire_rate": 0.5184
+    },
+    {
+      "tmbr_ticks": 10,
+      "dead_zone_units": 5,
+      "mean_fired_per_sample": 156.0,
+      "median_fired_per_sample": 159.0,
+      "min_fired_per_sample": 98.0,
+      "max_fired_per_sample": 189.0,
+      "all_silent_sample_rate": 0.0,
+      "dead_neuron_rate": 0.0,
+      "dead_neurons": 0,
+      "fire_rate_per_neuron": 0.6094,
+      "global_fire_rate": 0.6094
+    },
+    {
+      "tmbr_ticks": 4,
+      "dead_zone_units": 2,
+      "mean_fired_per_sample": 171.79,
+      "median_fired_per_sample": 174.0,
+      "min_fired_per_sample": 112.0,
+      "max_fired_per_sample": 205.0,
+      "all_silent_sample_rate": 0.0,
+      "dead_neuron_rate": 0.0,
+      "dead_neurons": 0,
+      "fire_rate_per_neuron": 0.6711,
+      "global_fire_rate": 0.6711
+    },
+    {
+      "tmbr_ticks": 2,
+      "dead_zone_units": 1,
+      "mean_fired_per_sample": 178.17,
+      "median_fired_per_sample": 181.0,
+      "min_fired_per_sample": 119.0,
+      "max_fired_per_sample": 211.0,
+      "all_silent_sample_rate": 0.0,
+      "dead_neuron_rate": 0.0,
+      "dead_neurons": 0,
+      "fire_rate_per_neuron": 0.696,
+      "global_fire_rate": 0.696
+    },
+    {
+      "tmbr_ticks": 1,
+      "dead_zone_units": 0,
+      "mean_fired_per_sample": 178.17,
+      "median_fired_per_sample": 181.0,
+      "min_fired_per_sample": 119.0,
+      "max_fired_per_sample": 211.0,
+      "all_silent_sample_rate": 0.0,
+      "dead_neuron_rate": 0.0,
+      "dead_neurons": 0,
+      "fire_rate_per_neuron": 0.696,
+      "global_fire_rate": 0.696
+    }
+  ]
+}

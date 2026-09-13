@@ -1,0 +1,60 @@
+{
+  "method": "stidi_bp",
+  "dataset": "mnist",
+  "seed": 2026,
+  "protocol": "reimpl",
+  "metric_kind": "ttfs",
+  "acc": 0.098,
+  "silent_rate": 0.0,
+  "tie_rate": 0.0,
+  "epochs": 3,
+  "t_max": 100,
+  "architecture": "40C5-P2-1000-10",
+  "cifar_note": "",
+  "history": [
+    {
+      "epoch": 1,
+      "train_acc": 0.098388671875,
+      "val": {
+        "acc": 0.11,
+        "silent_rate": 0.0,
+        "tie_rate": 0.0,
+        "n": 1000
+      },
+      "mean_t": 34.581139892339706,
+      "seconds": 11.568292140960693
+    },
+    {
+      "epoch": 2,
+      "train_acc": 0.098388671875,
+      "val": {
+        "acc": 0.11,
+        "silent_rate": 0.0,
+        "tie_rate": 0.0,
+        "n": 1000
+      },
+      "mean_t": 34.58337649703026,
+      "seconds": 9.87817931175232
+    },
+    {
+      "epoch": 3,
+      "train_acc": 0.098388671875,
+      "val": {
+        "acc": 0.11,
+        "silent_rate": 0.0,
+        "tie_rate": 0.0,
+        "n": 1000
+      },
+      "mean_t": 34.585625022649765,
+      "seconds": 9.899029731750488
+    }
+  ],
+  "test": {
+    "acc": 0.098,
+    "silent_rate": 0.0,
+    "tie_rate": 0.0,
+    "n": 10000
+  },
+  "elapsed_seconds": 35.09076809883118,
+  "paper": "Mirsadeghi et al. 2021 / 2023 CSNN extension"
+}

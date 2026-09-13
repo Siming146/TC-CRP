@@ -1,0 +1,49 @@
+{
+  "method": "stidi_bp",
+  "dataset": "mnist",
+  "seed": 2026,
+  "protocol": "reimpl",
+  "metric_kind": "ttfs",
+  "acc": 0.0502,
+  "silent_rate": 0.0,
+  "tie_rate": 0.0005,
+  "epochs": 2,
+  "t_max": 100,
+  "architecture": "40C5-P2-1000-10",
+  "cifar_note": "",
+  "history": [
+    {
+      "epoch": 1,
+      "train_acc": 0.098388671875,
+      "val": {
+        "acc": 0.11,
+        "silent_rate": 0.0,
+        "tie_rate": 0.0,
+        "n": 1000
+      },
+      "mean_t": 34.61615110933781,
+      "seconds": 11.32181453704834
+    },
+    {
+      "epoch": 2,
+      "train_acc": 0.08349609375,
+      "val": {
+        "acc": 0.058,
+        "silent_rate": 0.0,
+        "tie_rate": 0.0,
+        "n": 1000
+      },
+      "mean_t": 34.692529156804085,
+      "seconds": 9.706643104553223
+    }
+  ],
+  "test": {
+    "acc": 0.0502,
+    "silent_rate": 0.0,
+    "tie_rate": 0.0005,
+    "n": 10000
+  },
+  "elapsed_seconds": 24.347766399383545,
+  "paper": "Mirsadeghi et al. 2021 / 2023 CSNN extension",
+  "forward_note": "分段线性 PSP 在整数时间网格上做亚时间步首达插值，避免全部输出锁在同一格"
+}

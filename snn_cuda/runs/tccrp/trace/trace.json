@@ -1,0 +1,226 @@
+{
+  "summary": {
+    "config": {
+      "v_th_hidden": 8,
+      "tmbr_ticks": 20,
+      "tau_ticks": 200,
+      "mu_max": 4,
+      "epochs": 10,
+      "n_samples": 128
+    },
+    "gate_g_needed": 18,
+    "hidden_silent_rate": 0.4759,
+    "g_peak_of_active_neurons": {
+      "name": "active",
+      "n": 17173,
+      "median": 24.0,
+      "q25": 15.0,
+      "q75": 36.0,
+      "mean": 27.3
+    },
+    "g_peak_of_silent_neurons": {
+      "name": "silent",
+      "n": 15595,
+      "median": 0.0,
+      "q25": 0.0,
+      "q75": 2.0,
+      "mean": 1.1
+    },
+    "g_peak_time_of_active": {
+      "name": "active",
+      "n": 17173,
+      "median": 676.0,
+      "q25": 276.0,
+      "q75": 942.0,
+      "mean": 601.7
+    },
+    "g_peak_time_of_silent": {
+      "name": "silent",
+      "n": 15595,
+      "median": 0.0,
+      "q25": 0.0,
+      "q75": 12.0,
+      "mean": 117.1
+    },
+    "input_event_time": {
+      "name": "first_event",
+      "n": 128,
+      "median": 1.0,
+      "q25": 1.0,
+      "q75": 1.0,
+      "mean": 1.4
+    },
+    "g_min_of_silent_neurons": {
+      "name": "silent_min",
+      "n": 15595,
+      "median": -23.0,
+      "q25": -36.0,
+      "q75": -12.0,
+      "mean": -25.1
+    },
+    "g_peak_histogram": {
+      "<=0": {
+        "count": 11054,
+        "rate": 0.3373
+      },
+      "1-4": {
+        "count": 2752,
+        "rate": 0.084
+      },
+      "5-9": {
+        "count": 2979,
+        "rate": 0.0909
+      },
+      "10-17": {
+        "count": 4510,
+        "rate": 0.1376
+      },
+      "18-29": {
+        "count": 5251,
+        "rate": 0.1602
+      },
+      ">=30": {
+        "count": 6222,
+        "rate": 0.1899
+      }
+    }
+  },
+  "samples": [
+    {
+      "sample": 0,
+      "label": 7,
+      "events": 116,
+      "event_bins": [
+        43,
+        16,
+        6,
+        6,
+        7,
+        11,
+        15,
+        12
+      ],
+      "event_median_t": 229,
+      "hidden_silent": 116,
+      "hidden_rows": [
+        {
+          "neuron": 46,
+          "silent": true,
+          "g_peak": 7.0,
+          "g_peak_t": 954,
+          "v_peak": 7.0,
+          "first": -1
+        },
+        {
+          "neuron": 56,
+          "silent": true,
+          "g_peak": 7.0,
+          "g_peak_t": 371,
+          "v_peak": 7.0,
+          "first": -1
+        },
+        {
+          "neuron": 121,
+          "silent": true,
+          "g_peak": 7.0,
+          "g_peak_t": 56,
+          "v_peak": 7.0,
+          "first": -1
+        },
+        {
+          "neuron": 11,
+          "silent": false,
+          "g_peak": 92.0,
+          "g_peak_t": 1002,
+          "v_peak": 7.0,
+          "first": 12
+        },
+        {
+          "neuron": 85,
+          "silent": false,
+          "g_peak": 85.0,
+          "g_peak_t": 1020,
+          "v_peak": 7.0,
+          "first": 89
+        },
+        {
+          "neuron": 138,
+          "silent": false,
+          "g_peak": 63.0,
+          "g_peak_t": 937,
+          "v_peak": 7.0,
+          "first": 12
+        }
+      ],
+      "gap": 0
+    },
+    {
+      "sample": 1,
+      "label": 2,
+      "events": 165,
+      "event_bins": [
+        79,
+        9,
+        12,
+        15,
+        14,
+        6,
+        8,
+        22
+      ],
+      "event_median_t": 181,
+      "hidden_silent": 124,
+      "hidden_rows": [
+        {
+          "neuron": 115,
+          "silent": true,
+          "g_peak": 7.0,
+          "g_peak_t": 18,
+          "v_peak": 7.0,
+          "first": -1
+        },
+        {
+          "neuron": 116,
+          "silent": true,
+          "g_peak": 7.0,
+          "g_peak_t": 857,
+          "v_peak": 7.0,
+          "first": -1
+        },
+        {
+          "neuron": 144,
+          "silent": true,
+          "g_peak": 7.0,
+          "g_peak_t": 332,
+          "v_peak": 7.0,
+          "first": -1
+        },
+        {
+          "neuron": 169,
+          "silent": false,
+          "g_peak": 72.0,
+          "g_peak_t": 814,
+          "v_peak": 7.0,
+          "first": 12
+        },
+        {
+          "neuron": 109,
+          "silent": false,
+          "g_peak": 70.0,
+          "g_peak_t": 923,
+          "v_peak": 7.0,
+          "first": 12
+        },
+        {
+          "neuron": 226,
+          "silent": false,
+          "g_peak": 70.0,
+          "g_peak_t": 999,
+          "v_peak": 7.0,
+          "first": 16
+        }
+      ],
+      "gap": -23
+    }
+  ]
+}

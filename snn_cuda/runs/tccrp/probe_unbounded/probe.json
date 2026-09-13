@@ -1,0 +1,134 @@
+{
+  "config": {
+    "epochs": 10,
+    "w_max": 8,
+    "v_th_hidden": 64,
+    "tau_ticks": 200,
+    "tmbr_ticks": 20,
+    "no_hebb": false,
+    "max_train": 8192
+  },
+  "calibration": [
+    {
+      "v_th_hidden": 8,
+      "silent_rate": 0.0
+    },
+    {
+      "v_th_hidden": 16,
+      "silent_rate": 0.0
+    },
+    {
+      "v_th_hidden": 32,
+      "silent_rate": 0.0
+    },
+    {
+      "v_th_hidden": 64,
+      "silent_rate": 0.0001
+    },
+    {
+      "v_th_hidden": 128,
+      "silent_rate": 0.8163
+    },
+    {
+      "v_th_hidden": 256,
+      "silent_rate": 0.9901
+    }
+  ],
+  "initial_weights": {
+    "nonzero_weights": 100352,
+    "max_abs": 8,
+    "mean_positive": 4.507
+  },
+  "baseline_accuracy": 0.1135,
+  "history": [
+    {
+      "epoch": 1,
+      "acc": 0.0,
+      "silent": 1.0,
+      "grow_ops": 200090,
+      "shrink_ops": 12596281
+    },
+    {
+      "epoch": 2,
+      "acc": 0.0,
+      "silent": 1.0,
+      "grow_ops": 198656,
+      "shrink_ops": 12603392
+    },
+    {
+      "epoch": 3,
+      "acc": 0.0,
+      "silent": 1.0,
+      "grow_ops": 204288,
+      "shrink_ops": 12604160
+    },
+    {
+      "epoch": 4,
+      "acc": 0.0,
+      "silent": 1.0,
+      "grow_ops": 203264,
+      "shrink_ops": 12600064
+    },
+    {
+      "epoch": 5,
+      "acc": 0.0,
+      "silent": 1.0,
+      "grow_ops": 196864,
+      "shrink_ops": 12603904
+    },
+    {
+      "epoch": 6,
+      "acc": 0.0,
+      "silent": 1.0,
+      "grow_ops": 201216,
+      "shrink_ops": 12598784
+    },
+    {
+      "epoch": 7,
+      "acc": 0.0,
+      "silent": 1.0,
+      "grow_ops": 194304,
+      "shrink_ops": 12609280
+    },
+    {
+      "epoch": 8,
+      "acc": 0.0,
+      "silent": 1.0,
+      "grow_ops": 196352,
+      "shrink_ops": 12606464
+    },
+    {
+      "epoch": 9,
+      "acc": 0.0,
+      "silent": 1.0,
+      "grow_ops": 205568,
+      "shrink_ops": 12608256
+    },
+    {
+      "epoch": 10,
+      "acc": 0.0,
+      "silent": 1.0,
+      "grow_ops": 202240,
+      "shrink_ops": 12599296
+    }
+  ],
+  "final_weights": {
+    "max_abs": 8,
+    "mean_positive": 7.5,
+    "at_upper_bound": 2560,
+    "at_zero": 197632,
+    "total_strength": 23040
+  },
+  "support_counts": [
+    0,
+    256,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}

@@ -1,0 +1,2083 @@
+210 | Nature | Vol 634 | 3 October 2024
+Article
+A Drosophila computational brain model 
+reveals sensorimotor processing
+Philip K. Shiu1,13 ✉, Gabriella R. Sterne1,2, Nico Spiller3, Romain Franconville4, 
+Andrea Sandoval1, Joie Zhou1, Neha Simha1, Chan Hyuk Kang5, Seongbong Yu5, 
+Jinseop S. Kim5, Sven Dorkenwald6,7, Arie Matsliah6, Philipp Schlegel8,9, Szi-chieh Yu6, 
+Claire E. McKellar6, Amy Sterling6, Marta Costa8, Katharina Eichler7, 
+Alexander Shakeel Bates9,10,11, Nils Eckstein4, Jan Funke4, Gregory S. X. E. Jefferis8,9, 
+Mala Murthy6, Salil S. Bidaye3, Stefanie Hampel12, Andrew M. Seeds12 & Kristin Scott1
+The recent assembly of the adult Drosophila melanogaster central brain connectome, 
+containing more than 125,000 neurons and 50 million synaptic connections, provides 
+a template for examining sensory processing throughout the brain1,2. Here we create  
+a leaky integrate-and-fire computational model of the entire Drosophila brain,  
+on the basis of neural connectivity and neurotransmitter identity3, to study circuit 
+properties of feeding and grooming behaviours. We show that activation of 
+sugar-sensing or water-sensing gustatory neurons in the computational model 
+accurately predicts neurons that respond to tastes and are required for feeding 
+initiation4. In addition, using the model to activate neurons in the feeding region  
+of the Drosophila brain predicts those that elicit motor neuron firing5—a testable 
+hypothesis that we validate by optogenetic activation and behavioural studies. 
+Activating different classes of gustatory neurons in the model makes accurate 
+predictions of how several taste modalities interact, providing circuit-level insight 
+into aversive and appetitive taste processing. Additionally, we applied this model to 
+mechanosensory circuits and found that computational activation of mechanosensory 
+neurons predicts activation of a small set of neurons comprising the antennal 
+grooming circuit, and accurately describes the circuit response upon activation of 
+different mechanosensory subtypes6–10. Our results demonstrate that modelling  
+brain circuits using only synapse-level connectivity and predicted neurotransmitter 
+identity generates experimentally testable hypotheses and can describe complete 
+sensorimotor transformations.
+The Drosophila melanogaster central brain connectome, compris -
+ing more than 125,000 neurons and 50 million synaptic connections, 
+allows brainwide analyses of how the fly processes sensory informa-
+tion1,2,11–16. Although the Drosophila  brain is comparatively small,  
+a single Drosophila neuron may be connected synaptically to hundreds 
+of downstream neurons, and interpreting how this connectivity relates 
+to behaviour is not straightforward.
+T o model the neural circuit mechanisms that generate behaviour, 
+we implement a simple leaky integrate-and-fire model using the con-
+nection weights derived from the entire adult Drosophila central brain 
+connectome of reconstructed electron microscopy neurons1,17–20, as 
+well as neurotransmitter predictions for each neuron3,21. In this model, 
+spiking of a neuron alters the membrane potential of downstream 
+neurons in proportion to the connectivity from the upstream neuron17 
+(Fig. 1a and Methods); if a downstream neuron’s membrane potential 
+reaches the firing threshold, that neuron, in turn, fires.
+We implemented this model in the spiking neural network simulator 
+Brian2 (ref. 22) using all Flywire neurons. The baseline firing of each 
+neuron in our model is 0 Hz. All biophysical parameters are taken from 
+previous D. melanogaster modelling or electrophysiology efforts18,19, 
+from the synaptic weights from the Flywire connectome1,21 and from 
+the neurotransmitter predictions 3, except for Wsyn—the single free 
+parameter of the model, which corresponds to the magnitude of the 
+change in downstream membrane potential that results from a single 
+excitatory or inhibitory synapse (Methods). By driving activity in a 
+sparse set of neurons, the model predicts changes in downstream firing.
+We examined the model’s ability to predict circuit activity in two sys-
+tems: feeding initiation and antennal grooming. We began by examining 
+https://doi.org/10.1038/s41586-024-07763-9
+Received: 26 July 2023
+Accepted: 27 June 2024
+Published online: 2 October 2024
+Open access
+ Check for updates
+1Department of Molecular and Cell Biology and Helen Wills Neuroscience Institute, University of California, Berkeley, CA, USA. 2University of Rochester Medical Center, Department of Biomedical 
+Genetics, New York, NY, USA. 3Max Planck Florida Institute for Neuroscience, Jupiter, FL, USA. 4HHMI Janelia Research Campus, Ashburn, VA, USA. 5Department of Biological Sciences, 
+Sungkyunkwan University, Suwon, South Korea. 6Princeton Neuroscience Institute, Princeton University, Princeton, NJ, USA. 7Computer Science Department, Princeton University, Princeton, NJ, 
+USA. 8Department of Zoology, University of Cambridge, Cambridge, UK. 9Neurobiology Division, MRC Laboratory of Molecular Biology, Cambridge, UK. 10Centre for Neural Circuits and Behaviour, 
+The University of Oxford, Oxford, UK. 11Department of Neurobiology and Howard Hughes Medical Institute, Harvard Medical School, Boston, MA, USA. 12Institute of Neurobiology, University of 
+Puerto Rico-Medical Sciences Campus, San Juan, Puerto Rico. 13Present address: Eon Systems, San Francisco, CA, USA. ✉e-mail: philshiu@gmail.com
+Nature | Vol 634 | 3 October 2024 | 211
+the Drosophila feeding initiation circuit because it has well-defined 
+taste sensory inputs and motor outputs that are contained in the Flywire 
+electron microscopy volume. Thus, computational modelling of the 
+feeding initiation circuit permits analysis of an entire sensorimotor 
+circuit, in contrast to other sensorimotor circuits that require descend-
+ing neurons, which are incomplete in the Flywire volume. Furthermore, 
+gustatory sensory neurons that respond to sugar, water and bitter tastes 
+have been identified in the electron microscopy volume 23, permit-
+ting a detailed analysis of how these modalities interact. In addition, 
+extensive experimental analysis provides a ground truth for computa-
+tional studies4,5,23–32. We further assessed the performance of the model 
+in another well-defined but non-overlapping circuit—the antennal 
+grooming circuit—as an independent evaluation of the model6–10. As 
+with the feeding initiation circuit, the antennal grooming circuit has 
+a
+d
+b
+h
+Sugar GRN /f_iring rate (Hz)
+Responsive neur ons
+10 200
+200
+Pr edicted /f_iring rate (Hz)
+0
+175
+0
+175
+Sugar
+GRNs
+f
+Relative MN9 /f_iring rate (%)
+50
+250
+g
+Relative MN9 /f_iring rate (%)
+50 1001 50 2002 50
+80
+40
+Membrane potential
+e
+Sugar r esponsive neur ons
+Pr edicted MN9 /f_iring rate (Hz)
+Neur ons that
+activate MN9
+Neur ons that
+decr ease MN9 /f_iring
+>20% when silenced
+33 14
+Pr edict all neuro ns
+Pr edict MN9 activation
++
+Unilateral
+sugar
+Sugar re sponsive neuro ns
+Time (ms)
+05 01 00 1502 00 250
+Firing thr eshold
+60
+50
+20
+10
+0
+Count 
+Sugar
+GRNs
+Sugar
+GRNs
+Predict MN9 activation
+30
+40
+70
+100
+Sugar GRN /f_iring rate (Hz)
+05 01 00 150
+Pr edicted MN9 /f_iring rate (Hz)
+100
+50
+0
+Ipsilateral MN9
+Contralateral MN9
+P = 0.14
+P = 3.6 × 10 –11
+P = 3.4 × 10 –17
+P = 1.2 × 10 –16
+P = 1.7 × 10 –17
+P = 1.7 × 10 –17
+P = 1.7 × 10 –17
+P = 1.7 × 10 –17
+c
+Feeding initiation cir cuit
+G2N-1
+Rattle
+Usnea
+FMIn
+Ster num
+Bract 1
+Bract 2
+Fdg
+Roundup
+Roundtr ee
+Rounddown
+Second-ord er
+Third -ord er Pr emotor
+Motor neur on 9
+Zorr o
+Clavicle
+Sugar-
+activated
+neur ons
+Activation /f_iring rate (Hz)25 200
+Sugar GRN /f_iring rate (Hz)50 120
+200
+Sugar
+GRNs
+200
+Sugar
+GRNs
+Fig. 1 | The computational model accurately predicts neurons that respond 
+to sugar stimulation and neurons required for proboscis extension to 
+sugar. a, Computational model schematic. Activation of the grey neuron at  
+the times indicated by the arrows causes depolarization of the green and purple 
+neurons in proportion to their connectivity from the grey neuron. Upon 
+reaching the firing threshold, a neuron spikes, and its membrane potential is 
+reset. b, Schematic of the proboscis extension response: unilateral sugar 
+presentation causes proboscis extension towards the side of the fly with sugar. 
+Arrow widths are proportional to the number of synapses connecting each set 
+of neurons. c, Predicted MN9 firing rate of either the ipsilateral or contralateral 
+MN9 in response to unilateral left hemisphere sugar GRN activation. Error bars 
+represent s.d., Mann–Whitney U  test. d, Heatmap depicting the predicted firing 
+rates in response to unilateral 10–200 Hz sugar GRN firing. The y  axis is ordered 
+by firing rate at 200 Hz sugar activation, and depicts the top 200 most active 
+neurons. e, Heatmap depicting the predicted MN9 firing rate when the top 200 
+responsive neurons are activated at 25–200 Hz; in d  and e, the grey squares 
+represent neurons that respond to sugar. f, Heatmap depicting the change in 
+the contralateral MN9 firing rate in response to activation of sugar GRNs, while 
+individually silencing each of the top 200 responsive neurons. The MN9 firing 
+rate for each silenced neuron is normalized relative to the firing of MN9 when 
+no neurons are silenced for each GRN activation frequency; In e  and f, the y axis 
+is ordered as in d. g, Histogram of the non-GRNs in f at 50 Hz. h, Venn diagram 
+depicting the intersection between neurons predicted to activate MN9 and 
+neurons predicted to cause a 20% decrease in MN9 firing when silenced.
+212 | Nature | Vol 634 | 3 October 2024
+Article
+well-defined sensory inputs, and a discrete, easily quantified behav-
+ioural output: antennal grooming behaviour. In both circuits, we tested 
+specific predictions that the computational model generated using 
+cell-type-specific genetic tools, optogenetics and functional imaging. 
+We find that the model makes predictions consistent with our empirical 
+observations, such as identification of neurons required for behavioural 
+output. Thus, our computational model reduces the vast complexity 
+of the connectome into simple, intuitive circuits.
+In Drosophila feeding initiation, detection of appetitive substances 
+in hungry flies results in proboscis extension and consumption33. Gus-
+tatory receptor neurons (GRNs) on the body surface of the fly, includ-
+ing the labellum (tip of the proboscis) or the legs, respond directly to 
+tastants and project to the primary taste centre of the insect brain—the 
+suboesophageal zone (SEZ)23,33–37. GRNs respond to specific taste cate-
+gories, such as appetitive sugar or aversive bitter compounds, resulting 
+in acceptance (that is, proboscis extension and feeding) or avoidance, 
+respectively24,33,35,38.T o examine the neural circuits that influence feed-
+ing in response to taste detection, we focussed on four GRN categories: 
+sugar, water, bitter and a fourth GRN category labelled by the ionotropic 
+receptor Ir94e. Ir94e neurons respond to salt and the presentation of 
+male genitals, but the exact tastants Ir94e neurons respond to are not 
+well understood31,33,37,38. These GRNs have been identified and classi-
+fied previously in the electron microscopy brain volume23; we verify 
+and expand on this classification by clustering on the basis of con -
+nectivity and comparing this clustering with response properties of 
+second-order neurons (Extended Data Fig. 1a–c and Methods).
+When a fly encounters sugar, activation of appetitive GRNs results in 
+activation of proboscis motor neurons (MNs) (Fig. 1b). The proboscis 
+consists of three segments: the rostrum, the haustellum and the lip-like 
+labella, controlled by the activity of 16 MNs 32. We find that compu-
+tational activation of labellar sugar-sensing GRNs activates several 
+proboscis MNs involved in feeding, including MNs 6, 8, 9 and 11 (Fig. 1c, 
+Extended Data Fig. 1d and Supplementary Table 1)39. Consistent with 
+the model’s predictions, MN9 and MN11 have been shown previously to 
+respond to sugar stimulation in vivo5,39. In total, we find that the com-
+putational model can model a complete sensorimotor transformation.
+T o assess the ability of our computational model to predict the com-
+position and function of the feeding initiation circuit, we focussed 
+specifically on the activity of MN9, which controls rostrum lifting dur-
+ing proboscis extension5,32. The rostrum is the largest portion of the 
+proboscis, permitting quantification of MN9 activity by measuring 
+rostrum lifting. Although the exact correlation between MN9 firing 
+rate and rostrum lifting is not known, we assume that increased MN9 
+firing rates correspond with increased rostrum lifting probability. 
+Remarkably, unilateral sugar GRN activation activates the contralateral 
+MN9 more strongly compared with the ipsilateral MN9 when either 
+the left (Fig. 1c) or the right (Extended Data Fig. 1d) hemisphere GRNs 
+are activated, consistent with behavioural experiments showing that 
+unilateral taste detection on the legs promotes proboscis extension 
+that is curved and directed towards the food source26,40. Thus, we show 
+that in silico sensory activation produces MN activity that is consist-
+ent with the observed behaviour of the fly taste sensorimotor circuit.
+T o confirm that our computational activation of MN9 depends on 
+the actual connectivity weights determined from the fly connectome, 
+we tested whether distorting synaptic weights would impair the abil-
+ity of sugar sensory neurons to activate MN9. In these experiments, 
+connectivity weights were shuffled randomly (while maintaining the 
+global connectivity weight distribution). Although modelling using 
+the correct connectome results in robust activation of MN9 in 100% of 
+simulations when sugar-sensing neurons are activated at 100 Hz, only 
+1 of 100 shuffled simulations did (Supplementary Table 1d). Therefore, 
+the predictive accuracy of our computational model depends on the 
+actual connectivity weights of the fly connectome.
+We next examined whether the computational model could accu-
+rately predict the neuronal cell types that are known to compose the 
+feeding initiation circuit4. We first examined the neural network acti-
+vated upon unilateral sugar GRN activation. We note that, given the 
+variety of assumptions the model relies upon, absolute firing rate pre-
+dictions are unlikely to be accurate; therefore, we examined network 
+activity upon sugar GRN activation ranging from 10 to 200 Hz (Fig. 1d). 
+We find that increasing sugar GRN firing rate increases activity of MN9, 
+as well as MNs 6, 8 and 11. Of the 127,400 neurons modelled, we found 
+that 45 are predicted to respond to 10 Hz sugar GRN activation, and 455 
+to 200 Hz (Supplementary Table 1). Activated neurons are defined as 
+neurons that have greater than 0 Hz firing. Thus, the computational 
+model predicts a large network activated by sugar taste detection that 
+includes known sugar-responsive MNs.
+Sugar taste detection influences activity in nutritive state and mem-
+ory circuits, and modulates a broad range of behaviours, including 
+feeding, oviposition and foraging33,37,41. T o specifically evaluate the 
+subset of predicted sugar-responsive neurons that influence feeding 
+initiation, we performed two further in silico experiments. First, as 
+a strategy to identify neurons that drive feeding initiation, we com-
+putationally stimulated each of the top sugar-responding neurons 
+in the network to identify those that drive activity in MN9 (Fig. 1e). 
+Second, to identify neurons required for feeding initiation to sugars, 
+we computationally activated sugar GRNs, silenced each of the top 200 
+sugar-responsive neurons one at a time, and measured the change in 
+predicted MN9 firing (Fig. 1f,g). For these silencing experiments, we 
+activated sugar-sensing neurons at frequencies ranging from 50 to 
+120 Hz in 10 Hz increments. Neurons that our model predicts to be 
+required for feeding initiation will have decreased MN9 firing when 
+silenced. We defined neurons predicted to cause a silencing phenotype 
+as any neuron whose silencing causes MN9 firing to be 80% or lower 
+compared with control MN9 firing at any of the eight sugar activation 
+frequencies tested (50, 60, 70, …120 Hz; Fig. 1f). In general, silencing 
+of individual neurons had the greatest effect when sugar GRNs were 
+activated at low frequencies, implying greater redundancy in the circuit 
+as sensory stimulation increases. In total, our analyses identified 47 
+neurons predicted to be sugar-responsive, and sufficient for feeding 
+initiation. Of these 47 neurons, 14 are also predicted to be required for 
+MN9 activity (Fig. 1h).
+We next evaluated whether the predicted neurons for feeding initia-
+tion include neurons shown experimentally to participate in feeding 
+initiation behaviour. Previous experimental studies identified ten 
+neural classes that respond to sugar, and are sufficient for proboscis 
+extension4 (Fig. 1b and Extended Data Fig. 2a–c). Our computational 
+model correctly predicts that all ten cell types respond to sugar (Sup-
+plementary Table 2). Of these ten neurons, eight are predicted correctly 
+to be sufficient to activate MN9 (ref. 4) (Supplementary Table 2). We 
+previously found that five of the ten are required for sugar feeding 
+initiation4 (Supplementary Table 2). Of these five, three are predicted 
+by our computational model to cause a greater than 20% decrease in 
+MN9 firing, and one of the others is predicted to cause a statistically 
+significant decrease in MN9 firing, but less than 20%, when silenced. 
+Although the model predictions generally match previous experimen-
+tal results, there are some deviations. For example, the model fails to 
+correctly predict that the Phantom cell type will activate MN9 (ref. 4) 
+(Fig. 1e, Extended Data Fig. 2c and Supplementary Table 2). This cell 
+type is predicted to be inhibitory. Phantom strongly synapses onto 
+Scapula—a neuron that is also predicted to be inhibitory; Scapula, in 
+turn, synapses onto Roundup, the pre-MN with the strongest predicted 
+silencing phenotype. We speculate that activation of Phantom inhibits 
+Scapula, potentially permitting Roundup and MN9 firing. Because the 
+basal firing rate of all neurons in the model is 0, activation of inhibitory 
+neurons in the model, in the absence of other input, cannot alter the 
+firing of downstream neurons. A further explanation for incorrect 
+predictions could be neuromodulation, which is not accounted for in 
+our model. Particular neurons may be subject to neuromodulation, 
+causing their activity to be different from predictions on the basis 
+Nature | Vol 634 | 3 October 2024 | 213
+of connectivity. Alternatively, neurons that express neuromodula-
+tors may be poorly modelled. We speculated that the Usnea cell type, 
+which has a strong experimental activation and silencing phenotype4 
+yet is not predicted to be either necessary or sufficient for probos -
+cis extension, might be neuropeptidergic. T o test this, we performed 
+cell-specific knockdown of the gene Amontillado —a prohormone 
+convertase required for neuropeptide processing in Drosophila42,43. 
+Knockdown of Amontillado phenocopied the Usnea silencing pheno-
+type (Extended Data Fig. 1e), indicating that Usnea activity may require 
+neuropeptide processing. Additionally, incorrect neurotransmitter 
+predictions or other assumptions of the model may explain discrep-
+ancies between the prediction of our model and our experimental 
+results. Despite these limitations, overall, this analysis demonstrates 
+that our computational model correctly identifies known neurons in a  
+sensorimotor circuit.
+As an independent assessment of whether the computational model 
+accurately predicts neurons that elicit MN9 activity, the output of our 
+sensorimotor circuit, we compared optogenetic activation phenotypes 
+with their corresponding computational activation phenotypes. T o do 
+this in a non-biased way, we performed a screen in which we optogeneti-
+cally activated individual neuronal cell types with split-GAL4 lines and 
+monitored the activity of MN9. The SEZ split-GAL4 collection labels 
+138 cell types in the SEZ—the primary feeding region of the brain44. We 
+identified 106 of these labelled cell types in the Flywire volume. Next, we 
+crossed these split-GAL4 lines to create flies expressing the light-gated 
+cation channel CsChrimson. We then optogenetically activated these 
+neurons, and measured whether MN9 is activated by observing ros-
+trum extension. We compared the predicted in silico MN9 activation 
+phenotypes of these cell types when we activate them between 10 Hz 
+and 200 Hz with the actual optogenetic activation MN9 phenotypes 
+we observed. When we activate each cell type at 50 Hz, 11 are predicted 
+to activate MN9 (that is, elicit MN9 firing greater than 0 Hz); notably, 
+10 of 11 of these cell types actually do elicit rostrum extension when 
+optogenetically activated (Fig. 2a–c and Supplementary Table 3). Fur-
+thermore, of the 95 predicted not to elicit proboscis extension due to 
+50 Hz activation, just 4 have non-zero rostrum extension. Activation 
+of these cell types at 200 Hz, rather than 50 Hz, results in the addition 
+of five false positives. At 10 Hz activation, six cell types are predicted 
+to cause MN9 activation; of these five, six do indeed cause proboscis 
+extension. Thus, the computational model can predict the activation 
+phenotypes of a non-biased sample of cell types at greater than 90% 
+accuracy.
+The accuracy of the model indicates that it provides a powerful plat-
+form to discover how different taste modalities are processed to influ-
+ence feeding initiation. We first tested whether the model can predict 
+the response to coactivation of both an attractive sugar stimulus and an 
+aversive bitter stimulus. Bitter detection inhibits proboscis extension 
+motor activity45 (Fig. 3a). Indeed, the addition of bitter GRN activity 
+to sugar GRN activation in our model resulted in an inhibition of MN6 
+and MN9 (Fig. 3b and Supplementary Table 4). We previously found, 
+using calcium imaging, that bitter GRN activation inhibits the sugar 
+pathway at the level of pre-MNs4, consistent with the predictions of 
+the computational model (Supplementary Table 4).
+We next examined the predicted circuit activity caused by GRNs 
+labelled by the ionotropic receptor Ir94e; these neurons have been 
+identified previously in the electron microscopy volume23. Ir94e neu-
+rons respond to low salt concentrations and the presentation of male 
+genitals, among other substances31,38, and are suggested to play a role 
+in mediating attraction to low salt31. However, the role they play in pro-
+boscis extension has not been described. Notably, the computational 
+model predicted that activation of Ir94e GRNs, rather than promoting 
+MN9 firing, inhibits MN9 firing (Fig. 3c). Therefore, we tested whether 
+optogenetic activation of Ir94e GRNs is sufficient to inhibit proboscis 
+extension, similar to bitter activation. Indeed, we found that optoge-
+netic activation of Ir94e GRNs or bitter GRNs was sufficient to inhibit 
+the proboscis extension to 50 mM sucrose, as our modelling predicted 
+(Fig. 3d,e). Interestingly, we noted a quantitative difference between 
+the model’s predictions for bitter versus Ir94e activation. Strong bitter 
+activation is predicted to eliminate MN9 firing to strong sugar stimula-
+tion, but strong activation of Ir94e neurons is not predicted to do so 
+(Fig. 3b,c). We therefore tested the proboscis extension response (PER) 
+to 1 M sucrose while optogenetically activating bitter or Ir94e GRNs. 
+Optogenetic bitter activation eliminated consumption of 1 M sucrose 
+(Fig. 3d), but Ir94e activation did not (Fig. 3e). Thus, we conclude that 
+Ir94e GRN activity inhibits proboscis extension, but fails to fully inhibit 
+proboscis extension to strong sugar stimuli. These results indicate 
+a
+b
+Predicted MN9 /f_iring rate (Hz)Fraction extending rostrum
+0 106Cell types
+Measure proboscis extension
+c
+Predicted
+rostrum extension
+No predicted
+extension
+Actual rostrum
+extension
+No rostrum
+extension 20
+8071%
+10
+29%
+4
+1%
+1
+99%
+91
+Predicted phenotypes
+Optogenetic phenotypes
+Accuracy (%)
+Predict MN9 activation
+0
+100
+0
+1
+0 106Cell types
+Fig. 2 | The computational model predicts neurons that cause proboscis 
+extension.  a, Predicted MN9 firing rates when each of 106 cell types are 
+activated computationally at 50 Hz. Cell types are ordered by predicted MN9 
+firing rate. b , Fraction of flies extending the rostrum—the segment of the 
+proboscis controlled by MN9—in response to optogenetic activation; cell types 
+are ordered as in a. Where several split-GAL4 lines for a cell type were tested, 
+the line with the highest extension rate is plotted; n = 10 flies per cell type.  
+c, Confusion matrix showing the accuracy of MN9 activation predictions and 
+the number of cell types in each category. The rostrum was predicted to extend 
+if MN9 was predicted to have non-zero firing as a result of 50 Hz cell-type 
+activation.
+214 | Nature | Vol 634 | 3 October 2024
+Article
+that our computational model can predict previously unknown circuit 
+functions and properties.
+Finally, we sought to predict how water taste detection influences 
+feeding initiation. The degree to which sugar GRNs and water GRNs 
+activate pathways that are distinct or shared is unknown. We found 
+that activation of water GRNs in our model activates many downstream 
+neurons that are also activated by sugar stimulation. (Fig. 3f, Fig. 4a and 
+Supplementary Tables 1 and 6). In particular, comparing neurons acti-
+vated by sugar GRNs with those activated by water GRNs, at a stimula-
+tion frequency at which each pathway activates MN9 at 40 Hz, predicted 
+that the sugar pathway activates 377 neurons, while the water path-
+way activates 391 neurons. Of these, more than half (250), are shared 
+between the two circuits (Fig. 3f and Supplementary Table 4). We also 
+examined bitter responsive neurons and Ir94e responsive neurons at 
+the minimal activation sufficient to reduce 40 Hz MN9 firing to 1 Hz. 
+Only two neurons were common between sugar and bitter activation, 
+and 30 between sugar and Ir94e activation, demonstrating segrega-
+tion of neurons activated by aversive and appetitive taste (Fig. 3f). This 
+prediction is consistent with our previous calcium imaging experi-
+ments demonstrating that, across nine sugar-responsive cell types, 
+zero respond to a mixture of bitter compounds4. In contrast, our model 
+predicts central neurons that respond to both sugar and water taste 
+activation, as well as sugar-specific and water-specific neurons, con-
+sistent with brainwide calcium imaging studies29,46.
+T o identify interneurons that compose the water feeding ini -
+tiation circuit, we used the computational model to analyze the 
+water-responsive neurons that influence MN9 activity. We stimulated 
+the top 200 neurons that are predicted to respond to water, and iden-
+tified the subset that computationally activates MN9 (Fig. 4b). Next, 
+we also computationally activated water-sensing GRNs, silenced each 
+c
+Bitter GRN /f_iring rate (Hz)
+d
+Sugar GRN /f_iring rate (Hz)
+Ir94e GRN /f_iring rate (Hz)
+20 200
+20
+200
+0
+80
+e
+Fraction extending
+ pr oboscis
+Fraction extending
+ pr oboscis
+b
+1 M sucr ose
+Pr edict MN9 Predict MN9
++Sugar
+GRNs
+IR94e
+GRNs+Sugar
+GRNs
+Bitter
+GRNs
+Observe proboscis
++Sugar Bitter
+GRNs +Sugar Ir94e
+GRNs
+Observe pr oboscis
+1 M sucr ose
+50 mM sucr ose5 0 mM sucr ose
+1.0
+0.5
+0
+1.0
+0.5
+0
+1.0
+0.5
+0
+CsChrimson
+Gr66a
+Gr66a>
+CsChrimson
+CsChrimson
+Ir94e
+Ir94e>
+CsChrimson
+CsChrimson
+Gr66a
+Gr66a>
+CsChrimson
+CsChrimson
+Ir94e
+Ir94e>
+CsChrimson
+P = 2.0 × 10 –9 P = 3.6 × 10 –9
+P = 5.5 × 10 –12
+P = 0.099
+a
++Sugar Bitter
+Pr oboscis extension to tastants
+Sugar + Ir94eSugar
+?
+?
+Light
+of f
+Light
+on
+f
+47
+90
+101
+250
+2
+930
+11
+Sugar- r esponsive 
+neur ons
+Wa ter- re sponsive  
+neur ons
+Bitter- r esponsive 
+neuro ns
+Ir94e-r esponsiv e
+ neuro ns
+Pr edict all neur ons
+37
+1.0
+0.5
+0
+Sugar GRN /f_iring rate (Hz)20 200
+20
+200
+Fig. 3 | The computational model correctly predicts that Ir94e neurons are 
+aversive but fail to inhibit proboscis extension to a strong sugar stimulus. 
+a, Schematic outlining the previously known and unknown roles of sugar, bitter 
+and Ir94e neurons. Question marks indicate that the exact substrate(s) that 
+activate Ir94e neurons are not known, nor is it known whether Ir94e activation 
+influences proboscis extension. b ,c, Heatmap depicting the predicted MN9 
+firing rates in response to the combination of sugar GRN firing and bitter ( b) or 
+Ir94e (c) GRN activation. d ,e, Fraction of flies exhibiting PER upon 50 mM 
+sucrose stimulation or 1 M sucrose stimulation when Gr66a/bitter GRNs ( d) or 
+Ir94e GRNs (e) are optogenetically activated. Red bars indicate red light 
+condition; n = 26–32, see Supplementary Table 9 for exact values. Mean ± 95% 
+confidence intervals using Wilson’s score interval, Fisher’s exact test. f, Venn 
+diagram showing the number and overlap of neurons that respond to sugar 
+GRN (green) or water GRN (blue) activation that elicits 40 Hz MN9 firing, as well 
+as bitter GRN (red) or Ir94e GRN activation (purple) activated to reduce 40 Hz 
+MN9 firing to 1 Hz.
+Nature | Vol 634 | 3 October 2024 | 215
+water-responsive neuron, and monitored the change in MN9 activity 
+(Fig. 4c and Extended Data Fig. 2d). Using our computational model, 
+we identified 39 water-responsive neurons that are also sufficient for 
+MN9 activation. Of these 39, 30 are also predicted to be activated by 
+sugar GRNs (Extended Data Fig. 2d). Furthermore, we identify nine 
+neurons predicted to be both necessary and sufficient for water feeding 
+initiation (Extended Data Fig. 2e). As with sugar, we defined a neuron 
+predicted to be required for water feeding initiation as any neuron 
+that, when silenced, caused MN9 firing to be less than 80% of that of 
+the unsilenced control.
+T o test these predictions experimentally, we performed calcium 
+imaging on two neurons predicted to respond to water: Fudog and 
+Zorro. We found that both neurons indeed responded to water 
+(Extended Data Figs. 1c and 3a). Additionally, we examined six neu-
+rons predicted to have water silencing phenotypes. Five of these, when 
+silenced optogenetically, indeed decreased significantly proboscis 
+extension to water, while a sixth, G2N-1, did not (Fig. 4d and Extended 
+Data Fig. 3b,c). We also examined five neurons that respond to com-
+putational water activation, but are not predicted to cause a water 
+silencing phenotype. Of these five neurons, four did not have a water 
+GtACR1 Bract Bract>
+GtACR1
+ab
+Water GRN /f_iring rate (Hz)
+Responsive neurons
+200
+Predicted /f_iring rate (Hz)
+0
+250Water
+GRNs
+Activation /f_iring rate (Hz)
+Predicted MN9 /f_iring rate (Hz)
+0
+175
+Water
+GRNs
+d
+Fraction extending proboscis
+GtACR1 Zorro Zorro>
+GtACR1
+GtACR1 Roundup Roundup>
+GtACR1
+c
+Water-responsive neurons
+Relative MN9 /f_iring rate (%)
+0
+400Water
+GRNs
+Predict all neurons
+Water
+GRNs
+Predict MN9 activation Predict MN9 activation
++
+Observe MN9 activation
++Water
+Water-responsive neurons
+20 260 25 200 1602 20
+100
+Water GRN /f_iring rate (Hz)
+GtACR1 Usnea Usnea>
+GtACR1
+GtACR1 Rattle Rattle>
+GtACR1
+Fraction extending proboscis
+200
+300
+GtACR1 Clavicle Clavicle>
+GtACR1
+P = 1.4 × 10–4
+P = 4.1 × 10–5
+P = 8.9 × 10–10
+P = 2.7 × 10–3
+P = 0.021 P = 3.0 × 10–5
+Prediction: required for water proboscis extension
+Prediction: not required for water proboscis extension
+Light off
+Light on
+e
+Sugar GRN /f_iring rate (Hz)
+Water GRN /f_iring rate (Hz)
+20 200
+20
+260
+Predicted MN9 /f_iring rate (Hz)
+0
+100
+Predict MN9
++Sugar
+GRNs
+Water
+GRNs
+GtACR1 Gr64fG r64f>
+GtACR1
+f
++Water P = 1.5 × 10–6
+Fraction extending proboscis
+Sugar
+GRNs
+Water-
+activated
+neurons
+1.0
+0.5
+0
+1.0
+0.5
+0
+1.0
+0.5
+0
+1.0
+0.5
+0
+1.0
+0.5
+0
+1.0
+0.5
+0
+1.0
+0.5
+0
+Water
+GRNs
+Fig. 4 | The computational model correctly predicts that the sugar and 
+water pathways share components and additively promote proboscis 
+extension.  a, Heatmap depicting the predicting firing rates in response to  
+20 to 260 Hz water GRN firing. The y axis is ordered by firing rate at 260 Hz water 
+activation. b, Heatmap depicting the predicted MN9 firing rate when the top 
+200 responsive neurons are activated at 25–200 Hz. c , Heatmap depicting  
+the change in MN9 firing rate in response to activation of water GRNs at the 
+specified firing rate, while individually silencing each of the top 200 responsive 
+neurons. d, The fraction of flies exhibiting PER upon water stimulation. Green 
+bars indicate green light condition; n = 30–50; see Supplementary Table 9 for 
+exact values. Open and filled circles represent whether the computational 
+model predicted a greater than 20% decrease in MN9 firing at 160 Hz water GRN 
+stimulation. e, Heatmap depicting the predicted MN9 firing rates in response 
+to the combination of sugar and water GRN activity. f , The fraction of flies 
+exhibiting PER upon water stimulation. n = 39–40. d,f, Mean ± 95% confidence 
+intervals, Fisher’s exact test.
+216 | Nature | Vol 634 | 3 October 2024
+Article
+silencing phenotype, as predicted, although one, Usnea, did decrease 
+proboscis extension significantly when silenced with GtACR1 (Fig. 4d 
+and Extended Data Fig. 3b,c).
+Our computational model predicts that the water and sugar pathways 
+share a common set of neurons (Extended Data Fig. 2d,e). Do these 
+shared neurons contribute to feeding initiation? Our calcium imaging 
+experiments (Extended Data Figs. 1c and 3a) combined with previous 
+experiments4 confirm that five neurons predicted to respond to sugar 
+and water do respond to both sugar and water in vivo: Clavicle, Fudog, 
+Phantom, Rattle and Zorro. Moreover, four of these neurons had been 
+shown previously to be sufficient for proboscis extension, and three 
+are also required for sugar feeding initiation4. All three are among the 
+neurons we found experimentally to be required for feeding initiation 
+to water, as predicted (Fig. 4d). Furthermore, the two other cell types we 
+found experimentally to be required for water—Bract and Roundup—are 
+also predicted to respond to both water and sugar (Supplementary 
+Tables 1 and 6), and have been found to respond to sugar4. However, 
+previous calcium imaging studies did not identify water responses in 
+these two cell types4. This discrepancy may reflect the greater sensitiv-
+ity of the behavioural silencing experiments compared with calcium 
+imaging of water responses4. Finally, a further cell type, Usnea, has 
+been shown to respond to water, but not sugar4; our model correctly 
+predicts Usnea responds to water, but incorrectly predicts that it will 
+also respond to sugar. Usnea has previously been shown to be required 
+for feeding initiation to sugar, and our Amontillado RNAi experiments 
+indicate that it may be neuropeptidergic. We find that it is also required 
+for proboscis extension to water (Fig. 4d). Usnea synapses directly onto 
+both sugar and water GRNs (Extended Data Fig. 1b), and may tune the 
+response of these neurons. Thus, we identify a set of neurons involved 
+in the processing of both sugar and water.
+T o explore the relationship between the water and sugar pathways, 
+we computationally activated both sugar and water GRNs simultane-
+ously and examined the effect on MN9. Our computational modelling 
+predicts that activation of water and sugar GRNs work synergistically 
+to promote MN9 firing (Fig.  4e and Extended Data Fig. 3d). If sugar 
+and water do act synergistically, then both sugar GRNs and water 
+GRNs may be involved in water consumption. Only water GRNs have 
+been implicated in proboscis extension to water; we asked whether 
+sugar GRNs might also be required. Indeed, silencing of sugar GRNs 
+reduced the fraction of flies that extended their proboscis to water 
+(Fig. 4f and Extended Data Fig. 3e). Further, silencing water-sensing 
+neurons reduced consumption of 50 mM sucrose, although a con -
+found is that these water-sensing neurons are known to respond to 
+this concentration of sucrose (Extended Data Fig. 3f). In total, our 
+computational modelling, optogenetic behaviour experiments and 
+functional imaging indicate that the water and sugar pathways share, at  
+least in part, common components to form an appetitive consump -
+tion pathway.
+T o test the general applicability of the computational model to 
+study sensorimotor processing, we sought to determine whether it 
+could predict circuit properties in another system—the well-studied 
+antennal grooming circuit 6–10. In this system, activation of a set of 
+mechanosensory neurons in the Johnston’s organ—a chordotonal 
+organ in the antennae—elicits grooming of the antennae 8,47 (Fig. 5a). 
+These mechanosensory neurons, abbreviated JONs, synapse onto two 
+interneuron types, named antennal grooming brain interneurons 1 
+and 2 (aBN1 and aBN2), which in turn synapse onto two descending 
+neurons, aDN1 and aDN2 (ref. 8). There is a single aBN1 per hemisphere, 
+while there are several aBN2 neurons per hemisphere. Each of these 
+cell types—aBN1, aBN2, aDN1 and aDN2—are sufficient for antennal 
+grooming, while aBN1 and aBN2 are each at least partially required 
+for antennal grooming8.
+We first sought to test whether the computational model could 
+identify the previously described neurons in the circuit. We activated 
+a set of 147 previously identified JONs of the JO-C, JO-E, JO-F and JO-m 
+subclasses8,47. Indeed, the model identified that aBN1, aBN2, aDN1 and 
+aDN2 respond to JON activation (Fig. 5b and Supplementary Table 5). T o 
+determine which of these JON-responsive neurons might drive anten-
+nal grooming, we computationally activated these neurons and asked 
+whether they could elicit activity in either of the two descending neu-
+rons that evoke antennal grooming: aDN1 or aDN2 (Fig. 5c and Extended 
+Data Fig. 4a). Next, we asked, among the top neurons predicted to 
+respond to JON activation, which are required for activation of aDN1 or 
+aDN2 (Fig. 5d and Extended Data Fig. 4b). Notably, only four neurons, 
+beyond aDN1 itself, were identified that could elicit aDN1 activity: aBN1, 
+aDN2 and two other neurons that elicited less than 2 Hz aDN1 activity 
+(Fig. 5c and Supplementary Table 7). Moreover, only three neurons, 
+besides aDN1 itself, were identified that reduced aDN1 activity by more 
+than 20% at 140 Hz JON activation: aBN1; a descending member of the 
+BN2 class; and aDN2 (Fig. 5d–f). Thus, the computational model iden-
+tifies members of each of the previously identified critical nodes of 
+the antennal grooming circuit purely from knowledge of the sensory 
+inputs and descending outputs.
+We next tested how different JON subpopulations influence antennal 
+grooming. JONs send their projections to the antennal mechanosensory 
+and motor center in the ventral brain. JO-C and JO-E neurons respond 
+to antennal vibrations and project medially into the antennal mecha-
+nosensory and motor center, while JO-F neurons project into a dis -
+tinct region8. Optogenetic activation of both JO-CE and JO-F neurons 
+is sufficient to trigger antennal grooming, but it is not known whether 
+these two populations generate distinct patterns of downstream firing. 
+Both JO-CE and JO-F neurons synapse onto aBN1 (103 and 78 synapses, 
+respectively; Fig. 5g), raising the possibility that they elicit grooming 
+by activating aBN1.
+Our computational model predicts that, whereas JO-CE neurons will 
+elicit robust aBN1 activity, JO-F neurons will not, despite synapsing 
+directly onto aBN1 (Fig. 5g). T o test this prediction, we optogenetically 
+activated each population of JONs and performed calcium imaging in 
+aBN1. Consistent with the prediction of this model, JO-CE activated 
+aBN1 robustly, but JO-F neurons did not (Fig. 5h). Why do JO-F neurons 
+fail to activate aBN1 robustly? We identified three putative inhibitory 
+neurons that are directly postsynaptic to JO-F neurons and synapse 
+directly onto aBN1. Computational silencing of these three neurons 
+permits JO-F neurons to activate aBN1, but this remains to be tested 
+empirically (Extended Data Fig. 4c,d). Our analysis of the antennal 
+grooming circuit demonstrates that our computational model can 
+provide insights into complex circuits, purely from knowledge of sen-
+sory input and descending output. We demonstrate that modelling 
+brain circuits purely from connectivity and neurotransmitter identity 
+is sufficient to reliably describe, at least at a coarse level, entire senso-
+rimotor transformations.
+In conclusion, we report a computational model on the basis of 
+connectivity and neurotransmitter predictions of the entire fly con-
+nectome that can predict circuit neural activity, the neurons required 
+for activation of output neurons and the integration of several sen-
+sory modalities. We use the model to create predictions of the sugar, 
+water, bitter and Ir94e pathways and validate many of these predictions 
+experimentally. We show that the Ir94e neurons, previously considered 
+to be attractive, instead inhibit proboscis extension. The results of our 
+modelling indicate that sugar, bitter and Ir94e GRNs activate generally 
+distinct populations of neurons. In contrast, sugar and water GRNs 
+activate many of the same central neurons as well as sugar-specific 
+and water-specific neurons. In addition, we recapitulate the antennal 
+grooming circuit purely from sensory input and descending output, 
+and identify a subpopulation of JONs that, despite strong connectivity 
+onto aBN1, fail to activate it. These studies demonstrate the power of 
+computational modelling to explain sensory processing features in 
+complex networks.
+Our analysis of the taste and antennal grooming circuits shows we 
+can model local sensorimotor transformations in the taste and antennal 
+Nature | Vol 634 | 3 October 2024 | 217
+grooming circuits. The computational model, implemented in the 
+widely used Brian2 library22, allows for perturbations that are easily 
+interpreted. We believe our computational model will be a useful tool 
+for the study of sensorimotor transformations and the exploration 
+of interactions between overlapping neural pathways (for example, 
+sweet-bitter, sweet-water and so on).
+Connectome models
+We implement here a brainwide leaky integrate-and-fire model—
+one of the simplest biologically plausible neural models. The recent 
+creation of connectome datasets has also coincided with methods 
+to model these connectomes. Two different approaches have been 
+used thus far to analyze the recent Drosophila  hemibrain and larval 
+connectomes 13,16. First, graph theoretical approaches, such as the 
+probabilistic graph traversal model13, or the signal cascade approach16 
+can be used to model information flow in the Drosophila brain. These 
+models estimate the path length from one neuron to another on the 
+basis of probabilistic traversal through the connectome depending 
+on connection strength13,16. However, because these models measure 
+traversal length, rather than a measure of activation, they are unlikely 
+to be useful for predicting what neurons contribute most to a given 
+circuit. A second approach is to train a deep neural network to per -
+form a task, and measure how neurons in that model compare with 
+actual neurons in the brain15,48. However, these approaches generally 
+use markedly more free parameters (for example, 734 in the case of  
+ref. 15), and need a clearly defined behavioural task.
+In contrast to these approaches, our computational model gener-
+ates an intuitive readout, changes in spiking rates of neurons, with 
+no training of the model necessary. The model permits hypotheses 
+about the function of particular neurons, and allows for modelling of 
+the interactions of circuits that were previously studied only in iso-
+lation. For example, by activating neurons involved in locomotion 
+simultaneously with sugar-sensing neurons, which are known to inhibit 
+locomotion, Sapkal et al. use our computational model to correctly 
+identify neurons that regulate walking, thereby identifying circuits 
+involved in foraging49.
+What are the requirements for our model to make accurate predic-
+tions, and what circuits or conditions might result in poor modelling? 
+Our model failed to predict behavioural results in the SEZ split-GAL4 
+screen (Fig. 2) when the neurons tested were predicted to be inhibi-
+tory (that is, T entacular or Phantom) or neuromodulatory (Usnea). 
+We conclude that circuits in which there is extensive basal inhibition, 
+not captured by the model because of the zero basal firing rate, may 
+be poorly simulated in our model. Further, circuits with extensive 
+neuromodulation or extrasynaptic signalling will be poorly modelled. 
+This is consistent with recent studies showing that activity propagation 
+measured by calcium imaging is not well predicted by anatomical con-
+nectivity alone in Caenorhabditis elegans, demonstrating the impor-
+tance of extrasynaptic signalling not accounted for in our model 50. 
+ab
+0
+Responsive neurons
+JONs
+Predicted /f_iring rate (Hz)
+300
+JONs
+1401 80JO /f_iring rate (Hz)
+Relative aDN1 /f_iring rate (%)
+175
+d
+aBN1
+aDN2 JO-CE
+JO-F
+h
+g
+Predicted aBN1 /f_iring rate (Hz)
+Predicted change in aDN1 /f_iring rate (%)
+05 01 00 150
+e
+0
+JONs
+25 200Activation /f_iring rate (Hz)
+Predicted aDN1 /f_iring rate (Hz)
+175
+aBN1
+aDN2
+f
+c Predict aDN1
+Predict aDN1 
+Neurons
+that
+activate
+aDN1
+Neurons that
+decrease aDN1
+/f_iring when
+silenced 
+3 1aBN1
+aDN2
+aBN2aDN1
+aDN1
+Predict all neurons
+JONs
++JONs
+Count 
+aBN2aBN1
+aDN2
+JO-CEJ O-F
+1037 8
+JO /f_iring rate (Hz)
+JO-CE
+0
+50
+100
+0 50 1001 500
+40
+80
+120
+0
+200
+300
+aDN1
+aBN1 aBN2
+aDN2
+JONs
+Antennal grooming
+Sensory neurons
+Interneurons
+Descending neurons
+Antennal grooming
+functional connectivity
+circuit
+aBN1
+aBN1
+aBN1
+aDN1
+aDN1
+100
+JON-
+activated
+neurons
+JO-F
+20 220JON /f_iring rate (Hz)
+/uni0394F/F1
+2.5 s
+Fig. 5 | The computational model correctly identifies key neurons in  
+the antennal grooming circuit as well as subtype circuit responses.   
+a, Schematic of the antennal grooming circuit. Arrows represent known 
+functional connectivity 8. Grey oval around aDNs indicates that JONs activate 
+aDNs, but exactly which aDNs are not known. b , Heatmap depicting the 
+predicting firing rates in response to 20–220 Hz JON firing; 147 JONs were 
+activated, and are the neurons that have the highest firing rates. Neurons are 
+ordered by firing rate at 220 Hz. c , Heatmap depicting the predicted aDN1 
+firing rate when the top 300 responsive neurons are activated at 25–200 Hz.  
+d, Heatmap depicting the change in aDN1 firing rate in response to activation 
+of JOs at the specified firing rate, while individually silencing each of the top 
+responsive neurons. e , Histogram of the predicted change in aDN1 firing rate 
+as a result of silencing each non-JONs, when JONs are activated at 140 Hz.  
+The y axis depicts the number of neurons in each bin. Neurons previously 
+identified are labelled. f , Venn diagram depicting the overlap between neurons 
+predicted to be sufficient to activate aDN1 at greater than 2 Hz and neurons 
+required for aDN1 activation. g , JO subtype connectivity onto aBN1 and 
+predicted aBN1 firing in response to JO activation at the specified rate. Error 
+bars, s.d. h , Calcium imaging of aBN1 in response to optogenetic activation of 
+each subtype. The Δ F/F average ± s.e.m. is shown; n  ≥ 5 flies tested. Shaded bar 
+indicates when a red light pulse was delivered.
+218 | Nature | Vol 634 | 3 October 2024
+Article
+Finally, precise dynamics may be poorly simulated by our compu -
+tational model, although a similar LIF model accurately produced 
+Drosophila ring attractor dynamics18.
+Drosophila taste coding
+Our computational and experimental results generate new contribu-
+tions to our understanding of Drosophila taste coding. First, we identify 
+that sugar and water form a shared attractive pathway. We have found 
+previously that hunger impinges primarily at sugar-sensing neurons, 
+and at select second-order neurons; water-sensing neurons also are 
+tuned by thirst 4. By altering the tuning of water- or sugar-sensing 
+neurons at the periphery, followed by funnelling their activity onto a 
+shared appetitive circuit, the Drosophila brain may allow for a compact 
+representation of attractive tastants. We also find that Ir94e is an aver-
+sive taste modality; Ir94e GRNs in virgin females have been shown to 
+respond to the presentation of male genitals38. Additionally, we find that 
+bitter and Ir94e inhibit proboscis extension by impinging on pre-MNs.
+A strength of computational modelling in general is that it is 
+explicit about its assumptions and limitations. In this simple leaky 
+integrate-and-fire model, we treat each neuron identically as a spiking 
+neuron and ignore neural morphology as well as different neurotrans-
+mitter receptor dynamics17. Furthermore, the model does not account 
+for gap junctions, non-spiking neurons, internal state or long-range 
+neuropeptides, and assumes that the basal firing of each neuron is 
+zero51–55. In addition, the accuracy of the model is limited by the underly-
+ing synapse and neurotransmitter prediction accuracy3,21. Moreover, 
+studies of the connectomes of C. elegans and the crustacean stomato-
+gastric ganglion demonstrate that connectivity knowledge constrains, 
+but does not dictate, a particular circuit mechanism56–58. Despite these 
+limitations, the model performs remarkably well for the demonstrated 
+use cases. Across 164 predictions we were able to test empirically, 91% 
+were consistent with our empirical results (Supplementary Table 9). 
+Excluding our optogenetic split-GAL4 experiments (Fig. 2), in which the 
+vast majority of cell types did not elicit MN9 activation, the accuracy 
+of the model is 84% (Supplementary Table 10). Further refinements of 
+our computational model, for example, more complete neurotrans-
+mitter or receptor information, or more sophisticated treatment of 
+the morphology of each neuron, may improve the accuracy of future 
+models. We show here that, in the intermediate complexity of the entire 
+Drosophila brain, a simple connectome-based computational model 
+can reliably describe entire sensorimotor transformations from sensory 
+input to descending or motor output.
+Online content
+Any methods, additional references, Nature Portfolio reporting summa-
+ries, source data, extended data, supplementary information, acknowl-
+edgements, peer review information; details of author contributions 
+and competing interests; and statements of data and code availability 
+are available at https://doi.org/10.1038/s41586-024-07763-9.
+1. Dorkenwald, S. et al. Neuronal wiring diagram of an adult brain. Nature https://doi.org/ 
+10.1038/s41586-024-07558-y (2024).
+2. Schlegel, P. et al. Whole-brain annotation and multi-connectome cell typing of Drosophila. 
+Nature https://doi.org/10.1038/s41586-024-07686-5 (2024).
+3. Eckstein, N. et al. Neurotransmitter classification from electron microscopy images at 
+synaptic sites in Drosophila melanogaster. Cell 187, 2574–2594.e23 (2024).
+4. Shiu, P. K., Sterne, G. R., Engert, S., Dickson, B. J. & Scott, K. Taste quality and hunger 
+interactions in a feeding sensorimotor circuit. eLife 11, e79887 (2022).
+5. Gordon, M. D. & Scott, K. Motor control in a Drosophila taste circuit. Neuron 61, 373–384 
+(2009).
+6. Seeds, A. M. et al. A suppression hierarchy among competing motor programs drives 
+sequential grooming in Drosophila. eLife 3, e02951 (2014).
+7. Hampel, S. et al. Distinct subpopulations of mechanosensory chordotonal organ neurons 
+elicit grooming of the fruit fly antennae. eLife 9, e59976 (2020).
+8. Hampel, S., Franconville, R., Simpson, J. H. & Seeds, A. M. A neural command circuit for 
+grooming movement control. eLife 4, e08758 (2015).
+9. Hampel, S., McKellar, C. E., Simpson, J. H. & Seeds, A. M. Simultaneous activation of 
+parallel sensory pathways promotes a grooming sequence in Drosophila. eLife 6, e28804 
+(2017).
+10. Zhang, N., Guo, L. & Simpson, J. H. Spatial comparisons of mechanosensory  
+information govern the grooming sequence in Drosophila. Curr. Biol. 30, 988–1001.e4 
+(2020).
+11. Zheng, Z. et al. A complete electron microscopy volume of the brain of adult Drosophila 
+melanogaster. Cell 174, 730–743.e22 (2018).
+12. Schlegel, P. et al. Information flow, cell types and stereotypy in a full olfactory connectome. 
+eLife 10, e66018 (2021).
+13. Scheffer, L. K. et al. A connectome and analysis of the adult Drosophila central brain. eLife 
+9, e57443 (2020).
+14. Marin, E. C. et al. Connectomics analysis reveals first-, second-, and third-order 
+thermosensory and hygrosensory neurons in the adult Drosophila brain. Curr. Biol. 30, 
+3167–3182.e4 (2020).
+15. Lappalainen, J. K. et al. Connectome-constrained networks predict neural activity 
+across the fly visual system. Nature https://doi.org/10.1038/s41586-024-07939-3 
+(2024).
+16. Winding, M. et al. The connectome of an insect brain. Science 379, eadd9330 (2023).
+17. Gerstner, W., Kistler, W. M., Naud, R. & Paninski, L. Neuronal Dynamics: From Single Neurons 
+to Networks and Models of Cognition (Cambridge Univ. Press, 2014).
+18. Kakaria, K. S. & de Bivort, B. L. Ring attractor dynamics emerge from a spiking model of 
+the entire protocerebral bridge. Front. Behav. Neurosci. 11, 8 (2017).
+19. Churgin, M. A. et al. Neural correlates of individual odor preference in Drosophila. eLife 
+12, RP90511 (2021).
+20. Dorkenwald, S. et al. FlyWire: online community for whole-brain connectomics. Nat. 
+Methods 19, 119–128 (2022).
+21. Buhmann, J. et al. Automatic detection of synaptic partners in a whole-brain Drosophila 
+electron microscopy data set. Nat. Methods 18, 771–774 (2021).
+22. Stimberg, M., Brette, R. & Goodman, D. F. Brian 2, an intuitive and efficient neural 
+simulator. eLife 8, e47314 (2019).
+23. Engert, S., Sterne, G. R., Bock, D. D. & Scott, K. Drosophila gustatory projections are 
+segregated by taste modality and connectivity. eLife 11, e78110 (2022).
+24. Dahanukar, A., Foster, K., van der Goes van Naters, W. M. & Carlson, J. R. A Gr receptor is 
+required for response to the sugar trehalose in taste neurons of Drosophila. Nat. Neurosci. 
+4, 1182–1186 (2001).
+25. Scott, K. et al. A chemosensory gene family encoding candidate gustatory and olfactory 
+receptors in Drosophila. Cell 104, 661–673 (2001).
+26. Flood, T. F. et al. A single pair of interneurons commands the Drosophila feeding motor 
+program. Nature 499, 83–87 (2013).
+27. Chu, B., Chui, V., Mann, K. & Gordon, M. D. Presynaptic gain control drives sweet and 
+bitter taste integration in Drosophila. Curr. Biol. 24, 1978–1984 (2014).
+28. Inagaki, H. K., Panse, K. M. & Anderson, D. J. Independent, reciprocal neuromodulatory 
+control of sweet and bitter taste sensitivity during starvation in Drosophila. Neuron 84, 
+806–820 (2014).
+29. Harris, D. T., Kallman, B. R., Mullaney, B. C. & Scott, K. Representations of taste modality in 
+the Drosophila brain. Neuron 86, 1449–1460 (2015).
+30. Miyazaki, T., Lin, T.-Y., Ito, K., Lee, C.-H. & Stopfer, M. A gustatory second-order neuron that 
+connects sucrose-sensitive primary neurons and a distinct region of the gnathal ganglion 
+in the Drosophila brain. J. Neurogenet. 29, 144–155 (2015).
+31. Jaeger, A. H. et al. A complex peripheral code for salt taste in Drosophila. eLife 7, e37167 
+(2018).
+32. McKellar, C. E., Siwanowicz, I., Dickson, B. J. & Simpson, J. H. Controlling motor neurons 
+of every muscle for fly proboscis reaching. eLife 9, e54978 (2020).
+33. Scott, K. Gustatory processing in Drosophila melanogaster. Annu. Rev. Entomol. 63,  
+15–30 (2018).
+34. Stocker, R. F. & Schorderet, M. Cobalt filling of sensory projections from internal and 
+external mouthparts in Drosophila. Cell Tissue Res. 216, 513–523 (1981).
+35. Stocker, R. F. The organization of the chemosensory system in Drosophila melanogaster:  
+a review. Cell Tissue Res. 275, 3–26 (1994).
+36. Miyazaki, T. & Ito, K. Neural architecture of the primary gustatory center of Drosophila 
+melanogaster visualized with GAL4 and LexA enhancer-trap systems. J. Comp. Neurol. 
+518, 4147–4181 (2010).
+37. Montell, C. Drosophila sensory receptors—a set of molecular Swiss Army Knives. Genetics 
+217, 1–34 (2021).
+38. Taisz, I. et al. Generating parallel representations of position and identity in the olfactory 
+system. Cell 186, 2556–2573.e22 (2023).
+39. Manzo, A., Silies, M., Gohl, D. M. & Scott, K. Motor neurons controlling fluid ingestion in 
+Drosophila. Proc. Natl Acad. Sci. USA 109, 6307–6312 (2012).
+40. Yetman, S. & Pollack, G. S. Proboscis extension in the blowfly: directional responses  
+to stimulation of identified chemosensitive hairs. J. Comp. Physiol. 160, 367–374  
+(1987).
+41. Dethier, V. G. The Hungry Fly: a Physiological Study of the Behavior Associated With Feeding 
+(Harvard Univ. Press, 1976).
+42. Rayburn, L. Y. M. et al. amontillado, the Drosophila homolog of the prohormone processing 
+protease PC2, is required during embryogenesis and early larval development. Genetics 
+163, 227–237 (2003).
+43. Rhea, J. M., Wegener, C. & Bender, M. The proprotein convertase encoded by amontillado 
+(amon) is required in Drosophila corpora cardiaca endocrine cells producing the glucose 
+regulatory hormone AKH. PLoS Genet. 6, e1000967 (2010).
+44. Sterne, G. R., Otsuna, H., Dickson, B. J. & Scott, K. Classification and genetic targeting of 
+cell types in the primary taste and premotor center of the adult Drosophila brain. eLife 10, 
+e71679 (2021).
+45. Meunier, N., Marion-Poll, F., Rospars, J.-P. & Tanimura, T. Peripheral coding of bitter taste in 
+Drosophila. J Neurobiol. 56, 139–152 (2003).
+46. Münch, D., Goldschmidt, D. & Ribeiro, C. The neuronal logic of how internal states control 
+food choice. Nature 607, 747–755 (2022).
+Nature | Vol 634 | 3 October 2024 | 219
+47. Kamikouchi, A. et al. The neural basis of Drosophila gravity-sensing and hearing. Nature 
+458, 165–171 (2009).
+48. Cowley, B.R. et al. Mapping model units to visual neurons reveals population code for 
+social behaviour. Nature 629, 100–1108 (2024).
+49. Sapkal, N. et al. Neural circuit mechanisms underlying context-specific halting in 
+Drosophila. Nature https://doi.org/10.1038/s41586-024-07854-7 (2023).
+50. Randi, F., Sharma, A. K., Dvali, S. & Leifer, A. M. Neural signal propagation atlas of 
+Caenorhabditis elegans. Nature 623, 406–414 (2023).
+51. Bargmann, C. I. Beyond the connectome: how neuromodulators shape neural circuits. 
+Bioessays 34, 458–465 (2012).
+52. Marder, E. Neuromodulation of neuronal circuits: back to the future. Neuron 76, 1–11 
+(2012).
+53. Nusbaum, M. P., Blitz, D. M. & Marder, E. Functional consequences of neuropeptide and 
+small-molecule co-transmission. Nat. Rev. Neurosci. 18, 389–403 (2017).
+54. Nässel, D. R. & Zandawala, M. Recent advances in neuropeptide signaling in Drosophila, 
+from genes to physiology and behavior. Prog. Neurobiol. 179, 101607 (2019).
+55. Flavell, S. W., Gogolla, N., Lovett-Barron, M. & Zelikowsky, M. The emergence and 
+influence of internal states. Neuron 110, 2545–2570 (2022).
+56. Marder, E. & Bucher, D. Understanding circuit dynamics using the stomatogastric nervous 
+system of lobsters and crabs. Annu. Rev. Physiol. 69, 291–316 (2007).
+57. Scheffer, L. K. & Meinertzhagen, I. A. A connectome is not enough—what is still needed to 
+understand the brain of Drosophila? J. Exp. Biol. 224, jeb242740 (2021).
+58. Bargmann, C. I. & Marder, E. From the connectome to brain function. Nat. Methods 10, 
+483–490 (2013).
+Publisher’s note Springer Nature remains neutral with regard to jurisdictional claims in 
+published maps and institutional affiliations.
+Open Access This article is licensed under a Creative Commons Attribution 
+4.0 International License, which permits use, sharing, adaptation, distribution 
+and reproduction in any medium or format, as long as you give appropriate 
+credit to the original author(s) and the source, provide a link to the Creative Commons licence, 
+and indicate if changes were made. The images or other third party material in this article are 
+included in the article’s Creative Commons licence, unless indicated otherwise in a credit line 
+to the material. If material is not included in the article’s Creative Commons licence and your 
+intended use is not permitted by statutory regulation or exceeds the permitted use, you will 
+need to obtain permission directly from the copyright holder. To view a copy of this licence, 
+visit http://creativecommons.org/licenses/by/4.0/.
+© The Author(s) 2024
+Article
+Methods
+Computational model
+We implement a leaky integrate-and-fire model as previously 
+described18,19,59–61 with α-synapse dynamics, using the following three 
+differential equations and parameters:
+vt gv VTd/ d= (− (− ))/i i i restingm br
+gt gτd/ d= −/ii
+gg wj←+ :u pons pike from neuronii ji,
+Vresting = −52 mV (resting potential from ref. 18);
+Vreset = −52 mV (reset potential after spike18);
+Vthreshold = −45 mV (threshold for spiking18);
+Rmbr = 10  Kohm cm2 (membrane resistance18);
+Trefractory = 2.2 ms (refractory period18,59);
+Cmbr = 2 µF cm−2 (membrane capacitance18);
+Tmbr = Cmb × Rmbr (definition of membrane timescale in a resistor–
+capacitor circuit);
+τ = 5 ms (synapse decay timescale61);
+Tdly = 1.8 ms (time delay from spike to change in membrane potential 
+from ref. 62);
+Wsyn = 0.275 mV (free parameter; synaptic weight, that is, how much 
+each synapse influences downstream membrane potential);
+gi (the synaptic conductance resulting from the aggregate firing of 
+neurons presynaptic to neuron i).
+In this model, Vi, the membrane potential of neuron i, decays back 
+to Vresting, the resting potential, in the absence of any stimulus. If an 
+upstream neuron, j, fires, the membrane potential changes in propor-
+tion to the connectivity (wj,i). If the upstream neuron is excitatory, the 
+neuron depolarizes; if inhibitory, the neuron hyperpolarizes.
+All parameters are taken from previous Drosophila  modelling  
+or electrophysiology efforts18,19,61,62, from the synaptic weights from 
+the Flywire connectome (public materialization v.630)18,19, or from 
+the neurotransmitter predictions 3,63, except for W syn, the single 
+free parameter of the model, which corresponds to how much the 
+downstream membrane potential changes as a result of a single 
+excitatory or inhibitory synapse. We chose Wsyn such that activation 
+of sugar GRNs at 100 Hz resulted in roughly 80% of maximal MN9  
+firing64,65.
+The connection weight, wj,i, between neuron j and neuron i is the 
+synaptic connectivity weight from the Flywire connectivity multiplied 
+by either 1, if neuron j is excitatory or −1, if neuron j is inhibitory, mul-
+tiplied by Wsyn.
+We used α-synapse modelling as performed previously17,59 (https://
+brian2.readthedocs.io/en/stable/user/converting_from_integrated_
+form.html). Upon firing of the upstream neuron, the conductance 
+variable gi is revised: gi becomes gi + wj,i. gi, upon initialization of the 
+network, or after firing of the neuron, starts at 0 mV. Because the mem-
+brane potential dynamics are defined by:
+vt gv VTd/ d= (− (− ))/i i i restingm br
+a change in gi changes the potential that the neuron will now decay 
+towards.
+Furthermore, gi exponentially decays with the timescale of τ:
+gt gτd/ d= −/ii
+Therefore, after an initial change in membrane potential, once gi 
+decays back towards 0, the membrane potential again decays back to 
+the resting potential. Upon firing, a neuron’s membrane potential is 
+reset to the resting potential, and cannot change for the duration of 
+the refractory time period.
+We stimulated particular neurons with Poisson distributed input. 
+The neural model is implemented in Brian2 (ref. 22), and 30 simulations 
+of 1,000 ms for each experiment were performed. Simulation of sugar 
+neuron activation takes approximately 5 min per 1,000 ms trial per 
+central processing unit thread. All 127,400 proofread neurons from 
+Flywire materialization v.630 are included in the model.
+Neurotransmitter predictions
+Neurotransmitter predictions are from ref. 3. In this dataset, the neuro-
+transmitter are predicted for each synapse. We assume GABAergic and 
+glutamatergic neurons are inhibitory66, and that each neuron is either 
+exclusively inhibitory or excitatory. As in ref. 67, we used a cleft score 
+cutoff of 50, and identified the highest neurotransmitter prediction 
+for each presynaptic site and, if greater than half of all the presynaptic 
+sites across the entire neuron are predicted to be inhibitory (GABA or 
+Glut), we assigned this neuron as inhibitory. Neurons predicted to be 
+dopaminergic, octopaminergic or serotonergic are assigned to the 
+excitatory category. In the entire Flywire volume, approximately 55% 
+of neurons are predicted to be cholinergic, 24% glutamatergic, 14% 
+GABAergic and the remaining 7% are predicted to be dopaminergic, 
+octopaminergic or serotonergic3. Among the 613 taste responsive that 
+respond when sugar/water are activated to elicit 40 Hz MN9 firing, or 
+Ir94e/bitter are activated to eliminate 40 Hz MN9 firing (Supplemen-
+tary Table 4), the neurotransmitter breakdowns are as follows: 52% 
+are predicted to use acetylcholine, 25.9% GABA, 17% glutamate, 2.9% 
+serotonin, 2.0% dopamine and 0.2% octopamine.
+Assessment of model robustness to parameters and 
+assumptions
+T o determine how robust our model is to Wsyn, the weight parameter, 
+we varied Wsyn by increasing or decreasing Wsyn by 30% (Supplementary 
+Table 11). We compared the prediction of the model in each of the three 
+parameters (decreased by 30%, normal, increased) across the 164 differ-
+ent computational experiments for which we have experimental data. 
+We modulated the sensory input to compensate for this change (that 
+is, increased sugar firing when Wsyn was decreased). In the condition 
+in which we decreased Wsyn by 30%, the decreased Wsyn model predic-
+tions were consistent with 90.2% of the default model predictions; 
+the decreased accuracy of the Wsyn model was 85%—a decrease of 91% 
+from the accuracy of the default model. A notable exception is that 
+decreasing Wsyn by 30% results in a significant decrease in the ability 
+of water GRNs to activate MN9. The model in which Wsyn was increased 
+by 30% had predictions that were consistent with the default model 
+across 95% of the 164 predictions; these predictions were 88% accurate. 
+Therefore, we conclude that our model is robust to perturbations to the 
+free parameter Wsyn. Because scaling Wsyn essentially results in scaling 
+the ‘distance’ between the resting potential and the firing threshold 
+potential, we did not test the robustness of the model to changes to 
+the resting potential or firing threshold. Additionally, because changes 
+to the membrane time constant, as well as Tdly (the time delay from 
+spike to change in membrane potential) and the refractory period 
+(Trefractory) generally simply change overall firing rates by permitting 
+more (or less) firing, we did not subject these to robustness checks as 
+we already vary the input firing rates (and have tested increasing Wsyn, 
+which fundamentally alters firing rates).
+Consistent with previous Drosophila  computational modelling 
+efforts, we assume that excitatory and inhibitory synapses have the 
+same magnitude18. T o test how robust the model is to this assump-
+tion, we varied the inhibitory:excitatory weight ratio by 50% (Sup -
+plementary Table 11). Decreasing the strength of inhibition results in 
+predictions consistent with 95% of those of the default model; accuracy 
+drops from 91% to 88%. The increased synapse strength model makes 
+predictions consistent with the default model 96% of the predictions, 
+with an accuracy of 89%. In total, we conclude that the computational 
+model is robust across changes to Wsyn and the inhibitory:excitatory 
+synaptic strength ratio.
+Although glutamate can be either excitatory or inhibitory in Droso­
+phila, by default we assume that glutamate is inhibitory, consistent with 
+previous experimental work and computational modelling1,18,66,68,69.  
+At present, it is not feasible to predict whether a particular glutamater-
+gic connection is excitatory or inhibitory at a brainwide scale. T o test 
+the consequences of our assumption that glutamate is inhibitory, 
+we instead assumed glutamate is excitatory and examined how this 
+change altered the predictions of the model. Although many of the 
+model’s predictions were consistent between these two assumptions 
+(Supplementary Table 11f), we found two main differences. First, the 
+computational result that bitter and Ir94e are inhibitory is eliminated 
+if we assume glutamate is excitatory. Further, altering this assumption 
+increases the false positive rate of the optogenetic activation experi-
+ment (Fig. 2) from 1% to 16%.
+Computational modelling limitations
+We model neurons as either excitatory or inhibitory spiking neurons, 
+which generally models GABAergic and cholinergic neurons reason-
+ably well, but other neurons (for example, dopaminergic or seroton-
+ergic) will be modelled less well. We assume each neuron is either 
+exclusively inhibitory or excitatory. We ignore neural morphology and 
+receptor dynamics. The underlying synapses or neurotransmitter pre-
+dictions may not be fully accurate. Gap junctions cannot be identified 
+in the electron microscopy dataset, so we ignore their possibility. We 
+do not account for neuropeptides or neuromodulation. Furthermore, 
+we assume a basal firing rate of 0 Hz. An important consequence of this 
+assumption is that inhibitory connections to an inactive neuron have 
+no effect. Because of these assumptions, the absolute firing rates of the 
+model are unlikely to be accurate. Rather, we prefer to interpret broad 
+differences in firing rates between different conditions (for example, 
+increasing bitter stimulation results in decreasing MN9 firing), across 
+a range of input firing rates.
+Computational modelling of water and sugar GRN activity
+GRNs were activated at particular frequencies using Poisson distributed 
+input to generate 10–200 Hz firing (sugar) or 20–260 Hz firing (water). 
+Because GRN reconstructions on the left hemisphere are more com-
+plete23, probably due to challenges imaging and reconstructing neurons 
+at the brain’s periphery, we performed unilateral left hemisphere acti-
+vation for all simulations, except for Extended Data Fig. 1d. The firing 
+times of all neurons that fired in any of 30 simulations was recorded, 
+and then these data were converted into average firing per second. 
+The top 200 firing neurons were then activated at 25–200 Hz, and the 
+firing of all neurons was recorded. For computational silencing, water 
+or sugar GRNs were activated, and each of the top 200 firing neurons 
+was silenced by eliminating all output of that neuron. Unless specifically 
+stated, when describing MN9 activity, we refer to the MN9 contralateral 
+to the GRNs activated.
+Classification of GRNs
+Bitter and Ir94e GRNs were identified previously by their distinctive 
+morphology23. Water and sugar GRNs were identified previously by 
+morphology; to confirm these assignments and to incorporate new 
+GRNs identified in Flywire, we performed hierarchical clustering using 
+the connectivity of GRNs onto second-order neurons, using cosine 
+distance as a measure of similarity70. This identified three broad clus-
+ters of GRNs (Extended Data Fig. 1a). We compared this clustering with 
+the response properties of second-order neurons in starved flies, the 
+nutritional state for which we have the most complete data4. Cluster 2 
+GRNs synapse onto, among others, G2N-1 and FMIN, which respond 
+exclusively to sugar. Cluster 3 neurons synapse comparatively strongly 
+onto Fudog and Phantom, which respond to both water and sugar in 
+starved flies; cluster 3 neurons also synapse more strongly, on average, 
+onto Usnea than cluster 2 neurons. Usnea responds exclusively to water. 
+Thus, we conclude that cluster 2 corresponds to sugar GRNs, consistent 
+with their previous assignment23, and cluster 3 corresponds to water 
+GRNs. We speculate that cluster 1 GRNs are Ppk23-glut GRNs31 that may 
+respond to salt; however, little is known about this pathway, making 
+testing this hypothesis challenging. We also examined the connectivity 
+of ‘zero-order’ gustatory neurons onto cluster 2 and 3 GRNs. This clus-
+tering corresponds strongly with the GRN to second-order clustering 
+(Extended Data Fig. 1), verifying that these clusters reflect distinct taste 
+modalities. As a conservative measure, we chose to examine only those 
+sugar GRNs that fully correspond between the GRN to second-order 
+clustering and the zero-order to GRN clustering.
+Recently, the FlyWire brain (FAFB) dataset (on the basis of which the 
+Flywire dataset was prepared) was found to be left–right inverted1,2. In 
+this paper, we refer to the true biological side. Thus, we note that ‘right 
+hemisphere GRNs’ in this paper correspond to ‘left hemisphere GRNs’ 
+described previously4,23.
+Identification of SEZ split-GAL4 neurons in the Flywire volume 
+and computational activation
+A total of 106 out of 138 cell types of SEZ split-GAL4 library were identi-
+fied in the Flywire volume44,71. Two semi-independent methods were 
+used to identify these neurons: in the first method, aligned JRC2018 
+unisex registered brains were downloaded from https://splitgal4.jane-
+lia.org and, where possible, single neuron multicolour Flp-out imagery 
+was used. Neurons were skeletonized in FIJI by selecting a threshold 
+that eliminated the background, but retained the morphology of the 
+neuron. Neurons were skeletonized using the ‘Skeletonize 2D/3D’ tool, 
+and files were saved as a .nrrd file. These .nrrd files were converted 
+to .swc in natverse72, and uploaded to the Flywire gateway (https://
+flywiregateway.pniapps.org/upload). This generated pointclouds that 
+were used to manually identify the neuron of interest.
+In the second method, we identified the SEZ interneurons in Flywire 
+with the aid of NBLAST73. The morphology of SEZ split-GAL4 interneu-
+rons from single neuron multicolour Flp-out images were provided 
+in the dotprops format44, from which the pointcloud of each neuron 
+was extracted. The pointcloud was transformed from the JRC2018U 
+brain to FAFB using the Navis and FlyBrains libraries. T o narrow down 
+the candidate neurons in FlyWire near the pointcloud, we assigned 
+between one and four three-dimensional boxes surrounding the dense 
+regions of the pointcloud. The neuronal segments in the boxes were 
+queried using the CloudVolume input/output interface of FlyWire. The 
+skeletons of neuronal segments were calculated and their similarities 
+to the dotprops of the SEZ interneuron were measured using NBLAST. 
+The candidates with the highest NBLAST scores were compared visu-
+ally with the pointcloud in the three-dimensional view of FlyWire for 
+final decision.
+SEZ split-GAL4 neurons were identified independently between the 
+two methods and sets of researchers, and only those for which there 
+was a clear consensus were used. All identified neurons in a cell type 
+were activated computationally, and the resulting MN9 firing rate was 
+recorded.
+Modelling of the antennal grooming circuit
+A total of 147 JONs belonging to classes JO-C, JO-E, JO-F and JO-mz 
+were identified previously and described in the electron microscopy 
+volume7. As in the feeding initiation circuit, JONs were activated to 
+generate 20–220 Hz firing. The firing times of all neurons that fired 
+in any of 30 1,000 ms simulations were recorded, and these data were 
+then converted into average firing per second. The top 300 firing 
+neurons were then activated at 50, 100, 150 and 200 Hz to determine 
+whether they could activate aDN1 or aDN2. All 147 JONs were activated, 
+each of the 300 top firing neurons was silenced by eliminating all out-
+puts of that neuron and the activity of aDN1 or aDN2 was recorded.  
+Article
+aBN1, aBN2, aDN1 and aDN2 were each identified and annotated from 
+their previously described morphology2,6,7.
+Chrimson optogenetic activation experiments
+PER was scored as previously described4,74. Female flies were raised 
+on standard cornmeal-yeast-molasses medium. At 48 h before experi-
+ments, flies were placed on molasses food with 0.4 mM retinal. Flies 
+(3–5 days old) were anesthetized with carbon dioxide, mounted onto a 
+glass slide with nail polish and allowed to recover for 2 h in a humidified 
+chamber at 22 °C. For optogenetic activation experiments, 153 µW mm−2 
+635 nm laser light was used (Laserglow). Flies were scored for whether 
+they extended their proboscis within a 5 s period in response to light. 
+Experiments were performed blind to genotype. For the screen, ten 
+flies per genotype were scored for any movement of the proboscis. 
+Split-GAL4s with any extension were scored a second time from a sec-
+ond, independent, cross specifically for extension of the rostrum, that 
+is, MN9 activation. If several split-GAL4 lines were tested, the split-GAL4 
+line with the highest MN9 is shown in Fig. 2b.
+Silencing experiments
+Three-day-old female flies were raised on standard cornmeal-yeast- 
+molasses medium, and transferred to standard food with 0.4 mM 
+all-trans retinal for 48 h. Flies were anesthetized with carbon dioxide, 
+mounted onto a glass slide with nail polish and desiccated for 3 h in 
+a sealed chamber with around 250 g CaSO4 (Drierite, catalogue no. 
+23001) at 22 °C (ref. 75). A green laser (532 nm, LaserGlow LBS-532) was 
+used to acutely silence neurons using GtACR1 (ref. 76). Flies presented 
+with water three times to the proboscis, and the number of flies that 
+extended at least once was recorded. For Kir2.1 and Amontillado RNAi 
+experiments, experiments were performed as above, except that no 
+all-trans retinal or green laser was used.
+Ir94e and Gr66a optogenetic activation
+Experiments were performed as in the GtAcr1 experiments, except that 
+flies were exposed to red light rather than green light77. Flies were raised 
+on 0.4 mM retinal in standard food for 4 days. Flies were anesthetized 
+with carbon dioxide, mounted onto a glass slide with nail polish and 
+allowed to recover for 2 h in a humidified chamber at 22 °C. 153 µW mm−2 
+635 nm laser light was used (Laserglow). Flies were water satiated, then 
+presented with either 50 mM sucrose or 1 M sucrose three times to 
+the proboscis, and the number of flies that extended at least once was 
+recorded. Experiments were performed blind to genotype.
+Calcium imaging setup for Fudog and Zorro imaging
+Mated female flies were dissected for calcium imaging studies 
+14–21 days posteclosion as previously described4,29. Flies were anes-
+thetized briefly with ice as they were placed in a custom plastic holder 
+at the cervix to isolate the head from the rest of the body. The head 
+was then immobilized using ultraviolet light activated glue, and the 
+oesophagus was cut to provide unobstructed imaging access to the SEZ. 
+For Fudog, flies were food-deprived in a vial containing a wet kimwipe 
+for 18–24 h before imaging. Following dissection, samples were bathed 
+in artificial hemolymph-like solution (AHL) (around 250 mOsmo) and 
+imaged immediately. T o generate thirsty-like (pseudodesiccated) Zorro 
+flies4, following dissection, samples were bathed in high AHL (around 
+350 mOsmo) and allowed to rest for 1 h before imaging.
+Calcium imaging of Fudog and Zorro
+For imaging responses to taste solutions, female flies of UAS-  
+CD8-tdT omato;20XUAS-IVS-GCaMP6s(attP5);20XUAS-IVS-GCaMP6s 
+(VK00005) were crossed to male flies for each split-GAL4 line, and 
+female progeny without balancers were selected for imaging. The 
+following tastants were used: double-distilled water (‘water’), 1 M 
+sucrose (‘sugar’) or 10 mM denatonium plus 100 mM caffeine in 20% 
+poly ethylene glycol (‘bitter’). Taste solutions were delivered to the 
+proboscis using a glass capillary (1.0 mm outer diameter and 0.78 mm 
+inner diameter) filled with approximately 4 µl of taste solution and 
+positioned at the tip of the proboscis using a micromanipulator. Taste 
+solutions were drawn away from the tip of the capillary at the beginning 
+of each imaging trial using slight suction generated by an attached 
+1 ml syringe, and delivered to the proboscis at the relevant time during 
+imaging with light pressure applied to the syringe.
+We performed one-photon imaging of Fudog as described previ-
+ously4 using a 3i spinning disc confocal microscope with a piezo drive 
+and a ×20 water immersion objective (numerical aperture = 1.0) with 
+a ×2.5 magnification changer. A total of 55 frames of eight z sections 
+spaced at 1 µM intervals were binned in lots of four by four and acquired 
+at 0.8 Hz using a 488 nm laser. Taste solutions were in contact with the 
+proboscis labellum from frame 20 to frame 25.
+We performed two-photon imaging of Zorro as described previously4 
+using a Scientifica Hyperscope with resonant scanning, a piezo drive 
+and a ×20 water immersion objective (numerical aperture = 1.0) with 
+a ×4 digital zoom. A total of 80 stacks of 20 z sections spaced at 2 µM 
+intervals were acquired at 0.667 Hz using a 920 nm laser. Taste solutions 
+were in contact with the proboscis labellum from frame 30 to frame 40.
+Functional connectivity between JON subpopulations and aBN1
+JON functional connectivity experiments were performed as described 
+previously8. This experiment required the use of two binary expression 
+systems (GAL4/UAS and LexA/LexAop) for driving the expression of 
+CsChrimson and GCaMP6 in different neurons in the same fly. CsChrim-
+son was expressed in the JON subpopulations using LexA and spGAL4 
+driver lines that were specific for either JO-CE or -F neurons. Regions of 
+interest specific to aBN1 were chosen, and CsChrimson was excited by 
+delivering 2 ms pulses of 590 nm light through the objective through 
+a light-emitting diode.
+Taste response calcium imaging analysis
+For calcium imaging analysis of Extended Data Figs. 1c and  3a, image 
+analysis was carried out in Fiji78, CircuitCatcher (a customized Python 
+program by D. Bushey), Python, and R. First, in Fiji, z stacks for each 
+timepoint were maximum intensity projected and then movement 
+corrected using the StackReg plugin with ‘Rigid Body’ or ‘Translation’ 
+transformation79. Next, using CircuitCatcher, a region of interest (ROI) 
+containing the neurites of the cell type of interest was selected along 
+with a background ROI, and average fluorescence intensity for each 
+ROI at each timepoint was retrieved. Then, in Python, background 
+subtraction was carried out for each timepoint (Ft). T o calculate Finitial, 
+initial fluorescence intensity was calculated as the mean corrected 
+average fluorescence intensity from frames 9–18 (for one-photon 
+imaging) or frames 0–19 (for two-photon imaging and optoge -
+netic imaging). Finally, the following formula was used to calculate 
+ΔF/F = Ft − Finitial/Finitial. Area under the curve was approximated with the 
+trapezoidal rule in Python using the NumPy.trapz function. Area under 
+the curve was assessed from frames 20 to 25 (for one-photon imaging).
+Statistical analysis
+Analysis of behavioural assays and computational modelling were per-
+formed in Prism. Fisher’s exact test was used to compare the fraction of 
+PER responses in experimental versus control flies. Two-tailed Mann–
+Whitney U test was used for comparison of computational modelling 
+predictions. Statistical analysis of calcium imaging was carried out in R, 
+Python (taste imaging) and Julia ( JON functional connectivity). We per-
+formed Quade’s test with Quade’s All Pairs test using Holm’s correction 
+for the taste-stimulation calcium imaging experiments. All statistical 
+tests used were two-sided, except for the Wilcoxon one-sided test to 
+test whether tastant calcium imaging responses were greater than zero. 
+All behavioural data shown were replicated independently successfully 
+at least twice; for behavioural experiments, one replicate is one fly. 
+Raw data for behavioural data can be found in Supplementary Table 9.
+Reporting Summary
+Further information on research design is available in the Nature Port-
+folio Reporting Summary linked to this article.
+Data availability
+Results from the computational modelling described in the paper can 
+be found at https://edmond.mpdl.mpg.de/dataset.xhtml?persisten
+tId=doi:10.17617/3.CZODIW. Behavioural data can be found in Sup -
+plementary Table 9.
+Code availability
+The brain model is available at https://github.com/philshiu/Dros-
+ophila_brain_model.
+ 
+59. Lazar, A. A., Liu, T., Turkcan, M. K. & Zhou, Y. Accelerating with FlyBrainLab the discovery 
+of the functional logic of the Drosophila brain in the connectomic and synaptomic era. 
+eLife 10, e62362 (2021).
+60. Huang, Y. C. et al. A single-cell level and connectome-derived computational model of 
+the Drosophila brain. Frontiers in Neuroinformatics 12, 99 (2018).
+61. Jürgensen, A.-M., Khalili, A., Chicca, E., Indiveri, G. & Nawrot, M. P. A neuromorphic model 
+of olfactory processing and sparse coding in the Drosophila larva brain. Neuromorph. 
+Comput. Eng. 1, 024008 (2021).
+62. Paul, M. M. et al. Bruchpilot and synaptotagmin collaborate to drive rapid glutamate 
+release and active zone differentiation. Front. Cell. Neurosci. 9, 29 (2015).
+63. Heinrich, L., Funke, J., Pape, C., Nunez-Iglesias, J. & Saalfeld, S. in Medical Image 
+Computing and Computer Assisted Intervention – MICCAI 2018, Lecture Notes in 
+Computer Science (eds Frangi, A. F. et al.) 317–325 (Springer, 2018).
+64. Dahanukar, A., Lei, Y.-T., Kwon, J. Y. & Carlson, J. R. Two Gr genes underlie sugar reception 
+in Drosophila. Neuron 56, 503–516 (2007).
+65. Inagaki, H. K. et al. Visualizing neuromodulation in vivo: TANGO-mapping of dopamine 
+signaling reveals appetite control of sugar sensing. Cell 148, 583–595 (2012).
+66. Liu, W. W. & Wilson, R. I. Glutamate is an inhibitory neurotransmitter in the Drosophila 
+olfactory system. Proc. Natl Acad. Sci. USA 110, 10294–10299 (2013).
+67. Baker, C. A. et al. Neural network organization for courtship-song feature detection in 
+Drosophila. Curr. Biol. 32, 3317–3333.e7 (2022).
+68. Guo, F. et al. Circadian neuron feedback controls the Drosophila sleep–activity profile. 
+Nature 536, 292–297 (2016).
+69. Lu, J. et al. Transforming representations of movement from body- to world-centric 
+space. Nature 601, 98–104 (2022).
+70. Li, F. et al. The connectome of the adult Drosophila mushroom body provides insights 
+into function. eLife 9, e62576 (2020).
+71. Dionne, H., Hibbard, K. L., Cavallaro, A., Kao, J.-C. & Rubin, G. M. Genetic reagents for 
+making split-GAL4 lines in Drosophila. Genetics 209, 31–35 (2018).
+72. Bates, A. S. et al. Complete connectomic reconstruction of olfactory projection neurons 
+in the fly brain. Curr. Biol. 30, 3183–3199.e6 (2020).
+73. Costa, M., Manton, J. D., Ostrovsky, A. D., Prohaska, S. & Jefferis, G. S. X. E. NBLAST: rapid, 
+sensitive comparison of neuronal structure and construction of neuron family databases. 
+Neuron 91, 293–311 (2016).
+74. Mann, K., Gordon, M. D. & Scott, K. A pair of interneurons influences the choice between 
+feeding and locomotion in Drosophila. Neuron 79, 754–765 (2013).
+75. Jourjine, N., Mullaney, B. C., Mann, K. & Scott, K. Coupled sensing of hunger and thirst 
+signals balances sugar and water consumption. Cell 166, 855–866 (2016).
+76. Mohammad, F. et al. Optogenetic inhibition of behavior with anion channelrhodopsins. 
+Nat. Methods 14, 271–274 (2017).
+77. Klapoetke, N. C. et al. Independent optical excitation of distinct neural populations. Nat. 
+Methods 11, 338–346 (2014).
+78. Schindelin, J. et al. Fiji: an open-source platform for biological-image analysis. Nat. 
+Methods 9, 676–682 (2012).
+79. Thevenaz, P., Ruttimann, U. E. & Unser, M. A pyramid approach to subpixel registration 
+based on intensity. IEEE Trans. Image Process 7, 27–41 (1998).
+Acknowledgements We thank members of the Scott laboratory for their contributions to the 
+experimental and model design, data analysis and manuscript preparation. We thank C. Liu, 
+M. Levy and G. Agarwal for their feedback on the initial development of the computational 
+model. We thank the laboratories of C. Ribeiro and R. Wilson for Flywire proofreading 
+contributions. We thank the entire Flywire community for their contributions to the 
+proofreading of the Drosophila connectome. We thank M. Sorek for assistance with Flywire 
+community management. We thank R. Lu, T. Macrina, K. Lee, J. A. Bae, S. Mu, B. Nehoran,  
+E. Mitchell, S. Popovych, J. Wu, Z. Jia, M. Castro, N. Kemnitz and D. Ih for alignment and 
+segmentation of the FAFB electron microscopy volume and registration to the original FAFB 
+electron microscopy dataset. We thank D. Bock and E. Perlman for sponsorship of partial 
+proofreading and registration service. We thank F. Collman, C. Schneider-Mizell, C. Jordan,  
+D. Brittain and A. Haligeri for CAVE development and maintenance. We thank K. Kuehner, O. 
+Ogedengbe, J. Gager, W. Silversmith and R. Morey for Neuroglancer development, tools and 
+Codex development. We thank S. Seung for his suggestions and contributions to Flywire.  
+N.S. is funded by the Carl Angus DeSantis Foundation. This work was supported by National 
+Institutes of Health (NIH) awards R01DC013280 (K.S.), NIH F32DK117671 (G.R.S.), NIH 
+F32DC018225 (P.S.) and RF1NS121911 (S.H. and A.M.S.). Flywire is supported by NIH BRAIN 
+Initiative grants MH117815 and NS126935 to M.M. and S. Seung. Additional proofreading and 
+infrastructure was supported by Wellcome awards 203261/Z/16/Z and 220343/Z/20/Z to 
+G.S.X.E.J., and NIMH BRAIN Initiative award 1RF1MH120679-01 and NSF NeuroNex award DBI-
+2014862 to D. Bock and G.S.X.E.J. The content of this manuscript is solely the responsibility  
+of the authors and does not necessarily represent the official views of the NIH.
+Author contributions P.K.S. conceived the project, wrote the computational model, 
+performed most experiments and co-wrote the manuscript under guidance from K.S. 
+G.R.S. performed calcium imaging experiments of Fudog and Zorro and edited the 
+manuscript. N. Spiller edited and co-wrote the computational model and edited the 
+manuscript. R.F. performed calcium imaging experiments of the JON/aBN1 functional 
+connectivity. P.K.S., A. Sandoval, C.H.K., S.Y. and J.S.K. contributed to the identification  
+and annotation of the Sterne et al. split-GAL4 SEZ neurons4. J.Z. and N. Simha performed 
+optogenetic activation experiments. S.D. contributed to Flywire infrastructure and 
+management. A.M. generated the Flywire Codex and Gateway. P.S., S.-C.Y., C.E.M., A. 
+Sterling, M.C. and K.E. contributed to Flywire community training, proofreading and 
+management. A.S.B., P.S., K.E. and G.S.X.E.J. contributed to Flywire annotations and cell 
+type matching. G.S.X.E.J. led the Cambridge Flywire team. M.M. led the Flywire effort. 
+A.S.B., N.E., G.S.X.E.J. and J.F. created the brainwide neurotransmitter predictions. S.S.B. 
+provided expertise on the computational model and edited the manuscript. S.H. and 
+A.M.S. led the antennal grooming portion and edited the manuscript. K.S. co-wrote the 
+manuscript and supervised the project.
+Competing interests P.K.S. is an employee and equity holder of Eon Systems. The other 
+authors declare no competing interests.
+Additional information
+Supplementary information The online version contains supplementary material available at 
+https://doi.org/10.1038/s41586-024-07763-9.
+Correspondence and requests for materials should be addressed to Philip K. Shiu.
+Peer review information Nature thanks Philipp Berens and the other, anonymous, reviewer(s) 
+for their contribution to the peer review of this work.
+Reprints and permissions information is available at http://www.nature.com/reprints.
+Article
+A
+GRN Cluster 1
+GRN Cluster 2
+(Sugar GRNs)
+GRN Cluster 3
+(Water GRNs)
+Sugar-responsive 
+in starved flies:
+Water-responsive 
+in starved flies:
+“Zero-order”
+gustatory neurons
+B
+Cluster 2 only
+Synaptic
+connectivity:
+0
+100
+GRN to second-order connectivity
+“Zero-order” to GRN connectivity
+0
+80
+Synaptic
+connectivity:
+Cluster 3 only
+D
+Right hemisphere sugar GRN firing rate (Hz)Predicted MN9 firing rate (Hz)
+1.4 x 10-10
+7.1 x 10-11
+0 10 20 30 40
+Time (secs)
+−1
+0
+1
+2
+3
+ΔF/F
+water sugar bitter
+-1
+0
+1
+2
+3
+4
+5
+6
+7
+8
+ΔF/F Area
+ns **
+*
+C
+Fudog
+.089 .0019
+.026Water
+1M Sucrose
+Bitter
+Zorro_l
+Rattle_l
+Zorro_r
+G2N-1_r
+Fudog_l
+FMIN_lClavicle_l
+G2N-1_l
+Fudog_r
+Phantom_r
+Usnea_rUsnea_lPhantom_l
+Usnea_l
+Usnea_r
+E Observe proboscis
++
+Sugar
+ GRNs
+Sugar
+.016
+3.0 x 10-6
+0 50 100 150
+50
+0
+100
+Extended Data Fig. 1 | See next page for caption.
+Extended Data Fig. 1 | Identification of water and sugar GRN modality.   
+A. Hierarchical clustering of GRNs and second-order gustatory neurons based 
+on cosine similarity of connectivity of GRNs (y-axis) onto second-order neurons 
+(x-axis). Below, the taste response properties of tested second-order neurons in 
+starved flies is plotted (Shiu, Sterne et al.4), demonstrating that GRN cluster 2 
+synapses most strongly onto neurons that respond only to sugar in starved flies. 
+B. Hierarchical clustering of “zero-order” gustatory neurons onto cluster 2  
+and 3 GRNs based on cosine similiarity. Black, green and blue lines designate 
+which cluster from (A) each GRN in B belongs to. C. Calcium responses of the 
+second-order neuron Fudog to stimulation of the proboscis in food-deprived 
+flies. Quade’s test with Quade’s All Pairs test, using Holm’s correction to adjust 
+for multiple comparisons. D. Predicted MN9 firing rate of either the ipsilateral 
+or contralateral MN9 in response to unilateral right-hemisphere sugar GRN 
+activation. Mean +/− Standard deviation, Mann-Whitney U-test. E. The fraction 
+of flies exhibiting proboscis extension response upon 50 mM sucrose 
+stimulation. Mean +/− 95% confidence intervals using Wilson’s score interval, 
+Fisher’s exact test. n = 50 flies per genotype.
+Article
+D
+17 930 
+Sugar-responsive
+ neurons that 
+activate MN9
+Water-responsive
+ neurons that 
+activate MN9
+2930
+Water-responsive
+ neurons that 
+activate MN9
+Water-responsive
+ neurons required
+ for MN9
+E
+Predict MN9 Activation
+Predict MN9 Activation Predict MN9 Activation
++Sugar
+ GRNs
+Water
+ GRNs
+G2N-1
+Rattle
+Usnea
+FMIn
+Sternum
+Bract 1
+Bract 2
+Fdg
+Roundup
+Roundtree
+Rounddown
+Second-order
+Third-order Premotor
+Motor neuron 9
+Zorro
+Clavicle
+Sugar-responsive neurons
+Neurons sufficient for proboscis extension
+Responds to sugar
+Does not respond to sugar
+Not tested
+Predicted to 
+respond to sugar
+Predicted not to 
+respond to sugar
+G2N-1
+Rattle
+Usnea
+FMIn
+Sternum
+Bract 1
+Bract 2
+Fdg
+Roundup
+Roundtree
+Rounddown
+Second-order
+Third-order Premotor
+Motor neuron 9
+Zorro
+Clavicle
+Sufficient for proboscis extension
+Does not cause proboscis extension
+Not tested
+Predicted to cause 
+proboscis extension
+Predicted not to cause 
+proboscis extension
+Neurons required for proboscis extension
+G2N-1
+Rattle
+Usnea
+FMIn
+Sternum
+Bract 1
+Bract 2
+Fdg
+Roundup
+Roundtree
+Rounddown
+Second-order
+Third-order Premotor
+Motor neuron 9
+Zorro
+Clavicle
+Required for proboscis extension
+Not required for proboscis extension
+Not tested
+Predicted to be required
+ for proboscis extension
+Not predicted to be required
+ for proboscis extension
+Model predictions Experimental results
+A
+B
+C
+Extended Data Fig. 2 | A comparison between predicted water, sugar, bitter 
+and Ir94e activation.  A-C. Schematics showing which cell types either respond 
+to sugar (A), are sufficient for proboscis extension (B), or are required for 
+proboscis extension to sugar (C). The color of the circle perimeter corresponds 
+to the model predictions, and the inside of the circle represents experimental 
+results. There are mixed results for whether Fdg or FMIn are required for 
+proboscis extension to sugar. D. Venn diagram of the sugar-responsive neurons 
+that are sufficient for MN9 activation and water-responsive neurons sufficient 
+for MN9 activation. E. Venn diagram comparing predicted water-responsive 
+neurons sufficient for MN9 and water-responsive neurons required (i.e., 
+predicted to reduce MN9 firing >20%) for MN9 activity. GRNs are excluded from 
+this analysis. (A-C): Figure adapted with permission from Shiu, Sterne et al. 4; 
+CC-BY License.
+A
+GtACR1
+Fudog
+Fudog>
+GtACR1
+GtACR1
+Tophat
+Tophat>
+GtACR1
+GtACR1
+Tulip
+Tulip>
+GtACR1
+GtACR1
+Phantom
+Phantom>
+GtACR1
+1.01.0
+GtACR1
+G2N-1
+G2N-1>
+GtACR1
+0.12
+0.64
+B
+0.51
+Observe MN9 Activation
++Sugar
+ GRNs
+Water
+Roundup
+Zorro
+G2N-1
+Clavicle
+PhantomUsnea
+Tulip
+Tophat
+Fudog
+C D
+Rattle
+Bract
+Predict MN9 Activation
++Sugar
+ GRNs
+Water
+ GRNs
+Neurons required
+ for sucrose 
+feeding initiation
+Neurons required
+for water 
+feeding initiation
+442
+Observe MN9 Activation
++Sugar
+ GRNs
+tastant
+Fraction extending proboscisFraction extending proboscis
+Relative MN9 firing rate
+0%                    100%                  200%                  300%                   400%
+Prediction: Required for water proboscis extension
+Prediction: Not required for water proboscis extension
+Light Off
+Light On
+0 10 20 30 40
+Time (secs)
+−1
+0
+1
+2
+3
+ΔF/F
+water sugar bitter
+-5
+0
+5
+10
+15ΔF/F Area
+ns
+***
+Measure Zorro activity
+tastant
+.012
+.02. 0017
+.17
+E
+Kir2.1/+
+Gr64f/+
+Gr64f>
+Kir2.1
+Fraction extending proboscis
+1.0
+0
+0.5
+F
+ppk28/+
+GtACR1/+
+ppk28>
+GtACR1
+Fraction extending proboscis
+1.0
+0
+0.5
+7.1 x 10-4
+2.2 x 10-8
+6.5 x 10-4
+8.0 x 10-3
+Extended Data Fig. 3 | See next page for caption.
+Article
+Extended Data Fig. 3 | A comparison between predicted water silencing 
+phenotypes and optogenetic silencing.  A. Calcium responses of the second-
+order neuron Zorro to stimulation of the proboscis in pseudodessicated flies. 
+Quade’s test with Quade’s All Pairs test, using Holm’s correction to adjust for 
+multiple comparisons (testing between tastants), or Wilcoxon one-sided test 
+(testing if different than 0). B. The fraction of flies exhibiting proboscis 
+extension response upon water stimulation. Green bars indicate green light 
+condition. n = 40–50. ns: not significant. Open and filled circled represent 
+whether the computational model predictions a 20% decrease in MN9 firing at 
+160 Hz water GRN stimulation. C. Histogram of water silencing predictions of 
+the non-GRNs in Fig.  4c at 160 Hz, with tested cell types labelled. Y-axis depicts 
+the number of neurons in each bin. Cell types in red have an experimental water 
+silencing phenotype. D. Comparison of neurons found to be required for 
+feeding initiation to either water or 50 mM sucrose (Shiu, Sterne et al. 4), when 
+silenced with the anion channelrhodopsin GtACR1. E. The fraction of flies 
+exhibiting proboscis extension response upon water stimulation, n = 90–100. 
+F. The fraction of flies exhibiting proboscis extension response upon 50 mM 
+sucrose stimulation. n = 45–56. B, E, F: Mean +/− 95% confidence intervals 
+(Wilson Interval Score), Fisher’s exact test.
+A
+0%300
+JONs
+1401 80JO firing rate (Hz)
+ Relative aDN2 firing rate
+200%
+B
+D
+aBN1
+CPredicted aBN1 firing rate (Hz)
+JO firing rate (Hz)
+0
+JONs
+25 200Activation firing rate (Hz)
+Predicted aDN2 firing rate (Hz)
+200
+aBN1
+aDN2
+300
+Predict aDN2 Predict aDN2 
++Sugar
+ GRNs
+JONs
+0
+50
+100
+0 50 100 150
+JO-F
+JO-F 3 
+silenced
+aDN2aDN2
+100%
+JO-F
+JO-F, 3 inhibitory neurons silenced
+Extended Data Fig. 4 | The computational model predicts neurons that 
+elicit aDN2, and neurons that inhibit aBN1. A. Heatmap depicting the 
+predicted aDN2 firing rate when the top 300 responsive neurons are activated 
+at 25-200 Hz B. Heatmap depicting the change in aDN2 firing rate in response 
+to activation of JOs at the specified firing rate, while individually silencing each 
+of the top responsive neurons. C. Predicted aBN1 firing in response to JO-F 
+activation at the specified rate. Red triangles, JO-F activation with co-silencing 
+of three inhibitory neurons. Error bars represent one standard deviation.  
+D. Schematic of the circuit, with neurons sufficient for antennal grooming  
+in green, and required for antennal grooming in red. Width of arrows is 
+proportional to number of synaptic connections.
+
+

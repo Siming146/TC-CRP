@@ -1,0 +1,98 @@
+{
+  "config": {
+    "v_th_hidden": 8,
+    "tmbr_ticks": 20,
+    "tau_ticks": 200,
+    "mu_max": 4,
+    "n_hidden": 256,
+    "n_inputs": 784,
+    "n_train": 8192,
+    "n_test": 8192
+  },
+  "sweep": [
+    {
+      "n_neg": 392,
+      "k": 1,
+      "negative_share": 0.5,
+      "positive_per_row": 392,
+      "negative_per_row": 392,
+      "neg_weight_magnitude": 4,
+      "max_abs_weight": 4,
+      "rows_with_nonzero_sum": 0,
+      "ncc_accuracy": 0.8049,
+      "hidden_silent_rate": 0.3289
+    },
+    {
+      "n_neg": 196,
+      "k": 3,
+      "negative_share": 0.25,
+      "positive_per_row": 588,
+      "negative_per_row": 196,
+      "neg_weight_magnitude": 12,
+      "max_abs_weight": 12,
+      "rows_with_nonzero_sum": 0,
+      "ncc_accuracy": 0.8065,
+      "hidden_silent_rate": 0.2659
+    },
+    {
+      "n_neg": 112,
+      "k": 6,
+      "negative_share": 0.1429,
+      "positive_per_row": 672,
+      "negative_per_row": 112,
+      "neg_weight_magnitude": 24,
+      "max_abs_weight": 24,
+      "rows_with_nonzero_sum": 0,
+      "ncc_accuracy": 0.8053,
+      "hidden_silent_rate": 0.2369
+    },
+    {
+      "n_neg": 98,
+      "k": 7,
+      "negative_share": 0.125,
+      "positive_per_row": 686,
+      "negative_per_row": 98,
+      "neg_weight_magnitude": 28,
+      "max_abs_weight": 28,
+      "rows_with_nonzero_sum": 0,
+      "ncc_accuracy": 0.8007,
+      "hidden_silent_rate": 0.2198
+    },
+    {
+      "n_neg": 56,
+      "k": 13,
+      "negative_share": 0.0714,
+      "positive_per_row": 728,
+      "negative_per_row": 56,
+      "neg_weight_magnitude": 52,
+      "max_abs_weight": 52,
+      "rows_with_nonzero_sum": 0,
+      "ncc_accuracy": 0.8049,
+      "hidden_silent_rate": 0.1733
+    },
+    {
+      "n_neg": 28,
+      "k": 27,
+      "negative_share": 0.0357,
+      "positive_per_row": 756,
+      "negative_per_row": 28,
+      "neg_weight_magnitude": 108,
+      "max_abs_weight": 108,
+      "rows_with_nonzero_sum": 0,
+      "ncc_accuracy": 0.7976,
+      "hidden_silent_rate": 0.1174
+    },
+    {
+      "n_neg": 14,
+      "k": 55,
+      "negative_share": 0.0179,
+      "positive_per_row": 770,
+      "negative_per_row": 14,
+      "neg_weight_magnitude": 220,
+      "max_abs_weight": 220,
+      "rows_with_nonzero_sum": 0,
+      "ncc_accuracy": 0.7523,
+      "hidden_silent_rate": 0.073
+    }
+  ]
+}

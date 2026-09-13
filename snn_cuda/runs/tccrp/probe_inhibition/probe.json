@@ -1,0 +1,55 @@
+{
+  "config": {
+    "epochs": 10,
+    "v_th_hidden": 8,
+    "tmbr_ticks": 20,
+    "mu_max": 4,
+    "n_train": 8192,
+    "n_test": 8192
+  },
+  "inhibition_budget": {
+    "n_neurons": 256,
+    "n_inputs": 784,
+    "positive_weights": 100352,
+    "negative_weights": 100352,
+    "zero_weights": 0,
+    "positive_share": 0.5,
+    "negative_share": 0.5,
+    "per_row_positive_count": 392.0,
+    "per_row_negative_count": 392.0,
+    "mean_row_excitatory_sum": 981.64,
+    "mean_row_inhibitory_sum": 981.64,
+    "rows_with_unequal_budget": 0,
+    "mean_abs_positive": 2.504,
+    "mean_abs_negative": 2.504
+  },
+  "corr_pos_neg": -0.6915,
+  "signed_path_accuracy": 0.8114,
+  "shared_inhibition_sweep": [
+    {
+      "alpha": 0.0,
+      "accuracy": 0.2289,
+      "relative_silent_rate": 0.0
+    },
+    {
+      "alpha": 0.25,
+      "accuracy": 0.2445,
+      "relative_silent_rate": 0.0
+    },
+    {
+      "alpha": 0.5,
+      "accuracy": 0.2833,
+      "relative_silent_rate": 0.0
+    },
+    {
+      "alpha": 0.75,
+      "accuracy": 0.3153,
+      "relative_silent_rate": 0.0021
+    },
+    {
+      "alpha": 1.0,
+      "accuracy": 0.3418,
+      "relative_silent_rate": 0.5445
+    }
+  ]
+}
