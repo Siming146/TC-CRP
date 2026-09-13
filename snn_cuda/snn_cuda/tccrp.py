@@ -144,15 +144,20 @@ class TCCRPConfig:
     sub_threshold: float = 0.0         # 亚阈值补充脉冲的阈值（占 v_th_hidden 的比例）；0 表示关闭
     sub_late_start: float = 0.5        # 补充脉冲允许出现的最早位置（占窗口比例）
     max_pairs: int = 1              # 每个神经元每个 batch 最多搬动多少对（1 = 最保守）
-    gain_delta: int = 16            # 输出层分级转移的时间常数（越大越保守）
+    # 输出层分级转移的时间常数（k = clamp(ceil(gap/Δ), 1, gain_max)）。
+    # 256 而不是 16：Δ=16 时 clamp 上限只覆盖 gap∈[0,48]，而实测 gap 动辄数百步，
+    # 导致 81% 的样本封顶、batch 内 max 聚合后 gain 恒为常数，分级彻底退化。
+    # Δ 应落在 gap 分布的高分位——实测 Δ=256 让 k 取到 [1,3]、饱和率 1.2%（§6.42.5）。
+    gain_delta: int = 256
     gain_max: int = 4               # 分级上限
-    # 是否把分级转移量真正接到转移算子上（tc_crp.md 5.3 的设计）。
+    # 是否把分级转移量接到转移算子上（`tc_crp.md` §5.3 的设计）。
     # False = 旧行为：每次固定搬 max_pairs 对，k 只缩放票数幅度（不影响搬动对数）。
-    # True  = 新行为：搬动对数 = min(本 batch 内该神经元的最大 k, max_pairs)。
-    # 默认 False 以保持既有结果可复现；对比实验时显式打开。
-    # 注意：开启后 max_pairs 的含义从"固定值"变成"上限"，因此 max_pairs 必须 >= gain_max
-    # 才有分级空间（否则 k 会被上限截断，退化为常量）。
-    use_graded_transfer: bool = False
+    # True  = 按 gap 分级：搬动对数 = min(本 batch 内该神经元的最大 k, max_pairs)。
+    # 默认 True：实测（全量 15 轮 5 种子、严格 TTFS K=1）分级 Δ=256 得 0.6149，
+    # 优于常量 max_pairs=4 的 0.5903，且搬动对数少 28%（§6.42.2）。
+    # **既有结果的可复现性不受影响**：`runs/` 里的 config 都记录了当时的取值。
+    # 注意：开启后 max_pairs 的含义从"固定值"变成"上限"，须 >= gain_max 才有分级空间。
+    use_graded_transfer: bool = True
 
     # ---- 目标时刻 ----
     t_lo: int | None = None         # 正确类的目标时刻；None -> t_max // 8

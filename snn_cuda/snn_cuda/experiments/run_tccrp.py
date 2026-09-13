@@ -85,8 +85,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--sub_late_start", type=float, default=0.5,
                    help="补充脉冲允许出现的最早位置（占窗口比例）")
     p.add_argument("--max_pairs", type=int, default=1, help="每个神经元每 batch 最多搬动几对")
-    p.add_argument("--gain_delta", type=int, default=16)
+    p.add_argument("--gain_delta", type=int, default=256,
+                   help="分级转移的时间常数；256 是实测推荐值（16 会让分级退化，见 "
+                        "results_mechanism.md §6.42.5）")
     p.add_argument("--gain_max", type=int, default=4)
+    p.add_argument("--no_graded_transfer", action="store_true",
+                   help="关闭分级转移，回到「每次固定搬 max_pairs 对」的旧行为；"
+                        "复现 2026-09-13 之前的 runs/ 结果时使用")
     p.add_argument("--t_lo", type=int, default=None, help="正确类目标时刻（默认 T//8）")
     p.add_argument("--t_hi", type=int, default=None, help="错误类目标时刻（默认 T//2）")
 
@@ -174,6 +179,7 @@ def make_config(args) -> TCCRPConfig:
         support_fixed=not args.support_dynamic,
         support_noise_permille=args.support_noise_permille,
         gain_delta=args.gain_delta, gain_max=args.gain_max,
+        use_graded_transfer=not args.no_graded_transfer,
         t_lo=args.t_lo, t_hi=args.t_hi, seed=args.seed,
     )
 
