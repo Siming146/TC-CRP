@@ -1,0 +1,46 @@
+{
+  "args": {
+    "ks": [
+      1
+    ],
+    "seeds": [
+      2026,
+      1,
+      2
+    ],
+    "epochs": 10,
+    "max_train": 60000,
+    "max_test": 10000,
+    "batch": 128,
+    "n_hidden": 1024,
+    "v_th": 24,
+    "v_th_hidden": 8,
+    "theta_spread": 4,
+    "hidden_theta_spread": 8,
+    "tau_ticks": 200,
+    "tmbr_ticks": 20,
+    "mu_max": 4,
+    "out": "runs/agg_iter/hidden_w1024.json"
+  },
+  "rows": [
+    {
+      "k": 1,
+      "n_units": 10,
+      "strict_mean": 0.6959333333333333,
+      "strict_std": 0.0038734136537857014,
+      "strict_per_seed": [
+        0.6935,
+        0.7004,
+        0.6939
+      ],
+      "count_mean": 0.7311,
+      "count_std": 0.0016822603841260553,
+      "count_per_seed": [
+        0.7305,
+        0.733,
+        0.7298
+      ],
+      "applied_per_batch": 9.509038322487347
+    }
+  ]
+}
