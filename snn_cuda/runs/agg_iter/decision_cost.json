@@ -1,0 +1,56 @@
+{
+  "args": {
+    "n_hidden": 1024,
+    "epochs": 10,
+    "max_train": 60000,
+    "max_test": 10000,
+    "batch": 128,
+    "v_th": 24,
+    "v_th_hidden": 8,
+    "mu_max": 4,
+    "gain_delta": 256,
+    "gain_max": 4,
+    "seed": 2026,
+    "out": "runs/agg_iter/decision_cost.json"
+  },
+  "latency": {
+    "t_max": 1024,
+    "output_first_spike": {
+      "mean": 307.7565002441406,
+      "median": 169.0,
+      "p90": 870.099609375,
+      "max": 1024.0,
+      "fired_rate": 0.9466000199317932
+    },
+    "hidden_max_first_spike": {
+      "mean": 1024.0,
+      "median": 1024.0,
+      "p90": 1024.0,
+      "max": 1024.0
+    },
+    "has_silent_hidden": 1.0
+  },
+  "compute": {
+    "solve_seconds": 0.12696975099970587,
+    "gram_macs": 61865984000,
+    "d": 1024,
+    "n": 59000,
+    "learn_ms_per_batch": 1.9772148794436362,
+    "batches_per_epoch": 469,
+    "transfer_seconds_per_epoch": 0.9273137784590654,
+    "solve_over_transfer_epoch": 0.1369221011799198,
+    "forward_seconds_per_epoch": 44.01319968932963
+  },
+  "semantics": {
+    "strict_silence_is_wrong": true,
+    "argmax_always_answers": true,
+    "output_fired_rate": 0.9466000199317932
+  },
+  "abstention": {
+    "coverage": 0.9373999834060669,
+    "accuracy_given_decisive": 0.7365052272242373,
+    "strict_accuracy": 0.6904000043869019,
+    "abstain_rate": 0.0626000165939331
+  },
+  "train_seconds": 449.40582823753357
+}
