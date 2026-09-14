@@ -1,0 +1,55 @@
+{
+  "args": {
+    "dataset": "fmnist",
+    "n_hidden": 1024,
+    "epochs": 40,
+    "max_train": 30000,
+    "max_test": 10000,
+    "batch": 128,
+    "mu_max": 48,
+    "max_pairs": 8,
+    "gain_delta": 256,
+    "gain_max": 4,
+    "v_th": 24,
+    "v_th_hidden": 8,
+    "t_max": 1024,
+    "tau_ticks": 200,
+    "tmbr_ticks": 20,
+    "theta_spread": 0,
+    "hidden_theta_spread": 8,
+    "freeze_hidden": false,
+    "lam": 1.0,
+    "seed": 2026,
+    "out": null
+  },
+  "dataset": "fmnist",
+  "freeze_hidden": false,
+  "epochs": 40,
+  "f_pre": 0.6903103351593017,
+  "f_post": 0.6818275809288025,
+  "arch_ceiling": [
+    {
+      "bound": 8,
+      "acc": 0.6711000204086304
+    },
+    {
+      "bound": 16,
+      "acc": 0.6784999966621399
+    },
+    {
+      "bound": 32,
+      "acc": 0.6798999905586243
+    },
+    {
+      "bound": 48,
+      "acc": 0.680899977684021
+    }
+  ],
+  "strict_acc": 0.45643028846153844,
+  "early_argmax_acc": 0.39052483974358976,
+  "silent_rate": 0.16025641025641027,
+  "tie_rate": 0.16526442307692307,
+  "audit_ok": true,
+  "hidden_div": 0.09578053653240204,
+  "seconds": 12.0
+}
