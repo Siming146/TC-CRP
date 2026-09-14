@@ -55,7 +55,7 @@ import torch
 
 from snn_cuda.data import DATASET_FLAT_SIZE, make_image_loaders
 from snn_cuda.features import CENTER_MODES, apply_center_mode
-from snn_cuda.pairing import PAIRING_MODES, apply_pairs, capacity_aware_pairs, topk_pairs
+from snn_cuda.pairing import PAIRING_MODES, PAIR_FNS, apply_pairs
 from snn_cuda.tccrp import TCCRPConfig, TCCRPTrainer
 
 FEATURE_SOURCES = ("raw_ttfs", "frozen_lif", "trained_lif")
@@ -76,13 +76,26 @@ def sha256_of_tensor(t: torch.Tensor) -> str:
     return hashlib.sha256(t.detach().cpu().contiguous().numpy().tobytes()).hexdigest()
 
 
+# 进程**启动时**捕获一次并缓存。
+# 此前是"写 JSON 时"才调用 `git rev-parse`，于是**跨越一次提交的长跑**会被贴上
+# **后一个** commit 的标签——T5 就发生过：MNIST `A_seed2026`/`A_seed1` 实际跑的是
+# T8 之前的代码，却被标成 T8 之后。启动时缓存可以消除这类误导。
+_GIT_COMMIT: str | None = None
+_PROCS_START = time.time()
+
+
 def git_commit() -> str | None:
-    try:
-        return subprocess.run(["git", "rev-parse", "--short", "HEAD"],
-                              cwd=os.path.dirname(os.path.abspath(__file__)),
-                              capture_output=True, text=True, timeout=10).stdout.strip() or None
-    except Exception:  # noqa: BLE001
-        return None
+    """本**进程**启动时的 HEAD（不是写文件时的 HEAD）。"""
+    global _GIT_COMMIT
+    if _GIT_COMMIT is None:
+        try:
+            _GIT_COMMIT = subprocess.run(
+                ["git", "rev-parse", "--short", "HEAD"],
+                cwd=os.path.dirname(os.path.abspath(__file__)),
+                capture_output=True, text=True, timeout=10).stdout.strip() or None
+        except Exception:  # noqa: BLE001
+            _GIT_COMMIT = None
+    return _GIT_COMMIT
 
 
 # ---------------------------------------------------------------------------
@@ -205,7 +218,7 @@ def train_reader(args, Xtr, ytr, Xval, yval, W0=None):
             V = torch.zeros(n_out, d, dtype=torch.int64, device=dev)
             V.index_add_(0, yb[bad], qv)
             V.index_add_(0, yhat, -qv)
-            pair_fn = topk_pairs if args.pairing == "topk" else capacity_aware_pairs
+            pair_fn = PAIR_FNS[args.pairing]
             for c in range(n_out):
                 v = V[c]
                 if not bool(v.any()):
@@ -242,7 +255,8 @@ def train_reader(args, Xtr, ytr, Xval, yval, W0=None):
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description="统一入口：守恒整数配对转移 + 整数 argmax")
     # 特征源
-    p.add_argument("--feature_source", choices=FEATURE_SOURCES, default="frozen_lif")
+    # 主线默认（T6 决策，§6.61）：无隐藏层。冻结/训练隐藏层保留为消融。
+    p.add_argument("--feature_source", choices=FEATURE_SOURCES, default="raw_ttfs")
     p.add_argument("--dataset", default="mnist", choices=sorted(DATASET_FLAT_SIZE))
     p.add_argument("--n_hidden", type=int, default=1024)
     p.add_argument("--hidden_train_epochs", type=int, default=0,
@@ -257,7 +271,8 @@ def main(argv=None) -> int:
     p.add_argument("--pairs", type=int, default=128)
     p.add_argument("--pairs_min", type=int, default=128)
     p.add_argument("--margin", type=int, default=1)
-    p.add_argument("--pairing", choices=PAIRING_MODES, default="topk",
+    # 主线默认（§6.59）：无并列裁决的 signal_only。topk 保留为对照。
+    p.add_argument("--pairing", choices=PAIRING_MODES, default="signal_only",
                    help="配对选择策略（T8/P2.3）：topk=现有行为（越界即丢该对）；"
                         "capacity_aware=跳过饱和线向后补齐候选")
     p.add_argument("--epochs", type=int, default=100)
@@ -387,6 +402,7 @@ def main(argv=None) -> int:
 
     info.update({
         "schema_version": 3, "git_commit": git_commit(),
+        "process_started_at": _PROCS_START,
         "seeds": {"hidden_seed": args.hidden_seed, "order_seed": args.order_seed,
                   "train_seed": args.train_seed, "split_seed": args.split_seed},
         "protocol": {"select_metric": args.select_metric,

@@ -23,9 +23,15 @@ from __future__ import annotations
 
 import torch
 
-__all__ = ["topk_pairs", "capacity_aware_pairs", "PAIRING_MODES"]
+# `signal_only` / `signal_first` 定义在 `pairing2.py`（那里有完整的机制说明与
+# 与主线的逐位等价测试）。这里**重导出**，使 `PAIRING_MODES` 成为唯一的策略清单，
+# 调用方只需 import 这一个模块。`pairing2` 不反向 import `pairing`，无循环依赖。
+from snn_cuda.pairing2 import signal_first_pairs, signal_only_pairs  # noqa: F401
 
-PAIRING_MODES = ("topk", "capacity_aware")
+__all__ = ["topk_pairs", "capacity_aware_pairs", "signal_only_pairs",
+           "signal_first_pairs", "PAIRING_MODES", "PAIR_FNS"]
+
+PAIRING_MODES = ("topk", "capacity_aware", "signal_only", "signal_first")
 
 
 def topk_pairs(vote_row: torch.Tensor, w_row: torch.Tensor, bound: int, k: int):
@@ -98,3 +104,9 @@ def apply_pairs(w_row: torch.Tensor, plus: torch.Tensor, minus: torch.Tensor, bo
         w_row.scatter_add_(0, p, torch.ones(n_ok, dtype=w_row.dtype))
         w_row.scatter_add_(0, m, -torch.ones(n_ok, dtype=w_row.dtype))
     return n_ok
+
+
+# 名字 → 函数的分派表。**按名分派**而不是 if/else 三元，避免新增策略时
+# 静默落到 else 分支（`signal_first` 曾经就这样被误路由到 capacity_aware）。
+PAIR_FNS = {"topk": topk_pairs, "capacity_aware": capacity_aware_pairs,
+            "signal_only": signal_only_pairs, "signal_first": signal_first_pairs}

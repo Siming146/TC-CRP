@@ -18,8 +18,8 @@ from __future__ import annotations
 
 import torch
 
-from snn_cuda.pairing import (PAIRING_MODES, apply_pairs, capacity_aware_pairs,
-                              topk_pairs)
+from snn_cuda.pairing import (PAIR_FNS, PAIRING_MODES, apply_pairs,
+                              capacity_aware_pairs, topk_pairs)
 
 
 def _force_zero_sum(w: torch.Tensor, bound: int) -> torch.Tensor:
@@ -174,7 +174,17 @@ def test_row_sum_stays_zero_over_many_updates():
 
 
 def test_pairing_modes_registry():
-    assert set(PAIRING_MODES) == {"topk", "capacity_aware"}
+    """四个策略都必须在册，**且每一个都有分派函数**。
+
+    第二条断言是这条测试真正的价值：`signal_first` 曾经因为
+    `pair_fn = topk_pairs if ... else capacity_aware_pairs` 这种三元分派
+    被静默路由到 `capacity_aware`，跑出来的结果其实是另一条规则的。
+    按名分派 + 覆盖性断言可以杜绝这一类静默错配。
+    """
+    assert set(PAIRING_MODES) == {"topk", "capacity_aware", "signal_only", "signal_first"}
+    assert set(PAIR_FNS) == set(PAIRING_MODES), "有策略没有分派函数，或反之"
+    for name, fn in PAIR_FNS.items():
+        assert callable(fn), f"{name} 的分派目标不是可调用的"
 
 
 # ---------------------------------------------------------------------------
