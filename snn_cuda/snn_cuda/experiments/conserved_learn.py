@@ -43,6 +43,7 @@ from snn_cuda.data import make_image_loaders
 from snn_cuda.experiments.ceiling import build_cfg, collect_features
 from snn_cuda.experiments.conserved_readout import zero_sum_solve
 from snn_cuda.experiments.readout_cap import quantize_exact
+from snn_cuda.features import apply_center_mode
 from snn_cuda.tccrp import TCCRPTrainer
 
 
@@ -52,11 +53,8 @@ def load_features(args):
     trainer = TCCRPTrainer(build_cfg(args, args.n_hidden))
     f_tr, _v, _g, y_tr = collect_features(trainer, loaders["train"], args.max_train - 1000)
     f_te, _v2, _g2, y_te = collect_features(trainer, loaders["test"], args.max_test)
-    f_tr, f_te = f_tr.to(torch.int64), f_te.to(torch.int64)
     y_tr, y_te = y_tr.long(), y_te.long()
-    m = f_tr.float().mean(0).round().to(torch.int64)     # 每线整数基准，一次性、不学习
-    Xtr = (f_tr - m).to(torch.int32)
-    Xte = (f_te - m).to(torch.int32)
+    Xtr, Xte, m = apply_center_mode(f_tr, f_te, args.center_mode)
     return Xtr, y_tr, Xte, y_te, m
 
 
@@ -264,6 +262,10 @@ def main(argv=None) -> int:
                    help="投票排名前对每条线做整数右移归一化（拉平各线尺度）")
     p.add_argument("--shift_lo", type=int, default=-4)
     p.add_argument("--shift_hi", type=int, default=8)
+    p.add_argument("--center_mode", choices=["train_line_mean", "none"],
+                   default="train_line_mean",
+                   help="逐线中心化口径。train_line_mean = 历史口径（X = f − round(训练集每线均值)）；"
+                        "none = X = f，**不读取任何训练集统计量**。T1 把此前隐含的口径显式化")
     p.add_argument("--init", choices=["zero", "closed_form"], default="zero",
                    help="closed_form 用闭式解做初值（对照：学习规则能保住多少）")
     p.add_argument("--out", default="runs/agg_iter/conserved_learn.json")
@@ -274,6 +276,13 @@ def main(argv=None) -> int:
     Xtr, ytr, Xte, yte, m = load_features(args)
     print(f"特征就绪：train {tuple(Xtr.shape)} test {tuple(Xte.shape)}"
           f"  ({time.time()-t0:.0f}s)", flush=True)
+    m_stats = None if m is None else {
+        "min": int(m.min()), "max": int(m.max()), "mean": float(m.float().mean()),
+        "nonzero": int((m != 0).sum()), "n_line": int(m.numel())}
+    print(f"  中心化口径 center_mode={args.center_mode}"
+          + ("（**不读取任何训练集统计量**）" if m is None
+             else f"；每线基准 m_j ∈ [{m_stats['min']}, {m_stats['max']}]，"
+                  f"非零 {m_stats['nonzero']}/{m_stats['n_line']}"), flush=True)
 
     W0 = None
     if args.init == "closed_form":
@@ -329,7 +338,10 @@ def main(argv=None) -> int:
                    "selected_epoch": best_ep, "selected_val_acc": best_val,
                    "selected_test_acc": (acc_sel if W_best is not None else None),
                    "best_acc": best["test_acc"], "best_epoch": best["epoch"],
-                   "final_acc": hist[-1]["test_acc"]}, fh, ensure_ascii=False, indent=2)
+                   "final_acc": hist[-1]["test_acc"],
+                   # T1：中心化口径与每线基准的审计信息（center_mode=none 时 m_* 为 None）
+                   "center_mode": args.center_mode,
+                   "m_stats": m_stats}, fh, ensure_ascii=False, indent=2)
     print(f"\n写入 {path}")
     return 0
 

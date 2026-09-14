@@ -1,0 +1,20 @@
+4b29d3c exp(frozen): 6.58 quantifies what never training the hidden layer costs and buys
+f46c5b3 exp(hidden): 6.57 turning on hidden-layer training does not raise the ceiling on Fashion-MNIST
+3d3ef59 exp(generalize): 6.56 tests the 6.55 route on Fashion-MNIST and overturns it
+21098a2 feat(readout): adopt the ordering-self-referential + early-argmax route (6.55), with multi-seed numbers
+634980f exp(selfref): 6.54 keeps the ordering vote and its self-reference while deciding by argmax -- 0.8478
+3151236 docs(mechanism): 6.53 argmax + static closed-form does not narrow the contribution, it replaces it
+5f347d8 exp(sta): 6.52 asks whether argmax + conserved transfer shakes the contribution
+73be114 exp(arbiter): 6.51 separates S1's arbitration from S3's rule, and corrects two claims
+8a96a67 exp(conserved): 6.50 trains a conserved-integer readout to 0.8812 +- 0.0034
+eec1793 exp(cost): 6.49 quantifies what switching the decision rule actually costs
+7fc1411 exp(readout): 6.48 decomposes the 0.20 gap between 0.8898 and the trained 0.6903
+d3d95b1 docs(mechanism): 6.47.6-6.47.9 re-measure the width, graded and K factors in one process
+da098d6 docs(mechanism): index 6.40-6.47, derive the 3-seed standard error, correct the 6.37 ceiling
+d9b35b8 docs(mechanism): 6.47 root-causes the run-to-run nondeterminism and measures its noise floor
+4608667 fix(repro): seed the global RNG in make_image_loaders to remove cross-run nondeterminism
+a1cbd5d exp(combo): 隐藏层 1024 x K x 分级转移的 2x2 因子——最优组合 0.6947
+ede2c0a exp(hidden width): 隐藏层 256->1024 把严格精度推到 0.6959（唯一有效的提升方向）
+b5d8ea4 exp(design B): 把幅度编进时刻——结论是否定，且与 6.36 独立同向
+6dd0cc9 exp(width_sweep): 补齐 K=1..16 的宽度曲线——退化不是学习速率不足，是做了无效功
+33b3134 fix(gain): 把分级转移的默认值改成实测最优（Δ=256、默认开启），并同步 tc_crp.md 超参表
