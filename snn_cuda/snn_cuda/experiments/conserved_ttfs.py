@@ -55,6 +55,7 @@ import torch
 
 from snn_cuda.data import DATASET_FLAT_SIZE, make_image_loaders
 from snn_cuda.features import CENTER_MODES, apply_center_mode
+from snn_cuda.pairing import PAIRING_MODES, apply_pairs, capacity_aware_pairs, topk_pairs
 from snn_cuda.tccrp import TCCRPConfig, TCCRPTrainer
 
 FEATURE_SOURCES = ("raw_ttfs", "frozen_lif", "trained_lif")
@@ -167,7 +168,8 @@ def train_reader(args, Xtr, ytr, Xval, yval, W0=None):
     order_gen.manual_seed(int(args.order_seed))
     qfun, thr = make_vote_transform(args.vote_mode, args.vote_levels, Xtr)
     hist, best = [], (-1.0, None, 0)
-    stats = {"applied": 0, "blocked": 0, "no_signal": 0, "violations": 0}
+    stats = {"applied": 0, "blocked": 0, "no_signal": 0, "violations": 0,
+             "proposed": 0}
 
     def scores(X):
         X64 = X.to(dtype=torch.float64)
@@ -184,6 +186,7 @@ def train_reader(args, Xtr, ytr, Xval, yval, W0=None):
         k_cur = max(args.pairs_min, int(round(k - frac * (k - args.pairs_min))))
         perm = torch.randperm(n, generator=order_gen, device=dev)
         ap = bd = ns = vi = 0
+        proposed = 0
         t0 = time.time()
         for i in range(0, n, args.batch):
             idx = perm[i:i + args.batch]
@@ -202,32 +205,31 @@ def train_reader(args, Xtr, ytr, Xval, yval, W0=None):
             V = torch.zeros(n_out, d, dtype=torch.int64, device=dev)
             V.index_add_(0, yb[bad], qv)
             V.index_add_(0, yhat, -qv)
+            pair_fn = topk_pairs if args.pairing == "topk" else capacity_aware_pairs
             for c in range(n_out):
                 v = V[c]
                 if not bool(v.any()):
                     continue
-                order = torch.argsort(v, descending=True)
-                plus, minus = order[:k_cur], order[-k_cur:]
                 Wc = W[c].cpu()
-                ok = (Wc[plus] < B) & (Wc[minus] > -B)
-                n_ok = int(ok.sum())
+                plus, minus = pair_fn(v.cpu(), Wc, B, k_cur)
+                proposed += k_cur
+                n_ok = apply_pairs(Wc, plus, minus, B)
                 bd += k_cur - n_ok
                 if n_ok:
-                    p_ok, m_ok = plus[ok], minus[ok]
-                    Wc.scatter_add_(0, p_ok, torch.ones(n_ok, dtype=torch.int32))
-                    Wc.scatter_add_(0, m_ok, -torch.ones(n_ok, dtype=torch.int32))
                     W[c].copy_(Wc.to(dev))
                     ap += n_ok
         va = acc(Xval, yval)
         if va > best[0]:
             best = (va, W.clone(), ep)
         hist.append({"epoch": ep, "val_acc": va, "applied": ap, "blocked": bd,
+                     "proposed": proposed,
                      "no_signal_batches": ns, "violations": vi, "k_cur": k_cur,
                      "rowsum_max_abs": int(W.sum(1).abs().max()),
                      "max_abs_weight": int(W.abs().max()),
                      "seconds": round(time.time() - t0, 2)})
         stats["applied"] += ap
         stats["blocked"] += bd
+        stats["proposed"] += proposed
         stats["no_signal"] += ns
         stats["violations"] += vi
         print(f"  轮 {ep:>3}: val_argmax={va:.4f}  搬动={ap:<7} 阻塞={bd:<7} "
@@ -255,6 +257,9 @@ def main(argv=None) -> int:
     p.add_argument("--pairs", type=int, default=128)
     p.add_argument("--pairs_min", type=int, default=128)
     p.add_argument("--margin", type=int, default=1)
+    p.add_argument("--pairing", choices=PAIRING_MODES, default="topk",
+                   help="配对选择策略（T8/P2.3）：topk=现有行为（越界即丢该对）；"
+                        "capacity_aware=跳过饱和线向后补齐候选")
     p.add_argument("--epochs", type=int, default=100)
     p.add_argument("--batch", type=int, default=128)
     # 数据
@@ -393,7 +398,10 @@ def main(argv=None) -> int:
         "selected_test_acc": test_acc,
         "rowsum_max_abs": int(W_best.sum(1).abs().max()),
         "max_abs_weight": int(W_best.abs().max()),
-        "update_stats": {k: stats[k] for k in ("applied", "blocked", "no_signal", "violations")},
+        "update_stats": {k: stats[k] for k in ("applied", "blocked", "no_signal",
+                                                "violations", "proposed")},
+        "blocking_rate": (stats["blocked"] / stats["proposed"]) if stats["proposed"] else None,
+        "pairing": args.pairing,
         "vote_thresholds": stats["thr"],
         "best_weight_sha256": sha256_of_tensor(W_best),
         "test_pred_sha256": sha256_of_tensor(pred.to(torch.int64)),
