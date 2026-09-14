@@ -59,13 +59,41 @@ def fit_zero_sum(Xtr, Ytr, lam: float):
 
 
 def quantize(W: torch.Tensor, bound: int) -> torch.Tensor:
-    """全局定标到 max|W| = bound 后取整，再减掉均值以恢复行和为零。"""
+    """全局定标到 max|W| = bound 后取整，再减掉均值（**近似**恢复列和为零）。
+
+    注意：末尾的 ``round`` 会重新引入非零列和（实测残差可达 ±2）。
+    在"整数守恒"语境下这不可接受，请改用 :func:`quantize_exact`。
+    本函数保留是为了让 §6.48 已记录的数字仍可复现。
+    """
     m = W.abs().max()
     if m <= 0:
         return W
     Wq = torch.round(W * (bound / m))
     Wq = Wq - Wq.mean(dim=0, keepdim=True)
     return torch.round(Wq)
+
+
+def quantize_exact(W: torch.Tensor, bound: int) -> torch.Tensor:
+    """量化到整数且 **列和严格为零**（W 形状 ``(d, n_out)``，每列是该类的权重）。
+
+    做法：先全局定标 + 减均值 + 取整，再逐列把残余列和 r 用 r 次 ±1 修掉。
+    修正时对正项减 1 / 对负项加 1，两者都朝 0 方向走，**因此不会突破 |W|<=bound**。
+    """
+    m = W.abs().max()
+    if m <= 0:
+        return W
+    Wq = torch.round((W - W.mean(dim=0, keepdim=True)) * (bound / m))
+    Wq = Wq.clone()
+    for c in range(Wq.shape[1]):
+        col = Wq[:, c]
+        r = int(col.sum().item())
+        if r > 0:
+            idx = torch.argsort(col, descending=True)[:r]
+            col[idx] -= 1
+        elif r < 0:
+            idx = torch.argsort(col)[:(-r)]
+            col[idx] += 1
+    return Wq
 
 
 @torch.no_grad()

@@ -1,0 +1,60 @@
+{
+  "args": {
+    "n_hidden": 1024,
+    "bounds": [
+      4,
+      8,
+      16,
+      32,
+      48
+    ],
+    "lam": 1.0,
+    "no_ref": true,
+    "max_train": 60000,
+    "max_test": 10000,
+    "batch": 128,
+    "v_th": 24,
+    "v_th_hidden": 8,
+    "seed": 2026,
+    "out": "runs/agg_iter/conserved_readout.json"
+  },
+  "rows": [
+    {
+      "bound": 4,
+      "acc": 0.8752999901771545,
+      "max_abs": 4,
+      "zeros": 6364,
+      "rowsum_ok": true
+    },
+    {
+      "bound": 8,
+      "acc": 0.8884999752044678,
+      "max_abs": 7,
+      "zeros": 3562,
+      "rowsum_ok": true
+    },
+    {
+      "bound": 16,
+      "acc": 0.8934000134468079,
+      "max_abs": 16,
+      "zeros": 1857,
+      "rowsum_ok": true
+    },
+    {
+      "bound": 32,
+      "acc": 0.8956999778747559,
+      "max_abs": 31,
+      "zeros": 920,
+      "rowsum_ok": true
+    },
+    {
+      "bound": 48,
+      "acc": 0.8952000141143799,
+      "max_abs": 47,
+      "zeros": 634,
+      "rowsum_ok": true
+    }
+  ],
+  "m_min": 0,
+  "m_max": 0
+}
