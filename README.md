@@ -67,7 +67,8 @@ iclr_paper/  iclr2027/       投稿草稿与官方模板（本轮不修改）
 | 机制方案与超参 | `tc_crp.md` | 历史文档里的旧机制描述 |
 | 任务身份与禁止表述 | `insight.md` §1、§5 | 旧机制的身份陈述（非负 µ、受体池预算、三因子 E/A/C） |
 | 与已有工作的关系 | `baseline.md`、`insight.md` §2–§3 | 任何"我们首次提出某某"的说法 |
-| 实验数字 | `snn_cuda/docs/results.md` | 历史文档与旧 JSON 里的准确率 |
+| 实验数字（**权威**） | `snn_cuda/docs/results_mechanism.md` | 历史文档与旧 JSON 里的准确率 |
+| 与外部工作的对比 | `snn_cuda/docs/results.md` | 把它的数字当作本方法的精度 |
 | 历史失败诊断 | `snn_cuda/docs/diagnosis.md` | 把旧结论套用到新机制上 |
 | 仓库结构与操作入口 | 本 README | 已删除的 `hts/`、`spike_rt/`、`fast_mech/`、`time_ttfs_ds/`、顶层 `tests/`、顶层 `experiments/`、顶层 `runs/` |
 
@@ -99,10 +100,13 @@ bash tests/rebuild_tccrp.sh
 # 强制重建后直接跑一个实验（不跑测试，避免测试失败阻塞实验）
 bash tools/run_after_rebuild.sh --tag smoke --max_train 1024 --epochs 2
 
-# 当前最好的配置（全量 MNIST、40 轮、冻结隐藏层、生物物理 LIF）
-bash tests/run_tests.sh snn_cuda/experiments/run_tccrp.py \
-    --tag best --max_train 60000 --epochs 40 --batch 128 \
-    --mu_max 4 --tau_ticks 200 --v_th 16 --v_th_hidden 8 --theta_spread 4 --freeze_hidden
+# 当前主线的配置（T6 决策后的默认值：无隐藏层、signal_only 配对、整数 argmax）
+#   --feature_source raw_ttfs  编码器逐输入线首脉冲时刻（d=784，无隐藏层）
+#   --pairing signal_only      minus 只取负票线、plus 只取正票线（无并列裁决，见 §6.59）
+#   --bound 48                 权重上界（§6.63 发现这个上界偏紧，正在做多 seed 复核）
+bash tests/run_tests.sh snn_cuda/experiments/conserved_ttfs.py \
+    --dataset mnist --epochs 100 --max_train 60000 \
+    --vote_mode value --out runs/gpt_plan/example.json
 
 # 阈值/静默率扫描（只做前向，用于标定）
 bash tests/run_tests.sh snn_cuda/experiments/run_tccrp.py --calibrate \
