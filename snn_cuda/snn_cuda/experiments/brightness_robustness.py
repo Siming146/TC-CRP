@@ -68,7 +68,8 @@ import torch
 from snn_cuda.data import make_image_loaders
 from snn_cuda.experiments.conserved_ttfs import (extract_features, git_commit, make_cfg,
                                                  make_vote_transform)
-from snn_cuda.regimes import apply_pairs_regime, init_weights, select_pairs
+from snn_cuda.regimes import (init_weights, needs_projection,
+                              project_row_to_zero_sum, update_row)
 from snn_cuda.tccrp import TCCRPTrainer
 
 # ---------------------------------------------------------------------------
@@ -201,13 +202,20 @@ def train_regime(Xtr, ytr, Xval, yval, *, regime, bound, k, epochs, batch,
                 if not bool(v.any()):
                     continue
                 Wc = W[c].cpu()
-                plus, minus = select_pairs(regime, v.cpu(), Wc, bound, k_cur, policy)
                 proposed += k_cur
-                n_ok = apply_pairs_regime(Wc, plus, minus, regime, bound)
+                n_ok = update_row(regime, v.cpu(), Wc, bound, k_cur, policy)
                 bd += k_cur - n_ok
                 if n_ok:
                     W[c].copy_(Wc.to(device))
                     ap += n_ok
+        if needs_projection(regime):
+            # §10.1 的消融：更新过程**不守恒**，只在每轮末把行投影回零和。
+            # 投影是精确的（见 regimes.project_row_to_zero_sum），且与名次无关。
+            Wc_all = W.cpu()
+            for c in range(n_out):
+                project_row_to_zero_sum(Wc_all[c])
+            W.copy_(Wc_all.to(device))
+
         va = acc(Xval, yval)
         if va > best[0]:
             best = (va, W.clone(), ep)
