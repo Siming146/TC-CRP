@@ -52,6 +52,14 @@
 因此产物**必须成对阅读**：`native` 回答"哪种方案好"，`zeros` 回答"零和约束本身值多少"。
 把后者当成前者、或反过来，都是过度解读。
 
+> **实测修正（important）**：`native` 那一遍的组间比较**不可用于回答约束问题**。
+> 原因已实测：zero_sum 的 native 幅度从 $[1,B]$ 抽，**很多权重一开始就贴在边界 $\pm B$**，
+> 没有余量可搬，于是验证精度在第 1–2 轮就到顶
+> （FMNIST 选轮 1–2、clean 0.6097；同特征同策略换成全零初始化可到 0.78）。
+> 所以公平对照必须用 `zeros` 跑，见 `tools/run_t9_brightness_controlled.sh`：
+> (A) `zero_sum(zeros)` vs `unconstrained(zeros)` —— 精确同初始化；
+> (B) `zero_sum(zeros)` vs `positive(native)` —— 两者都是"全类并列"起点。
+
 运行：
     python -m snn_cuda.experiments.brightness_robustness --dataset mnist --seeds 2026 1 2
 """
