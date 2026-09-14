@@ -1,0 +1,107 @@
+{
+  "task": "T4",
+  "plan_section": "P0.2",
+  "seed": 2026,
+  "epochs": 100,
+  "config": "frozen_lif, n_hidden=1024, bound=48, pairs=128, max_train=60000, val_frac=0.1",
+  "cells": {
+    "mnist|train_line_mean|value": {
+      "selected_epoch": 9,
+      "val": 0.8755932450294495,
+      "test": 0.8805000185966492,
+      "n_features": 1024,
+      "test_eval_calls": 1,
+      "max_abs_weight": 48,
+      "rowsum_max_abs": 0,
+      "git_commit": "f537f43"
+    },
+    "mnist|train_line_mean|sta_levels": {
+      "selected_epoch": 5,
+      "val": 0.8769491314888,
+      "test": 0.8828999996185303,
+      "n_features": 1024,
+      "test_eval_calls": 1,
+      "max_abs_weight": 48,
+      "rowsum_max_abs": 0,
+      "git_commit": "f537f43"
+    },
+    "mnist|none|value": {
+      "selected_epoch": 16,
+      "val": 0.8803389668464661,
+      "test": 0.8819000124931335,
+      "n_features": 1024,
+      "test_eval_calls": 1,
+      "max_abs_weight": 48,
+      "rowsum_max_abs": 0,
+      "git_commit": "f537f43"
+    },
+    "mnist|none|sta_levels": {
+      "selected_epoch": 7,
+      "val": 0.8713559508323669,
+      "test": 0.8672999739646912,
+      "n_features": 1024,
+      "test_eval_calls": 1,
+      "max_abs_weight": 48,
+      "rowsum_max_abs": 0,
+      "git_commit": "f537f43"
+    },
+    "fmnist|train_line_mean|value": {
+      "selected_epoch": 73,
+      "val": 0.7586440443992615,
+      "test": 0.7552000284194946,
+      "n_features": 1024,
+      "test_eval_calls": 1,
+      "max_abs_weight": 48,
+      "rowsum_max_abs": 0,
+      "git_commit": "f537f43"
+    },
+    "fmnist|train_line_mean|sta_levels": {
+      "selected_epoch": 17,
+      "val": 0.761864423751831,
+      "test": 0.7594000101089478,
+      "n_features": 1024,
+      "test_eval_calls": 1,
+      "max_abs_weight": 48,
+      "rowsum_max_abs": 0,
+      "git_commit": "f537f43"
+    },
+    "fmnist|none|value": {
+      "selected_epoch": 8,
+      "val": 0.7603389620780945,
+      "test": 0.7609999775886536,
+      "n_features": 1024,
+      "test_eval_calls": 1,
+      "max_abs_weight": 48,
+      "rowsum_max_abs": 0,
+      "git_commit": "f537f43"
+    },
+    "fmnist|none|sta_levels": {
+      "selected_epoch": 33,
+      "val": 0.7484745979309082,
+      "test": 0.7390999794006348,
+      "n_features": 1024,
+      "test_eval_calls": 1,
+      "max_abs_weight": 48,
+      "rowsum_max_abs": 0,
+      "git_commit": "f537f43"
+    }
+  },
+  "deltas": {
+    "MNIST value: none − train_line_mean": 0.0014,
+    "MNIST sta:   none − train_line_mean": -0.0156,
+    "FMNIST value: none − train_line_mean": 0.0058,
+    "FMNIST sta:   none − train_line_mean": -0.0203
+  },
+  "decision": {
+    "main_line_center_mode": "none",
+    "reason": "value 投票下 none 在两个数据集上都等于或优于 train_line_mean（MNIST +0.0014、FMNIST +0.0058），均不超过计划规定的 0.5 个百分点阈值，按 P0.2 规则优先选 none 以保持机制简洁；同时这意味着 0.8812/0.7581 这两个历史数字**不依赖**逐线中心化。",
+    "correction_recorded": "若日后需要保留中心化，必须命名为「训练集固定偏置/校准」，不得再声称不使用全局统计量（见 snn_cuda/features.py 与本计划 §3.3.1）。",
+    "sta_levels_note": "16 级比较器投票在 train_line_mean 下与 value 相当甚至略高（MNIST 0.8829 vs 0.8805、FMNIST 0.7594 vs 0.7552），但在 none 下明显更低（0.8673 / 0.7391）。即固定分位阈值对特征分布形状敏感；选定 none 后 sta 路线低约 0.015–0.022，与 §7 P2.1 预期（约低 0.013）一致。",
+    "vote_mode_main_line": "value"
+  },
+  "historical_reproduction": {
+    "MNIST 0.8812 (4 seeds, train_line_mean+value)": "本次单种子 0.8805000185966492",
+    "FMNIST 0.7581 (single seed, train_line_mean+value)": "本次单种子 0.7552000284194946",
+    "verdict": "历史数字在 T2 协议（测试集只评一次、验证选轮）下复现，且不依赖中心化。"
+  }
+}
