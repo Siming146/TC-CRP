@@ -1,0 +1,22 @@
+{
+  "args": {
+    "n_hidden": 1024,
+    "max_test": 512,
+    "batch": 128,
+    "v_th": 24,
+    "v_th_hidden": 8,
+    "mu_max": 4,
+    "seed": 2026,
+    "out": "runs/agg_iter/csr_equiv.json"
+  },
+  "same": true,
+  "n_diff": 0,
+  "events": 107523,
+  "s_max": 1126,
+  "t_hidden_ms": 26.310443878173828,
+  "t_dense_ms": 0.6597042083740234,
+  "t_csr_conv_ms": 115.50116539001465,
+  "t_csr_ms": 0.07462501525878906,
+  "speedup": 8.840255591054314,
+  "spikes_per_sample": 840.0234375
+}
