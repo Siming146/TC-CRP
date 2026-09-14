@@ -154,7 +154,8 @@ def test_capacity_aware_respects_ranking():
     """容量感知取到的 plus 必须仍是"跳过饱和后票数最高"的那些。"""
     vote, w = _setup(seed=5, saturate_frac=0.4, d=64, bound=4, k=6)
     plus, _ = capacity_aware_pairs(vote, w, 4, 6)
-    order = torch.argsort(vote, descending=True)
+    # 必须与实现用同一个并列裁决（stable ⇒ 下标小者优先），否则并列时构不出期望顺序
+    order = torch.argsort(vote, descending=True, stable=True)
     feas = [int(j) for j in order if int(w[j]) < 4]
     assert plus.tolist() == feas[:plus.numel()], "容量感知没有按名次取线"
 

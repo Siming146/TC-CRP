@@ -60,6 +60,7 @@ _SOURCES = [
     str(_CSRC / "lif_conv.cu"),
     str(_CSRC / "lif_bio.cu"),       # 生物物理 LIF 前向（参考 Shiu 等 2024 的三方程整数适配）
     str(_CSRC / "tccrp.cu"),        # TC-CRP 学习：投票聚合 + 守恒整数转移
+    str(_CSRC / "conserved_readout.cu"),  # T7：整数得分/argmax + k<=128 守恒配对转移
     str(_CSRC / "binding.cpp"),
 ]
 

@@ -1,0 +1,21 @@
+{
+  "task": "T7", "plan_section": "P2.2",
+  "deliverable": "守恒整数读出的整数 CUDA 路径（取代 float64 matmul 与 k<=8 的 Python 转移）",
+  "new_symbols": ["tccrp_score_argmax", "tccrp_transfer_k"],
+  "new_files": ["csrc/conserved_readout.cu", "tests/test_conserved_cuda.py"],
+  "changed": ["snn_cuda/ext.py（登记源文件）", "csrc/binding.cpp（声明 + pybind 注册）"],
+  "bit_equality": {
+    "tccrp_score_argmax_vs_float64_reference": "逐位一致（含全零权重下的并列情形）",
+    "tccrp_transfer_k_vs_python_topk_pairs": "k=1/8/32/128 × 饱和 0.0/0.5 全部逐位一致（权重、applied、blocked）",
+    "row_sum_after_transfer": 0,
+    "bound_respected": true
+  },
+  "key_implementation_points": [
+    "int32 足够：|S| <= t_max*mu_max*d ≈ 5.0e7 < 2^31",
+    "并列裁决固定为「下标小者优先」，与 Python 的 torch.argsort(..., stable=True) 对齐",
+    "阶段 1 用更新前的权重算全部可行性、阶段 2 统一施加——边查边改会与参考实现分岔",
+    "minus 侧必须取 ord[d-k+i]（与 Python 的 order[-k:] 同序）；写成 ord[d-1-i] 会因按位置过滤而分岔"
+  ],
+  "tests": {"tests/test_conserved_cuda.py": "4/4 通过（CUDA）",
+            "全套": "7/7 + 8/8 + 8/8 + 17/17 + 4/4 全通过"}
+}

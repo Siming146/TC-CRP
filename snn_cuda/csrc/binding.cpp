@@ -8,6 +8,8 @@
 //   lif_fc.cu    —— 全连接 LIF 前向（事件驱动 CSR 版 + 稠密版）
 //   lif_conv.cu  —— 卷积 LIF 前向（稠密磁带版）
 //   tccrp.cu     —— TC-CRP 学习：投票聚合 + 守恒整数转移
+//   conserved_readout.cu —— T7：整数得分/argmax（取代 float64 matmul）
+//                            + k<=128 的守恒配对转移（语义 == Python topk_pairs）
 //
 // 新增内核时：
 //   1) 在对应的 .cu 文件里写 host 包装函数（返回 torch::Tensor 或其数组）；
@@ -17,6 +19,7 @@
 
 #include <torch/extension.h>
 #include <vector>
+#include <cstdint>
 
 // ---------------------------------------------------------------------------
 // 全连接 LIF 前向（事件驱动 CSR 输入）
@@ -113,6 +116,13 @@ std::vector<torch::Tensor> lif_bio_forward_dense(
     int64_t tau_ticks,
     int64_t tmbr_ticks,
     int64_t refract_ticks);
+
+// ---------------------------------------------------------------------------
+// T7：守恒整数读出的整数 CUDA 路径
+// ---------------------------------------------------------------------------
+std::vector<torch::Tensor> tccrp_score_argmax(torch::Tensor x, torch::Tensor w);
+torch::Tensor tccrp_transfer_k(torch::Tensor order, torch::Tensor mu,
+                               int64_t bound, int64_t k);
 }  // namespace snn
 
 PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
@@ -202,4 +212,17 @@ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
           pybind11::arg("mu_max"),             // 单突触权重绝对值上限
           pybind11::arg("max_pairs"),          // 每个神经元最多搬动多少对（上限）
           pybind11::arg("gain") = pybind11::none());  // (N,) 分级转移量；None 时退化为常量 max_pairs
+
+    // ---- T7：守恒整数读出的整数 CUDA 路径 ----
+    m.def("tccrp_score_argmax", &snn::tccrp_score_argmax,
+          "整数得分累加 + argmax 判决（取代 float64 matmul），返回 [scores, pred, unique]",
+          pybind11::arg("x"),                  // (N, d) int32 特征
+          pybind11::arg("w"));                 // (n_out, d) int32 权重（每行零和）
+
+    m.def("tccrp_transfer_k", &snn::tccrp_transfer_k,
+          "守恒配对转移，k <= 128（语义与 Python topk_pairs 逐位一致），返回 [applied, blocked, rows_with_pairs]",
+          pybind11::arg("order"),               // (n_out, d) int32 降序稳定名次
+          pybind11::arg("mu"),                  // (n_out, d) int32 权重（原地修改）
+          pybind11::arg("bound"),               // 单突触权重绝对值上限
+          pybind11::arg("k"));                  // 本次每行最多搬动多少对（1..128）
 }

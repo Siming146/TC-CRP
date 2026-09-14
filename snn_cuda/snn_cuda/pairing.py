@@ -33,7 +33,9 @@ def topk_pairs(vote_row: torch.Tensor, w_row: torch.Tensor, bound: int, k: int):
 
     返回 ``(plus_idx, minus_idx)``，长度相同且 <= ``k``（已剔除越界对）。
     """
-    order = torch.argsort(vote_row, descending=True)
+    # stable=True ⇒ 并列时保持原下标顺序（即**下标小者优先**）。
+    # 这个裁决必须写死，CUDA 端的 select 才能与 Python 参考实现逐位对齐（T7）。
+    order = torch.argsort(vote_row, descending=True, stable=True)
     plus, minus = order[:k], order[-k:]
     ok = (w_row[plus] < bound) & (w_row[minus] > -bound)
     plus, minus = plus[ok], minus[ok]
@@ -47,7 +49,7 @@ def capacity_aware_pairs(vote_row: torch.Tensor, w_row: torch.Tensor, bound: int
     返回 ``(plus_idx, minus_idx)``，长度相同且 <= ``k``。
     """
     n = vote_row.numel()
-    order = torch.argsort(vote_row, descending=True)
+    order = torch.argsort(vote_row, descending=True, stable=True)   # 并列时下标小者优先
     # 高票侧：只要还能 +1；低票侧：只要还能 -1
     plus_pool = order[w_row[order] < bound]
     rev = torch.flip(order, dims=[0])
