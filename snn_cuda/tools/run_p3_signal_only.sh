@@ -60,6 +60,19 @@ for DS in mnist fmnist; do
   for S in $SEEDS; do
     run raw_ttfs 784 "$DS" signal_only sta_levels "$S" "${DS}_A_sta_seed${S}.json"
   done
+
+  # 5) 上界消融（T9-B 受控对照发现 B=48 贴死上界，见 §6.63）：
+  #    `--bound` 取一个极大值即等价于"零和但无上界"——行和仍恒为 0（成对 ±1 保证），
+  #    只是不再有 |W| ≤ B 的比较器。不需要改任何代码。
+  echo "===== 5) $DS：无上界（零和但 |W| 不设界） ====="
+  for S in $SEEDS; do
+    "$PY" -W ignore -u -m snn_cuda.experiments.conserved_ttfs \
+      --feature_source raw_ttfs --n_hidden 784 --hidden_train_epochs 0 \
+      --dataset "$DS" --center_mode none --vote_mode value --vote_levels 16 \
+      --bound 1000000000 --pairs 128 --pairs_min 128 --epochs 100 \
+      --max_train 60000 --max_test 10000 --val_frac 0.1 \
+      --seed "$S" --pairing signal_only --out "$OUT/${DS}_A_nobound_seed${S}.json" 2>&1 | tail -2
+  done
 done
 
 echo
