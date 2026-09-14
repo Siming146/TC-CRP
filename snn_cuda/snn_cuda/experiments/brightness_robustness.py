@@ -35,6 +35,23 @@
 两种都要报"扰动 accuracy"，但含义不同：前者是鲁棒性迁移，后者是匹配训练下的表现。
 产物 JSON 里 `train_conditions` 字段记录了实际用的是哪一种。
 
+初始化的混淆（**必须声明，不能装作不存在**）
+--------------------------------------------
+`--init` 有两个取值，它们回答的是**两个不同的问题**：
+
+* `native`（默认）：每组用**它自己的自然初始化**——零和用随机成对 $\pm a$、
+  正权用全行 $B/2$、无约束用随机整数。此时比较的是"**作为一套完整方案**的三种体制"，
+  约束与初始化**没有分离**。
+  之所以无法分离，是因为**正权体制从全零出发根本无法搬动**：一对搬动要求一端 $+1$、
+  一端 $-1$，而 $-1$ 会被下界 $0$ 拒绝 ⇒ 行和恒为 0 的正权矩阵永远停在原地。
+  所以"正权"这个体制**必然**带一个非负且非零的初始化。
+* `zeros`：三组都从全零出发。只有 `zero_sum` 与 `unconstrained` 在这一初始化下都
+  非退化（两者都允许 $\pm1$），因此这是一个**干净的单变量对照**：
+  唯一的差别就是"有没有零和约束"。正权组在此初始化下是退化的，会被跳过。
+
+因此产物**必须成对阅读**：`native` 回答"哪种方案好"，`zeros` 回答"零和约束本身值多少"。
+把后者当成前者、或反过来，都是过度解读。
+
 运行：
     python -m snn_cuda.experiments.brightness_robustness --dataset mnist --seeds 2026 1 2
 """
@@ -294,6 +311,11 @@ def main(argv=None) -> int:
             labels = yy.to(dev)
 
         for regime in args.regimes:
+            if args.init == "zeros" and regime == "positive":
+                # 全零 + 非负下界 ⇒ 每一次配对的 -1 端都会被拒 ⇒ 永远搬不动。
+                # 这是**退化组合**而不是结果，必须跳过并说明，不能记一个 0.1 的假精度。
+                print("  [跳过] positive 体制在 init=zeros 下退化（−1 端恒被下界 0 拒绝）")
+                continue
             for policy in args.policies:
                 t0 = time.time()
                 W, ep, vbest, hist, stats = train_regime(
