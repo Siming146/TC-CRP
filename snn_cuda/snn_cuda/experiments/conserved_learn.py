@@ -88,6 +88,23 @@ def train(args, Xtr, ytr, Xte, yte, W0=None, Xval=None, yval=None):
     hist = []
     A = torch.zeros(n_out, d, dtype=torch.float64, device=dev) if args.polyak else None
     n_pol = 0
+    if args.vote_levels >= 2:
+        # 用训练集分位数定标出 m-1 个固定阈值（不是学习参数，只是比较器的参考电平）
+        qs = torch.linspace(0, 1, args.vote_levels + 1)[1:-1].to(Xtr.device)
+        # 只在抽样上估计阈值（全局分位数即可：比较器的参考电平是常量，不是学习参数）
+        samp = Xtr.float().flatten()[::64]
+        thr = torch.quantile(samp, qs)
+        print(f"  投票量化：{args.vote_levels} 级，阈值={[int(t) for t in thr[:6]]}...",
+              flush=True)
+    else:
+        thr = None
+
+    def quant_vote(x):        # x: (n, d) int 时刻
+        if thr is None:
+            return x
+        # 每条线落在哪个区间 → 0..m-1 的整数计数（等价于 m-1 个 ≺ 比较器的读数之和）
+        return torch.bucketize(x, thr.to(x.device)).to(torch.int64)
+
     if args.shift_norm:
         sh = line_shifts(Xtr, args.shift_lo, args.shift_hi).to(dev)
         print(f"  逐线移位归一化开启：s_j ∈ [{int(sh.min())}, {int(sh.max())}]，"
@@ -129,8 +146,9 @@ def train(args, Xtr, ytr, Xte, yte, W0=None, Xval=None, yval=None):
             Xw, yw = Xb[bad], yb[bad]
             yhat = S_masked[bad].argmax(1)
             V = Vacc if Vacc is not None else torch.zeros(n_out, d, dtype=torch.int64, device=dev)
-            V.index_add_(0, yw, Xw.to(torch.int64))          # 正确类：+x
-            V.index_add_(0, yhat, -Xw.to(torch.int64))       # 竞争类：-x
+            qv = quant_vote(Xw.to(torch.int64))               # 量化后投票（m=0 时即原始时刻值）
+            V.index_add_(0, yw, qv)                          # 正确类：+q
+            V.index_add_(0, yhat, -qv)                       # 竞争类：-q
             n_viol_batches += 1
             if Vacc is not None:
                 continue                                     # 整轮累积：批次内不搬动
@@ -228,6 +246,9 @@ def main(argv=None) -> int:
     p.add_argument("--v_th", type=int, default=24)
     p.add_argument("--v_th_hidden", type=int, default=8)
     p.add_argument("--seed", type=int, default=2026)
+    p.add_argument("--vote_levels", type=int, default=0,
+                   help="0=用原始时刻值投票（V+=f）；m>=2 把时刻**量化成 m 级**后再累加，"
+                        "模拟「≺ 比较器组 + 计数器」的 STA 原生实现。m=2 即纯序关系投票")
     p.add_argument("--pairs_min", type=int, default=2,
                    help="步长退火的下限（配对数从 pairs 线性降到 pairs_min）")
     p.add_argument("--val_frac", type=float, default=0.0,
