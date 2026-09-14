@@ -596,6 +596,31 @@ class TCCRPTrainer:
 
     # -- 评测 --------------------------------------------------------------
     @staticmethod
+    def early_argmax_predict(first_hidden: torch.Tensor, mu: torch.Tensor, n_steps: int):
+        """**早到得分 argmax 判决**（§6.54 选定的读出路线）。
+
+        得分 $s_i=-\\sum_j \\mu_{ij} f_j$，$f_j$ 是隐藏层第 j 条线的首脉冲时刻
+        （静默记为 ``n_steps``）；判决取 $\\arg\\max_i s_i$，**并列最高视为不可判**
+        （与严格 TTFS 的"并列算错"一一对应）。
+
+        为什么是**负号**：原版 `≺` 投票对「$\\hat t$ 之前活跃的线」+1、对「之后」−1，
+        因此它对 $\\sum \\mu_{ij}f_j$ 的改变量为 $\\sum_C f_j-\\sum_{\\bar C}f_j<0$（反因果侧
+        时刻更大）。只有取 $-f$ 口径才与训练方向一致——这是 §6.54.1 的符号对齐条件。
+
+        **不改变训练**：立场仍来自时间竞争、投票仍是 `≺` 自指比较、转移仍是守恒配对。
+        本函数只是额外提供一种判决口径，供与严格 TTFS 并排比较。
+
+        返回 ``(预测类别, 是否可判, 整数得分)``。
+        """
+        # CUDA 无 int32/int64 matmul，故用 float64 承载：f<=1024、|mu|<=mu_max、d<=1024
+        # ⇒ |S| <= 1024*mu_max*1024 << 2^53，**结果精确**（语义上仍是整数点积）。
+        f = first_hidden.to(torch.float64).clamp(max=n_steps)
+        S = -(f @ mu.t().to(torch.float64))
+        best = S.max(dim=1).values
+        uniq = (S == best.unsqueeze(1)).sum(dim=1) == 1
+        return S.argmax(dim=1), uniq, S
+
+    @staticmethod
     def strict_ttfs_predict(first_output: torch.Tensor, n_steps: int):
         """严格 TTFS 判决：取首脉冲最早的神经元；**静默或并列都算错**。
 
@@ -686,6 +711,7 @@ class TCCRPTrainer:
     def evaluate(self, loader, max_batches: int | None = None) -> dict:
         correct = 0
         correct2 = 0
+        correct_ea = 0          # 早到得分 argmax 判决（§6.54 选定路线）的正确数
         total = 0
         silent = 0
         tie = 0
@@ -699,6 +725,10 @@ class TCCRPTrainer:
             offsets, units, _ = self.encode(counts)
             fwd = self.forward(offsets, units)
             first = fwd["first_output"]
+            # 附加口径：早到得分 argmax（不改训练、不改上述任何指标，只多做一次判决）
+            pred_ea, dec_ea, _S_ea = self.early_argmax_predict(
+                fwd["first_hidden"], self.output.mu, self.cfg.t_max)
+            correct_ea += int(((pred_ea == labels) & dec_ea).sum().item())
             # 按 k_per_class 分派：K>1 时必须走类级判决，否则指标失效（见 class_level_predict 的说明）
             pred, decidable, n_win, min_t = self.class_level_predict(
                 first, self.cfg.n_out, self.cfg.k_per_class, self.cfg.t_max)
@@ -738,6 +768,7 @@ class TCCRPTrainer:
             "silent_rate": silent / max(1, total),
             "tie_rate": tie / max(1, total),
             "acc_lookahead": correct2 / max(1, total),
+            "acc_early_argmax": correct_ea / max(1, total),
             "correct_first": target_mae / max(1, total),
             "gap_mean": gap_sum / max(1, total),
             "n": total,

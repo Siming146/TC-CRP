@@ -299,6 +299,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[epoch {epoch:>3}/{args.epochs}] "
                   f"train_acc={train_stats['train_acc']:.4f} "
                   f"val_acc={val_stats['acc']:.4f} "
+                  f"val_早到argmax={val_stats['acc_early_argmax']:.4f} "
                   f"正确类首脉冲={val_stats['correct_first']:.1f} "
                   f"gap={val_stats['gap_mean']:.1f} "
                   f"silent={val_stats['silent_rate']:.3f} tie={val_stats['tie_rate']:.3f} "
@@ -325,6 +326,8 @@ def main(argv: list[str] | None = None) -> int:
           f"正确类首脉冲均值 {test_stats['correct_first']:.1f}，gap {test_stats['gap_mean']:.1f}")
     print(f"[诊断] 用 (首脉冲, 次脉冲) 词典序打破并列后的精度 = {test_stats['acc_lookahead']:.4f}"
           f"（严格口径 {test_stats['acc']:.4f}，并列率 {test_stats['tie_rate']:.3f}）")
+    print(f"[§6.54] 早到得分 argmax 判决 = {test_stats['acc_early_argmax']:.4f}"
+          f"（同一份权重；≺ 自指投票 + 时间竞争立场**均未改动**）")
     print(f"[G1] 最终审计：{final_audit}")
     print(f"总耗时 {elapsed:.1f}s（{elapsed / max(1, args.epochs):.1f}s / 轮）")
 
