@@ -1,0 +1,72 @@
+{
+  "args": {
+    "dataset": "mnist",
+    "n_hidden": 256,
+    "bound": 16,
+    "pairs": 16,
+    "margin": 1,
+    "epochs": 3,
+    "max_train": 6000,
+    "max_test": 2000,
+    "batch": 128,
+    "v_th": 24,
+    "v_th_hidden": 8,
+    "seed": 2026,
+    "vote_levels": 0,
+    "pairs_min": 16,
+    "val_frac": 0.0,
+    "polyak": 0,
+    "accum_epoch": false,
+    "pairs_epoch": 256,
+    "shift_norm": false,
+    "shift_lo": -4,
+    "shift_hi": 8,
+    "center_mode": "none",
+    "init": "zero",
+    "out": "runs/gpt_plan/t1_smoke_none.json"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "test_acc": 0.6800000071525574,
+      "applied": 6256,
+      "blocked": 0,
+      "violations": 2020,
+      "rowsum_max": 0,
+      "max_abs": 11,
+      "k_cur": 16,
+      "seconds": 0.5
+    },
+    {
+      "epoch": 2,
+      "test_acc": 0.7115000486373901,
+      "applied": 6192,
+      "blocked": 0,
+      "violations": 1279,
+      "rowsum_max": 0,
+      "max_abs": 16,
+      "k_cur": 16,
+      "seconds": 0.3
+    },
+    {
+      "epoch": 3,
+      "test_acc": 0.7035000324249268,
+      "applied": 6160,
+      "blocked": 32,
+      "violations": 1128,
+      "rowsum_max": 0,
+      "max_abs": 16,
+      "k_cur": 16,
+      "seconds": 0.3
+    }
+  ],
+  "polyak_acc": null,
+  "selected_epoch": 0,
+  "selected_val_acc": -1.0,
+  "selected_test_acc": null,
+  "best_acc": 0.7115000486373901,
+  "best_epoch": 2,
+  "final_acc": 0.7035000324249268,
+  "center_mode": "none",
+  "m_stats": null
+}

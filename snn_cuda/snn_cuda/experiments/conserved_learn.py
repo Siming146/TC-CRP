@@ -47,6 +47,27 @@ from snn_cuda.features import apply_center_mode
 from snn_cuda.tccrp import TCCRPTrainer
 
 
+# T2：测试评估调用计数。正常流程下训练期间恒为 0，训练结束后恰好为 1。
+TEST_EVAL_CALLS = 0
+
+
+def reset_test_eval_calls() -> None:
+    global TEST_EVAL_CALLS
+    TEST_EVAL_CALLS = 0
+
+
+def eval_test_once(W, Xte, yte) -> float:
+    """训练结束后的**唯一一次**测试评估（T2）。每次调用都会计数。
+
+    设备无关：沿用 ``Xte`` 自己的设备，因此该函数可在 CPU 上单测。
+    """
+    global TEST_EVAL_CALLS
+    TEST_EVAL_CALLS += 1
+    dev = Xte.device
+    S = Xte.to(device=dev, dtype=torch.float64) @ W.t().to(device=dev, dtype=torch.float64)
+    return float((S.argmax(1).cpu() == yte).float().mean())
+
+
 def load_features(args):
     loaders = make_image_loaders(args.dataset, batch_size=args.batch, v_max=255,
                                  max_train=args.max_train, seed=1701)
@@ -70,12 +91,17 @@ def line_shifts(Xtr: torch.Tensor, lo: int, hi: int) -> torch.Tensor:
     return s
 
 
-def train(args, Xtr, ytr, Xte, yte, W0=None, Xval=None, yval=None):
+def train(args, Xtr, ytr, W0=None, Xval=None, yval=None):
+    """训练读出。**函数体内不存在测试集**——这是 T2 的结构性保证。
+
+    测试集不在签名里、不在局部变量里，因此训练循环**不可能**读到它。
+    训练结束后的唯一一次测试评估由 :func:`eval_test_once` 在 ``main`` 里做。
+    """
+    if Xval is None or yval is None:
+        raise ValueError("T2 起必须提供验证集：选轮只允许依据验证指标")
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     Xtr, ytr = Xtr.to(dev), ytr.to(dev)
-    Xte, yte = Xte.to(dev), yte.to(dev)
-    if Xval is not None:
-        Xval, yval = Xval.to(dev), yval.to(dev)
+    Xval, yval = Xval.to(dev), yval.to(dev)
     n_out, d = 10, Xtr.shape[1]
     if W0 is not None:
         W = W0.to(dev).clone()
@@ -84,6 +110,10 @@ def train(args, Xtr, ytr, Xte, yte, W0=None, Xval=None, yval=None):
     B = args.bound
     n = Xtr.shape[0]
     hist = []
+    # T2：批次顺序由**独立的**生成器决定，只受 order_seed 影响，
+    # 从而与隐藏层初始化（hidden_seed）和训练侧全局随机（train_seed）解耦。
+    order_gen = torch.Generator(device=dev)
+    order_gen.manual_seed(int(args.order_seed))
     A = torch.zeros(n_out, d, dtype=torch.float64, device=dev) if args.polyak else None
     n_pol = 0
     if args.vote_levels >= 2:
@@ -123,7 +153,7 @@ def train(args, Xtr, ytr, Xte, yte, W0=None, Xval=None, yval=None):
         # 步长退火：配对数从 pairs 线性降到 pairs_min（标准感知机退火，抑制后期震荡）
         frac = (ep - 1) / max(args.epochs - 1, 1)
         k_cur = max(args.pairs_min, int(round(args.pairs - frac * (args.pairs - args.pairs_min))))
-        perm = torch.randperm(n, device=dev)
+        perm = torch.randperm(n, generator=order_gen, device=dev)
         applied = blocked = viol = 0
         t0 = time.time()
         Vacc = torch.zeros(n_out, d, dtype=torch.int64, device=dev) if args.accum_epoch else None
@@ -190,18 +220,17 @@ def train(args, Xtr, ytr, Xte, yte, W0=None, Xval=None, yval=None):
         if A is not None and ep > args.epochs - args.polyak:
             A += W.to(torch.float64)
             n_pol += 1
-        acc_te = accuracy(Xte, yte)
-        if Xval is not None:
-            acc_va = accuracy(Xval, yval)
-            if acc_va > best_val:
-                best_val, best_ep = acc_va, ep
-                best_state = W.clone()
-        hist.append({"epoch": ep, "test_acc": acc_te, "applied": applied,
+        acc_va = accuracy(Xval, yval)
+        if acc_va > best_val:
+            best_val, best_ep = acc_va, ep
+            best_state = W.clone()
+        # T2：训练期**不**计算、不打印、不记录任何测试指标
+        hist.append({"epoch": ep, "val_acc": acc_va, "applied": applied,
                      "blocked": blocked, "violations": viol,
                      "rowsum_max": int(W.sum(1).abs().max()),
                      "max_abs": int(W.abs().max()), "k_cur": k_cur,
                      "seconds": round(time.time() - t0, 1)})
-        print(f"  轮 {ep:>3}: 测试 argmax={acc_te:.4f}  搬动={applied:<7} 越界={blocked:<7} "
+        print(f"  轮 {ep:>3}: val_argmax={acc_va:.4f}  搬动={applied:<7} 越界={blocked:<7} "
               f"违例={viol:<6} max|W|={int(W.abs().max()):<4} "
               f"行和max={int(W.sum(1).abs().max())}  ({time.time()-t0:.1f}s)", flush=True)
     if A is not None and n_pol:
@@ -244,7 +273,13 @@ def main(argv=None) -> int:
     p.add_argument("--batch", type=int, default=128)
     p.add_argument("--v_th", type=int, default=24)
     p.add_argument("--v_th_hidden", type=int, default=8)
-    p.add_argument("--seed", type=int, default=2026)
+    p.add_argument("--seed", type=int, default=None,
+                   help="兼容旧命令的总种子：未显式给出下面四者时，它们都取该值（默认 2026）")
+    p.add_argument("--hidden_seed", type=int, default=None, help="隐藏层初始化种子")
+    p.add_argument("--order_seed", type=int, default=None, help="批次顺序种子")
+    p.add_argument("--train_seed", type=int, default=None,
+                   help="训练侧全局随机种子（与 order_seed 解耦）")
+    p.add_argument("--split_seed", type=int, default=None, help="训练/验证划分种子")
     p.add_argument("--vote_levels", type=int, default=0,
                    help="0=用原始时刻值投票（V+=f）；m>=2 把时刻**量化成 m 级**后再累加，"
                         "模拟「≺ 比较器组 + 计数器」的 STA 原生实现。m=2 即纯序关系投票")
@@ -270,8 +305,19 @@ def main(argv=None) -> int:
                    help="closed_form 用闭式解做初值（对照：学习规则能保住多少）")
     p.add_argument("--out", default="runs/agg_iter/conserved_learn.json")
     args = p.parse_args(argv)
-
-    torch.manual_seed(args.seed)
+    # T2：把"一个种子"拆成四个互不耦合的种子。给了 --seed 就让四者继承它（旧命令可复现），
+    # 单独给某个 *seed 则只覆盖那一个。
+    _base = 2026 if args.seed is None else int(args.seed)
+    for _name in ("hidden_seed", "order_seed", "train_seed", "split_seed"):
+        if getattr(args, _name) is None:
+            setattr(args, _name, _base)
+    print(f"  种子：hidden={args.hidden_seed} order={args.order_seed} "
+          f"train={args.train_seed} split={args.split_seed}", flush=True)
+    # build_cfg（ceiling.py）读的是 args.seed 作为**隐藏层**初始化种子；
+    # 这里显式映射到 hidden_seed，使隐藏层初始化只受 hidden_seed 控制。
+    args.seed = int(args.hidden_seed)
+    torch.manual_seed(int(args.train_seed))
+    reset_test_eval_calls()
     t0 = time.time()
     Xtr, ytr, Xte, yte, m = load_features(args)
     print(f"特征就绪：train {tuple(Xtr.shape)} test {tuple(Xte.shape)}"
@@ -289,59 +335,77 @@ def main(argv=None) -> int:
         Y = torch.nn.functional.one_hot(ytr, 10).float()
         W0 = quantize_exact(zero_sum_solve(Xtr.float(), Y, 1.0), args.bound)
         W0 = W0.t().contiguous().to(torch.int32)
-        S = Xte.to("cuda") @ W0.t().to("cuda").to(Xte.dtype)
+        # T2：初值只是诊断，**只看训练集**（此前这里读了测试集，属于协议泄漏）
+        S = Xtr.to("cuda").to(torch.float64) @ W0.t().to("cuda").to(torch.float64)
         print(f"初值（闭式解 + 精确零和量化，|W|<={args.bound}）："
-              f"argmax={float((S.argmax(1).cpu()==yte).float().mean()):.4f}", flush=True)
+              f"训练集 argmax={float((S.argmax(1).cpu()==ytr).float().mean()):.4f}", flush=True)
 
     Xval = yval = None
     if args.val_frac > 0:
         nv = int(Xtr.shape[0] * args.val_frac)
-        g = torch.Generator().manual_seed(args.seed)
+        g = torch.Generator().manual_seed(int(args.split_seed))
         pv = torch.randperm(Xtr.shape[0], generator=g)
         vi, ti = pv[:nv], pv[nv:]
         Xval, yval = Xtr[vi], ytr[vi]
         Xtr, ytr = Xtr[ti], ytr[ti]
         print(f"  验证集选轮：训练 {Xtr.shape[0]} / 验证 {Xval.shape[0]}", flush=True)
 
+    if args.val_frac <= 0:
+        raise ValueError("T2 起必须设置 --val_frac > 0：选轮只允许依据验证指标")
     W, hist, W_pol, W_best, best_ep, best_val = train(
-        args, Xtr, ytr, Xte, yte, W0, Xval, yval)
-    if W_best is not None:
-        Sb = Xte.to("cuda").to(torch.float64) @ W_best.t().to("cuda").to(torch.float64)
-        acc_sel = float((Sb.argmax(1).cpu() == yte).float().mean())
-        print(f"\n  **验证集选轮（第 {best_ep} 轮，val={best_val:.4f}）→ 测试 argmax"
-              f" = {acc_sel:.4f}**  （末轮 {hist[-1]['test_acc']:.4f}）", flush=True)
+        args, Xtr, ytr, W0, Xval, yval)
+
+    # ---- 训练结束：恢复验证最佳权重，**只做这一次**测试评估（T2）----
+    W_sel = W_best if W_best is not None else W
+    acc_sel = eval_test_once(W_sel, Xte, yte)
+    acc_pol = None
     if W_pol is not None:
-        Sp = Xte.to("cuda").to(torch.float64) @ W_pol.t().to("cuda").to(torch.float64)
-        acc_pol = float((Sp.argmax(1).cpu() == yte).float().mean())
-        print(f"\n  **Polyak 平均后的测试 argmax = {acc_pol:.4f}**  "
-              f"（末轮 {hist[-1]['test_acc']:.4f}，最好轮 {max(h['test_acc'] for h in hist):.4f}）",
-              flush=True)
+        acc_pol = eval_test_once(W_pol, Xte, yte)
 
     print("\n" + "=" * 88)
     print(f"守恒 ±1 配对转移训练结果（|W|<={args.bound}、pairs={args.pairs}、"
-          f"margin={args.margin}、init={args.init}、"
-          f"shift_norm={args.shift_norm}、accum_epoch={args.accum_epoch}）")
-    best = max(hist, key=lambda h: h["test_acc"])
-    print(f"  最好一轮：轮 {best['epoch']}  测试 argmax = {best['test_acc']:.4f}")
-    print(f"  末轮    ：测试 argmax = {hist[-1]['test_acc']:.4f}")
+          f"margin={args.margin}、init={args.init}、center_mode={args.center_mode}）")
+    print(f"  验证选轮：第 {best_ep} 轮（val_argmax={best_val:.4f}）")
+    print(f"  **测试 argmax（唯一一次）= {acc_sel:.4f}**")
+    if acc_pol is not None:
+        print(f"  Polyak 平均后测试 argmax = {acc_pol:.4f}")
+    print(f"  末轮 val_argmax = {hist[-1]['val_acc']:.4f}")
+    print(f"  测试评估调用次数 = {TEST_EVAL_CALLS}（训练期必须为 0，此处应为 1）")
     print(f"  行和守恒：末轮 max|行和| = {hist[-1]['rowsum_max']}（必须为 0）")
-    print(f"\n对照：闭式上界 |W|<=4 0.8789 / <=8 0.8913 / <=16 0.8944（conserved_readout）")
-    print(f"对照：TC-CRP 守恒转移 + S1 时间仲裁 = 0.6903（§6.47.6）")
 
     here = os.path.dirname(os.path.abspath(__file__))
     path = args.out if os.path.isabs(args.out) else os.path.abspath(
         os.path.join(here, "..", "..", args.out))
     os.makedirs(os.path.dirname(path), exist_ok=True)
+    try:
+        import subprocess
+        git_commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"],
+                                    cwd=here, capture_output=True, text=True,
+                                    timeout=10).stdout.strip() or None
+    except Exception:  # noqa: BLE001
+        git_commit = None
     with open(path, "w", encoding="utf-8") as fh:
-        json.dump({"args": vars(args), "history": hist,
-                   "polyak_acc": (acc_pol if W_pol is not None else None),
-                   "selected_epoch": best_ep, "selected_val_acc": best_val,
-                   "selected_test_acc": (acc_sel if W_best is not None else None),
-                   "best_acc": best["test_acc"], "best_epoch": best["epoch"],
-                   "final_acc": hist[-1]["test_acc"],
-                   # T1：中心化口径与每线基准的审计信息（center_mode=none 时 m_* 为 None）
-                   "center_mode": args.center_mode,
-                   "m_stats": m_stats}, fh, ensure_ascii=False, indent=2)
+        json.dump({
+            # --- 协议与审计（T2 schema）---
+            "schema_version": 2,
+            "git_commit": git_commit,
+            "args": vars(args),
+            "seeds": {"hidden_seed": args.hidden_seed, "order_seed": args.order_seed,
+                      "train_seed": args.train_seed, "split_seed": args.split_seed},
+            "protocol": {"select_metric": "val_argmax",
+                         "test_eval_calls": TEST_EVAL_CALLS,
+                         "val_frac": args.val_frac,
+                         "n_train": int(Xtr.shape[0]), "n_val": int(Xval.shape[0]),
+                         "n_test": int(Xte.shape[0])},
+            "center_mode": args.center_mode,
+            "m_stats": m_stats,
+            # --- 结果 ---
+            "history": hist,
+            "selected_epoch": best_ep,
+            "selected_val_acc": best_val,
+            "selected_test_acc": acc_sel,
+            "polyak_test_acc": acc_pol,
+        }, fh, ensure_ascii=False, indent=2)
     print(f"\n写入 {path}")
     return 0
 

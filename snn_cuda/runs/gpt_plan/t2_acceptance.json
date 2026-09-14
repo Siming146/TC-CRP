@@ -1,0 +1,18 @@
+{
+  "task": "T2",
+  "acceptance": {
+    "train_cannot_see_test_set": true,
+    "single_test_eval_entry": true,
+    "test_eval_calls": {"same_params_run_A": 1, "same_params_run_B": 1, "order_seed_7": 1, "hidden_seed_99": 1},
+    "determinism_same_params": true,
+    "order_seed_changes_result": true,
+    "hidden_seed_changes_result": true
+  },
+  "runs": {
+    "A": {"seeds": [2026,2026,2026,2026], "selected_epoch": 4, "val": 0.7450, "test": 0.7435},
+    "B": {"seeds": [2026,2026,2026,2026], "selected_epoch": 4, "val": 0.7450, "test": 0.7435},
+    "C": {"order_seed": 7, "selected_epoch": 4, "val": 0.7180, "test": 0.7165},
+    "D": {"hidden_seed": 99, "selected_epoch": 4, "val": 0.7200, "test": 0.7015}
+  },
+  "tests": {"tests/test_protocol.py": "8/8 通过（CPU）", "tests/test_center_mode.py": "7/7 通过（CPU）"}
+}

@@ -1,0 +1,100 @@
+{
+  "schema_version": 2,
+  "git_commit": "b7be1e5",
+  "args": {
+    "dataset": "mnist",
+    "n_hidden": 256,
+    "bound": 16,
+    "pairs": 16,
+    "margin": 1,
+    "epochs": 4,
+    "max_train": 6000,
+    "max_test": 2000,
+    "batch": 128,
+    "v_th": 24,
+    "v_th_hidden": 8,
+    "seed": 99,
+    "hidden_seed": 99,
+    "order_seed": 2026,
+    "train_seed": 2026,
+    "split_seed": 2026,
+    "vote_levels": 0,
+    "pairs_min": 16,
+    "val_frac": 0.2,
+    "polyak": 0,
+    "accum_epoch": false,
+    "pairs_epoch": 256,
+    "shift_norm": false,
+    "shift_lo": -4,
+    "shift_hi": 8,
+    "center_mode": "none",
+    "init": "zero",
+    "out": "runs/gpt_plan/t2_det_D.json"
+  },
+  "seeds": {
+    "hidden_seed": 99,
+    "order_seed": 2026,
+    "train_seed": 2026,
+    "split_seed": 2026
+  },
+  "protocol": {
+    "select_metric": "val_argmax",
+    "test_eval_calls": 1,
+    "val_frac": 0.2,
+    "n_train": 4000,
+    "n_val": 1000,
+    "n_test": 2000
+  },
+  "center_mode": "none",
+  "m_stats": null,
+  "history": [
+    {
+      "epoch": 1,
+      "val_acc": 0.6570000052452087,
+      "applied": 5056,
+      "blocked": 0,
+      "violations": 1715,
+      "rowsum_max": 0,
+      "max_abs": 9,
+      "k_cur": 16,
+      "seconds": 0.5
+    },
+    {
+      "epoch": 2,
+      "val_acc": 0.6960000395774841,
+      "applied": 5056,
+      "blocked": 0,
+      "violations": 1065,
+      "rowsum_max": 0,
+      "max_abs": 14,
+      "k_cur": 16,
+      "seconds": 0.3
+    },
+    {
+      "epoch": 3,
+      "val_acc": 0.7140000462532043,
+      "applied": 5083,
+      "blocked": 5,
+      "violations": 967,
+      "rowsum_max": 0,
+      "max_abs": 16,
+      "k_cur": 16,
+      "seconds": 0.3
+    },
+    {
+      "epoch": 4,
+      "val_acc": 0.7200000286102295,
+      "applied": 5049,
+      "blocked": 23,
+      "violations": 844,
+      "rowsum_max": 0,
+      "max_abs": 16,
+      "k_cur": 16,
+      "seconds": 0.3
+    }
+  ],
+  "selected_epoch": 4,
+  "selected_val_acc": 0.7200000286102295,
+  "selected_test_acc": 0.7014999985694885,
+  "polyak_test_acc": null
+}
