@@ -1,0 +1,20 @@
+{
+  "task": "T3",
+  "script": "snn_cuda/snn_cuda/experiments/conserved_ttfs.py",
+  "schema_version": 3,
+  "acceptance": {
+    "determinism_same_params": "split_hash / selected_epoch / test_acc / weight_sha256 / pred_sha256 全部逐位一致",
+    "split_hash_independent_of_order_seed": true,
+    "test_eval_calls": 1,
+    "feature_sources_available": ["raw_ttfs", "frozen_lif", "trained_lif"],
+    "vote_modes_available": ["value", "sta_levels"]
+  },
+  "smoke_runs_small_config": {
+    "config": "n_hidden=256, epochs=5, max_train=6000, max_test=2000, val_frac=0.2, pairs=32, bound=48, vote=value, center=train_line_mean",
+    "raw_ttfs": 0.8070,
+    "frozen_lif": 0.7440,
+    "trained_lif_3ep": 0.7480,
+    "frozen_lif_sta_levels_16": 0.7100,
+    "note": "仅作管线冒烟，样本量小（6000/2000）、5 轮；P1 正式结论见 T5。raw_ttfs 领先是初步信号，不是结论。"
+  }
+}
