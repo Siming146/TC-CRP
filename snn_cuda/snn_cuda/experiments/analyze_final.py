@@ -74,11 +74,18 @@ def bit_width(max_abs: int) -> int:
 
 
 def group_key(d):
+    """分组键。**必须包含 `bound`**。
+
+    早期版本漏了 `bound`，于是 `--bound 48` 与 `--bound 1e9` 两种配置被并成一组
+    （n=10），均值把两种机制完全不同的运行混在了一起——§6.63 正是靠"去上界"
+    这个变量得出结论的，混组会直接抹掉它。分组键漏字段是**静默**的：
+    表看起来正常，数字却是两种配置的平均。
+    """
     a = d.get("args", {})
     return (a.get("dataset", "?"), a.get("feature_source", "?"),
             int(d.get("n_features", a.get("n_hidden", -1))),
             a.get("pairing", "—"), a.get("vote_mode", "?"),
-            a.get("center_mode", "?"))
+            a.get("center_mode", "?"), a.get("bound", -1))
 
 
 def main(argv=None) -> int:
@@ -102,18 +109,19 @@ def main(argv=None) -> int:
              "> 本表由 `snn_cuda/experiments/analyze_final.py` 自动生成。",
              "> `静默/并列` 与 `每样本操作数` 对 argmax 判决**未测**，按 §10.2 标 `—`；",
              "> 判决延迟是**外部测量**的常量（§6.49），不是本表算出来的。", "",
-             "| 数据集 | 特征源 | d | pairing | vote | center | n | 测试 acc | 标准差 | 选轮 | val acc |",
-             "|---|---|---|---|---|---|---|---|---|---|---|"]
+             "| 数据集 | 特征源 | d | pairing | vote | center | bound | n | 测试 acc | 标准差 | 选轮 | val acc |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     detail = []
     for key in sorted(groups):
-        ds, fs, nf, pairing, vote, center = key
+        ds, fs, nf, pairing, vote, center, bnd = key
         rows = groups[key]
         accs = [r["selected_test_acc"] for r in rows]
         vals = [r.get("selected_val_acc", float("nan")) for r in rows]
         eps = [r.get("selected_epoch", -1) for r in rows]
         mean = st.mean(accs)
         sd = st.stdev(accs) if len(accs) > 1 else 0.0
-        lines.append(f"| {ds} | {fs} | {nf} | {pairing} | {vote} | {center} | {len(rows)} | "
+        blabel = "1e9" if isinstance(bnd, int) and bnd > 1000 else str(bnd)
+        lines.append(f"| {ds} | {fs} | {nf} | {pairing} | {vote} | {center} | {blabel} | {len(rows)} | "
                      f"**{mean:.4f}** | {sd:.4f} | {st.mean(eps):.1f} | {st.mean(vals):.4f} |")
         ceil = CEILINGS.get((ds, fs, nf))
         detail.append((key, rows, mean, sd, ceil))
@@ -122,7 +130,7 @@ def main(argv=None) -> int:
               "| 数据集 | 特征源 | pairing | 成功转移 | 阻塞 | 阻塞率 | 无信号批 |",
               "|---|---|---|---|---|---|---|"]
     for key, rows, mean, sd, ceil in detail:
-        ds, fs, nf, pairing, vote, center = key
+        ds, fs, nf, pairing, vote, center, bnd = key
         ap = sum(r.get("update_stats", {}).get("applied", 0) for r in rows)
         bd = sum(r.get("update_stats", {}).get("blocked", 0) for r in rows)
         pr = sum(r.get("update_stats", {}).get("proposed", 0) for r in rows)
@@ -134,7 +142,7 @@ def main(argv=None) -> int:
               "| 数据集 | 特征源 | pairing | 测试 acc | 特征上界 | 兑现率 | 闭式上界 | 参数量 | 位宽 | 用训练集统计 | Python/浮点承载 | 墙钟(s) |",
               "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for key, rows, mean, sd, ceil in detail:
-        ds, fs, nf, pairing, vote, center = key
+        ds, fs, nf, pairing, vote, center, bnd = key
         realized = f"{mean / ceil:.1%}" if ceil else "—"
         cf = CLOSED_FORM.get((ds, fs, nf))
         params = 10 * nf
@@ -149,7 +157,7 @@ def main(argv=None) -> int:
               "| 数据集 | 特征源 | pairing | 行和 max\\|·\\| | max\\|W\\| | 权重 sha256 前 12 位（每 run） |",
               "|---|---|---|---|---|---|"]
     for key, rows, mean, sd, ceil in detail:
-        ds, fs, nf, pairing, vote, center = key
+        ds, fs, nf, pairing, vote, center, bnd = key
         rs = max((int(r.get("rowsum_max_abs", 0)) for r in rows), default=0)
         mw = max((int(r.get("max_abs_weight", 0)) for r in rows), default=0)
         shas = " ".join((r.get("best_weight_sha256") or "?")[:12] for r in rows)
