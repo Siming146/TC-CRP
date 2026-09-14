@@ -205,13 +205,14 @@ def main(argv=None) -> int:
     p.add_argument("--v_th", type=int, default=24)
     p.add_argument("--v_th_hidden", type=int, default=8)
     p.add_argument("--seed", type=int, default=2026)
+    p.add_argument("--dataset", default="mnist")
     p.add_argument("--decide", choices=["argmax_early", "argmax_late", "argmax_stance"],
                    default="argmax_early")
     p.add_argument("--out", default="runs/agg_iter/selfref_argmax.json")
     args = p.parse_args(argv)
 
     torch.manual_seed(args.seed)
-    loaders = make_image_loaders("mnist", batch_size=args.batch, v_max=255,
+    loaders = make_image_loaders(args.dataset, batch_size=args.batch, v_max=255,
                                  max_train=60000, seed=1701)
     tr = TCCRPTrainer(build_cfg(args, args.n_hidden))
     t0 = time.time()

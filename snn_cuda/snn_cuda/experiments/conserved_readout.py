@@ -69,6 +69,7 @@ def zero_sum_solve(Xc: torch.Tensor, Y: torch.Tensor, lam: float) -> torch.Tenso
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description="守恒整数读出（整数特征 + 零和整数权重 + argmax）的上界")
+    p.add_argument("--dataset", default="mnist")
     p.add_argument("--n_hidden", type=int, default=1024)
     p.add_argument("--bounds", type=int, nargs="+", default=[4, 8, 16, 24, 32, 0],
                    help="0 = 不量化（实数零和，仅作上界对照）")
@@ -84,7 +85,7 @@ def main(argv=None) -> int:
     p.add_argument("--out", default="runs/agg_iter/conserved_readout.json")
     args = p.parse_args(argv)
 
-    loaders = make_image_loaders("mnist", batch_size=args.batch, v_max=255,
+    loaders = make_image_loaders(args.dataset, batch_size=args.batch, v_max=255,
                                  max_train=args.max_train, seed=1701)
     trainer = TCCRPTrainer(build_cfg(args, args.n_hidden))
 

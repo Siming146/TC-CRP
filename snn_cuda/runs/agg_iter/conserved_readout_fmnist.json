@@ -1,0 +1,61 @@
+{
+  "args": {
+    "dataset": "fmnist",
+    "n_hidden": 1024,
+    "bounds": [
+      4,
+      8,
+      16,
+      32,
+      48
+    ],
+    "lam": 1.0,
+    "no_ref": true,
+    "max_train": 60000,
+    "max_test": 10000,
+    "batch": 128,
+    "v_th": 24,
+    "v_th_hidden": 8,
+    "seed": 2026,
+    "out": "runs/agg_iter/conserved_readout_fmnist.json"
+  },
+  "rows": [
+    {
+      "bound": 4,
+      "acc": 0.6542999744415283,
+      "max_abs": 4,
+      "zeros": 9288,
+      "rowsum_ok": true
+    },
+    {
+      "bound": 8,
+      "acc": 0.7745000123977661,
+      "max_abs": 8,
+      "zeros": 6709,
+      "rowsum_ok": true
+    },
+    {
+      "bound": 16,
+      "acc": 0.7894999980926514,
+      "max_abs": 15,
+      "zeros": 3849,
+      "rowsum_ok": true
+    },
+    {
+      "bound": 32,
+      "acc": 0.7900000214576721,
+      "max_abs": 31,
+      "zeros": 1940,
+      "rowsum_ok": true
+    },
+    {
+      "bound": 48,
+      "acc": 0.7888000011444092,
+      "max_abs": 47,
+      "zeros": 1279,
+      "rowsum_ok": true
+    }
+  ],
+  "m_min": 0,
+  "m_max": 0
+}

@@ -47,7 +47,7 @@ from snn_cuda.tccrp import TCCRPTrainer
 
 
 def load_features(args):
-    loaders = make_image_loaders("mnist", batch_size=args.batch, v_max=255,
+    loaders = make_image_loaders(args.dataset, batch_size=args.batch, v_max=255,
                                  max_train=args.max_train, seed=1701)
     trainer = TCCRPTrainer(build_cfg(args, args.n_hidden))
     f_tr, _v, _g, y_tr = collect_features(trainer, loaders["train"], args.max_train - 1000)
@@ -235,6 +235,7 @@ def train(args, Xtr, ytr, Xte, yte, W0=None, Xval=None, yval=None):
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description="守恒 ±1 配对转移训练全整数读出")
+    p.add_argument("--dataset", default="mnist")
     p.add_argument("--n_hidden", type=int, default=1024)
     p.add_argument("--bound", type=int, default=8, help="|W| 上界（= B）")
     p.add_argument("--pairs", type=int, default=4, help="每批每类搬动的配对数")

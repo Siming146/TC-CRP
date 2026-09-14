@@ -73,8 +73,10 @@ def cv_closed_form(X, y, n_out=10, folds=5, lam=1e-3, seed=0):
 
 
 def build_cfg(args, n_hidden) -> TCCRPConfig:
+    from snn_cuda.data import DATASET_FLAT_SIZE
+    n_in = DATASET_FLAT_SIZE[getattr(args, "dataset", "mnist")]
     return TCCRPConfig(
-        n_in=784, n_hidden=n_hidden, n_out=10, k_per_class=1,
+        n_in=n_in, n_hidden=n_hidden, n_out=10, k_per_class=1,
         t_max=1024, encode_mode="quantized_latency", n_levels=256, bright_first=True,
         v_th=args.v_th, v_th_hidden=args.v_th_hidden,
         tau_ticks=200, tmbr_ticks=20, refract_ticks=2,
@@ -127,9 +129,10 @@ def main(argv=None) -> int:
     p.add_argument("--v_th", type=int, default=24)
     p.add_argument("--v_th_hidden", type=int, default=8)
     p.add_argument("--seed", type=int, default=2026)
+    p.add_argument("--dataset", default="mnist")
     args = p.parse_args(argv)
 
-    loaders = make_image_loaders("mnist", batch_size=args.batch, v_max=255,
+    loaders = make_image_loaders(args.dataset, batch_size=args.batch, v_max=255,
                                  max_train=args.max_train, seed=1701)
     rows = []
     for n_hid in args.n_hidden:
@@ -155,7 +158,8 @@ def main(argv=None) -> int:
         torch.cuda.empty_cache()
 
     out = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                       "..", "..", "runs", "agg_iter", "ceiling.json"))
+                                       "..", "..", "runs", "agg_iter",
+                                       f"ceiling_{args.dataset}.json"))
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(rows, fh, ensure_ascii=False, indent=2)
