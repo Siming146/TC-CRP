@@ -267,12 +267,17 @@ def main(argv=None) -> int:
     p.add_argument("--vote_levels", type=int, default=16,
                    help="sta_levels 的比较器级数（m 级 = m−1 个固定阈值比较器）")
     # 读出超参
-    p.add_argument("--bound", type=int, default=48)
+    # 默认**无上界**（§6.64：`raw_ttfs` 下去上界在各数据集上 5/5 有益）。
+    # 注意这不是新代码路径——上界比较器仍在，只是取极大值后永不触发。
+    # 要复现 §6.61/§6.63 的有界对照，显式传 `--bound 48`。
+    p.add_argument("--bound", type=int, default=1000000000)
     p.add_argument("--pairs", type=int, default=128)
     p.add_argument("--pairs_min", type=int, default=128)
     p.add_argument("--margin", type=int, default=1)
-    # 主线默认（§6.59）：无并列裁决的 signal_only。topk 保留为对照。
-    p.add_argument("--pairing", choices=PAIRING_MODES, default="signal_only",
+    # 主线默认（§6.64）：`topk` 的**显式 stable 并列裁决**版本。
+    # 注意与造成 0.8819 的旧隐式 CUDA 裁决同名但**不是同一个东西**（§6.59）。
+    # `signal_only` 保留为对照：它在 MNIST 上略优、在 FMNIST 上显著更差。
+    p.add_argument("--pairing", choices=PAIRING_MODES, default="topk",
                    help="配对选择策略（T8/P2.3）：topk=现有行为（越界即丢该对）；"
                         "capacity_aware=跳过饱和线向后补齐候选")
     p.add_argument("--epochs", type=int, default=100)
