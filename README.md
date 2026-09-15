@@ -100,13 +100,14 @@ bash tests/rebuild_tccrp.sh
 # 强制重建后直接跑一个实验（不跑测试，避免测试失败阻塞实验）
 bash tools/run_after_rebuild.sh --tag smoke --max_train 1024 --epochs 2
 
-# 当前主线的配置（T6 决策后的默认值：无隐藏层、signal_only 配对、整数 argmax）
+# 推荐主线（§6.64）：无隐藏层 + topk（显式 stable 并列裁决）+ 无权重上界
 #   --feature_source raw_ttfs  编码器逐输入线首脉冲时刻（d=784，无隐藏层）
-#   --pairing signal_only      minus 只取负票线、plus 只取正票线（无并列裁决，见 §6.59）
-#   --bound 48                 权重上界（§6.63 发现这个上界偏紧，正在做多 seed 复核）
+#   --pairing topk             **显式**并列裁决（§6.59 的修复；与旧隐式 CUDA 裁决不是一回事）
+#   --bound 1000000000         无上界：上界比较器仍在，只是永不触发（§6.63）
+# 5 seed：MNIST 0.8878 ± 0.0033 / Fashion-MNIST 0.7831 ± 0.0057（详表见 runs/gpt_plan/FINAL_TABLE.md）
 bash tests/run_tests.sh snn_cuda/experiments/conserved_ttfs.py \
     --dataset mnist --epochs 100 --max_train 60000 \
-    --vote_mode value --out runs/gpt_plan/example.json
+    --bound 1000000000 --vote_mode value --out runs/gpt_plan/example.json
 
 # 阈值/静默率扫描（只做前向，用于标定）
 bash tests/run_tests.sh snn_cuda/experiments/run_tccrp.py --calibrate \
