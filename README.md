@@ -1,5 +1,9 @@
 # TC-CRP：守恒受体池下的时间竞争学习
 
+> **最新交接（2026-09-16 / V2.2）**：供其他 AI 执行的新任务见 [gpt_plan.md 的 §10](gpt_plan.md)：增量查新 → 协议修正 → 默认 H1 诊断 → 有限的贡献验证 → 发文就绪性报告。当前 A 保持稳定参照，不把 H1 自动升级为主方法。本次只更新计划，新 S0–S5 尚未执行；已有 V2 调研、70 份对照及冻结权重审计不重跑。结论限制见 [审计报告](docs/novelty_audit_20260916.md)；监督同源不等于整算法等价，旧计时不是纯训练成本。
+
+> **现行身份（2026-09-15 V2 收口）**：研究对象是输入线首脉冲时刻（`raw_ttfs`）上的单层分类器——每行权重和为零的带符号整数、按任务投票做的成对 ±1 转移、得分唯一最大 `argmax`。R0 关卡为 conditional-go。短周期对照见 [docs/novelty_evidence_v2.md](docs/novelty_evidence_v2.md) 与 `snn_cuda/docs/results_mechanism.md` §6.65：方法 A 复核了历史 MNIST / Fashion-MNIST 的 5-seed 数字；同特征下无约束浮点线性读出与适配多类感知机更高；随机配对接近乱猜；公共偏移抵消由零和行共享。当前不包装新学习规则、不恢复严格输出 TTFS / 隐藏层 / STA 全流程。具体创新硬边界仍待用户写入 `must.md`。执行入口：[gpt_plan.md](gpt_plan.md) V2；新实验只写 `snn_cuda/runs/novelty_v2/`。下文关于严格输出 TTFS、隐藏层信用、全程 CUDA 与亮度免疫的旧概述是历史叙述，不能当作现行主线。
+
 本仓库现在只保留一条研究主线：**TC-CRP**（Temporal Competition under a Conserved Receptor Pool，守恒受体池下的时间竞争学习）。它是一个基于**首脉冲时刻**（TTFS，time-to-first-spike）的脉冲神经网络学习方法，全部前向与学习算子用 libtorch/C++/CUDA 实现，在 GPU 上一次内核跑完整个时间轴，Python 侧没有逐时间步、逐样本的循环。
 
 三句话说明它是什么：
@@ -65,9 +69,9 @@ iclr_paper/  iclr2027/       投稿草稿与官方模板（本轮不修改）
 | 问题 | 现行文档 | 不要当作现状 |
 |---|---|---|
 | 机制方案与超参 | `tc_crp.md` | 历史文档里的旧机制描述 |
-| 任务身份与禁止表述 | `insight.md` §1、§5 | 旧机制的身份陈述（非负 µ、受体池预算、三因子 E/A/C） |
-| 与已有工作的关系 | `baseline.md`、`insight.md` §2–§3 | 任何"我们首次提出某某"的说法 |
-| 实验数字（**权威**） | `snn_cuda/docs/results_mechanism.md` | 历史文档与旧 JSON 里的准确率 |
+| 任务身份与禁止表述 | `insight.md` 文首「现行身份」及 `docs/novelty_evidence_v2.md` | 旧机制的身份陈述（非负 µ、受体池预算、三因子 E/A/C） |
+| 与已有工作的关系 | `docs/novelty_review_v2.md`、`baseline.md`（旧身份线索） | 任何"我们首次提出某某"的说法 |
+| 实验数字（**机制对照权威**） | `snn_cuda/docs/results_mechanism.md`（含 §6.65）与 `docs/novelty_evidence_v2.md` | 历史文档与旧 JSON 里的准确率 |
 | 与外部工作的对比 | `snn_cuda/docs/results.md` | 把它的数字当作本方法的精度 |
 | 历史失败诊断 | `snn_cuda/docs/diagnosis.md` | 把旧结论套用到新机制上 |
 | 仓库结构与操作入口 | 本 README | 已删除的 `hts/`、`spike_rt/`、`fast_mech/`、`time_ttfs_ds/`、顶层 `tests/`、顶层 `experiments/`、顶层 `runs/` |

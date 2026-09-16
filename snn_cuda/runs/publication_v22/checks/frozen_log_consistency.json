@@ -1,0 +1,44 @@
+{
+  "name": "frozen_log_consistency",
+  "ok": true,
+  "n_viol": 128,
+  "detail": {
+    "A": {
+      "logged": 2560,
+      "actual": 2560.0,
+      "match": true,
+      "raw_proposal_l1": 2560,
+      "final_update_l1": 2560,
+      "n_pairs_ok": 1280,
+      "nnz_coords": 2560
+    },
+    "B": {
+      "logged": 1349,
+      "actual": 1349.0,
+      "match": true,
+      "raw_proposal_l1": 1349,
+      "final_update_l1": 1349,
+      "n_pairs_ok": 0,
+      "nnz_coords": 1349
+    },
+    "C": {
+      "logged": 2164.5714285714284,
+      "actual": 2164.5714285714284,
+      "match": true,
+      "raw_proposal_l1": 1349,
+      "final_update_l1": 2164.5714285714284,
+      "n_pairs_ok": 0,
+      "nnz_coords": 7840
+    },
+    "H1": {
+      "logged": 22408126692,
+      "actual": 22408126692.0,
+      "match": true,
+      "raw_proposal_l1": 22408126692,
+      "final_update_l1": 22408126692,
+      "n_pairs_ok": 0,
+      "nnz_coords": 7840,
+      "rowsum_U_max_abs": 0
+    }
+  }
+}

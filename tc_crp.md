@@ -49,6 +49,10 @@
 
 **实施入口**：`snn_cuda/experiments/conserved_ttfs.py`（默认值已是上表口径）。
 逐格详表 `snn_cuda/runs/gpt_plan/FINAL_TABLE.md`。
+
+### 0.55 现行身份补充（2026-09-15 V2 收口）
+
+§0.5 的精度数字已被 `runs/novelty_v2/` 的方法 A 复核（逐 seed 一致）。同特征对照表明：无约束浮点线性读出与适配多类感知机更高；随机配对失败；公共偏移抵消由零和行共享。证据矩阵：`docs/novelty_evidence_v2.md`。机制报告新节：`snn_cuda/docs/results_mechanism.md` §6.65。本轮没有独立确认任务。具体创新硬边界仍待用户审定。
 ---
 
 ## 1. 动机：此前的失败都是"总量失控"，不是"方向错"

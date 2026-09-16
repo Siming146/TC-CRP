@@ -1,0 +1,24 @@
+% STA-HTSL 中文投稿草稿 —— ICLR 2027 模板 + xeCJK
+% 编译：xelatex main_zh.tex（两遍）；由 build.sh 从 paper_zh.md 自动生成 body_zh.tex 与摘要
+\documentclass{article}
+\usepackage{iclr2027_conference}
+\usepackage{amsmath,amssymb}
+\usepackage{longtable,booktabs,calc,array}
+\usepackage{needspace}
+\usepackage{xeCJK}
+\setCJKmainfont{AR PL SungtiL GB}
+\setCJKsansfont{AR PL KaitiM GB}
+\providecommand{\tightlist}{}
+\providecommand{\hypertarget}[2]{#2}
+\title{STA-HTSL：基于时空代数原语与守恒受体资源的\\确定性整数首脉冲学习}
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{abstract_zh}
+\end{abstract}
+\input{body_zh}
+
+% ICLR 2027: 参考文献由官方 .bst 生成，不占正文页数上限
+\bibliographystyle{iclr2027_conference}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,27 @@
+{
+  "plan_version": "gpt_plan.md-2026-09-16-V2.2",
+  "stage": "H2-pilot",
+  "main_method": "A",
+  "method_H2": {
+    "name": "error_feedback_unit_pairs",
+    "formula": "R += U; pair on R for rows with V!=0; W += ±1; R -= ΔW",
+    "U": "d*V - sum(V)",
+    "active_rows": "V nonzero, same as A, to match n_pairs_ok",
+    "dtype_W": "int32",
+    "dtype_R": "int64",
+    "pairs": 128,
+    "no_clip_no_lr": true
+  },
+  "gate": {
+    "mean_val_lift_vs_A": 0.005,
+    "both_dev_seeds_same_sign_per_task": true,
+    "n_pairs_ok_ratio_vs_A": [
+      0.8,
+      1.2
+    ],
+    "pilot_epochs": 20,
+    "max_h2_runs": 4,
+    "no_100_epoch_in_this_task": true,
+    "locked": true
+  }
+}

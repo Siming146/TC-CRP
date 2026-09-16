@@ -1,0 +1,65 @@
+# Build and Release Folders
+bin-debug/
+bin-release/
+[Oo]bj/
+[Bb]in/
+
+# Other files and folders
+.settings/
+
+# Python research artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Executables
+*.swf
+*.air
+*.ipa
+*.apk
+
+# Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
+# should NOT be excluded as they contain compiler settings and other important
+# information for Eclipse / Flash Builder.
+
+# DSH editor scratch
+.dsh_better_edit/
+.dsh-file-attachment/
+.DS_Store
+
+# Comparison-repo clones (keep the README tracked)
+third_party/*
+!third_party/README.md
+
+# Editor / IDE
+.vscode/
+.cursor/
+
+# LaTeX intermediates (keep pdf if present)
+iclr_paper/*.aux
+iclr_paper/*.bbl
+iclr_paper/*.blg
+iclr_paper/*.log
+iclr_paper/*.out
+iclr_paper/pdf_build/
+
+# Large local datasets (raw downloads & caches; data/MNIST subset stays tracked)
+data/raw/
+data/cache/
+data/FashionMNIST/
+data/*.tar.gz
+data/*.tgz
+
+# Regenerable feature caches and training logs
+snn_cuda/runs/**/features/*.pt
+snn_cuda/runs/**/*.log
+
+# Literature PDFs (downloaded during novelty review; keep the directory)
+docs/related_work/*.pdf
+docs/related_work/*.html
+
+# Stray papers at repo root
+/*.pdf
+
+# Bundled TeX tools
+iclr2027/.tools/

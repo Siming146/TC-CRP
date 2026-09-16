@@ -1,10 +1,10 @@
 # snn_cuda —— TC-CRP 的 CUDA 实现（长时间步 TTFS 脉冲网络）
 
 本目录是仓库**唯一的主线**：TC-CRP（Temporal Competition under a Conserved Receptor Pool，守恒受体池下的时间竞争学习）。
-全部前向与学习算子用 libtorch/C++/CUDA 实现，**一个 kernel launch 处理整个时间轴**，Python 侧没有逐时间步、逐样本的循环。
 
-> 机制方案见 `../tc_crp.md`；创新点与证据边界见 `../insight.md`；**所有数字以 `docs/results.md` 为准**；
-> 历史诊断（针对已弃用的旧前向）见 `docs/diagnosis.md`。
+> **现行身份（2026-09-15 V2）**：主实验对象是 `raw_ttfs` 上的单层零和整数读出 + 得分唯一最大 argmax。对照入口 `snn_cuda.experiments.run_novelty_v2`，产物 `runs/novelty_v2/`。证据：`../docs/novelty_evidence_v2.md` 与 `docs/results_mechanism.md` §6.65。下文表格里的严格 TTFS 解码、生物物理 LIF 前向与隐藏层冻结，是历史实现说明。
+
+> 机制方案见 `../tc_crp.md`；创新点与证据边界见 `../insight.md` 文首；**机制对照数字以 `docs/results_mechanism.md` 为准**；外部工作对比见 `docs/results.md`（该文件含用户修改，本轮未覆盖）；历史诊断见 `docs/diagnosis.md`。
 
 ## 1. 这一线在做什么
 
@@ -33,6 +33,7 @@
 
 两者都**高于**旧的任意并列裁决结果（0.8819 / 0.7610），且用的是显式、与硬件无关的裁决。
 逐格详表见 `runs/gpt_plan/FINAL_TABLE.md`，完整机制记录见 `docs/results_mechanism.md` §6.64。
+同配置在 `runs/novelty_v2/` 由方法 A 复核；相对适配多类感知机与无约束浮点线性读出的对照见 §6.65。novelty_v2 协议的点积用 float64 承载。
 
 > **不要**再引用本节旧版里的 0.6265（严格 TTFS 判决、冻结 784 隐藏层、40 轮）——
 > 那是换判决规则之前的口径，且受 §6.59 的并列裁决问题影响。

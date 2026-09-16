@@ -1,0 +1,251 @@
+{
+  "passed": true,
+  "both_tasks_noninferior": true,
+  "any_task_advantage": true,
+  "per_task": {
+    "mnist": {
+      "seeds": [
+        {
+          "seed": 2026,
+          "A_val": 0.8827118873596191,
+          "A_test": 0.8829999566078186,
+          "H1_val": 0.9064406752586365,
+          "H1_test": 0.9092999696731567,
+          "H2_val": 0.8891525268554688,
+          "H2_test": 0.8953999876976013,
+          "H2_best_epoch": 28,
+          "A_n_pairs": 48645248,
+          "H2_n_pairs": 46509184,
+          "pair_ratio_H2_over_A": 0.9560889482976836,
+          "pair_matched": true,
+          "H2_test_eval_calls": 1,
+          "feat_match_v2": true
+        },
+        {
+          "seed": 1,
+          "A_val": 0.8830508589744568,
+          "A_test": 0.8914999961853027,
+          "H1_val": 0.9042372703552246,
+          "H1_test": 0.9120000004768372,
+          "H2_val": 0.892711877822876,
+          "H2_test": 0.8986999988555908,
+          "H2_best_epoch": 34,
+          "A_n_pairs": 48809216,
+          "H2_n_pairs": 46577920,
+          "pair_ratio_H2_over_A": 0.9542853546346657,
+          "pair_matched": true,
+          "H2_test_eval_calls": 1,
+          "feat_match_v2": true
+        },
+        {
+          "seed": 2,
+          "A_val": 0.8835593461990356,
+          "A_test": 0.8883999586105347,
+          "H1_val": 0.9069491624832153,
+          "H1_test": 0.9106000065803528,
+          "H2_val": 0.8884745836257935,
+          "H2_test": 0.8916999697685242,
+          "H2_best_epoch": 64,
+          "A_n_pairs": 48798336,
+          "H2_n_pairs": 46658944,
+          "pair_ratio_H2_over_A": 0.9561585050768944,
+          "pair_matched": true,
+          "H2_test_eval_calls": 1,
+          "feat_match_v2": true
+        },
+        {
+          "seed": 3,
+          "A_val": 0.8827118873596191,
+          "A_test": 0.8862999677658081,
+          "H1_val": 0.9059321880340576,
+          "H1_test": 0.9066999554634094,
+          "H2_val": 0.8911864161491394,
+          "H2_test": 0.8946999907493591,
+          "H2_best_epoch": 84,
+          "A_n_pairs": 48698240,
+          "H2_n_pairs": 46611456,
+          "pair_ratio_H2_over_A": 0.9571486772417237,
+          "pair_matched": true,
+          "H2_test_eval_calls": 1,
+          "feat_match_v2": true
+        },
+        {
+          "seed": 4,
+          "A_val": 0.8864406943321228,
+          "A_test": 0.8899999856948853,
+          "H1_val": 0.903898298740387,
+          "H1_test": 0.9131999611854553,
+          "H2_val": 0.8877966403961182,
+          "H2_test": 0.8935999870300293,
+          "H2_best_epoch": 11,
+          "A_n_pairs": 48798208,
+          "H2_n_pairs": 46449152,
+          "pair_ratio_H2_over_A": 0.951861838860968,
+          "pair_matched": true,
+          "H2_test_eval_calls": 1,
+          "feat_match_v2": true
+        }
+      ],
+      "test_H2_minus_A": {
+        "n": 5,
+        "mean": 0.006980013847351074,
+        "sample_std": 0.0037552733693350915,
+        "ci95": [
+          0.0023172262779044975,
+          0.01164280141679765
+        ],
+        "advantage": false,
+        "noninferior": true
+      },
+      "val_H2_minus_A": {
+        "n": 5,
+        "mean": 0.006169474124908448,
+        "sample_std": 0.0032527240241721845,
+        "ci95": [
+          0.002130683961028651,
+          0.010208264288788245
+        ],
+        "advantage": false,
+        "noninferior": true
+      },
+      "test_H2_minus_H1": {
+        "n": 5,
+        "mean": -0.015539991855621337,
+        "sample_std": 0.003464546839138207,
+        "ci95": [
+          -0.01984179477287723,
+          -0.011238188938365444
+        ],
+        "advantage": false,
+        "noninferior": false
+      },
+      "pair_matched": true,
+      "mean_pair_ratio": 0.9551086648223871,
+      "ok_noninferior": true,
+      "ok_advantage": false
+    },
+    "fmnist": {
+      "seeds": [
+        {
+          "seed": 2026,
+          "A_val": 0.7920339107513428,
+          "A_test": 0.7884999513626099,
+          "H1_val": 0.8333898186683655,
+          "H1_test": 0.8287000060081482,
+          "H2_val": 0.8181356191635132,
+          "H2_test": 0.8072999715805054,
+          "H2_best_epoch": 30,
+          "A_n_pairs": 50832128,
+          "H2_n_pairs": 47580160,
+          "pair_ratio_H2_over_A": 0.9360253420828654,
+          "pair_matched": true,
+          "H2_test_eval_calls": 1,
+          "feat_match_v2": true
+        },
+        {
+          "seed": 1,
+          "A_val": 0.7932203412055969,
+          "A_test": 0.7734000086784363,
+          "H1_val": 0.8416948914527893,
+          "H1_test": 0.8282999992370605,
+          "H2_val": 0.8149152398109436,
+          "H2_test": 0.7989000082015991,
+          "H2_best_epoch": 38,
+          "A_n_pairs": 50903296,
+          "H2_n_pairs": 47725952,
+          "pair_ratio_H2_over_A": 0.9375807806237144,
+          "pair_matched": true,
+          "H2_test_eval_calls": 1,
+          "feat_match_v2": true
+        },
+        {
+          "seed": 2,
+          "A_val": 0.808474600315094,
+          "A_test": 0.7857999801635742,
+          "H1_val": 0.842711865901947,
+          "H1_test": 0.8301999568939209,
+          "H2_val": 0.8232203722000122,
+          "H2_test": 0.8071999549865723,
+          "H2_best_epoch": 16,
+          "A_n_pairs": 50896768,
+          "H2_n_pairs": 47630208,
+          "pair_ratio_H2_over_A": 0.9358198933181769,
+          "pair_matched": true,
+          "H2_test_eval_calls": 1,
+          "feat_match_v2": true
+        },
+        {
+          "seed": 3,
+          "A_val": 0.7964406609535217,
+          "A_test": 0.7841999530792236,
+          "H1_val": 0.8394915461540222,
+          "H1_test": 0.8256999850273132,
+          "H2_val": 0.8184745907783508,
+          "H2_test": 0.7989999651908875,
+          "H2_best_epoch": 6,
+          "A_n_pairs": 50898816,
+          "H2_n_pairs": 47517312,
+          "pair_ratio_H2_over_A": 0.9335641913556496,
+          "pair_matched": true,
+          "H2_test_eval_calls": 1,
+          "feat_match_v2": true
+        },
+        {
+          "seed": 4,
+          "A_val": 0.7935593128204346,
+          "A_test": 0.7835999727249146,
+          "H1_val": 0.8350847363471985,
+          "H1_test": 0.8279999494552612,
+          "H2_val": 0.8147457838058472,
+          "H2_test": 0.8011999726295471,
+          "H2_best_epoch": 19,
+          "A_n_pairs": 50868096,
+          "H2_n_pairs": 47728512,
+          "pair_ratio_H2_over_A": 0.9382798994481728,
+          "pair_matched": true,
+          "H2_test_eval_calls": 1,
+          "feat_match_v2": true
+        }
+      ],
+      "test_H2_minus_A": {
+        "n": 5,
+        "mean": 0.019620001316070557,
+        "sample_std": 0.004053632791550857,
+        "ci95": [
+          0.014586751607570371,
+          0.024653251024570742
+        ],
+        "advantage": true,
+        "noninferior": true
+      },
+      "val_H2_minus_A": {
+        "n": 5,
+        "mean": 0.0211525559425354,
+        "sample_std": 0.004080842371467566,
+        "ci95": [
+          0.016085521079526488,
+          0.026219590805544313
+        ],
+        "advantage": true,
+        "noninferior": true
+      },
+      "test_H2_minus_H1": {
+        "n": 5,
+        "mean": -0.025460004806518555,
+        "sample_std": 0.0032168162642648352,
+        "ci95": [
+          -0.02945420959935456,
+          -0.02146580001368255
+        ],
+        "advantage": false,
+        "noninferior": false
+      },
+      "pair_matched": true,
+      "mean_pair_ratio": 0.9362540213657159,
+      "ok_noninferior": true,
+      "ok_advantage": true
+    }
+  },
+  "replace_A": false,
+  "rule": "locked in protocol_h2_confirm.json before runs"
+}

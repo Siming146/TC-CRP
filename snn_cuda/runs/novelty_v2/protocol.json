@@ -1,0 +1,110 @@
+{
+  "plan_version": "gpt_plan.md-2026-09-15-V2",
+  "stage": "R4-closed",
+  "gate": "conditional-go",
+  "frozen_at": "2026-09-15",
+  "identity": {
+    "feature_source": "raw_ttfs",
+    "hidden": false,
+    "center_mode": "none",
+    "decision": "unique_max_argmax",
+    "note": "Input-line first-spike times, not output-layer TTFS racing."
+  },
+  "encoding": {
+    "code_entry": "snn_cuda.encoding.quantized_latency_first",
+    "mode": "quantized_latency",
+    "n_levels": 256,
+    "t_max": 1024,
+    "bright_first": true,
+    "silent_pixel": "gray==0 does not spike; feature stores t_max=1024",
+    "tie_decision": "if two classes share the strictly maximal score the example is wrong",
+    "score_matmul": "float64",
+    "pairing_tiebreak": "torch.argsort(..., descending=True, stable=True); smaller index first"
+  },
+  "data": {
+    "datasets": ["mnist", "fmnist"],
+    "max_train": 60000,
+    "max_test": 10000,
+    "val_frac": 0.1,
+    "loader_seed": 1701,
+    "loader_val_peel": 1000,
+    "effective_n": "recorded per run; do not treat max_train as n_train",
+    "note": "make_image_loaders peels 1000 from the official train split; the remaining pool is encoded, then val_frac=0.1 is cut with the master seed."
+  },
+  "seeds": {
+    "master": [2026, 1, 2, 3, 4],
+    "rule": "master seed fills hidden_seed, order_seed, train_seed, split_seed; no seed picking"
+  },
+  "method_A": {
+    "pairing": "topk",
+    "bound": 1000000000,
+    "pairs": 128,
+    "pairs_min": 128,
+    "margin": 1,
+    "vote_mode": "value",
+    "epochs": 100,
+    "batch": 128,
+    "dtype_weights": "int32",
+    "score_matmul": "float64"
+  },
+  "method_B": {
+    "name": "nonconserved_integer",
+    "same_vote_as": "A",
+    "update": "independent +1 on top-k positive vote coords and -1 on top-k negative vote coords; no pair matching",
+    "l1_budget_per_class_per_batch": "2 * k_cur",
+    "must_log": ["rowsum_max_abs", "l1_applied"]
+  },
+  "method_C": {
+    "name": "project_after_B",
+    "raw_update": "identical integer coordinate proposals as B",
+    "then": "cast to float64 and subtract row mean",
+    "quantized_repair": "not in this short cycle"
+  },
+  "method_D": {
+    "name": "zerosum_float_linear",
+    "loss": "multiclass_hinge_vs_best_rival",
+    "optimizer": "SGD",
+    "parameterization": "W = V - rowmean(V)",
+    "lr_grid": [0.01, 0.001],
+    "lr_select": "mnist seed 2026 validation only, then freeze"
+  },
+  "method_E": {
+    "name": "unconstrained_float_linear",
+    "loss": "same as D",
+    "optimizer": "same as D",
+    "lr": "locked to D's chosen lr"
+  },
+  "method_F": {
+    "name": "random_pairs",
+    "same_as_A_except": "plus/minus sampled uniformly among distinct indices; quota k_cur"
+  },
+  "neighbor_N1": {
+    "name": "multiclass_perceptron",
+    "source": "Crammer & Singer JMLR 2003 additive ultraconservative step",
+    "update": "float64 W += V using the same aggregated vote as A",
+    "adaptation": "batch-aggregated vote matches A; this is an adapted protocol not an official image-class dump"
+  },
+  "selection": {
+    "metric": "val_acc unique-max argmax",
+    "test": "restore best-val weights; evaluate test once"
+  },
+  "statistics": {
+    "min_meaningful_diff": 0.005,
+    "report": ["all seeds", "mean", "sample std", "paired diffs", "Student t interval n=5"],
+    "interval_covers": "train/split/order RNG of this protocol only",
+    "cross_zero": "mark uncertain; do not claim equivalence",
+    "accuracy_advantage": "paired interval lower bound must exceed +0.005",
+    "accuracy_noninferior": "paired interval lower bound must exceed -0.005",
+    "cost_advantage": "only if accuracy noninferior and a named cost metric improves by at least 20%"
+  },
+  "r1_smoke": {
+    "status": "passed",
+    "date": "2026-09-15",
+    "methods": ["A", "B", "C", "D", "E", "F", "N1"],
+    "epochs": 2,
+    "max_train": 2048,
+    "note": "Smoke JSON deleted before the 100-epoch matrix. D/E used lr=0.01 only in the debug budget; full matrix searches lr on MNIST seed 2026 validation."
+  },
+  "output_root": "snn_cuda/runs/novelty_v2",
+  "do_not_overwrite": "snn_cuda/runs/gpt_plan"
+}

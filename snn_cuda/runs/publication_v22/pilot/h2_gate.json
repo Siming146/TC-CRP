@@ -1,0 +1,83 @@
+{
+  "passed": true,
+  "threshold": 0.005,
+  "pair_ratio_window": [
+    0.8,
+    1.2
+  ],
+  "per_task": {
+    "mnist": {
+      "mean_lift_H2_A": 0.007881343364715576,
+      "same_sign": true,
+      "pair_matched": true,
+      "ok": true,
+      "seeds": [
+        {
+          "seed": 2026,
+          "A_val": 0.8777965903282166,
+          "H1_val": 0.9027118682861328,
+          "H2_val": 0.8874576091766357,
+          "lift_H2_A": 0.00966101884841919,
+          "lift_H2_H1": -0.01525425910949707,
+          "A_n_pairs_ok": 9858432,
+          "H2_n_pairs_ok": 9482880,
+          "H1_final_update_l1": 21935553880880,
+          "H2_final_update_l1": 18965760,
+          "pair_ratio_H2_over_A": 0.9619055038367156,
+          "pair_matched": true
+        },
+        {
+          "seed": 1,
+          "A_val": 0.8784745931625366,
+          "H1_val": 0.9042372703552246,
+          "H2_val": 0.8845762610435486,
+          "lift_H2_A": 0.006101667881011963,
+          "lift_H2_H1": -0.019661009311676025,
+          "A_n_pairs_ok": 9875072,
+          "H2_n_pairs_ok": 9488512,
+          "H1_final_update_l1": 21959593275372,
+          "H2_final_update_l1": 18977024,
+          "pair_ratio_H2_over_A": 0.9608549689561757,
+          "pair_matched": true
+        }
+      ]
+    },
+    "fmnist": {
+      "mean_lift_H2_A": 0.0251694917678833,
+      "same_sign": true,
+      "pair_matched": true,
+      "ok": true,
+      "seeds": [
+        {
+          "seed": 2026,
+          "A_val": 0.7847457528114319,
+          "H1_val": 0.8333898186683655,
+          "H2_val": 0.8057627081871033,
+          "lift_H2_A": 0.021016955375671387,
+          "lift_H2_H1": -0.027627110481262207,
+          "A_n_pairs_ok": 10236288,
+          "H2_n_pairs_ok": 9760640,
+          "H1_final_update_l1": 49896547968320,
+          "H2_final_update_l1": 19521280,
+          "pair_ratio_H2_over_A": 0.9535331557689662,
+          "pair_matched": true
+        },
+        {
+          "seed": 1,
+          "A_val": 0.7822033762931824,
+          "H1_val": 0.8416948914527893,
+          "H2_val": 0.8115254044532776,
+          "lift_H2_A": 0.029322028160095215,
+          "lift_H2_H1": -0.03016948699951172,
+          "A_n_pairs_ok": 10241792,
+          "H2_n_pairs_ok": 9731712,
+          "H1_final_update_l1": 49677824779846,
+          "H2_final_update_l1": 19463424,
+          "pair_ratio_H2_over_A": 0.9501962156622591,
+          "pair_matched": true
+        }
+      ]
+    }
+  },
+  "no_100_epoch": true
+}

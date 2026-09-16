@@ -1,0 +1,9 @@
+{
+  "name": "overflow_bound",
+  "ok": true,
+  "per_batch_u_element_bound": 205520896,
+  "hundred_epoch_w_element_bound": 8529117184000,
+  "int64_max": 9223372036854775807,
+  "score_ulp_at_bound": 1520.4086303710938,
+  "note": "int64 storage is safe; float64 scores may lose units when |W| is huge"
+}

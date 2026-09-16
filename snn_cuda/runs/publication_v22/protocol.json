@@ -1,0 +1,99 @@
+{
+  "plan_version": "gpt_plan.md-2026-09-16-V2.2",
+  "stage": "S1-frozen",
+  "gate": "diagnostic-only",
+  "identity": {
+    "feature_source": "raw_ttfs",
+    "hidden": false,
+    "center_mode": "none",
+    "decision": "unique_max_argmax",
+    "main_method": "A",
+    "h1_role": "integer_zerosum_diagnostic_neighbor"
+  },
+  "encoding": {
+    "name": "quantized_latency_first",
+    "t_max": 1024,
+    "n_levels": 256,
+    "bright_first": true,
+    "silent_sentinel": 1024,
+    "encoding_py_sha256": "feffd9c184a67c18f908276381aab55a62012f727c6b272ab2bcfae18267d2fa"
+  },
+  "data": {
+    "datasets": [
+      "mnist",
+      "fmnist"
+    ],
+    "max_train": 60000,
+    "max_test": 10000,
+    "val_frac": 0.1,
+    "loader_seed": 1701,
+    "loader_val_peel": 1000
+  },
+  "seeds": {
+    "dev": [
+      2026,
+      1
+    ],
+    "confirm": [
+      2026,
+      1,
+      2,
+      3,
+      4
+    ],
+    "rule": "master seed fills split and batch order; no extra seeds"
+  },
+  "method_A": {
+    "pairing": "topk",
+    "bound": 1000000000,
+    "pairs": 128,
+    "margin": 1,
+    "dtype_weights": "int32",
+    "score_matmul": "float64",
+    "batch": 128
+  },
+  "method_H1": {
+    "formula": "U_c = d*V_c - sum_j(V_cj); W += U",
+    "dtype_weights": "int64",
+    "no_unit_pair_cap": true,
+    "no_k_cap": true,
+    "no_clip_no_lr": true,
+    "score_matmul": "float64",
+    "batch": 128,
+    "margin": 1
+  },
+  "budget_fields": [
+    "raw_proposal_l1",
+    "final_update_l1",
+    "n_pairs_ok",
+    "nnz_coords"
+  ],
+  "timing_fields": [
+    "feature",
+    "train",
+    "validation",
+    "test",
+    "probe",
+    "transfer",
+    "end_to_end"
+  ],
+  "selection": {
+    "metric": "val_acc unique-max argmax",
+    "test": "restore best-val weights; evaluate test once via counter"
+  },
+  "gate_s2": {
+    "mean_val_lift": 0.005,
+    "both_dev_seeds_same_sign_per_task": true,
+    "pilot_epochs": 20,
+    "confirm_epochs": 100,
+    "max_pilot_runs": 8,
+    "max_confirm_runs": 10,
+    "locked": true
+  },
+  "output_root": "snn_cuda/runs/publication_v22",
+  "do_not_overwrite": [
+    "snn_cuda/runs/novelty_v2",
+    "iclr_paper",
+    "iclr2027"
+  ]
+}

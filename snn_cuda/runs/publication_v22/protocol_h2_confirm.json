@@ -1,0 +1,36 @@
+{
+  "plan_version": "gpt_plan.md-2026-09-16-V2.2",
+  "stage": "H2-confirm",
+  "locked_before_results": true,
+  "main_method": "A",
+  "replace_A": false,
+  "write_must_md_boundary": false,
+  "method_H2": {
+    "name": "error_feedback_unit_pairs",
+    "formula": "R += U; pair on R for rows with V!=0; W += ±1; R -= ΔW",
+    "epochs": 100,
+    "seeds": [2026, 1, 2, 3, 4],
+    "datasets": ["mnist", "fmnist"],
+    "max_runs": 10,
+    "pairs": 128,
+    "margin": 1,
+    "batch": 128
+  },
+  "controls": {
+    "A": "reused novelty_v2 100-epoch if feature hash matches",
+    "H1": "reused publication_v22/h1_confirm 100-epoch"
+  },
+  "selection": {
+    "metric": "val_acc unique-max argmax",
+    "test_eval_calls": 1
+  },
+  "pair_ratio_window": [0.8, 1.2],
+  "statistics": {
+    "n": 5,
+    "t_crit_two_sided_95_df4": 2.776445,
+    "advantage": "paired CI lower bound > +0.005",
+    "noninferior": "paired CI lower bound > -0.005",
+    "pass_both_tasks": "both noninferior and at least one advantage; both pair-matched"
+  },
+  "do_not": ["replace A", "download new data", "add extra seeds", "tune after seeing test"]
+}

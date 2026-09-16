@@ -1,0 +1,41 @@
+{
+  "all_ok": true,
+  "checks": [
+    {
+      "name": "h2_first_step_matches_A",
+      "ok": true,
+      "A": {
+        "raw_proposal_l1": 4,
+        "final_update_l1": 4,
+        "n_pairs_ok": 2,
+        "nnz_coords": 4
+      },
+      "H2": {
+        "raw_proposal_l1": 4,
+        "final_update_l1": 4,
+        "n_pairs_ok": 2,
+        "nnz_coords": 4,
+        "n_active_rows": 1,
+        "n_rows_rank_eq_V": 1,
+        "n_rows_rank_diff_V": 0
+      },
+      "W_equal": true,
+      "R_rowsum": 0
+    },
+    {
+      "name": "h2_two_step_residual",
+      "ok": true,
+      "rowsum_W": [
+        0,
+        0
+      ],
+      "rowsum_R": [
+        0,
+        0
+      ],
+      "step2_rank_diff": 1,
+      "step2_pairs": 6
+    }
+  ],
+  "note": "does not rewrite S1 protocol.json"
+}

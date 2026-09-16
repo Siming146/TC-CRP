@@ -1,0 +1,141 @@
+{
+  "plan_version": "gpt_plan.md-2026-09-16-V2.2",
+  "tag": "smoke",
+  "method": "H2",
+  "dataset": "mnist",
+  "seed": 2026,
+  "runtime_config": {
+    "epochs": 2,
+    "batch": 128,
+    "pairs": 128,
+    "margin": 1,
+    "bound": 1000000000,
+    "max_train": 2048,
+    "max_test": 256,
+    "val_frac": 0.1,
+    "python": "3.8.5",
+    "torch": "2.4.1+cu121",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.10",
+    "cuda": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "device": "cuda",
+    "git_commit": "ae61970",
+    "git_dirty": "dirty",
+    "source_manifest": {
+      "run_publication_v22.py": {
+        "path": "snn_cuda/snn_cuda/experiments/run_publication_v22.py",
+        "sha256": "440406c9eb89ed3a74ac839f129f5c8e8580f716d7226b0bcf490b5608c77ef1"
+      },
+      "pairing.py": {
+        "path": "snn_cuda/snn_cuda/pairing.py",
+        "sha256": "5c8ea1e3d5dd4380831bcdca2b6e299d84bb307e830287def5ed3c9c3571aa59"
+      },
+      "encoding.py": {
+        "path": "snn_cuda/snn_cuda/encoding.py",
+        "sha256": "feffd9c184a67c18f908276381aab55a62012f727c6b272ab2bcfae18267d2fa"
+      },
+      "data.py": {
+        "path": "snn_cuda/snn_cuda/data.py",
+        "sha256": "9441521eaefba56289bd69495bdaa11a76805a85c1f050a52975916258db3a94"
+      },
+      "conserved_ttfs.py": {
+        "path": "snn_cuda/snn_cuda/experiments/conserved_ttfs.py",
+        "sha256": "cd3ac57233e2e35cfab9c3a64d2df787bf4e79157900bff30658abce955ad70f"
+      },
+      "run_novelty_v2.py": {
+        "path": "snn_cuda/snn_cuda/experiments/run_novelty_v2.py",
+        "sha256": "08702d7cd79773ab0cb8cb60962b4bf35f775a32977a9af065acebd8579e5ead"
+      }
+    },
+    "protocol_path": "snn_cuda/runs/publication_v22/protocol.json",
+    "protocol_sha256": "e22505b1f577f24f99f083a103e8b9ab9ba845da38c17bf2b29a7dfc3263d18c",
+    "note": "runtime_config is captured at process time; not copied as the sole truth from a mutable protocol.json",
+    "n_train": 1844,
+    "n_val": 204,
+    "n_test": 256,
+    "method": "H2",
+    "weight_dtype": "torch.int32"
+  },
+  "split_hash": "16628258ea0c9a20792f78f4a6eacf6770b8b0713200bf57d086407eaf98255b",
+  "feat_sha": "149b5d587c86daffd510d3357192354c9c3a9cdd92a9838781bd274bac7aff8f",
+  "label_sha": "86c79be5ecd769af9d7a2d291aea1bb4fefd2d7765cbaf3fdc3db99dd228206a",
+  "feature_vs_novelty_v2": {
+    "skipped": true
+  },
+  "center_mode": "none",
+  "call_counts": {
+    "val_acc_calls": 2,
+    "test_eval_calls": 1,
+    "unlabeled_score_calls": 0
+  },
+  "selected_epoch": 2,
+  "selected_val_acc": 0.8529412150382996,
+  "selected_test_acc": 0.8359375,
+  "rowsum_max_abs": 0.0,
+  "common_mode": {
+    "1.0": 0.0,
+    "10.0": 0.0,
+    "100.0": 0.0,
+    "rowsum_max_abs": 0.0
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "val_acc": 0.8382353186607361,
+      "no_signal_batches": 0,
+      "violations": 690,
+      "rowsum_max_abs": 0.0,
+      "max_abs_w": 15,
+      "signed_bits": 5,
+      "score_ulp_estimate": 2.673914423212409e-09,
+      "train_seconds": 0.8287,
+      "raw_proposal_l1": 37888,
+      "final_update_l1": 37888,
+      "n_pairs_ok": 18944,
+      "nnz_coords": 37888,
+      "residual_l1": 22484974508,
+      "residual_rowsum_max_abs": 0,
+      "residual_max_abs": 52651876,
+      "n_rows_rank_diff_V": 138
+    },
+    {
+      "epoch": 2,
+      "val_acc": 0.8529412150382996,
+      "no_signal_batches": 0,
+      "violations": 310,
+      "rowsum_max_abs": 0.0,
+      "max_abs_w": 30,
+      "signed_bits": 6,
+      "score_ulp_estimate": 5.347828846424818e-09,
+      "train_seconds": 0.3444,
+      "raw_proposal_l1": 36608,
+      "final_update_l1": 36608,
+      "n_pairs_ok": 18304,
+      "nnz_coords": 36608,
+      "residual_l1": 21079224024,
+      "residual_rowsum_max_abs": 0,
+      "residual_max_abs": 61531417,
+      "n_rows_rank_diff_V": 143
+    }
+  ],
+  "stats": {
+    "best_epoch": 2,
+    "best_val": 0.8529412150382996,
+    "raw_proposal_l1": 74496,
+    "final_update_l1": 74496,
+    "n_pairs_ok": 37248,
+    "nnz_coords": 74496,
+    "seconds_train": 1.1391,
+    "seconds_validation": 0.0329
+  },
+  "timing": {
+    "feature": 0.0135,
+    "train": 1.1391,
+    "validation": 0.0329,
+    "test": 0.0196,
+    "probe": 0.0019,
+    "transfer": 0.0,
+    "end_to_end": 1.7335
+  },
+  "best_weight_sha256": "cd74c36be6031fb584b70ed4f7b47d9e838e9f7e25267b1b6f404495220e9f0c",
+  "test_pred_sha256": "9570914e1658699781087f7119fe01e995157d51db51131d3ca30f8ba1fc266d"
+}

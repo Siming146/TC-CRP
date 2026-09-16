@@ -101,8 +101,9 @@ def apply_pairs(w_row: torch.Tensor, plus: torch.Tensor, minus: torch.Tensor, bo
     n_ok = int(ok.sum())
     if n_ok:
         p, m = plus[ok], minus[ok]
-        w_row.scatter_add_(0, p, torch.ones(n_ok, dtype=w_row.dtype))
-        w_row.scatter_add_(0, m, -torch.ones(n_ok, dtype=w_row.dtype))
+        ones = torch.ones(n_ok, dtype=w_row.dtype, device=w_row.device)
+        w_row.scatter_add_(0, p, ones)
+        w_row.scatter_add_(0, m, -ones)
     return n_ok
 
 
