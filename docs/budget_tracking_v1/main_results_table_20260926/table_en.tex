@@ -1,0 +1,20 @@
+\begin{table}[t]
+\caption{Test accuracy (\%, mean $\pm$ sample standard deviation). Each row follows its dataset-specific protocol. The extension is reported separately from the fixed-$J$ comparisons; a dash denotes an experiment not performed.}
+\label{tab:all-datasets}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+Dataset & Seeds & A & CUM & H2 \\
+\midrule
+MNIST & 5 & $88.11 \pm 0.47$ & $88.45 \pm 0.38$ & $88.88 \pm 0.55$ \\
+Fashion-MNIST & 5 & $76.23 \pm 1.59$ & $79.30 \pm 0.44$ & $78.10 \pm 0.95$ \\
+CIFAR-10 & 3 & $17.38 \pm 0.97$ & $16.15 \pm 1.13$ & $16.53 \pm 1.76$ \\
+DVS128 Gesture & 3 & $36.46 \pm 2.84$ & $40.39 \pm 1.45$ & $41.44 \pm 1.91$ \\
+N-MNIST & 5 & $76.90 \pm 1.10$ & $87.07 \pm 0.55$ & $87.82 \pm 0.30$ \\
+CIFAR10-DVS & 5 & $18.02 \pm 0.57$ & $18.50 \pm 1.15$ & $18.60 \pm 0.88$ \\
+\midrule
+CIFAR10-DVS (extension) & 3 & $70.13 \pm 0.81$ & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}

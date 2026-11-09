@@ -1,0 +1,84 @@
+{
+  "status": "complete",
+  "method": "H2",
+  "dataset": "mnist",
+  "seed": 503,
+  "J": 12748800,
+  "protocol_sha256": "5d79f95f42936cd68f89767221dccca399a136d7e8df05fdfa9042920585ec37",
+  "identity": {
+    "dataset": "mnist",
+    "seed": 503,
+    "cache_sha256": "05bfdc66173e693bda71eb71c4af58b616376dc9e8da5bf0004057d9c680f27c",
+    "split_sha256": "a09a2e2aad2f30ee7c6bdc5a6139aa40af1be26b2fbfd4a8d5653e0d69385134",
+    "train_ids_sha256": "3de433789675f5df09ddbfa7d3c198c9c0eef698cea5da74ab0c95173ba60304",
+    "val_ids_sha256": "39c084cb1587e988d238d607b87d4dee1b1bd67c8718e2f0ebf1cef6019a8a3b",
+    "N_train": 53100,
+    "N_val": 5900
+  },
+  "metrics": [
+    {
+      "J": 3187200,
+      "validation": {
+        "accuracy": 0.8738983050847458,
+        "n": 5900,
+        "correct": 5156,
+        "ties": 0,
+        "prediction_sha256": "93b9c89cfab18ea81466b3e066f26ba572d9f57d97f255bf6225622cc4588b12"
+      },
+      "samples_seen": 173380,
+      "epoch": 4,
+      "weight_sha256": "09aab61d61aba5b43e8b74aed6be3c0d9dced3c60aa48d28b509c25f3818aab2",
+      "partial_batch": true
+    },
+    {
+      "J": 6374400,
+      "validation": {
+        "accuracy": 0.8764406779661017,
+        "n": 5900,
+        "correct": 5171,
+        "ties": 0,
+        "prediction_sha256": "9048f63af27cf3361c5285396a8bcf58c40cb14a7da660eedb33b55b29d34a49"
+      },
+      "samples_seen": 351624,
+      "epoch": 7,
+      "weight_sha256": "d5cbcff0e4dc3838d0de5a2bc352e8c19f25e893306f9587b19c0a2b764f1b90",
+      "partial_batch": true
+    },
+    {
+      "J": 12748800,
+      "validation": {
+        "accuracy": 0.8771186440677966,
+        "n": 5900,
+        "correct": 5175,
+        "ties": 0,
+        "prediction_sha256": "11b2bbc4dd7b58f78bc1863ae6ac7916edff7936561d6acb821ea9cfbfd069cf"
+      },
+      "samples_seen": 709116,
+      "epoch": 14,
+      "weight_sha256": "dbb5da9ba9b24df13061540d80055565747846e5d04fc96262367d8bd0874a69",
+      "partial_batch": true
+    }
+  ],
+  "samples_seen": 709116,
+  "order_hashes": [
+    "698a08329ee50fcad2d58c23d8b6b38de2708279fcd087faf9506310632f2222",
+    "0ed358672018859207664f408f982c0123c72cf24e8ea9e7d9bd71875397433a",
+    "6a9b18cbc231f296d1f5fd1ecec268a66e22fbbf5663373308aad972bb15ad91",
+    "117e875216847cb807a69186c99f437dfaf6c65022a8ad4895b7c255d6a18836",
+    "ad7953f0948a8ce8a51df4bb1f3d3695d7c585d1ea0b80081e3058ae1da72dac",
+    "575261f68da844a6be0cfb0cd60cd753ca67ce844ff71676df6984de9a45789a",
+    "f20ce8a1c17cc5249417efb7a0962ebb54db7a927112618513dd7131b49e5fd9",
+    "e775a57c7d4e6edcdb72207b1501ab9fea9aafbcf9bd50780f9064b505325f68",
+    "f326e4e2da51627357358403c2d4f81e1180c79f9d0fc52ef64b2d56053a247f",
+    "b9f11dfcaa0a64f098797b705a6b5bdb3cacaa943b2da9c128a0555e588b8378",
+    "2c3059e30d4ce6d13717f2d39668c01c07a345ae80cd57b37d581ecbc12180ee",
+    "e82c45b502cf9e870ed9e63c0f7794876d671110275a7d7ac03780b28fb20af0",
+    "9d35563098fbe788b251f1530f5ca5ae49d9ee1c3edcdacced1d22ab994a6d4c",
+    "f36c11850a9900bc66d52cf2d669ce8fc58f8c056dd3b223040e7219fe45ea9d"
+  ],
+  "vote_calls": 5542,
+  "elapsed_seconds": 21.61752223968506,
+  "test_calls_in_training": 0,
+  "integer_rowsum_bound_budget_checks_passed": true,
+  "memory_identity_checked": true
+}

@@ -1,0 +1,394 @@
+{
+  "schema": "tc-crp-routeb-v1",
+  "experiment": "e4",
+  "name": "e4_new_seeds",
+  "purpose": "Five fresh seeds narrow the paired intervals, so the memory contrasts can be stated as exclusions instead of null results.",
+  "datasets": [
+    "mnist",
+    "fmnist"
+  ],
+  "methods": [
+    "A",
+    "CUM",
+    "H2"
+  ],
+  "taus": [
+    null
+  ],
+  "bounds": [
+    1000000000
+  ],
+  "seeds": [
+    607,
+    709,
+    811,
+    907,
+    1009
+  ],
+  "points": [
+    3187200,
+    6374400,
+    12748800
+  ],
+  "classes": {
+    "mnist": 10,
+    "fmnist": 10
+  },
+  "dim": {
+    "mnist": 784,
+    "fmnist": 784
+  },
+  "batch": 128,
+  "k": 128,
+  "margin": 1,
+  "epochs_max": 20,
+  "val_size": {
+    "mnist": 5900,
+    "fmnist": 5900
+  },
+  "pool_size": {
+    "mnist": 59000,
+    "fmnist": 59000
+  },
+  "split": "CPU randperm(pool) seeded by the run seed; first val_size indices held out",
+  "order": "independent CPU generator with the same run seed; fresh randperm each epoch",
+  "initialization": "zero W and memory; no hidden layer; no centering",
+  "pair_seed_rule": "1000003 + run seed for every stochastic selector",
+  "temperature_rule": "logits = g / (tau * max|g| + 1e-12); positive endpoints are the Gumbel-top-k of logits, negative endpoints the Gumbel-top-k of -logits restricted to the remaining coordinates",
+  "primary": "official test accuracy at the largest budget point of the experiment",
+  "validation": "every listed point is evaluated on the held-out split; no selection",
+  "max_cells": 30,
+  "max_wall_seconds": 1800,
+  "shutdown_reserve_seconds": 30,
+  "device": "single RTX 4050; CUDA float64 scores, frozen CPU integer update core",
+  "run_order": [
+    "A/mnist/seed_607",
+    "A/mnist/seed_709",
+    "A/mnist/seed_811",
+    "A/mnist/seed_907",
+    "A/mnist/seed_1009",
+    "A/fmnist/seed_607",
+    "A/fmnist/seed_709",
+    "A/fmnist/seed_811",
+    "A/fmnist/seed_907",
+    "A/fmnist/seed_1009",
+    "CUM/mnist/seed_607",
+    "CUM/mnist/seed_709",
+    "CUM/mnist/seed_811",
+    "CUM/mnist/seed_907",
+    "CUM/mnist/seed_1009",
+    "CUM/fmnist/seed_607",
+    "CUM/fmnist/seed_709",
+    "CUM/fmnist/seed_811",
+    "CUM/fmnist/seed_907",
+    "CUM/fmnist/seed_1009",
+    "H2/mnist/seed_607",
+    "H2/mnist/seed_709",
+    "H2/mnist/seed_811",
+    "H2/mnist/seed_907",
+    "H2/mnist/seed_1009",
+    "H2/fmnist/seed_607",
+    "H2/fmnist/seed_709",
+    "H2/fmnist/seed_811",
+    "H2/fmnist/seed_907",
+    "H2/fmnist/seed_1009"
+  ],
+  "queue": [
+    {
+      "method": "A",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "mnist",
+      "seed": 607
+    },
+    {
+      "method": "A",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "mnist",
+      "seed": 709
+    },
+    {
+      "method": "A",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "mnist",
+      "seed": 811
+    },
+    {
+      "method": "A",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "mnist",
+      "seed": 907
+    },
+    {
+      "method": "A",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "mnist",
+      "seed": 1009
+    },
+    {
+      "method": "A",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "fmnist",
+      "seed": 607
+    },
+    {
+      "method": "A",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "fmnist",
+      "seed": 709
+    },
+    {
+      "method": "A",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "fmnist",
+      "seed": 811
+    },
+    {
+      "method": "A",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "fmnist",
+      "seed": 907
+    },
+    {
+      "method": "A",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "fmnist",
+      "seed": 1009
+    },
+    {
+      "method": "CUM",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "mnist",
+      "seed": 607
+    },
+    {
+      "method": "CUM",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "mnist",
+      "seed": 709
+    },
+    {
+      "method": "CUM",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "mnist",
+      "seed": 811
+    },
+    {
+      "method": "CUM",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "mnist",
+      "seed": 907
+    },
+    {
+      "method": "CUM",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "mnist",
+      "seed": 1009
+    },
+    {
+      "method": "CUM",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "fmnist",
+      "seed": 607
+    },
+    {
+      "method": "CUM",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "fmnist",
+      "seed": 709
+    },
+    {
+      "method": "CUM",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "fmnist",
+      "seed": 811
+    },
+    {
+      "method": "CUM",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "fmnist",
+      "seed": 907
+    },
+    {
+      "method": "CUM",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "fmnist",
+      "seed": 1009
+    },
+    {
+      "method": "H2",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "mnist",
+      "seed": 607
+    },
+    {
+      "method": "H2",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "mnist",
+      "seed": 709
+    },
+    {
+      "method": "H2",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "mnist",
+      "seed": 811
+    },
+    {
+      "method": "H2",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "mnist",
+      "seed": 907
+    },
+    {
+      "method": "H2",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "mnist",
+      "seed": 1009
+    },
+    {
+      "method": "H2",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "fmnist",
+      "seed": 607
+    },
+    {
+      "method": "H2",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "fmnist",
+      "seed": 709
+    },
+    {
+      "method": "H2",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "fmnist",
+      "seed": 811
+    },
+    {
+      "method": "H2",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "fmnist",
+      "seed": 907
+    },
+    {
+      "method": "H2",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "fmnist",
+      "seed": 1009
+    }
+  ],
+  "cache_records": [
+    {
+      "dataset": "mnist",
+      "path": "snn_cuda/runs/publication_v22/features/mnist_n60000_2cdf8b19703dd4b8.pt",
+      "bytes": 216939072,
+      "sha256": "05bfdc66173e693bda71eb71c4af58b616376dc9e8da5bf0004057d9c680f27c",
+      "metadata": {
+        "identity": {
+          "dataset": "mnist",
+          "max_train": 60000,
+          "max_test": 10000,
+          "loader_seed": 1701,
+          "val_peel": 1000,
+          "dim": 784,
+          "encoding": {
+            "name": "quantized_latency_first",
+            "t_max": 1024,
+            "n_levels": 256,
+            "bright_first": true,
+            "silent_sentinel": 1024,
+            "encoding_py_sha256": "feffd9c184a67c18f908276381aab55a62012f727c6b272ab2bcfae18267d2fa"
+          }
+        },
+        "feat_sha": "c28eadd8e5a963e2bb082eb8389ebe641fd7a99e720bbea4e2eb296dfb3c82e7",
+        "label_sha": "43cf50a8847545de5a1a79728194fc1d77eb5c615bba4312e9300c8b88955f43",
+        "test_feat_sha": "4de31a5b79b24646ec8eaf88cea9240bc77e6511eea16d922a06d5eed1e32843",
+        "test_label_sha": "2fd8de6bdb8d11780b4b96dc57847bcfe6953f7c32aa48bfcd8237c3b7847243",
+        "n_train_pool": 59000,
+        "n_test": 10000,
+        "dim": 784
+      },
+      "pool_size": 59000,
+      "val_size": 5900,
+      "classes": 10,
+      "dim": 784
+    },
+    {
+      "dataset": "fmnist",
+      "path": "snn_cuda/runs/publication_v22/features/fmnist_n60000_a4e295e95a7bb8af.pt",
+      "bytes": 216939080,
+      "sha256": "8863f7647450da52b5b841cf15529526ad99211c6baa66a30ddb7f00448f136c",
+      "metadata": {
+        "identity": {
+          "dataset": "fmnist",
+          "max_train": 60000,
+          "max_test": 10000,
+          "loader_seed": 1701,
+          "val_peel": 1000,
+          "dim": 784,
+          "encoding": {
+            "name": "quantized_latency_first",
+            "t_max": 1024,
+            "n_levels": 256,
+            "bright_first": true,
+            "silent_sentinel": 1024,
+            "encoding_py_sha256": "feffd9c184a67c18f908276381aab55a62012f727c6b272ab2bcfae18267d2fa"
+          }
+        },
+        "feat_sha": "7b447d6e7cb0b5bcc055f9cdeed46f28305807b689c237dd075788719df796b6",
+        "label_sha": "fe0f214b89beca483414dc01f2ea780f818af8ea68c425add37b9acc5a442477",
+        "test_feat_sha": "0c8f241d15f792a9f2d678c49a7387ff3fcbba3ad9bfb1dd6e46685e88b90e53",
+        "test_label_sha": "d51d859896c55775b9e9e219b77ff03bcec1b6ac322f313544dc3f9e7bc94fae",
+        "n_train_pool": 59000,
+        "n_test": 10000,
+        "dim": 784
+      },
+      "pool_size": 59000,
+      "val_size": 5900,
+      "classes": 10,
+      "dim": 784
+    }
+  ],
+  "source_sha256": {
+    "snn_cuda/snn_cuda/tc_crp_core.py": "4e044bae85d7b8c111fe42d4520909373faedea41efd846f257203f6ee1ecf6a",
+    "snn_cuda/snn_cuda/pairing.py": "5c8ea1e3d5dd4380831bcdca2b6e299d84bb307e830287def5ed3c9c3571aa59",
+    "snn_cuda/snn_cuda/random_pair_control_core.py": "c9220306d8632eea7cbf0d081cb33f2ce7723927fc6d9f0b8f5ed750aa787fea",
+    "snn_cuda/snn_cuda/route_b_core.py": "ee810b32c7251b229ee268ffb7d0e3bf3ef77c7ef88c8468a06e7fb28a27d2d6",
+    "snn_cuda/snn_cuda/experiments/run_publication_v22.py": "42515cbf6ab9657cfb976c29183b9c6227d48e9ea920e3e0ca6415469e9f677e",
+    "snn_cuda/snn_cuda/experiments/run_route_b_confirmation.py": "54e9effffb915c528375857cb2a99cba48ef287a549b3b871c2ece563cf268f2",
+    "snn_cuda/tests/test_route_b_core.py": "c7737f890a053dc69ebacaf65e7c0fae1f8f66837f4de380aca23f250b66dfb2",
+    "snn_cuda/tools/prepare_route_b_caches.py": "3142812bbcc17d8a49b395fb2fc7d682b3e93bbd9778ac8c2c38e606df2dba53"
+  },
+  "budget": {
+    "total_wall_seconds": 14400,
+    "total_cells": 164
+  }
+}

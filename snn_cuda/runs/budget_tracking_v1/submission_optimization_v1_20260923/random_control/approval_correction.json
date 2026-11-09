@@ -1,0 +1,28 @@
+{
+  "scope": "field semantics of the RAND control approval record; no experimental data touched",
+  "reason": "the original file stored the option text under 'user_instruction' with no indication that it came from a structured option rather than free user text",
+  "before": {
+    "sha256": "d3d86f20ddf4736ca9792c3fa73a31aed54d4db661a4c2dc0887ca78ac335a0b",
+    "user_instruction": "批准，按协议执行（推荐）",
+    "had_selection_source": false,
+    "had_free_text_flag": false
+  },
+  "after": {
+    "sha256": "f70ff4b606169e94cb2df1927c8eeaa4d067e5b7808480057534a7c0bfbc087b",
+    "user_instruction": "批准，按协议执行（推荐）",
+    "user_selection": "批准，按协议执行（推荐）",
+    "approval_source": "structured user choice in this session's questionnaire, question id p3_approval, option 1 of 3",
+    "free_text_quotation": null
+  },
+  "unchanged_fields": [
+    "approved",
+    "protocol_sha256",
+    "max_training_cells",
+    "max_validation_points",
+    "max_test_evaluations",
+    "max_wall_seconds",
+    "recorded_at_unix"
+  ],
+  "authority_note": "the authorisation itself is unchanged: the user did select the approving option for this exact protocol and resource envelope before training started",
+  "corrected_at_unix": 1790121608.68655
+}

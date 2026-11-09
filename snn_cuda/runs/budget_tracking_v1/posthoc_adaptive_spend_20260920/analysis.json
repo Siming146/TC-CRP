@@ -1,0 +1,704 @@
+{
+  "kind": "within-step adaptive-quota spend measurement on saved S-H2 states",
+  "device": "cpu",
+  "gpu_used": false,
+  "new_training_runs": 0,
+  "new_vote_batches": 0,
+  "validation_evaluations": 0,
+  "test_evaluations": 0,
+  "environment": {
+    "python": "/home/fail/anaconda3/bin/python",
+    "conda": "base",
+    "torch": "2.4.1+cu121",
+    "cuda_available": false
+  },
+  "checkpoints_total": 24,
+  "checkpoints_scored": 22,
+  "class_rows_scored": 220,
+  "row_kept_ratio_mean": 0.7663707386363636,
+  "row_kept_ratio_median": 0.8515625,
+  "row_kept_ratio_min": 0.0078125,
+  "row_kept_ratio_max": 1.0,
+  "row_kept_buckets": {
+    "[0.0,0.25)": 7,
+    "[0.25,0.5)": 28,
+    "[0.5,0.75)": 53,
+    "[0.75,0.999)": 74,
+    "[0.999,1.01)": 58
+  },
+  "rows_untouched_full_k": 58,
+  "rows_silenced_zero": 0,
+  "per_checkpoint": [
+    {
+      "path": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_17/budget_1593600.pt",
+      "dataset": "fmnist",
+      "seeds": {
+        "seed": 17
+      },
+      "J": 1593600,
+      "epoch": 2,
+      "k": 128,
+      "class_rows": 10,
+      "kept_pairs": [
+        128,
+        127,
+        128,
+        124,
+        94,
+        66,
+        120,
+        128,
+        124,
+        128
+      ],
+      "kept_ratio_mean": 0.91171875,
+      "kept_ratio_min": 0.515625,
+      "kept_ratio_max": 1.0,
+      "rows_untouched": 4,
+      "rows_silenced": 0
+    },
+    {
+      "path": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_17/budget_3187200.pt",
+      "dataset": "fmnist",
+      "seeds": {
+        "seed": 17
+      },
+      "J": 3187200,
+      "epoch": 4,
+      "k": 128,
+      "class_rows": 10,
+      "kept_pairs": [
+        128,
+        122,
+        128,
+        115,
+        125,
+        117,
+        128,
+        108,
+        127,
+        77
+      ],
+      "kept_ratio_mean": 0.91796875,
+      "kept_ratio_min": 0.6015625,
+      "kept_ratio_max": 1.0,
+      "rows_untouched": 3,
+      "rows_silenced": 0
+    },
+    {
+      "path": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_17/budget_796800.pt",
+      "dataset": "fmnist",
+      "seeds": {
+        "seed": 17
+      },
+      "J": 796800,
+      "epoch": 1,
+      "k": 128,
+      "class_rows": 10,
+      "kept_pairs": [
+        128,
+        110,
+        128,
+        128,
+        128,
+        128,
+        116,
+        117,
+        128,
+        128
+      ],
+      "kept_ratio_mean": 0.96796875,
+      "kept_ratio_min": 0.859375,
+      "kept_ratio_max": 1.0,
+      "rows_untouched": 7,
+      "rows_silenced": 0
+    },
+    {
+      "path": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_29/budget_1593600.pt",
+      "dataset": "fmnist",
+      "seeds": {
+        "seed": 29
+      },
+      "J": 1593600,
+      "epoch": 2,
+      "k": 128,
+      "class_rows": 10,
+      "kept_pairs": [
+        101,
+        76,
+        128,
+        124,
+        128,
+        128,
+        126,
+        128,
+        102,
+        116
+      ],
+      "kept_ratio_mean": 0.90390625,
+      "kept_ratio_min": 0.59375,
+      "kept_ratio_max": 1.0,
+      "rows_untouched": 4,
+      "rows_silenced": 0
+    },
+    {
+      "path": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_29/budget_3187200.pt",
+      "skipped": "no pending batch (budget complete)"
+    },
+    {
+      "path": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_29/budget_796800.pt",
+      "dataset": "fmnist",
+      "seeds": {
+        "seed": 29
+      },
+      "J": 796800,
+      "epoch": 1,
+      "k": 128,
+      "class_rows": 10,
+      "kept_pairs": [
+        128,
+        128,
+        128,
+        116,
+        128,
+        88,
+        127,
+        104,
+        86,
+        62
+      ],
+      "kept_ratio_mean": 0.85546875,
+      "kept_ratio_min": 0.484375,
+      "kept_ratio_max": 1.0,
+      "rows_untouched": 4,
+      "rows_silenced": 0
+    },
+    {
+      "path": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_43/budget_1593600.pt",
+      "dataset": "fmnist",
+      "seeds": {
+        "seed": 43
+      },
+      "J": 1593600,
+      "epoch": 2,
+      "k": 128,
+      "class_rows": 10,
+      "kept_pairs": [
+        118,
+        128,
+        128,
+        126,
+        62,
+        108,
+        117,
+        123,
+        128,
+        66
+      ],
+      "kept_ratio_mean": 0.8625,
+      "kept_ratio_min": 0.484375,
+      "kept_ratio_max": 1.0,
+      "rows_untouched": 3,
+      "rows_silenced": 0
+    },
+    {
+      "path": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_43/budget_3187200.pt",
+      "skipped": "no pending batch (budget complete)"
+    },
+    {
+      "path": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_43/budget_796800.pt",
+      "dataset": "fmnist",
+      "seeds": {
+        "seed": 43
+      },
+      "J": 796800,
+      "epoch": 1,
+      "k": 128,
+      "class_rows": 10,
+      "kept_pairs": [
+        105,
+        50,
+        120,
+        96,
+        128,
+        128,
+        125,
+        94,
+        119,
+        100
+      ],
+      "kept_ratio_mean": 0.83203125,
+      "kept_ratio_min": 0.390625,
+      "kept_ratio_max": 1.0,
+      "rows_untouched": 2,
+      "rows_silenced": 0
+    },
+    {
+      "path": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_17/budget_1593600.pt",
+      "dataset": "mnist",
+      "seeds": {
+        "seed": 17
+      },
+      "J": 1593600,
+      "epoch": 2,
+      "k": 128,
+      "class_rows": 10,
+      "kept_pairs": [
+        88,
+        76,
+        74,
+        101,
+        32,
+        77,
+        70,
+        60,
+        85,
+        61
+      ],
+      "kept_ratio_mean": 0.565625,
+      "kept_ratio_min": 0.25,
+      "kept_ratio_max": 0.7890625,
+      "rows_untouched": 0,
+      "rows_silenced": 0
+    },
+    {
+      "path": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_17/budget_3187200.pt",
+      "dataset": "mnist",
+      "seeds": {
+        "seed": 17
+      },
+      "J": 3187200,
+      "epoch": 4,
+      "k": 128,
+      "class_rows": 10,
+      "kept_pairs": [
+        128,
+        65,
+        65,
+        97,
+        64,
+        128,
+        123,
+        42,
+        71,
+        85
+      ],
+      "kept_ratio_mean": 0.678125,
+      "kept_ratio_min": 0.328125,
+      "kept_ratio_max": 1.0,
+      "rows_untouched": 2,
+      "rows_silenced": 0
+    },
+    {
+      "path": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_17/budget_796800.pt",
+      "dataset": "mnist",
+      "seeds": {
+        "seed": 17
+      },
+      "J": 796800,
+      "epoch": 1,
+      "k": 128,
+      "class_rows": 10,
+      "kept_pairs": [
+        76,
+        53,
+        68,
+        72,
+        47,
+        57,
+        72,
+        114,
+        128,
+        121
+      ],
+      "kept_ratio_mean": 0.63125,
+      "kept_ratio_min": 0.3671875,
+      "kept_ratio_max": 1.0,
+      "rows_untouched": 1,
+      "rows_silenced": 0
+    },
+    {
+      "path": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_29/budget_1593600.pt",
+      "dataset": "mnist",
+      "seeds": {
+        "seed": 29
+      },
+      "J": 1593600,
+      "epoch": 2,
+      "k": 128,
+      "class_rows": 10,
+      "kept_pairs": [
+        82,
+        92,
+        59,
+        51,
+        88,
+        73,
+        42,
+        90,
+        85,
+        120
+      ],
+      "kept_ratio_mean": 0.6109375,
+      "kept_ratio_min": 0.328125,
+      "kept_ratio_max": 0.9375,
+      "rows_untouched": 0,
+      "rows_silenced": 0
+    },
+    {
+      "path": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_29/budget_3187200.pt",
+      "dataset": "mnist",
+      "seeds": {
+        "seed": 29
+      },
+      "J": 3187200,
+      "epoch": 4,
+      "k": 128,
+      "class_rows": 10,
+      "kept_pairs": [
+        13,
+        54,
+        45,
+        128,
+        83,
+        87,
+        74,
+        128,
+        101,
+        73
+      ],
+      "kept_ratio_mean": 0.6140625,
+      "kept_ratio_min": 0.1015625,
+      "kept_ratio_max": 1.0,
+      "rows_untouched": 2,
+      "rows_silenced": 0
+    },
+    {
+      "path": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_29/budget_796800.pt",
+      "dataset": "mnist",
+      "seeds": {
+        "seed": 29
+      },
+      "J": 796800,
+      "epoch": 1,
+      "k": 128,
+      "class_rows": 10,
+      "kept_pairs": [
+        117,
+        96,
+        128,
+        83,
+        43,
+        90,
+        89,
+        91,
+        106,
+        82
+      ],
+      "kept_ratio_mean": 0.72265625,
+      "kept_ratio_min": 0.3359375,
+      "kept_ratio_max": 1.0,
+      "rows_untouched": 1,
+      "rows_silenced": 0
+    },
+    {
+      "path": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_43/budget_1593600.pt",
+      "dataset": "mnist",
+      "seeds": {
+        "seed": 43
+      },
+      "J": 1593600,
+      "epoch": 2,
+      "k": 128,
+      "class_rows": 10,
+      "kept_pairs": [
+        123,
+        56,
+        72,
+        37,
+        103,
+        83,
+        104,
+        48,
+        85,
+        128
+      ],
+      "kept_ratio_mean": 0.65546875,
+      "kept_ratio_min": 0.2890625,
+      "kept_ratio_max": 1.0,
+      "rows_untouched": 1,
+      "rows_silenced": 0
+    },
+    {
+      "path": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_43/budget_3187200.pt",
+      "dataset": "mnist",
+      "seeds": {
+        "seed": 43
+      },
+      "J": 3187200,
+      "epoch": 4,
+      "k": 128,
+      "class_rows": 10,
+      "kept_pairs": [
+        51,
+        64,
+        76,
+        88,
+        128,
+        102,
+        55,
+        99,
+        115,
+        85
+      ],
+      "kept_ratio_mean": 0.67421875,
+      "kept_ratio_min": 0.3984375,
+      "kept_ratio_max": 1.0,
+      "rows_untouched": 1,
+      "rows_silenced": 0
+    },
+    {
+      "path": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_43/budget_796800.pt",
+      "dataset": "mnist",
+      "seeds": {
+        "seed": 43
+      },
+      "J": 796800,
+      "epoch": 1,
+      "k": 128,
+      "class_rows": 10,
+      "kept_pairs": [
+        90,
+        44,
+        82,
+        45,
+        88,
+        56,
+        50,
+        70,
+        96,
+        70
+      ],
+      "kept_ratio_mean": 0.53984375,
+      "kept_ratio_min": 0.34375,
+      "kept_ratio_max": 0.75,
+      "rows_untouched": 0,
+      "rows_silenced": 0
+    },
+    {
+      "path": "snn_cuda/runs/budget_tracking_v1/split_order_v1/S-H2/fmnist/split_17/order_2026/budget_1593600.pt",
+      "dataset": "fmnist",
+      "seeds": {
+        "split_seed": 17,
+        "order_seed": 2026
+      },
+      "J": 1593600,
+      "epoch": 2,
+      "k": 128,
+      "class_rows": 10,
+      "kept_pairs": [
+        128,
+        110,
+        128,
+        128,
+        121,
+        110,
+        121,
+        103,
+        128,
+        5
+      ],
+      "kept_ratio_mean": 0.8453125,
+      "kept_ratio_min": 0.0390625,
+      "kept_ratio_max": 1.0,
+      "rows_untouched": 4,
+      "rows_silenced": 0
+    },
+    {
+      "path": "snn_cuda/runs/budget_tracking_v1/split_order_v1/S-H2/fmnist/split_17/order_2026/budget_3187200.pt",
+      "dataset": "fmnist",
+      "seeds": {
+        "split_seed": 17,
+        "order_seed": 2026
+      },
+      "J": 3187200,
+      "epoch": 4,
+      "k": 128,
+      "class_rows": 10,
+      "kept_pairs": [
+        117,
+        1,
+        128,
+        112,
+        108,
+        127,
+        128,
+        42,
+        115,
+        128
+      ],
+      "kept_ratio_mean": 0.7859375,
+      "kept_ratio_min": 0.0078125,
+      "kept_ratio_max": 1.0,
+      "rows_untouched": 3,
+      "rows_silenced": 0
+    },
+    {
+      "path": "snn_cuda/runs/budget_tracking_v1/split_order_v1/S-H2/fmnist/split_17/order_2026/budget_796800.pt",
+      "dataset": "fmnist",
+      "seeds": {
+        "split_seed": 17,
+        "order_seed": 2026
+      },
+      "J": 796800,
+      "epoch": 1,
+      "k": 128,
+      "class_rows": 10,
+      "kept_pairs": [
+        128,
+        17,
+        123,
+        75,
+        128,
+        128,
+        128,
+        122,
+        126,
+        125
+      ],
+      "kept_ratio_mean": 0.859375,
+      "kept_ratio_min": 0.1328125,
+      "kept_ratio_max": 1.0,
+      "rows_untouched": 4,
+      "rows_silenced": 0
+    },
+    {
+      "path": "snn_cuda/runs/budget_tracking_v1/split_order_v1/S-H2/fmnist/split_2026/order_17/budget_1593600.pt",
+      "dataset": "fmnist",
+      "seeds": {
+        "split_seed": 2026,
+        "order_seed": 17
+      },
+      "J": 1593600,
+      "epoch": 2,
+      "k": 128,
+      "class_rows": 10,
+      "kept_pairs": [
+        128,
+        119,
+        128,
+        128,
+        128,
+        85,
+        126,
+        128,
+        128,
+        110
+      ],
+      "kept_ratio_mean": 0.94375,
+      "kept_ratio_min": 0.6640625,
+      "kept_ratio_max": 1.0,
+      "rows_untouched": 6,
+      "rows_silenced": 0
+    },
+    {
+      "path": "snn_cuda/runs/budget_tracking_v1/split_order_v1/S-H2/fmnist/split_2026/order_17/budget_3187200.pt",
+      "dataset": "fmnist",
+      "seeds": {
+        "split_seed": 2026,
+        "order_seed": 17
+      },
+      "J": 3187200,
+      "epoch": 4,
+      "k": 128,
+      "class_rows": 10,
+      "kept_pairs": [
+        124,
+        59,
+        126,
+        116,
+        128,
+        100,
+        128,
+        46,
+        3,
+        128
+      ],
+      "kept_ratio_mean": 0.7484375,
+      "kept_ratio_min": 0.0234375,
+      "kept_ratio_max": 1.0,
+      "rows_untouched": 3,
+      "rows_silenced": 0
+    },
+    {
+      "path": "snn_cuda/runs/budget_tracking_v1/split_order_v1/S-H2/fmnist/split_2026/order_17/budget_796800.pt",
+      "dataset": "fmnist",
+      "seeds": {
+        "split_seed": 2026,
+        "order_seed": 17
+      },
+      "J": 796800,
+      "epoch": 1,
+      "k": 128,
+      "class_rows": 10,
+      "kept_pairs": [
+        128,
+        13,
+        79,
+        107,
+        121,
+        1,
+        125,
+        128,
+        109,
+        128
+      ],
+      "kept_ratio_mean": 0.73359375,
+      "kept_ratio_min": 0.0078125,
+      "kept_ratio_max": 1.0,
+      "rows_untouched": 3,
+      "rows_silenced": 0
+    }
+  ],
+  "checks": {
+    "source_hash_match": true,
+    "q_and_memory_present": true,
+    "no_row_fully_silenced": true
+  },
+  "source_manifest": {
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_17/budget_1593600.pt": "d03cdd134a1ff0ca1fe29a665caf37d387102daab98db41fd2622d4eba70792f",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_17/budget_3187200.pt": "51c0e2d4515b64b40875957821ce2222c546cea19a864915c4ed59592073e970",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_17/budget_796800.pt": "0938cb253fe4e3af98a94195b2af2fbb035b617d867dccd613b24d2230be0d5d",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_29/budget_1593600.pt": "88a354735e4a14da9114a16235aa7102cebf5b8d32ed28028049fe77d15d8ce3",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_29/budget_3187200.pt": "8aa95bd0f504db2ccadab333f8e366f4b312658bebbc70b6e1b445fcd29820aa",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_29/budget_796800.pt": "ea746ca4521521e38d15222b1c8ea95d1b79312693db5ddce202a3b5e6b05da2",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_43/budget_1593600.pt": "7bad165fd901550b1e97f9d49753efddd8f83492321cd6c2f317d535a6eadbc7",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_43/budget_3187200.pt": "77ef2b6d1fd0f86a37d6054788bbd84ee3f4a87b95477b75ab0ad5e8203b89f0",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_43/budget_796800.pt": "9d59784d923a42fa00c66513b3181eaadb2406c2b37c035574ca2706c0105c29",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_17/budget_1593600.pt": "1563299af2fb258b35b033a984d5c9aed1a3776e88e8e6e2ef2f851182cb79a4",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_17/budget_3187200.pt": "76510a1a54ff7e375e58a84596733e24019e6f3e50fc8ba6f582971f9df0021e",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_17/budget_796800.pt": "1f0216a7ef16d22ac463d908cf2672040981b0d0bdbd86ba6c10a0d5500da82e",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_29/budget_1593600.pt": "8eef07b62810babf207a3ac509d162c017785c057fc7f8766d89ab25fe1a9788",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_29/budget_3187200.pt": "dd0275618841eeaf15d0b80915db0df23a2e9210cbd35003b9c71352b530c6fc",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_29/budget_796800.pt": "92135bf63033e524c1c317ab3a39c9a9e93b5605762ba21209fd0f6e369601d0",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_43/budget_1593600.pt": "40a46a7a740e6689ba6b9d66075ddc337b8fe730c3b799f37e575134707c466a",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_43/budget_3187200.pt": "bbd3b42b83982a391084fde52c03def4b059d6dca1fdd07986d68d219218a0af",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_43/budget_796800.pt": "5a8349ea7d675d5a6fcfaee32e4ad8b8ead78e7a749a897eca09d20d67c00ccd",
+    "snn_cuda/runs/budget_tracking_v1/split_order_v1/S-H2/fmnist/split_17/order_2026/budget_1593600.pt": "4f2d02c1acc130e860706359d63f39ef72538e55f0bbfcf160f0e7476fe09637",
+    "snn_cuda/runs/budget_tracking_v1/split_order_v1/S-H2/fmnist/split_17/order_2026/budget_3187200.pt": "6513340215eca61c8f2112907dfa867c8294dc080f1d3ee15c1c6a0a3c6e32de",
+    "snn_cuda/runs/budget_tracking_v1/split_order_v1/S-H2/fmnist/split_17/order_2026/budget_796800.pt": "b3f5e687828a25c38919fd778a1b1753917dd06c9cb7ff4426401c553629a024",
+    "snn_cuda/runs/budget_tracking_v1/split_order_v1/S-H2/fmnist/split_2026/order_17/budget_1593600.pt": "daa2bc6543b56c4f3f9b9dc3cddeef8b48f31efdb088f2ee4ba4453fff187700",
+    "snn_cuda/runs/budget_tracking_v1/split_order_v1/S-H2/fmnist/split_2026/order_17/budget_3187200.pt": "a1210cf90a4d9faeea18993946b5278f32a60c41546f00f714d5504f9675c210",
+    "snn_cuda/runs/budget_tracking_v1/split_order_v1/S-H2/fmnist/split_2026/order_17/budget_796800.pt": "1e49138b592029819ad9c385a533482382d1164983c58896d406421085f85326",
+    "snn_cuda/tools/analyze_adaptive_spend.py": "dead87999fcdbe50e13a87efd3759fe04b92ecdb2bb6d39c2006d8914c95ccad",
+    "snn_cuda/tools/adaptive_quota_core.py": "ff94f27bfffcbcb340331f8b55ed708f4fd79e59db857ee3fc6759f02e49ae18",
+    "snn_cuda/snn_cuda/pairing.py": "5c8ea1e3d5dd4380831bcdca2b6e299d84bb307e830287def5ed3c9c3571aa59"
+  },
+  "elapsed_seconds": 0.3067293167114258,
+  "limits": [
+    "Within-step measurement on the fixed-k S-H2 trajectory; not a replay of the adaptive rule.",
+    "Only the pending batch is available; no full trajectory and no closed-loop feedback.",
+    "Counts pairs, not accuracy; keeping fewer pairs is not evidence of better learning.",
+    "Checkpoints come from runs whose confirmation gate failed; this measures intervention size only."
+  ]
+}

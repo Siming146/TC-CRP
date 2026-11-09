@@ -1,0 +1,119 @@
+ID	Location	Claim	Claim Type	Evidence	What Evidence Actually Shows	Risk	Action
+C01	19,23	Motivated by limited synaptic capacity	Interpretive	L23与BIO98；signed row-sum模型定义	可以作动机；生物现象不推出离散整数及signed守恒	MAJOR：动机与模型验证混淆	REPHRASE
+C02	19,37,68,190	weights are integers / integrality preservation	Mathematical	tc_crp_core.py:__init__,advance；Prop1	零初始化和±1完整配对保持整数，安全算术为条件	低	KEEP
+C03	19,37,68,190	per-row algebraic sum is conserved	Mathematical	Prop1；topk_pairs端点互异；advance	每类别行跨输入坐标之和为零，不是非负质量/列和	低，需注明对象	KEEP
+C04	19,38,55,68	total number of unit modifications is bounded	Mathematical	advance(target_j)与runner固定终点	完整配对前缀使J≤B；不保证有限epoch达到B	低	KEEP
+C05	19,22,24,38	write budget differs from integer representation / quantisation / terminal norm	Mathematical	J=2N_pair定义；(+1,−1)后反向的反例	历史路径长度不等于终态差、位宽或量化误差	低	KEEP
+C06	19,25,47,50	class-discriminative votes propose priority pairs	Definition	vote_batch；式1–3；topk_pairs	A排V；CUM/H2排各自记忆，不是所有方法都排当前V	MINOR：对象略写	REPHRASE
+C07	19,53,57	each pair is committed as a +1/−1 unit modification	Definition	advance两端修改与J计数	一对两个坐标各一单位，J加2	低	KEEP
+C08	19,27,68,70,76	prove feasibility, conditional optimality, memory identity	Mathematical	Prop1–3与附录证明；本审计第4/9节	这三项成立；不构成精度或收敛保证	低	KEEP
+C09	19,26,50,63	CUM/H2 compared against memoryless A	Empirical	原始核心与equal_j主表	主三臂身份一致；TAU不能归为无记忆A	低，E1另列	KEEP
+C10	19,27,146	keeping votes ... fixed in RAND comparison	Definition	P3核心相同vote公式；两条闭环轨迹	保持vote生成规则，不是每批V数值相同	MAJOR：实验控制对象误写	REPHRASE
+C11	19,27	random selection collapses to 10.8–11.6%	Empirical	P3表L157–158；CIFAR表L393	MNIST11.558、FMNIST9.612、CIFAR10.80；原范围遗漏FMNIST	MAJOR：摘要数值	REPHRASE
+C12	19,27,174,370,383	temperature interpolates ranked A to uniform	Definition	route_b_core.py:__init__,begin_batch；E1冻结哈希；保存checkpoint	TAU累计U且不扣除，实际是CUM-memory；并非A的单开关插值	CRITICAL：headline方法身份不一致	REPHRASE
+C13	19,27,174,383	tenfold increase in selection randomness costs almost nothing	Interpretive	E1五温度点；logits=g/(τ maxabs(g)+eps)	τ不是随机性度量；0.01到10为1000倍温度；1.5pp不是已证明无损	MAJOR：机制轴与效果强度失真	REMOVE CLAIM
+C14	19,174,383	near-uniform selection collapses to 38.3%	Interpretive	E1保存预测，MNISTτ100均值38.31	可报实际TAU方法在τ100的下降；未测与uniform距离、未达到RAND均值	MAJOR：丢失累计记忆限定	REPHRASE
+C15	19,27,174,431,434,440	CUM advantage excludes zero on fresh seeds	Empirical	E4 paired_difference六项；五seed描述性t区间	两项描述性95%区间排零；不替代原Bonferroni主判定	MAJOR若写统计确认胜利	REPHRASE
+C16	19,27,440	three independent data sets	Empirical	L19的three data sets与L440的third time；原图像、事件、新seed组	若指MNIST/FMNIST/DVS，应逐个命名；若指三轮实验，新seed复用任务/test，不能称三独立数据集	MAJOR：独立性与证据单位含义不清	REPHRASE
+C17	19,174,421	tight-bound regime drops 45–91% of pairs	Empirical	E3完整CSV；本审计18配置复算	该范围适用于MNIST/B16；FMNIST/A16约14%，B256全部0	MAJOR：范围外推	REPHRASE
+C18	19,174,397	memory advantage is task dependent	Interpretive	CIFAR三seed均值与图像表	观察均值次序依任务/表示/协议改变；不是一般无益证明	中	REPHRASE
+C19	19,27,174,441,444,457	removing constraints raises accuracy / bounds or prices constraint cost	Mechanistic / causal	H1不同seed/epoch/执行规则；L442明确not paired	2.9/6.6pp只是跨协议观察差；H1还保留整数/零和；无因果价格或界	MAJOR	REMOVE CLAIM
+C20	22	independent rounding/truncation/bounding alone cannot satisfy all requirements	Mathematical	任意独立截断可破零和，权重界不约束历史J的反例	这些操作单独不保证三种约束；并非所有组合不可能满足	MINOR：绝对cannot过宽	REPHRASE
+C21	23	synaptic scaling motivates but does not imply this model	Interpretive	BIO98引用与文内明确限定	动机可以；不认证物理非负受体模型	低	KEEP
+C22	24,127	equal J is not equal data exposure/time	Definition	样本与vote_calls成本表L247起；P3样本记录	实际各臂读取不同样本数；计数相同不配平计算	低	KEEP
+C23	25,70,74,75	local ranking explains a single unobstructed choice, not global optimizer	Mathematical	交换论证与8对9反例；本审计hinge2→3反例	条件性局部oracle成立，无损失单调/收敛保证	低	KEEP
+C24	26,31	H2 tracks accumulated demand minus committed actions; related to EF	Mathematical	Prop3；H2 memory更新；EF相关文献	账本差精确；概念关联不继承EF收敛定理	低	KEEP
+C25	26,63,80	closed-loop vote histories differ; no cross-trajectory C−R=W	Mathematical	V依赖W；各轨迹D定义	恒等式逐轨迹成立，跨轨迹不可相减得同一W	低	KEEP
+C26	27	three contributions mapped to Sections5.9–5.11	Definition	现稿仅5.1–5.8；后续为附录	硬编码小节引用失效；用label引用	MINOR	REPHRASE
+C27	27,169	no superiority over implemented float/perceptron neighbours	Empirical	同特征最佳验证表L470–474	已有邻居均值更高；不能反向认证所有整数法永远更差	低	KEEP
+C28	29	max-score multiclass update shares +x/−x direction	Definition	run_publication_v22.vote_batch；Crammer–Singer一手论文	监督方向来源有依据；batch冻结/受限执行不等于完整在线算法	低	KEEP
+C29	30	sign representation differs from sparse balanced unit modifications	Definition	signSGD定义对比动作集合	符号压缩本身不保证行配平和支持预算	低	KEEP
+C30	30,33	integer training already exists	Empirical	NITRO-D一手摘要；文中整数SNN引用	整数训练不是未涉足领域；不能据此否定所有新问题	低，非穷尽查新	KEEP
+C31	31	EF under constraints / dual averaging+EF not new combinations	Empirical	Safe-EF与Composite EF官方/作者页面	已有邻近问题；本执行器定理需独立证明	低	KEEP
+C32	32	not continuous-time output dynamics; only first-event representation	Definition	编码附录；scores_of；events_first_spike.py	输出是线性argmax，只保留首事件；无完整流动力学评价	低	KEEP
+C33	33	direct-training, supervised, spatially local executor	Interpretive	跨类argmax+行排序+标签输入	写入在行内；不是仅突触局部可得信息的规则	MAJOR：local含义过强	REPHRASE
+C34	34,178,187	J is not energy/time/hardware evidence	Definition	J计数定义，无器件测量	本稿没有能效证据；保留限定	低	KEEP
+C35	37,42	single layer, no hidden layer, zero weights, linear scoring	Definition	TCCRPCore.__init__；scores_of；runner	模型身份一致；‘neuron model’需避免暗示额外动力学	低	KEEP
+C36	37,50	unique max; prediction ties incorrect; rival ties smallest index	Definition	unique_predictions；vote_batch.max；stable argsort	两种tie规则不同且实现明确	低	KEEP
+C37	40,44,47,84	frozen-batch vote, margin threshold1	Definition	legacy_vote:sy<=rival+(margin−1)，margin1	当前条件sy<=rival；不是sy<=rival+1	MINOR：阈值解释应明确	REPHRASE
+C38	48,63,64	U=dV−sumV; A rank invariant to centring/scaling	Mathematical	centered_demand；正仿射变换保序	A排序相同；H2相对扣除尺度改变则方法改变	低	KEEP
+C39	50,65	V nonzero gate, even when U zero or memory nonzero	Definition	TCCRPCore.begin_batch活跃行列表	V0不执行；常数非零V仍执行；记忆不绕过门控	低	KEEP
+C40	52,53,65	stable top/bottom pairs, original tail ordering	Definition	pairing.topk_pairs	端点集合与配对顺序都明确；截断/触界时顺序有作用	低	KEEP
+C41	55	drop whole pair, no replacement	Definition	topk_pairs:ok；无capacity_aware调用	是拒绝而非clip；不重解最优合法配对	低	KEEP
+C42	55,65	class-then-pair budget prefix; no global allocation	Definition	begin_batch pairs.extend；advance cursor	全局J合法，但不是跨类最大化总alignment	低	KEEP
+C43	57,58,61	incorporate U once, subtract actual commit, resume pending	Mathematical	begin_batch/advance/state_dict；runner恢复	部分提交恒等式成立，样本已计全批	低	KEEP
+C44	64	demand is not calibrated physical write amount	Interpretive	U定义与单位执行差异	未执行需求范数不能直接读作耗时/剩余批次	低	KEEP
+C45	68,190	at most one modification per coordinate, k pairs per row	Mathematical	2k≤d，排序端点不重叠，恢复cursor	批内确切L0=L1=2n≤2kC；不是整个多类只改2权重	低	KEEP
+C46	69,213	safe arithmetic and exact float64 integer scores	Mathematical	核心范围guard；d maxabsX maxabsW≤2^53	在给定界内精确表示；不是任意参数的全栈整数执行	低	KEEP
+C47	74,197	Euclidean closest-action reading only for exactly k pairs	Mathematical	平方展开，所有动作平方范数2k	至多k可不动时不能同推，g0是反例	低	KEEP
+C48	75,199,200,201	bound drop and prefix can lose local optimality	Mathematical	原稿明确8对9可行反例；本轮复核prefix	反例有效；不损害feasibility	低	KEEP
+C49	76,78,80,203	M_CUM=D, M_H2=D−(W−W0)	Mathematical	begin_batch/advance归纳	包括partial commit，逐轨迹精确，不保证精度	低	KEEP
+C50	83	four questions separated by evidence type	Definition	主test/shared V/event/best-val四类协议	结构合理，但route-B增加的问题需要一致更新导航	MINOR	REPHRASE
+C51	86,87,207	same seed split/order; fixed endpoint;30tests	Definition	equal_j协议/结果/成本表	同规则不同读入前缀；主结果不按验证选最好	低	KEEP
+C52	87,164	test previously seen; add-on not first blind evaluation	Definition	协议自披露与历史实验	应保留，不能凭新seed重新称untouched	低	KEEP
+C53	96,97,98,102	both memory means higher;CUM−A all10 positive	Empirical	equal_j每seed表229–238	两任务当前主终点观察成立，非一般优势	低	KEEP
+C54	104,111,112,113,114,115,116,126	all four memory contrasts contain zero after simultaneous correction	Empirical	预定6项配对t Bonferroni公式与表	主检验未确认记忆显著改善；小n模型条件	低	KEEP
+C55	126	H2−CUM inconsistent; neither ≥0.5 benefit excluded nor equivalence	Empirical	区间上界2.002/0.675，均非包含于±0.5	不等效、不无效；精度不足以排除目标收益	低	KEEP
+C56	129	same exogenous V removes different-vote input confound	Definition	publication_v23共享投票序列	控制输入序列，不控制各方法内部W；只作机械重放	低	KEEP
+C57	131,139,140,144	31/32 differ;terminalL1 4008/604;J81664	Empirical	共享V表与mechanism_checks；终态W差	pair list不同未必净delta不同；终态W差支持机械作用	MINOR：保留定义而不升级每步净动作	KEEP
+C58	144	subtraction not inert, but no denoising/bias correction/classification attribution	Interpretive	共享V重放无分类评估	支持轨迹区别，不支持收益机制	低	KEEP
+C59	146,147	RAND only selector replaced;dedicated RNG;weak negative control	Definition	random_pair_control_core.random_pairs；协议	直接改变选择规则及必要RNG；未来V/范数/暴露是后果	低	KEEP
+C60	149,157,158	A−RAND simultaneous intervals far above0	Empirical	P3每seed预测与配对统计	两任务具体政策差异强；不是强基线竞争力	低	KEEP
+C61	162,397	directional choice is necessary	Mechanistic / causal	仅A与一类uniform RAND对比	支持具体替换损害表现；未排除所有无此排序的有效策略	MAJOR	REPHRASE
+C62	164	RAND fullquota,4980batches,637200samples	Empirical	J=4980×2560；P3记录	提交量与批数匹配；不能以此证明几乎所有样本都违例	中：原因是额外解释	REPHRASE
+C63	164	below-chance accuracy reflects constant preference for a few classes	Mechanistic / causal	当前仅准确率/预测保存，未给confusion证据	类偏好可能相关；恒定单类在平衡测试上恰10%，不解释2.18%	MAJOR：无直接机制证据	REPHRASE
+C64	166,490,491,492,505,506,507	DVS means higher;all3 intervals cross0	Empirical	event_v2原值114/98/103等及描述t表	三order seeds和固定subject上的结果，无总体显著/等效	低	KEEP
+C65	168,169,217,478	same-feature neighbours share architecture/split, bestvalidation only	Definition	V24 P1记录；更新公式；表470–474	同特征定位有效；不与固定J测试混排行	低	KEEP
+C66	169,217	float_linear_free actually row-centred;perceptron may have integer values	Definition	W=P−meanP；N1累加整数V	dtype不等于数值是否整数，名称不代表free rowsum	低	KEEP
+C67	171,172,323	99saved states belowbound;run-wide batches bound	Mathematical	容量表315起；每批坐标至多±1	快照加批次上界可证明这些旧runs全程不触界	低	KEEP
+C68	172,178,323	we did not retrain smaller bound / capacity regime not evaluated	Empirical	E3已完成B16/64/256	只能限定旧主实验；作为全稿断言过时	MAJOR：正文与新增附录矛盾	REPHRASE
+C69	173,341	90validation points recomputed;positive mean advantages shrink	Empirical	保存预测曲线表；P1记录	离散点描述成立，不给连续曲线/显著性结论	低	KEEP
+C70	174	four confirmation runs refine the picture	Definition	route-B实际5个有训练实验+1只读	应称四项结果或用实验ID；确认/描述性混称	MINOR	REPHRASE
+C71	174,399,421	all54 tight-bound cells reach budget and zero rowsums	Empirical	E3summary与144预测核查；weight_summary	真实最终54格合法且可达；不证明所有界/预算都可达	低	KEEP
+C72	174,421	H2−CUM +0.05/−0.96/+0.76 at16/64/256	Empirical	E3raw三seed差值，e3_descriptive_reanalysis	MNIST应−0.0467/−0.9633/+0.7600；另有FMNIST三值	MAJOR：符号与范围	REPHRASE
+C73	19,174,421	tight-bound difference stays unresolved / no consistent gain	Interpretive	E3全六差；MNISTB64三seed均负	可说未建立稳定额外正益；不能说所有差异未分辨，未做等效	MAJOR	REPHRASE
+C74	174,421	pre-registered expectation helpsmore under saturation not supported	Interpretive	E3事前假设与当前六配置观察	假设未支持；非一般证伪，不证明扣除无效	中	REPHRASE
+C75	176	properties make algorithm definable/auditable, not accuracy guarantees	Interpretive	Prop1–3的对象；反例；代码	对三原始核心成立；E1遗漏需修复后才适用于全文	低	KEEP
+C76	177	Historical signal is worth keeping is empirical observation	Interpretive	原均值、新seed描述区间、CIFAR反转	worth是价值判断；改为这些图像设置记忆均值更高	中	REPHRASE
+C77	177,179	mean improvement did not pass pre-specified simultaneous test	Empirical	旧equal_j六区间	仍成立；加入E4时必须同时交代不同统计口径	低	KEEP
+C78	178	signed sum not biological resource;linear first-time readout;limited subjects	Interpretive	模型与event协议	三项范围限制有依据，紧界未测句除外	低	KEEP
+C79	179	bounded but complete argument	Interpretive	当前E1不一致与剩余novelty问题	目前不complete；修改后仅称证据范围明确，不宣称研究充分	MAJOR	REPHRASE
+C80	183	AI executes/implements but not used to generate any measurement or figure	Definition	同一句声明及项目工作记录	实验数值来自执行程序不等于AI未参与生成分析/图；作者验证须真实确认	MAJOR	REPHRASE
+C81	185	algorithm fully defined by1–4	Definition	A/CUM/H2核心；TAU实际memory遗漏	对三核心基本正确；含E1的全部方法尚未完整定义	MAJOR若泛指全部	REPHRASE
+C82	187	training rule for spiking neural networks	Interpretive	固定first-time输入+线性argmax	建议称spike-time features上的约束线性学习，不暗示动态SNN训练	中	REPHRASE
+C83	206	image encoding midpoint and silent sentinel, no hidden centring	Definition	quantized_latency_first；固定参数	x=1021−4v+3I[v=0]；表征几乎仿射，不自动提供时序动力学	低	KEEP
+C84	209,210,480	DVS firstsecond,pooled32×32,polarity channels,officialsplit	Definition	events_first_spike代码与event协议	仅首事件2048维输入；不能说保留完整事件流	低	KEEP
+C85	211,518	ridge centred features/rows,λ1,no bias	Definition	event ridge实现与附录公式	同表示实数零和参考；不是best possible线性模型	低	KEEP
+C86	214	saved pending/data/RNG enables resumption;fullbatch samplescount	Definition	state_dict/runner字段	实现语义合理；历史文件实际是否保留需单独查	低	KEEP
+C87	215	resource windows not comparable speedratios	Interpretive	记录窗口边界不同与exactreuse	报告单项窗口合法，不推出算法速度优势	低	KEEP
+C88	242,247	n5 t-model assumptions;reused test;not distributionfree	Definition	paired t公式及样本设计	必须保留；seed SD不是subject或population uncertainty	低	KEEP
+C89	366	P3 artifactaudit no problems	Empirical	已有artifact_audit与原始预测范围	可准确报告该审计范围；不证明新route-B的机制解释正确	低	KEEP
+C90	368	all routeB rules unchanged/frozen executor	Definition	核心rank仍同，TAU有额外记忆且选择器改变	只共同提交/门控语义未变；完整方法不能说均与A相同	MAJOR	REPHRASE
+C91	368	total144trainingcells,2882seconds	Empirical	status只加最终stage窗口；E5两次异常记录	144最终完成；至少152尝试；第一次额外31.179s加第二次需计入	MAJOR：资源记录缺失	ADD ANALYSIS
+C92	368	no historical record modified	Empirical	e5_budget_ceiling.json写stale protocol/ledger removed；refreeze记录	旧阶段不动与本阶段重建要分开；失败原始记录是否完整尚不能认证	MAJOR	REPHRASE
+C93	370	τ→0 recovers ranked rule	Mathematical	Gumbel-topk、ties、负端顺序、TAU累计U	同g无ties的端点集合趋近；不是完整A或prefix/bound路径严格复现	MAJOR	REPHRASE
+C94	372	temperature table lastcolumn A	Definition	实际tabular只有五τ列	表题无对应A列；另注明3vs5seed不匹配	MINOR	REPHRASE
+C95	383	smalltau accuracyagreement serves as consistency check	Interpretive	真实CUM-memory反例；FMNIST79.21vsA76.23	accuracy接近不证明算法等价；测试只检查无ties端点集合	MAJOR	REMOVE CLAIM
+C96	383	wide sufficient regime rather than narrow optimum	Interpretive	仅五个τ点，无信息量指标，TAU身份差异	只能说该实际方法四个离散温度点分数相近，未给充分条件	MAJOR	REPHRASE
+C97	385,393	CIFAR4arm3seed endpointmeans	Empirical	E2summary与保存预测独立重算	数值吻合，属于灰度firstspike线性设置	低	KEEP
+C98	397	memory rules no longer help	Mechanistic / causal	A均值高于CUM/H2,n3	可写当前三seed均值更低，不能概括一般无益	中	REPHRASE
+C99	397	low performance because linear readout farfromSOTA	Mechanistic / causal	当前单一配置结果	表示/架构是合理解释，不是已隔离的原因或性能上界	中	REPHRASE
+C100	399,401	table reports boundary counts/full bothdatasets	Definition	paper表缺触界数量且只列FMNIST2行；完整CSV可用	补完整表/链接，不伪称表内已有全部字段	MINOR	REPHRASE
+C101	423	five seeds not previouslyused;settingsmatch	Definition	E4protocol与对应新seed	新随机划分/顺序，零初始化；不改变数据集身份	低	KEEP
+C102	425,440	descriptive95 not pre-registered family;thirdtime acrosszero	Empirical	E4与历史区间不同范围、不同重复来源	保持分组，不把重复跨零当成无效或等效的证据累加	中	REPHRASE
+C103	442	H1 differentprotocol/seeds;readonly capabilityreference	Definition	H1记录与L442	此限定准确，应让摘要/表题也遵循，而非后文抵消强断言	低	KEEP
+C104	459	20epoch maximum about2.12e7,originalrequestaboveit	Mathematical	20×ceil53100/128×2×10×128=21248000	正确硬上界；单次实际终点不能当全方法上界	低	KEEP
+C105	459	secondstop shows memoryarms reachceilingearlier	Mechanistic / causal	仅CUM/mnist101未达，A6格到达	当前这个CUM运行行动更少；未验证所有H2与所有seed的上限	MAJOR：以单格泛化	REPHRASE
+C106	459	memoryadvantage positive,no newcrossing over budgetinterval	Interpretive	E5四离散验证点	仅四点相对A均值正；不能保证点间无交叉，CUM/H2另有换序	中	REPHRASE
+C107	459	both last readings below their12.75M peak	Empirical	E5表：FMNIST H2在6.37M为80.19，高于12.75M79.15	可说终点低于12.75M；不能称所有方法12.75M为自身峰值	MINOR	REPHRASE
+C108	460	no training/evaluation beyond recordedcells	Empirical	E5early1+7attempts与删除旧ledger记录	需重建全部尝试和testreceipt，不可只列最终144格	MAJOR	ADD ANALYSIS
+C109	481	eventbudget revised after reachability before eventaccuracy	Definition	eventsv1/v2协议、not_reached与复用记录	披露真实修订，不能称原协议确认通过	低	KEEP
+C110	514,517	event H2−CUM all3 positive butallCIcrosszero	Empirical	eventraw9格与interval表	正方向观察成立，不能推额外benefit已确认	低	KEEP
+C111	518	ridge92/288 not bestlinear;no complex temporal advantage	Interpretive	ridge单fit与模型范围	结论克制合理；不存在复杂流处理证据	低	KEEP
+C112	审计扩展：旧B	nonconserved isolates conservation	Mechanistic / causal	run_novelty_v2.py:136–145,188–196	同时改变符号门控、数量、界、几何和代价，当前稿不作此claim	若恢复则MAJOR	REMOVE CLAIM
+C113	审计扩展：旧C	projected tests only need for projection	Mechanistic / causal	run_novelty_v2.py:197–206；u=(1,0,0,0)反例	浮点密集步与错误L1记账，不是同可行集的单因素比较	若恢复则MAJOR	REMOVE CLAIM
+C114	审计扩展：措辞	without backpropagation/gradient-based optimization is a contribution	Interpretive	无autodiff但−V属于单位hinge次梯度；线性模型	无自动微分是实现事实，梯度无关及重大创新不成立；当前摘要未写	包装风险	REPHRASE
+C115	审计扩展：损失	local alignment guarantees lossdescent	Mathematical	本轮synthetic x=(2,0),(0,1)，hinge2→3	存在正alignment而损失上升的有限步反例；当前稿已否认此推论	若恢复则错误	REMOVE CLAIM
+C116	审计扩展：性能	conservation improves learning	Mechanistic / causal	Prop1仅结构；历史B/C多因素	没有隔离的性能证据；最小贡献不需要它	缺直接因果证据	REMOVE CLAIM
+C117	未来争点	strong reasonable feasible-selector comparison	Interpretive	当前只用均匀弱负控制定位选择器	若评审关心竞争力，可另立协议；不属于现有claim必修	不阻断窄结论	CAN DEFER TO REBUTTAL
+C118	未来争点	more seeds and sensitivity for generality	Interpretive	已有主5seed+新5seed+多个任务	不改变当前方法身份错误，非无限追加理由	可选	NICE-TO-HAVE

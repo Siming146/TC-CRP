@@ -1,0 +1,41 @@
+{
+  "schema": "cifar10dvs-target70-single-test-cpu-v1",
+  "purpose": "finish the frozen single test after the CUDA-saved training features could not be reproduced bitwise on CPU",
+  "frozen_frontend_sha256": "ca41f75a5bff057d13dc14ca67cc97f9772fd5b0c4623b73b311025649dc2af8",
+  "frozen_head_sha256": {
+    "101": "640c6521018ea66751bc081a07eab0b82fa2872af7d80c879dcd6775170171d2",
+    "211": "5707898e21da6b57d96d64746630550cc012067f846aeb3967c29b9f18909725",
+    "307": "33ba5f0ba026bc5893ca9650ae0722da2668127404d3252c899d6bfa8fc5c34c"
+  },
+  "frozen_train_split_sha256": "0cefa27b80efa427843aef8c056dfbe2664da725a2c399e2a6caab2e53a564ea",
+  "original_test_sha256": "98a7261de4ae7940ae45d123ec5154121a96e4467382e2c39c9f0f77515fd629",
+  "confirmation_summary_sha256": "d65a60a2150ef5f8df6e59ce0e7d6911980271d2a696ce74d5d84740e3ddf840",
+  "gpu_confirmation_accuracy": {
+    "101": 0.7333333333333333,
+    "211": 0.7133333333333334,
+    "307": 0.7322222222222222
+  },
+  "gpu_confirmation_mean": 0.7262962962962963,
+  "prior_attempt_sha256": "bd39db1be3d7a58c2fce637fa46bef94eae7a7cee967cd9cfb101d8613778007",
+  "prior_attempt_failure": "RuntimeError: Train-only quantization scale does not reproduce frozen features",
+  "substitution": "training, validation and test embeddings are all produced on CPU with the frozen frontend, so one consistent 99.9 percentile scale applies to every split",
+  "validation_gate": "the three frozen heads must stay within 2.0 pp of their recorded GPU validation accuracy on the CPU-recomputed validation features, otherwise no test row is read",
+  "seeds": [
+    101,
+    211,
+    307
+  ],
+  "test_rows": 1000,
+  "max_test_evaluations": 3,
+  "max_wall_seconds": 1800,
+  "gpu_seconds": 0,
+  "note": "the historical test split was used in earlier project stages; this is not a project-level blind test",
+  "source_sha256": {
+    "snn_cuda/snn_cuda/cifar10dvs_first_spike.py": "2a16349d16eed230b371a9f275d9407644c7f88bb08d36e3c6442462778ff306",
+    "snn_cuda/snn_cuda/cifar10dvs_event_volume.py": "34b4c31582aa38e994f9a63943bdf5c5cf8542e98138abf105159051ba6dc9c1",
+    "snn_cuda/snn_cuda/cifar10dvs_event_frontend.py": "eb04299d19a9886ba4f741a4ee1241dde19583e758c50740b5202f4f32a71c53",
+    "snn_cuda/snn_cuda/experiments/run_cifar10dvs_target70.py": "fde54e838966311883362e0bfc5ee408d73c1d48841fffe1fddfc27fc76f47ec",
+    "snn_cuda/snn_cuda/experiments/run_cifar10dvs_target70_test_cpu.py": "697ba3bbb3766fdd7037eb2f9910c9d1452803c48afa2d536cb282d1c3ccf4f5",
+    "snn_cuda/snn_cuda/tc_crp_core.py": "4e044bae85d7b8c111fe42d4520909373faedea41efd846f257203f6ee1ecf6a"
+  }
+}

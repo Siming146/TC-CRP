@@ -1,0 +1,841 @@
+{
+  "kind": "corrected pending-state counterfactual (v2)",
+  "device": "cpu",
+  "gpu_used": false,
+  "new_training_runs": 0,
+  "new_vote_batches": 0,
+  "validation_evaluations": 16,
+  "test_evaluations": 0,
+  "environment": {
+    "python": "/home/fail/anaconda3/bin/python",
+    "torch": "2.4.1+cu121",
+    "cuda_available": false
+  },
+  "checkpoints_total": 24,
+  "checkpoints_with_pending": 22,
+  "checkpoints_with_impact": 16,
+  "actions_kept_total": 31868,
+  "actions_dropped_total": 7044,
+  "pooled": {
+    "fixed_rival_weight_per_action": {
+      "kept": 108880.98443579767,
+      "dropped": 61044.93540601931,
+      "dropped_over_kept": 0.5606574529275571
+    },
+    "margin_weight_per_action": {
+      "kept": 99207.2215702272,
+      "dropped": 61294.337734241904,
+      "dropped_over_kept": 0.6178414914165561
+    }
+  },
+  "error_counts": {
+    "kept": {
+      "corrected_errors": 5146,
+      "introduced_errors": 5436,
+      "prediction_flips": 12563,
+      "rival_switched": 25345,
+      "tie_involved": 3
+    },
+    "dropped": {
+      "corrected_errors": 320,
+      "introduced_errors": 1018,
+      "prediction_flips": 1594,
+      "rival_switched": 2951,
+      "tie_involved": 3
+    }
+  },
+  "supersedes": [
+    "posthoc_dropped_impact_20260920",
+    "posthoc_adaptive_spend_20260920"
+  ],
+  "checkpoints": [
+    {
+      "checkpoint": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_17/budget_1593600.pt",
+      "source": "confirmation_v1",
+      "dataset": "fmnist",
+      "budget": 1593600,
+      "remaining_rows": 5,
+      "total_rows_in_batch": 10,
+      "kept_pairs_remaining": 566,
+      "proposed_pairs_remaining": 640,
+      "kept_pair_ratio_remaining": 0.884375,
+      "excluded_partial_row": false,
+      "kept_step": {
+        "actions": 2264,
+        "fixed_rival_weight_per_action": 133481.47261484098,
+        "margin_weight_per_action": 113239.03533568904,
+        "mean_abs_delta_fixed_rival": 51220.68711864407,
+        "mean_abs_delta_margin": 43453.0806779661,
+        "rival_switched": 1472,
+        "tie_involved": 0,
+        "corrected_errors": 423,
+        "introduced_errors": 337,
+        "prediction_flips": 920,
+        "flip_rate": 0.15593220338983052
+      },
+      "dropped_step": {
+        "actions": 296,
+        "fixed_rival_weight_per_action": 39272.74662162162,
+        "margin_weight_per_action": 39419.04054054054,
+        "mean_abs_delta_fixed_rival": 1970.2937288135593,
+        "mean_abs_delta_margin": 1977.633220338983,
+        "rival_switched": 84,
+        "tie_involved": 0,
+        "corrected_errors": 8,
+        "introduced_errors": 14,
+        "prediction_flips": 29,
+        "flip_rate": 0.004915254237288135
+      },
+      "checks": {
+        "delta_zero_sum": true,
+        "score_identity": true,
+        "actions_partition": true
+      }
+    },
+    {
+      "checkpoint": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_17/budget_3187200.pt",
+      "source": "confirmation_v1",
+      "dataset": "fmnist",
+      "budget": 3187200,
+      "remaining_rows": 8,
+      "total_rows_in_batch": 10,
+      "kept_pairs_remaining": 925,
+      "proposed_pairs_remaining": 1024,
+      "kept_pair_ratio_remaining": 0.9033203125,
+      "excluded_partial_row": false,
+      "kept_step": {
+        "actions": 3700,
+        "fixed_rival_weight_per_action": 108488.7335135135,
+        "margin_weight_per_action": 102664.81027027027,
+        "mean_abs_delta_fixed_rival": 68035.30745762712,
+        "mean_abs_delta_margin": 64383.01661016949,
+        "rival_switched": 2467,
+        "tie_involved": 0,
+        "corrected_errors": 713,
+        "introduced_errors": 533,
+        "prediction_flips": 1484,
+        "flip_rate": 0.25152542372881354
+      },
+      "dropped_step": {
+        "actions": 396,
+        "fixed_rival_weight_per_action": 98304.398989899,
+        "margin_weight_per_action": 97236.23737373737,
+        "mean_abs_delta_fixed_rival": 6598.057966101695,
+        "mean_abs_delta_margin": 6526.364406779661,
+        "rival_switched": 119,
+        "tie_involved": 0,
+        "corrected_errors": 12,
+        "introduced_errors": 71,
+        "prediction_flips": 87,
+        "flip_rate": 0.014745762711864407
+      },
+      "checks": {
+        "delta_zero_sum": true,
+        "score_identity": true,
+        "actions_partition": true
+      }
+    },
+    {
+      "checkpoint": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_17/budget_796800.pt",
+      "source": "confirmation_v1",
+      "dataset": "fmnist",
+      "budget": 796800,
+      "remaining_rows": 8,
+      "total_rows_in_batch": 10,
+      "kept_pairs_remaining": 1001,
+      "proposed_pairs_remaining": 1024,
+      "kept_pair_ratio_remaining": 0.9775390625,
+      "excluded_partial_row": true,
+      "kept_step": {
+        "actions": 4004,
+        "fixed_rival_weight_per_action": 131759.76023976025,
+        "margin_weight_per_action": 111594.22827172827,
+        "mean_abs_delta_fixed_rival": 89417.97966101694,
+        "mean_abs_delta_margin": 75732.76101694915,
+        "rival_switched": 3364,
+        "tie_involved": 0,
+        "corrected_errors": 1013,
+        "introduced_errors": 865,
+        "prediction_flips": 2227,
+        "flip_rate": 0.37745762711864406
+      },
+      "dropped_step": {
+        "actions": 92,
+        "fixed_rival_weight_per_action": 168144.48913043478,
+        "margin_weight_per_action": 170359.40217391305,
+        "mean_abs_delta_fixed_rival": 2621.91406779661,
+        "mean_abs_delta_margin": 2656.4516949152544,
+        "rival_switched": 84,
+        "tie_involved": 0,
+        "corrected_errors": 27,
+        "introduced_errors": 42,
+        "prediction_flips": 96,
+        "flip_rate": 0.016271186440677966
+      },
+      "checks": {
+        "delta_zero_sum": true,
+        "score_identity": true,
+        "actions_partition": true
+      }
+    },
+    {
+      "checkpoint": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_29/budget_1593600.pt",
+      "source": "confirmation_v1",
+      "dataset": "fmnist",
+      "budget": 1593600,
+      "remaining_rows": 3,
+      "total_rows_in_batch": 10,
+      "kept_pairs_remaining": 346,
+      "proposed_pairs_remaining": 384,
+      "kept_pair_ratio_remaining": 0.9010416666666666,
+      "excluded_partial_row": false,
+      "kept_step": {
+        "actions": 1384,
+        "fixed_rival_weight_per_action": 95769.2362716763,
+        "margin_weight_per_action": 88230.79624277457,
+        "mean_abs_delta_fixed_rival": 22465.19033898305,
+        "mean_abs_delta_margin": 20696.85118644068,
+        "rival_switched": 419,
+        "tie_involved": 0,
+        "corrected_errors": 107,
+        "introduced_errors": 132,
+        "prediction_flips": 250,
+        "flip_rate": 0.0423728813559322
+      },
+      "dropped_step": {
+        "actions": 152,
+        "fixed_rival_weight_per_action": 67021.26315789473,
+        "margin_weight_per_action": 67124.03289473684,
+        "mean_abs_delta_fixed_rival": 1726.6494915254236,
+        "mean_abs_delta_margin": 1729.2971186440677,
+        "rival_switched": 14,
+        "tie_involved": 0,
+        "corrected_errors": 5,
+        "introduced_errors": 7,
+        "prediction_flips": 16,
+        "flip_rate": 0.002711864406779661
+      },
+      "checks": {
+        "delta_zero_sum": true,
+        "score_identity": true,
+        "actions_partition": true
+      }
+    },
+    {
+      "checkpoint": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_29/budget_3187200.pt",
+      "source": "confirmation_v1",
+      "dataset": "fmnist",
+      "budget": 3187200,
+      "skipped": "no pending batch"
+    },
+    {
+      "checkpoint": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_29/budget_796800.pt",
+      "source": "confirmation_v1",
+      "dataset": "fmnist",
+      "budget": 796800,
+      "remaining_rows": 8,
+      "total_rows_in_batch": 10,
+      "kept_pairs_remaining": 839,
+      "proposed_pairs_remaining": 1024,
+      "kept_pair_ratio_remaining": 0.8193359375,
+      "excluded_partial_row": true,
+      "kept_step": {
+        "actions": 3356,
+        "fixed_rival_weight_per_action": 121147.3173420739,
+        "margin_weight_per_action": 101336.97020262216,
+        "mean_abs_delta_fixed_rival": 68910.23677966102,
+        "mean_abs_delta_margin": 57641.84271186441,
+        "rival_switched": 2518,
+        "tie_involved": 0,
+        "corrected_errors": 572,
+        "introduced_errors": 801,
+        "prediction_flips": 1638,
+        "flip_rate": 0.2776271186440678
+      },
+      "dropped_step": {
+        "actions": 740,
+        "fixed_rival_weight_per_action": 59958.14324324324,
+        "margin_weight_per_action": 62293.79864864865,
+        "mean_abs_delta_fixed_rival": 7520.173898305085,
+        "mean_abs_delta_margin": 7813.120508474576,
+        "rival_switched": 184,
+        "tie_involved": 0,
+        "corrected_errors": 29,
+        "introduced_errors": 131,
+        "prediction_flips": 186,
+        "flip_rate": 0.03152542372881356
+      },
+      "checks": {
+        "delta_zero_sum": true,
+        "score_identity": true,
+        "actions_partition": true
+      }
+    },
+    {
+      "checkpoint": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_43/budget_1593600.pt",
+      "source": "confirmation_v1",
+      "dataset": "fmnist",
+      "budget": 1593600,
+      "remaining_rows": 3,
+      "total_rows_in_batch": 10,
+      "kept_pairs_remaining": 317,
+      "proposed_pairs_remaining": 384,
+      "kept_pair_ratio_remaining": 0.8255208333333334,
+      "excluded_partial_row": false,
+      "kept_step": {
+        "actions": 1268,
+        "fixed_rival_weight_per_action": 77228.37697160883,
+        "margin_weight_per_action": 71806.17902208203,
+        "mean_abs_delta_fixed_rival": 16597.55627118644,
+        "mean_abs_delta_margin": 15432.243220338984,
+        "rival_switched": 396,
+        "tie_involved": 0,
+        "corrected_errors": 82,
+        "introduced_errors": 160,
+        "prediction_flips": 258,
+        "flip_rate": 0.04372881355932203
+      },
+      "dropped_step": {
+        "actions": 268,
+        "fixed_rival_weight_per_action": 58854.649253731346,
+        "margin_weight_per_action": 59997.932835820895,
+        "mean_abs_delta_fixed_rival": 2673.397627118644,
+        "mean_abs_delta_margin": 2725.3298305084745,
+        "rival_switched": 61,
+        "tie_involved": 0,
+        "corrected_errors": 7,
+        "introduced_errors": 24,
+        "prediction_flips": 39,
+        "flip_rate": 0.006610169491525424
+      },
+      "checks": {
+        "delta_zero_sum": true,
+        "score_identity": true,
+        "actions_partition": true
+      }
+    },
+    {
+      "checkpoint": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_43/budget_3187200.pt",
+      "source": "confirmation_v1",
+      "dataset": "fmnist",
+      "budget": 3187200,
+      "skipped": "no pending batch"
+    },
+    {
+      "checkpoint": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_43/budget_796800.pt",
+      "source": "confirmation_v1",
+      "dataset": "fmnist",
+      "budget": 796800,
+      "remaining_rows": 4,
+      "total_rows_in_batch": 10,
+      "kept_pairs_remaining": 438,
+      "proposed_pairs_remaining": 512,
+      "kept_pair_ratio_remaining": 0.85546875,
+      "excluded_partial_row": true,
+      "kept_step": {
+        "actions": 1752,
+        "fixed_rival_weight_per_action": 90638.25742009132,
+        "margin_weight_per_action": 84226.7848173516,
+        "mean_abs_delta_fixed_rival": 26914.953728813558,
+        "mean_abs_delta_margin": 25011.072372881357,
+        "rival_switched": 1096,
+        "tie_involved": 0,
+        "corrected_errors": 126,
+        "introduced_errors": 307,
+        "prediction_flips": 530,
+        "flip_rate": 0.08983050847457627
+      },
+      "dropped_step": {
+        "actions": 296,
+        "fixed_rival_weight_per_action": 68455.12837837837,
+        "margin_weight_per_action": 68546.23648648648,
+        "mean_abs_delta_fixed_rival": 3434.3589830508477,
+        "mean_abs_delta_margin": 3438.9298305084744,
+        "rival_switched": 89,
+        "tie_involved": 0,
+        "corrected_errors": 8,
+        "introduced_errors": 37,
+        "prediction_flips": 52,
+        "flip_rate": 0.008813559322033898
+      },
+      "checks": {
+        "delta_zero_sum": true,
+        "score_identity": true,
+        "actions_partition": true
+      }
+    },
+    {
+      "checkpoint": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_17/budget_1593600.pt",
+      "source": "confirmation_v1",
+      "dataset": "mnist",
+      "budget": 1593600,
+      "remaining_rows": 3,
+      "total_rows_in_batch": 10,
+      "kept_pairs_remaining": 206,
+      "proposed_pairs_remaining": 384,
+      "kept_pair_ratio_remaining": 0.5364583333333334,
+      "excluded_partial_row": false,
+      "kept_step": {
+        "actions": 824,
+        "fixed_rival_weight_per_action": 120700.54004854368,
+        "margin_weight_per_action": 104626.14077669903,
+        "mean_abs_delta_fixed_rival": 16857.160169491526,
+        "mean_abs_delta_margin": 14612.193220338982,
+        "rival_switched": 1069,
+        "tie_involved": 1,
+        "corrected_errors": 143,
+        "introduced_errors": 130,
+        "prediction_flips": 336,
+        "flip_rate": 0.05694915254237288
+      },
+      "dropped_step": {
+        "actions": 712,
+        "fixed_rival_weight_per_action": 32723.148876404495,
+        "margin_weight_per_action": 31923.23595505618,
+        "mean_abs_delta_fixed_rival": 3948.9630508474575,
+        "mean_abs_delta_margin": 3852.431186440678,
+        "rival_switched": 238,
+        "tie_involved": 1,
+        "corrected_errors": 19,
+        "introduced_errors": 54,
+        "prediction_flips": 90,
+        "flip_rate": 0.015254237288135594
+      },
+      "checks": {
+        "delta_zero_sum": true,
+        "score_identity": true,
+        "actions_partition": true
+      }
+    },
+    {
+      "checkpoint": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_17/budget_3187200.pt",
+      "source": "confirmation_v1",
+      "dataset": "mnist",
+      "budget": 3187200,
+      "remaining_rows": 7,
+      "total_rows_in_batch": 9,
+      "kept_pairs_remaining": 633,
+      "proposed_pairs_remaining": 896,
+      "kept_pair_ratio_remaining": 0.7064732142857143,
+      "excluded_partial_row": false,
+      "kept_step": {
+        "actions": 2532,
+        "fixed_rival_weight_per_action": 99663.03120063191,
+        "margin_weight_per_action": 88804.70063191153,
+        "mean_abs_delta_fixed_rival": 42770.643220338985,
+        "mean_abs_delta_margin": 38110.763050847454,
+        "rival_switched": 2266,
+        "tie_involved": 0,
+        "corrected_errors": 348,
+        "introduced_errors": 263,
+        "prediction_flips": 709,
+        "flip_rate": 0.12016949152542374
+      },
+      "dropped_step": {
+        "actions": 1052,
+        "fixed_rival_weight_per_action": 55381.29752851711,
+        "margin_weight_per_action": 54114.247148288974,
+        "mean_abs_delta_fixed_rival": 9874.766949152543,
+        "mean_abs_delta_margin": 9648.845423728813,
+        "rival_switched": 570,
+        "tie_involved": 0,
+        "corrected_errors": 42,
+        "introduced_errors": 153,
+        "prediction_flips": 224,
+        "flip_rate": 0.03796610169491525
+      },
+      "checks": {
+        "delta_zero_sum": true,
+        "score_identity": true,
+        "actions_partition": true
+      }
+    },
+    {
+      "checkpoint": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_17/budget_796800.pt",
+      "source": "confirmation_v1",
+      "dataset": "mnist",
+      "budget": 796800,
+      "remaining_rows": 3,
+      "total_rows_in_batch": 10,
+      "kept_pairs_remaining": 363,
+      "proposed_pairs_remaining": 384,
+      "kept_pair_ratio_remaining": 0.9453125,
+      "excluded_partial_row": true,
+      "kept_step": {
+        "actions": 1452,
+        "fixed_rival_weight_per_action": 135799.17217630855,
+        "margin_weight_per_action": 129017.92975206612,
+        "mean_abs_delta_fixed_rival": 33420.406440677965,
+        "mean_abs_delta_margin": 31751.53118644068,
+        "rival_switched": 1902,
+        "tie_involved": 0,
+        "corrected_errors": 512,
+        "introduced_errors": 234,
+        "prediction_flips": 885,
+        "flip_rate": 0.15
+      },
+      "dropped_step": {
+        "actions": 84,
+        "fixed_rival_weight_per_action": 26655.178571428572,
+        "margin_weight_per_action": 26439.535714285714,
+        "mean_abs_delta_fixed_rival": 379.49745762711865,
+        "mean_abs_delta_margin": 376.42728813559324,
+        "rival_switched": 18,
+        "tie_involved": 0,
+        "corrected_errors": 2,
+        "introduced_errors": 7,
+        "prediction_flips": 9,
+        "flip_rate": 0.0015254237288135593
+      },
+      "checks": {
+        "delta_zero_sum": true,
+        "score_identity": true,
+        "actions_partition": true
+      }
+    },
+    {
+      "checkpoint": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_29/budget_1593600.pt",
+      "source": "confirmation_v1",
+      "dataset": "mnist",
+      "budget": 1593600,
+      "remaining_rows": 2,
+      "total_rows_in_batch": 10,
+      "kept_pairs_remaining": 205,
+      "proposed_pairs_remaining": 256,
+      "kept_pair_ratio_remaining": 0.80078125,
+      "excluded_partial_row": false,
+      "kept_step": {
+        "actions": 820,
+        "fixed_rival_weight_per_action": 163973.9987804878,
+        "margin_weight_per_action": 157425.4256097561,
+        "mean_abs_delta_fixed_rival": 22789.606610169492,
+        "mean_abs_delta_margin": 21879.46593220339,
+        "rival_switched": 1292,
+        "tie_involved": 0,
+        "corrected_errors": 96,
+        "introduced_errors": 356,
+        "prediction_flips": 548,
+        "flip_rate": 0.0928813559322034
+      },
+      "dropped_step": {
+        "actions": 204,
+        "fixed_rival_weight_per_action": 15417.225490196079,
+        "margin_weight_per_action": 15460.833333333334,
+        "mean_abs_delta_fixed_rival": 533.0701694915255,
+        "mean_abs_delta_margin": 534.5779661016949,
+        "rival_switched": 29,
+        "tie_involved": 0,
+        "corrected_errors": 13,
+        "introduced_errors": 6,
+        "prediction_flips": 22,
+        "flip_rate": 0.003728813559322034
+      },
+      "checks": {
+        "delta_zero_sum": true,
+        "score_identity": true,
+        "actions_partition": true
+      }
+    },
+    {
+      "checkpoint": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_29/budget_3187200.pt",
+      "source": "confirmation_v1",
+      "dataset": "mnist",
+      "budget": 3187200,
+      "remaining_rows": 7,
+      "total_rows_in_batch": 9,
+      "kept_pairs_remaining": 674,
+      "proposed_pairs_remaining": 896,
+      "kept_pair_ratio_remaining": 0.7522321428571429,
+      "excluded_partial_row": false,
+      "kept_step": {
+        "actions": 2696,
+        "fixed_rival_weight_per_action": 98534.42581602374,
+        "margin_weight_per_action": 94018.31824925815,
+        "mean_abs_delta_fixed_rival": 45025.222372881355,
+        "mean_abs_delta_margin": 42961.59084745763,
+        "rival_switched": 1967,
+        "tie_involved": 1,
+        "corrected_errors": 522,
+        "introduced_errors": 338,
+        "prediction_flips": 953,
+        "flip_rate": 0.16152542372881357
+      },
+      "dropped_step": {
+        "actions": 888,
+        "fixed_rival_weight_per_action": 68978.89301801802,
+        "margin_weight_per_action": 69445.5472972973,
+        "mean_abs_delta_fixed_rival": 10381.907966101695,
+        "mean_abs_delta_margin": 10452.143389830508,
+        "rival_switched": 435,
+        "tie_involved": 1,
+        "corrected_errors": 48,
+        "introduced_errors": 162,
+        "prediction_flips": 242,
+        "flip_rate": 0.04101694915254237
+      },
+      "checks": {
+        "delta_zero_sum": true,
+        "score_identity": true,
+        "actions_partition": true
+      }
+    },
+    {
+      "checkpoint": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_29/budget_796800.pt",
+      "source": "confirmation_v1",
+      "dataset": "mnist",
+      "budget": 796800,
+      "remaining_rows": 2,
+      "total_rows_in_batch": 10,
+      "kept_pairs_remaining": 188,
+      "proposed_pairs_remaining": 256,
+      "kept_pair_ratio_remaining": 0.734375,
+      "excluded_partial_row": true,
+      "kept_step": {
+        "actions": 752,
+        "fixed_rival_weight_per_action": 142179.2034574468,
+        "margin_weight_per_action": 166369.2340425532,
+        "mean_abs_delta_fixed_rival": 18121.823898305083,
+        "mean_abs_delta_margin": 21205.02779661017,
+        "rival_switched": 1504,
+        "tie_involved": 1,
+        "corrected_errors": 147,
+        "introduced_errors": 371,
+        "prediction_flips": 666,
+        "flip_rate": 0.11288135593220339
+      },
+      "dropped_step": {
+        "actions": 272,
+        "fixed_rival_weight_per_action": 97902.00367647059,
+        "margin_weight_per_action": 100033.10294117648,
+        "mean_abs_delta_fixed_rival": 4513.448305084746,
+        "mean_abs_delta_margin": 4611.695593220339,
+        "rival_switched": 257,
+        "tie_involved": 1,
+        "corrected_errors": 21,
+        "introduced_errors": 117,
+        "prediction_flips": 170,
+        "flip_rate": 0.0288135593220339
+      },
+      "checks": {
+        "delta_zero_sum": true,
+        "score_identity": true,
+        "actions_partition": true
+      }
+    },
+    {
+      "checkpoint": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_43/budget_1593600.pt",
+      "source": "confirmation_v1",
+      "dataset": "mnist",
+      "budget": 1593600,
+      "remaining_rows": 5,
+      "total_rows_in_batch": 7,
+      "kept_pairs_remaining": 503,
+      "proposed_pairs_remaining": 640,
+      "kept_pair_ratio_remaining": 0.7859375,
+      "excluded_partial_row": false,
+      "kept_step": {
+        "actions": 2012,
+        "fixed_rival_weight_per_action": 66339.85089463221,
+        "margin_weight_per_action": 65161.19085487077,
+        "mean_abs_delta_fixed_rival": 22623.013559322033,
+        "mean_abs_delta_margin": 22221.070508474575,
+        "rival_switched": 1326,
+        "tie_involved": 0,
+        "corrected_errors": 108,
+        "introduced_errors": 181,
+        "prediction_flips": 351,
+        "flip_rate": 0.05949152542372881
+      },
+      "dropped_step": {
+        "actions": 548,
+        "fixed_rival_weight_per_action": 64887.700729927004,
+        "margin_weight_per_action": 63544.50912408759,
+        "mean_abs_delta_fixed_rival": 6026.857627118644,
+        "mean_abs_delta_margin": 5902.100169491526,
+        "rival_switched": 343,
+        "tie_involved": 0,
+        "corrected_errors": 23,
+        "introduced_errors": 59,
+        "prediction_flips": 104,
+        "flip_rate": 0.017627118644067796
+      },
+      "checks": {
+        "delta_zero_sum": true,
+        "score_identity": true,
+        "actions_partition": true
+      }
+    },
+    {
+      "checkpoint": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_43/budget_3187200.pt",
+      "source": "confirmation_v1",
+      "dataset": "mnist",
+      "budget": 3187200,
+      "remaining_rows": 7,
+      "total_rows_in_batch": 8,
+      "kept_pairs_remaining": 693,
+      "proposed_pairs_remaining": 896,
+      "kept_pair_ratio_remaining": 0.7734375,
+      "excluded_partial_row": false,
+      "kept_step": {
+        "actions": 2772,
+        "fixed_rival_weight_per_action": 78388.32864357864,
+        "margin_weight_per_action": 71651.25901875902,
+        "mean_abs_delta_fixed_rival": 36829.22830508475,
+        "mean_abs_delta_margin": 33663.94745762712,
+        "rival_switched": 1908,
+        "tie_involved": 0,
+        "corrected_errors": 163,
+        "introduced_errors": 371,
+        "prediction_flips": 647,
+        "flip_rate": 0.10966101694915255
+      },
+      "dropped_step": {
+        "actions": 812,
+        "fixed_rival_weight_per_action": 48391.86945812808,
+        "margin_weight_per_action": 48611.823891625616,
+        "mean_abs_delta_fixed_rival": 6660.033559322034,
+        "mean_abs_delta_margin": 6690.305254237288,
+        "rival_switched": 247,
+        "tie_involved": 0,
+        "corrected_errors": 36,
+        "introduced_errors": 91,
+        "prediction_flips": 152,
+        "flip_rate": 0.02576271186440678
+      },
+      "checks": {
+        "delta_zero_sum": true,
+        "score_identity": true,
+        "actions_partition": true
+      }
+    },
+    {
+      "checkpoint": "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_43/budget_796800.pt",
+      "source": "confirmation_v1",
+      "dataset": "mnist",
+      "budget": 796800,
+      "remaining_rows": 1,
+      "total_rows_in_batch": 10,
+      "kept_pairs_remaining": 70,
+      "proposed_pairs_remaining": 128,
+      "kept_pair_ratio_remaining": 0.546875,
+      "excluded_partial_row": true,
+      "kept_step": {
+        "actions": 280,
+        "fixed_rival_weight_per_action": 128660.77857142857,
+        "margin_weight_per_action": 149545.12857142856,
+        "mean_abs_delta_fixed_rival": 6105.935254237288,
+        "mean_abs_delta_margin": 7097.056949152542,
+        "rival_switched": 379,
+        "tie_involved": 0,
+        "corrected_errors": 71,
+        "introduced_errors": 57,
+        "prediction_flips": 161,
+        "flip_rate": 0.02728813559322034
+      },
+      "dropped_step": {
+        "actions": 232,
+        "fixed_rival_weight_per_action": 102183.27155172414,
+        "margin_weight_per_action": 107917.94396551725,
+        "mean_abs_delta_fixed_rival": 4018.05406779661,
+        "mean_abs_delta_margin": 4243.553050847458,
+        "rival_switched": 179,
+        "tie_involved": 0,
+        "corrected_errors": 20,
+        "introduced_errors": 43,
+        "prediction_flips": 76,
+        "flip_rate": 0.01288135593220339
+      },
+      "checks": {
+        "delta_zero_sum": true,
+        "score_identity": true,
+        "actions_partition": true
+      }
+    },
+    {
+      "checkpoint": "snn_cuda/runs/budget_tracking_v1/split_order_v1/S-H2/fmnist/split_17/order_2026/budget_1593600.pt",
+      "source": "split_order_v1",
+      "dataset": "fmnist",
+      "budget": 1593600,
+      "remaining_rows": 7,
+      "total_rows_in_batch": 9,
+      "kept_pairs_remaining": 839,
+      "proposed_pairs_remaining": 896,
+      "kept_pair_ratio_remaining": 0.9363839285714286,
+      "excluded_partial_row": false
+    },
+    {
+      "checkpoint": "snn_cuda/runs/budget_tracking_v1/split_order_v1/S-H2/fmnist/split_17/order_2026/budget_3187200.pt",
+      "source": "split_order_v1",
+      "dataset": "fmnist",
+      "budget": 3187200,
+      "remaining_rows": 4,
+      "total_rows_in_batch": 9,
+      "kept_pairs_remaining": 413,
+      "proposed_pairs_remaining": 512,
+      "kept_pair_ratio_remaining": 0.806640625,
+      "excluded_partial_row": false
+    },
+    {
+      "checkpoint": "snn_cuda/runs/budget_tracking_v1/split_order_v1/S-H2/fmnist/split_17/order_2026/budget_796800.pt",
+      "source": "split_order_v1",
+      "dataset": "fmnist",
+      "budget": 796800,
+      "remaining_rows": 8,
+      "total_rows_in_batch": 9,
+      "kept_pairs_remaining": 955,
+      "proposed_pairs_remaining": 1024,
+      "kept_pair_ratio_remaining": 0.9326171875,
+      "excluded_partial_row": true
+    },
+    {
+      "checkpoint": "snn_cuda/runs/budget_tracking_v1/split_order_v1/S-H2/fmnist/split_2026/order_17/budget_1593600.pt",
+      "source": "split_order_v1",
+      "dataset": "fmnist",
+      "budget": 1593600,
+      "remaining_rows": 9,
+      "total_rows_in_batch": 10,
+      "kept_pairs_remaining": 1080,
+      "proposed_pairs_remaining": 1152,
+      "kept_pair_ratio_remaining": 0.9375,
+      "excluded_partial_row": false
+    },
+    {
+      "checkpoint": "snn_cuda/runs/budget_tracking_v1/split_order_v1/S-H2/fmnist/split_2026/order_17/budget_3187200.pt",
+      "source": "split_order_v1",
+      "dataset": "fmnist",
+      "budget": 3187200,
+      "remaining_rows": 7,
+      "total_rows_in_batch": 9,
+      "kept_pairs_remaining": 772,
+      "proposed_pairs_remaining": 896,
+      "kept_pair_ratio_remaining": 0.8616071428571429,
+      "excluded_partial_row": false
+    },
+    {
+      "checkpoint": "snn_cuda/runs/budget_tracking_v1/split_order_v1/S-H2/fmnist/split_2026/order_17/budget_796800.pt",
+      "source": "split_order_v1",
+      "dataset": "fmnist",
+      "budget": 796800,
+      "remaining_rows": 5,
+      "total_rows_in_batch": 8,
+      "kept_pairs_remaining": 611,
+      "proposed_pairs_remaining": 640,
+      "kept_pair_ratio_remaining": 0.9546875,
+      "excluded_partial_row": true
+    }
+  ],
+  "source_manifest": {
+    "snn_cuda/tools/analyze_pending_counterfactual_v2.py": "ce119af03f054adc1bf8149d5d765ac1f9679cd044f95808d9d6399155d0cbeb",
+    "snn_cuda/tools/adaptive_quota_core.py": "ff94f27bfffcbcb340331f8b55ed708f4fd79e59db857ee3fc6759f02e49ae18",
+    "snn_cuda/snn_cuda/pairing.py": "5c8ea1e3d5dd4380831bcdca2b6e299d84bb307e830287def5ed3c9c3571aa59",
+    "snn_cuda/snn_cuda/budget_tracking.py": "c70663080482ce3c5e8e3e9bc6e3fa099d4aa7b10952a3edbcb03b16f81532c8",
+    "docs/budget_tracking_v1/pending_state_protocol_v2_20260920.md": "fcd80eac22fb87d733f95a1da1e841d5e017e7476b49152e9f2b5d2e319bae25"
+  },
+  "elapsed_seconds": 3.2028093338012695,
+  "limits": [
+    "Single-step counterfactual on the remaining actions of a partially committed batch.",
+    "Not a replay of the adaptive rule and not a learning-effect measurement.",
+    "Validation split only; no test evaluation and no accuracy gate is re-evaluated.",
+    "Fixes the v1 pending-state error only; the decision line is unchanged."
+  ]
+}

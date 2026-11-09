@@ -1,0 +1,18 @@
+{
+  "approved": true,
+  "approved_date": "2026-09-19",
+  "source": "User selected approve_x1: RTX 4050, max 6 attempts, 3600s, no concurrency",
+  "record": "docs/budget_tracking_v1/split_order_v1/approval_20260919.md",
+  "plan": "gpt_plan.md V2.5 section 11",
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "max_attempts": 6,
+  "max_wall_seconds": 3600,
+  "methods": ["H2", "S-CUM", "S-H2"],
+  "datasets": ["fmnist"],
+  "split_seeds": [2026, 17],
+  "order_seeds": [2026, 17],
+  "new_cells": [[2026, 17], [17, 2026]],
+  "reuse_cells": [[2026, 2026], [17, 17]],
+  "epochs_max": 10,
+  "window": "single RTX 4050, idle, not concurrent with other GPU training"
+}

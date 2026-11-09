@@ -1,0 +1,25 @@
+{
+  "method": "H2",
+  "dataset": "mnist",
+  "seed": 2026,
+  "protocol": "smoke",
+  "metric_kind": "unique_max_argmax",
+  "not_matched": false,
+  "architecture": "single_layer_integer_linear",
+  "n_params": 7840,
+  "time_steps": 1,
+  "points": [
+    {
+      "epoch": 1,
+      "seconds": 6.475491010665894,
+      "val_acc": 0.5,
+      "metric_kind": "unique_max_argmax"
+    },
+    {
+      "epoch": 2,
+      "seconds": 6.706291010665893,
+      "val_acc": 0.6000000238418579,
+      "metric_kind": "unique_max_argmax"
+    }
+  ]
+}

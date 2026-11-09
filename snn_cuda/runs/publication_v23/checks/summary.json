@@ -1,0 +1,102 @@
+{
+  "all_ok": true,
+  "checks": [
+    {
+      "name": "hand_integer_U",
+      "ok": true,
+      "U": [
+        22,
+        2,
+        -6,
+        -18
+      ],
+      "expect": [
+        22,
+        2,
+        -6,
+        -18
+      ]
+    },
+    {
+      "name": "first_step_A_H2_CUM",
+      "ok": true,
+      "n_pairs": 3,
+      "R_eq_U_minus_W": 0,
+      "C_eq_U": 0
+    },
+    {
+      "name": "two_step_identities",
+      "ok": true,
+      "H2_R_minus_sumU_plus_W_maxabs": 0,
+      "CUM_C_minus_sumU_maxabs": 0,
+      "pair_diff_H2_vs_CUM_W": 0
+    },
+    {
+      "name": "near_tie_feedback_may_change_rank",
+      "ok": true,
+      "observed_rank_or_W_diff": false,
+      "W_L1_diff": 0,
+      "after_step1_R": [
+        47,
+        39,
+        32,
+        0,
+        0,
+        -32,
+        -39,
+        -47
+      ],
+      "after_step1_C": [
+        48,
+        40,
+        32,
+        0,
+        0,
+        -32,
+        -40,
+        -48
+      ],
+      "plus_H2_step2": [
+        2,
+        0
+      ],
+      "plus_CUM_step2": [
+        2,
+        0
+      ],
+      "minus_H2_step2": [
+        7,
+        5
+      ],
+      "minus_CUM_step2": [
+        7,
+        5
+      ],
+      "plus_H2_after_step1_on_R": [
+        0,
+        1
+      ],
+      "plus_CUM_after_step1_on_C": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "overflow_bound",
+      "ok": true,
+      "worst_abs_U_coord": 205520896,
+      "worst_abs_C_coord_100ep": 8529117184000,
+      "int64_ok": true
+    },
+    {
+      "name": "checkpoint_W_and_memory",
+      "ok": true
+    },
+    {
+      "name": "train_vote_no_test_args",
+      "ok": true,
+      "signature": "(method: 'str', Xtr, ytr, Xval, yval, args, order_seed: 'int', counter: 'CallCounter')"
+    }
+  ],
+  "t_crit_bonf": 3.495405932516977
+}

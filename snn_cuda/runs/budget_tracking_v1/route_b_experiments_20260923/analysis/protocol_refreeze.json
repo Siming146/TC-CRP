@@ -1,0 +1,13 @@
+{
+  "event": "source change after protocol freeze forced a re-freeze",
+  "experiments_affected": [
+    "e4"
+  ],
+  "experiments_untouched": {
+    "e1": "frozen and completed under runner revision 1",
+    "e3": "frozen and completed under runner revision 1"
+  },
+  "reason": "the preflight gate of revision 1 matched its own wrapping bash command line; the gate was fixed to exclude the parent process, which changed run_route_b_confirmation.py after e4 had been frozen",
+  "action": "the stale e4 protocol.json and its source snapshot were removed; e4 is frozen again under revision 2",
+  "recorded_at_unix": 1790125885.4359176
+}

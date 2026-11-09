@@ -1,0 +1,113 @@
+{
+  "passed": true,
+  "protocol_sha256": "305189c62d1dc711c6262aad032689644ae908dfe58daa6feea934a3f1570c02",
+  "checkpoints_checked": 9,
+  "prediction_sets_checked": 10,
+  "new_model_evaluations": 0,
+  "source_and_data_hashes_unchanged": true,
+  "shared_order_prefixes": true,
+  "exact_reuses": 2,
+  "new_tc_crp_fits": 7,
+  "original_stage_unchanged": true,
+  "states": [
+    {
+      "method": "A",
+      "seed": 101,
+      "J": 168960,
+      "W_l1": 57384,
+      "max_abs_W": 24,
+      "samples_seen": 7312,
+      "vote_calls": 62
+    },
+    {
+      "method": "A",
+      "seed": 211,
+      "J": 168960,
+      "W_l1": 52626,
+      "max_abs_W": 21,
+      "samples_seen": 7312,
+      "vote_calls": 62
+    },
+    {
+      "method": "A",
+      "seed": 307,
+      "J": 168960,
+      "W_l1": 57748,
+      "max_abs_W": 23,
+      "samples_seen": 7312,
+      "vote_calls": 62
+    },
+    {
+      "method": "CUM",
+      "seed": 101,
+      "J": 168960,
+      "W_l1": 164382,
+      "max_abs_W": 61,
+      "samples_seen": 7568,
+      "vote_calls": 64
+    },
+    {
+      "method": "CUM",
+      "seed": 211,
+      "J": 168960,
+      "W_l1": 164592,
+      "max_abs_W": 59,
+      "samples_seen": 7568,
+      "vote_calls": 64
+    },
+    {
+      "method": "CUM",
+      "seed": 307,
+      "J": 168960,
+      "W_l1": 163550,
+      "max_abs_W": 59,
+      "samples_seen": 7440,
+      "vote_calls": 63
+    },
+    {
+      "method": "H2",
+      "seed": 101,
+      "J": 168960,
+      "W_l1": 164414,
+      "max_abs_W": 60,
+      "samples_seen": 7440,
+      "vote_calls": 63
+    },
+    {
+      "method": "H2",
+      "seed": 211,
+      "J": 168960,
+      "W_l1": 164572,
+      "max_abs_W": 60,
+      "samples_seen": 7824,
+      "vote_calls": 66
+    },
+    {
+      "method": "H2",
+      "seed": 307,
+      "J": 168960,
+      "W_l1": 163550,
+      "max_abs_W": 58,
+      "samples_seen": 7440,
+      "vote_calls": 63
+    }
+  ],
+  "endpoint_differences": [
+    {
+      "seed": 101,
+      "H2_CUM_weight_different_coordinates": 7066,
+      "H2_CUM_weight_l1": 23304
+    },
+    {
+      "seed": 211,
+      "H2_CUM_weight_different_coordinates": 9620,
+      "H2_CUM_weight_l1": 43784
+    },
+    {
+      "seed": 307,
+      "H2_CUM_weight_different_coordinates": 3255,
+      "H2_CUM_weight_l1": 6598
+    }
+  ],
+  "elapsed_window_seconds": 5.98864483833313
+}

@@ -1,0 +1,872 @@
+{
+  "e1": {
+    "status": "ok",
+    "rows": [
+      {
+        "dataset": "mnist",
+        "tau": "0.01",
+        "n_seed": 3,
+        "mean_test_pct": 88.03333333333335,
+        "sd_test_pct": 0.6268439465555542,
+        "min_test_pct": 87.33999999999999,
+        "max_test_pct": 88.56
+      },
+      {
+        "dataset": "mnist",
+        "tau": "0.1",
+        "n_seed": 3,
+        "mean_test_pct": 88.33666666666666,
+        "sd_test_pct": 1.203841074782438,
+        "min_test_pct": 87.42,
+        "max_test_pct": 89.7
+      },
+      {
+        "dataset": "mnist",
+        "tau": "1",
+        "n_seed": 3,
+        "mean_test_pct": 88.03000000000002,
+        "sd_test_pct": 0.4592385001282024,
+        "min_test_pct": 87.5,
+        "max_test_pct": 88.31
+      },
+      {
+        "dataset": "mnist",
+        "tau": "10",
+        "n_seed": 3,
+        "mean_test_pct": 86.52666666666669,
+        "sd_test_pct": 0.30615900008546576,
+        "min_test_pct": 86.18,
+        "max_test_pct": 86.76
+      },
+      {
+        "dataset": "mnist",
+        "tau": "100",
+        "n_seed": 3,
+        "mean_test_pct": 38.31,
+        "sd_test_pct": 5.05098010291072,
+        "min_test_pct": 34.39,
+        "max_test_pct": 44.01
+      },
+      {
+        "dataset": "mnist",
+        "tau": "rank(A, historical)",
+        "n_seed": 5,
+        "mean_test_pct": 88.112,
+        "sd_test_pct": 0.47362432369970103,
+        "min_test_pct": 87.6,
+        "max_test_pct": 88.6
+      },
+      {
+        "dataset": "fmnist",
+        "tau": "0.01",
+        "n_seed": 3,
+        "mean_test_pct": 79.20666666666666,
+        "sd_test_pct": 0.568887803818408,
+        "min_test_pct": 78.56,
+        "max_test_pct": 79.63
+      },
+      {
+        "dataset": "fmnist",
+        "tau": "0.1",
+        "n_seed": 3,
+        "mean_test_pct": 78.69666666666667,
+        "sd_test_pct": 0.39627431576287847,
+        "min_test_pct": 78.24,
+        "max_test_pct": 78.95
+      },
+      {
+        "dataset": "fmnist",
+        "tau": "1",
+        "n_seed": 3,
+        "mean_test_pct": 77.96333333333332,
+        "sd_test_pct": 1.791098359480392,
+        "min_test_pct": 76.05,
+        "max_test_pct": 79.60000000000001
+      },
+      {
+        "dataset": "fmnist",
+        "tau": "10",
+        "n_seed": 3,
+        "mean_test_pct": 77.67999999999999,
+        "sd_test_pct": 0.9568698971124585,
+        "min_test_pct": 77.03999999999999,
+        "max_test_pct": 78.78
+      },
+      {
+        "dataset": "fmnist",
+        "tau": "100",
+        "n_seed": 3,
+        "mean_test_pct": 44.73,
+        "sd_test_pct": 3.931768050127064,
+        "min_test_pct": 41.17,
+        "max_test_pct": 48.949999999999996
+      },
+      {
+        "dataset": "fmnist",
+        "tau": "rank(A, historical)",
+        "n_seed": 5,
+        "mean_test_pct": 76.232,
+        "sd_test_pct": 1.5904779155964441,
+        "min_test_pct": 73.75,
+        "max_test_pct": 77.88000000000001
+      }
+    ],
+    "table": [
+      "| mnist | 88.03 | 88.34 | 88.03 | 86.53 | 38.31 |",
+      "| fmnist | 79.21 | 78.70 | 77.96 | 77.68 | 44.73 |"
+    ],
+    "reference_a": {
+      "mnist": {
+        "mean_pct": 88.112,
+        "sd_pct": 0.47362432369970103
+      },
+      "fmnist": {
+        "mean_pct": 76.232,
+        "sd_pct": 1.5904779155964441
+      }
+    }
+  },
+  "e2": {
+    "status": "ok",
+    "rows": [
+      {
+        "dataset": "cifar10",
+        "method": "A",
+        "n_seed": 3,
+        "mean_test_pct": 17.37666666666667,
+        "sd_test_pct": 0.9676948554856191,
+        "curve_means_pct": "17.91;16.50;18.15"
+      },
+      {
+        "dataset": "cifar10",
+        "method": "CUM",
+        "n_seed": 3,
+        "mean_test_pct": 16.153333333333332,
+        "sd_test_pct": 1.130678262519153,
+        "curve_means_pct": "15.90;16.42;16.77"
+      },
+      {
+        "dataset": "cifar10",
+        "method": "H2",
+        "n_seed": 3,
+        "mean_test_pct": 16.526666666666667,
+        "sd_test_pct": 1.7625644196265098,
+        "curve_means_pct": "15.91;17.08;17.39"
+      },
+      {
+        "dataset": "cifar10",
+        "method": "RAND",
+        "n_seed": 3,
+        "mean_test_pct": 10.803333333333333,
+        "sd_test_pct": 1.5701061535238108,
+        "curve_means_pct": "10.16;9.93;10.98"
+      }
+    ]
+  },
+  "e3": {
+    "status": "ok",
+    "rows": [
+      {
+        "dataset": "mnist",
+        "bound": 16,
+        "method": "A",
+        "n_cells": 3,
+        "n_reached": 3,
+        "reach_rate": 1.0,
+        "drop_rate": 0.4513433216681248,
+        "mean_test_pct_reached": 85.56,
+        "sd_test_pct_reached": 0.5115662224971453,
+        "max_abs_W": 16,
+        "coordinates_at_bound": 2488
+      },
+      {
+        "dataset": "mnist",
+        "bound": 16,
+        "method": "CUM",
+        "n_cells": 3,
+        "n_reached": 3,
+        "reach_rate": 1.0,
+        "drop_rate": 0.9056922589710061,
+        "mean_test_pct_reached": 86.44,
+        "sd_test_pct_reached": 0.13228756555323543,
+        "max_abs_W": 16,
+        "coordinates_at_bound": 3482
+      },
+      {
+        "dataset": "mnist",
+        "bound": 16,
+        "method": "H2",
+        "n_cells": 3,
+        "n_reached": 3,
+        "reach_rate": 1.0,
+        "drop_rate": 0.9067310561786576,
+        "mean_test_pct_reached": 86.39333333333333,
+        "sd_test_pct_reached": 0.20207259421637158,
+        "max_abs_W": 16,
+        "coordinates_at_bound": 3459
+      },
+      {
+        "dataset": "mnist",
+        "bound": 64,
+        "method": "A",
+        "n_cells": 3,
+        "n_reached": 3,
+        "reach_rate": 1.0,
+        "drop_rate": 0.0028147368769883352,
+        "mean_test_pct_reached": 84.42333333333333,
+        "sd_test_pct_reached": 1.5307623373121413,
+        "max_abs_W": 64,
+        "coordinates_at_bound": 188
+      },
+      {
+        "dataset": "mnist",
+        "bound": 64,
+        "method": "CUM",
+        "n_cells": 3,
+        "n_reached": 3,
+        "reach_rate": 1.0,
+        "drop_rate": 0.3974167335473515,
+        "mean_test_pct_reached": 86.50999999999999,
+        "sd_test_pct_reached": 0.6993568473962346,
+        "max_abs_W": 64,
+        "coordinates_at_bound": 1573
+      },
+      {
+        "dataset": "mnist",
+        "bound": 64,
+        "method": "H2",
+        "n_cells": 3,
+        "n_reached": 3,
+        "reach_rate": 1.0,
+        "drop_rate": 0.40306211223353483,
+        "mean_test_pct_reached": 85.54666666666667,
+        "sd_test_pct_reached": 0.659191423892432,
+        "max_abs_W": 64,
+        "coordinates_at_bound": 1550
+      },
+      {
+        "dataset": "mnist",
+        "bound": 256,
+        "method": "A",
+        "n_cells": 3,
+        "n_reached": 3,
+        "reach_rate": 1.0,
+        "drop_rate": 0.0,
+        "mean_test_pct_reached": 82.67333333333333,
+        "sd_test_pct_reached": 1.2888108213905258,
+        "max_abs_W": 81,
+        "coordinates_at_bound": 0
+      },
+      {
+        "dataset": "mnist",
+        "bound": 256,
+        "method": "CUM",
+        "n_cells": 3,
+        "n_reached": 3,
+        "reach_rate": 1.0,
+        "drop_rate": 0.0,
+        "mean_test_pct_reached": 86.11666666666667,
+        "sd_test_pct_reached": 1.180014124209253,
+        "max_abs_W": 131,
+        "coordinates_at_bound": 0
+      },
+      {
+        "dataset": "mnist",
+        "bound": 256,
+        "method": "H2",
+        "n_cells": 3,
+        "n_reached": 3,
+        "reach_rate": 1.0,
+        "drop_rate": 0.0,
+        "mean_test_pct_reached": 86.87666666666667,
+        "sd_test_pct_reached": 1.2245135088406915,
+        "max_abs_W": 130,
+        "coordinates_at_bound": 0
+      },
+      {
+        "dataset": "fmnist",
+        "bound": 16,
+        "method": "A",
+        "n_cells": 3,
+        "n_reached": 3,
+        "reach_rate": 1.0,
+        "drop_rate": 0.14407864784885044,
+        "mean_test_pct_reached": 70.72000000000001,
+        "sd_test_pct_reached": 4.085437553065771,
+        "max_abs_W": 16,
+        "coordinates_at_bound": 1337
+      },
+      {
+        "dataset": "fmnist",
+        "bound": 16,
+        "method": "CUM",
+        "n_cells": 3,
+        "n_reached": 3,
+        "reach_rate": 1.0,
+        "drop_rate": 0.881407944556866,
+        "mean_test_pct_reached": 78.02666666666667,
+        "sd_test_pct_reached": 2.001657646385449,
+        "max_abs_W": 16,
+        "coordinates_at_bound": 4793
+      },
+      {
+        "dataset": "fmnist",
+        "bound": 16,
+        "method": "H2",
+        "n_cells": 3,
+        "n_reached": 3,
+        "reach_rate": 1.0,
+        "drop_rate": 0.8798872534106194,
+        "mean_test_pct_reached": 76.89333333333333,
+        "sd_test_pct_reached": 0.3292921701670691,
+        "max_abs_W": 16,
+        "coordinates_at_bound": 4778
+      },
+      {
+        "dataset": "fmnist",
+        "bound": 64,
+        "method": "A",
+        "n_cells": 3,
+        "n_reached": 3,
+        "reach_rate": 1.0,
+        "drop_rate": 0.0,
+        "mean_test_pct_reached": 70.97666666666667,
+        "sd_test_pct_reached": 1.0335053620244707,
+        "max_abs_W": 57,
+        "coordinates_at_bound": 0
+      },
+      {
+        "dataset": "fmnist",
+        "bound": 64,
+        "method": "CUM",
+        "n_cells": 3,
+        "n_reached": 3,
+        "reach_rate": 1.0,
+        "drop_rate": 0.25069479062811567,
+        "mean_test_pct_reached": 77.13,
+        "sd_test_pct_reached": 0.45133136385586287,
+        "max_abs_W": 64,
+        "coordinates_at_bound": 1431
+      },
+      {
+        "dataset": "fmnist",
+        "bound": 64,
+        "method": "H2",
+        "n_cells": 3,
+        "n_reached": 3,
+        "reach_rate": 1.0,
+        "drop_rate": 0.24588452858575727,
+        "mean_test_pct_reached": 77.59666666666666,
+        "sd_test_pct_reached": 0.6857356147476491,
+        "max_abs_W": 64,
+        "coordinates_at_bound": 1436
+      },
+      {
+        "dataset": "fmnist",
+        "bound": 256,
+        "method": "A",
+        "n_cells": 3,
+        "n_reached": 3,
+        "reach_rate": 1.0,
+        "drop_rate": 0.0,
+        "mean_test_pct_reached": 70.97666666666667,
+        "sd_test_pct_reached": 1.0335053620244707,
+        "max_abs_W": 57,
+        "coordinates_at_bound": 0
+      },
+      {
+        "dataset": "fmnist",
+        "bound": 256,
+        "method": "CUM",
+        "n_cells": 3,
+        "n_reached": 3,
+        "reach_rate": 1.0,
+        "drop_rate": 0.0,
+        "mean_test_pct_reached": 78.32333333333334,
+        "sd_test_pct_reached": 0.41476901202155014,
+        "max_abs_W": 129,
+        "coordinates_at_bound": 0
+      },
+      {
+        "dataset": "fmnist",
+        "bound": 256,
+        "method": "H2",
+        "n_cells": 3,
+        "n_reached": 3,
+        "reach_rate": 1.0,
+        "drop_rate": 0.0,
+        "mean_test_pct_reached": 78.36666666666667,
+        "sd_test_pct_reached": 0.868581218616503,
+        "max_abs_W": 129,
+        "coordinates_at_bound": 0
+      }
+    ]
+  },
+  "e4": {
+    "status": "ok",
+    "rows": [
+      {
+        "dataset": "mnist",
+        "seed": 607,
+        "A": 88.0,
+        "CUM": 88.63,
+        "H2": 88.77000000000001,
+        "CUM-A_pp": 0.6299999999999955,
+        "H2-A_pp": 0.7700000000000102,
+        "H2-CUM_pp": 0.14000000000001478
+      },
+      {
+        "dataset": "mnist",
+        "seed": 709,
+        "A": 88.57000000000001,
+        "CUM": 89.0,
+        "H2": 87.69,
+        "CUM-A_pp": 0.4299999999999926,
+        "H2-A_pp": -0.8800000000000097,
+        "H2-CUM_pp": -1.3100000000000023
+      },
+      {
+        "dataset": "mnist",
+        "seed": 811,
+        "A": 86.75,
+        "CUM": 87.46000000000001,
+        "H2": 88.16000000000001,
+        "CUM-A_pp": 0.710000000000008,
+        "H2-A_pp": 1.4100000000000108,
+        "H2-CUM_pp": 0.7000000000000028
+      },
+      {
+        "dataset": "mnist",
+        "seed": 907,
+        "A": 87.91,
+        "CUM": 88.86,
+        "H2": 88.8,
+        "CUM-A_pp": 0.9500000000000028,
+        "H2-A_pp": 0.8900000000000006,
+        "H2-CUM_pp": -0.060000000000002274
+      },
+      {
+        "dataset": "mnist",
+        "seed": 1009,
+        "A": 88.0,
+        "CUM": 87.94,
+        "H2": 88.02,
+        "CUM-A_pp": -0.060000000000002274,
+        "H2-A_pp": 0.01999999999999602,
+        "H2-CUM_pp": 0.0799999999999983
+      },
+      {
+        "dataset": "fmnist",
+        "seed": 607,
+        "A": 76.44,
+        "CUM": 78.59,
+        "H2": 79.64,
+        "CUM-A_pp": 2.1500000000000057,
+        "H2-A_pp": 3.200000000000003,
+        "H2-CUM_pp": 1.0499999999999972
+      },
+      {
+        "dataset": "fmnist",
+        "seed": 709,
+        "A": 77.89,
+        "CUM": 79.60000000000001,
+        "H2": 76.73,
+        "CUM-A_pp": 1.710000000000008,
+        "H2-A_pp": -1.1599999999999966,
+        "H2-CUM_pp": -2.8700000000000045
+      },
+      {
+        "dataset": "fmnist",
+        "seed": 811,
+        "A": 75.55,
+        "CUM": 79.59,
+        "H2": 79.5,
+        "CUM-A_pp": 4.040000000000006,
+        "H2-A_pp": 3.950000000000003,
+        "H2-CUM_pp": -0.09000000000000341
+      },
+      {
+        "dataset": "fmnist",
+        "seed": 907,
+        "A": 76.95,
+        "CUM": 79.17999999999999,
+        "H2": 79.0,
+        "CUM-A_pp": 2.2299999999999898,
+        "H2-A_pp": 2.049999999999997,
+        "H2-CUM_pp": -0.1799999999999926
+      },
+      {
+        "dataset": "fmnist",
+        "seed": 1009,
+        "A": 76.14,
+        "CUM": 77.72,
+        "H2": 79.22,
+        "CUM-A_pp": 1.5799999999999983,
+        "H2-A_pp": 3.0799999999999983,
+        "H2-CUM_pp": 1.5
+      }
+    ],
+    "stats": {
+      "mnist": {
+        "CUM-A": {
+          "n": 5,
+          "values": [
+            0.6299999999999955,
+            0.4299999999999926,
+            0.710000000000008,
+            0.9500000000000028,
+            -0.060000000000002274
+          ],
+          "mean": 0.5319999999999994,
+          "sample_sd": 0.3797630840405662,
+          "ci95": [
+            0.060537445236629794,
+            1.0034625547633689
+          ],
+          "positive": 4
+        },
+        "H2-A": {
+          "n": 5,
+          "values": [
+            0.7700000000000102,
+            -0.8800000000000097,
+            1.4100000000000108,
+            0.8900000000000006,
+            0.01999999999999602
+          ],
+          "mean": 0.4420000000000016,
+          "sample_sd": 0.8903763249323368,
+          "ci95": [
+            -0.6633709917959753,
+            1.5473709917959786
+          ],
+          "positive": 4
+        },
+        "H2-CUM": {
+          "n": 5,
+          "values": [
+            0.14000000000001478,
+            -1.3100000000000023,
+            0.7000000000000028,
+            -0.060000000000002274,
+            0.0799999999999983
+          ],
+          "mean": -0.08999999999999772,
+          "sample_sd": 0.7408103670980881,
+          "ci95": [
+            -1.009690098761535,
+            0.8296900987615394
+          ],
+          "positive": 3
+        }
+      },
+      "fmnist": {
+        "CUM-A": {
+          "n": 5,
+          "values": [
+            2.1500000000000057,
+            1.710000000000008,
+            4.040000000000006,
+            2.2299999999999898,
+            1.5799999999999983
+          ],
+          "mean": 2.3420000000000014,
+          "sample_sd": 0.9890247721872307,
+          "ci95": [
+            1.1141604194423436,
+            3.5698395805576593
+          ],
+          "positive": 5
+        },
+        "H2-A": {
+          "n": 5,
+          "values": [
+            3.200000000000003,
+            -1.1599999999999966,
+            3.950000000000003,
+            2.049999999999997,
+            3.0799999999999983
+          ],
+          "mean": 2.224000000000001,
+          "sample_sd": 2.0091117440301813,
+          "ci95": [
+            -0.27024179298158435,
+            4.718241792981587
+          ],
+          "positive": 4
+        },
+        "H2-CUM": {
+          "n": 5,
+          "values": [
+            1.0499999999999972,
+            -2.8700000000000045,
+            -0.09000000000000341,
+            -0.1799999999999926,
+            1.5
+          ],
+          "mean": -0.11800000000000069,
+          "sample_sd": 1.7000205881106278,
+          "ci95": [
+            -2.22851595930095,
+            1.9925159593009485
+          ],
+          "positive": 2
+        }
+      }
+    }
+  },
+  "e5": {
+    "status": "ok",
+    "rows": [
+      {
+        "dataset": "mnist",
+        "method": "A",
+        "J": 3187200,
+        "n_seed": 3,
+        "mean_val_pct": 86.49717514124295,
+        "sd_val_pct": 1.2529004938983987,
+        "mean_samples_seen": 168985.33333333334
+      },
+      {
+        "dataset": "mnist",
+        "method": "A",
+        "J": 6374400,
+        "n_seed": 3,
+        "mean_val_pct": 86.35593220338983,
+        "sd_val_pct": 0.7208871294283608,
+        "mean_samples_seen": 340402.6666666667
+      },
+      {
+        "dataset": "mnist",
+        "method": "A",
+        "J": 12748800,
+        "n_seed": 3,
+        "mean_val_pct": 86.954802259887,
+        "sd_val_pct": 0.2660171156382764,
+        "mean_samples_seen": 685200.0
+      },
+      {
+        "dataset": "mnist",
+        "method": "A",
+        "J": 16000000,
+        "n_seed": 3,
+        "mean_val_pct": 86.85310734463276,
+        "sd_val_pct": 0.9345630125968111,
+        "mean_samples_seen": 860992.0
+      },
+      {
+        "dataset": "mnist",
+        "method": "CUM",
+        "J": 3187200,
+        "n_seed": 3,
+        "mean_val_pct": 87.68361581920904,
+        "sd_val_pct": 0.5490409316725976,
+        "mean_samples_seen": 173593.33333333334
+      },
+      {
+        "dataset": "mnist",
+        "method": "CUM",
+        "J": 6374400,
+        "n_seed": 3,
+        "mean_val_pct": 87.99435028248588,
+        "sd_val_pct": 1.304240683835331,
+        "mean_samples_seen": 351410.6666666667
+      },
+      {
+        "dataset": "mnist",
+        "method": "CUM",
+        "J": 12748800,
+        "n_seed": 3,
+        "mean_val_pct": 87.80225988700566,
+        "sd_val_pct": 0.23809387012097094,
+        "mean_samples_seen": 710268.0
+      },
+      {
+        "dataset": "mnist",
+        "method": "CUM",
+        "J": 16000000,
+        "n_seed": 3,
+        "mean_val_pct": 87.55367231638418,
+        "sd_val_pct": 0.6797293455093749,
+        "mean_samples_seen": 893205.3333333334
+      },
+      {
+        "dataset": "mnist",
+        "method": "H2",
+        "J": 3187200,
+        "n_seed": 3,
+        "mean_val_pct": 87.24858757062147,
+        "sd_val_pct": 1.289955597993806,
+        "mean_samples_seen": 173380.0
+      },
+      {
+        "dataset": "mnist",
+        "method": "H2",
+        "J": 6374400,
+        "n_seed": 3,
+        "mean_val_pct": 88.12429378531074,
+        "sd_val_pct": 0.6883387304188957,
+        "mean_samples_seen": 350898.6666666667
+      },
+      {
+        "dataset": "mnist",
+        "method": "H2",
+        "J": 12748800,
+        "n_seed": 3,
+        "mean_val_pct": 88.40112994350282,
+        "sd_val_pct": 0.30758548223313564,
+        "mean_samples_seen": 708604.0
+      },
+      {
+        "dataset": "mnist",
+        "method": "H2",
+        "J": 16000000,
+        "n_seed": 3,
+        "mean_val_pct": 87.60451977401131,
+        "sd_val_pct": 1.1503385376995237,
+        "mean_samples_seen": 892224.0
+      },
+      {
+        "dataset": "fmnist",
+        "method": "A",
+        "J": 3187200,
+        "n_seed": 3,
+        "mean_val_pct": 75.10169491525424,
+        "sd_val_pct": 1.8775346747907564,
+        "mean_samples_seen": 163737.33333333334
+      },
+      {
+        "dataset": "fmnist",
+        "method": "A",
+        "J": 6374400,
+        "n_seed": 3,
+        "mean_val_pct": 77.3728813559322,
+        "sd_val_pct": 0.1785704025907225,
+        "mean_samples_seen": 328626.6666666667
+      },
+      {
+        "dataset": "fmnist",
+        "method": "A",
+        "J": 12748800,
+        "n_seed": 3,
+        "mean_val_pct": 77.39548022598869,
+        "sd_val_pct": 2.138707262387587,
+        "mean_samples_seen": 659728.0
+      },
+      {
+        "dataset": "fmnist",
+        "method": "A",
+        "J": 16000000,
+        "n_seed": 3,
+        "mean_val_pct": 77.8361581920904,
+        "sd_val_pct": 1.405485757145968,
+        "mean_samples_seen": 828841.3333333334
+      },
+      {
+        "dataset": "fmnist",
+        "method": "CUM",
+        "J": 3187200,
+        "n_seed": 3,
+        "mean_val_pct": 78.84180790960453,
+        "sd_val_pct": 0.5550254421247066,
+        "mean_samples_seen": 170222.66666666666
+      },
+      {
+        "dataset": "fmnist",
+        "method": "CUM",
+        "J": 6374400,
+        "n_seed": 3,
+        "mean_val_pct": 78.97740112994352,
+        "sd_val_pct": 0.9677852315121602,
+        "mean_samples_seen": 343688.0
+      },
+      {
+        "dataset": "fmnist",
+        "method": "CUM",
+        "J": 12748800,
+        "n_seed": 3,
+        "mean_val_pct": 80.01694915254238,
+        "sd_val_pct": 0.3083628033671238,
+        "mean_samples_seen": 693201.3333333334
+      },
+      {
+        "dataset": "fmnist",
+        "method": "CUM",
+        "J": 16000000,
+        "n_seed": 3,
+        "mean_val_pct": 79.15254237288136,
+        "sd_val_pct": 0.866398502992004,
+        "mean_samples_seen": 872682.6666666666
+      },
+      {
+        "dataset": "fmnist",
+        "method": "H2",
+        "J": 3187200,
+        "n_seed": 3,
+        "mean_val_pct": 79.44632768361582,
+        "sd_val_pct": 0.5503474479921258,
+        "mean_samples_seen": 169668.0
+      },
+      {
+        "dataset": "fmnist",
+        "method": "H2",
+        "J": 6374400,
+        "n_seed": 3,
+        "mean_val_pct": 80.19209039548024,
+        "sd_val_pct": 0.5040295351342571,
+        "mean_samples_seen": 342877.3333333333
+      },
+      {
+        "dataset": "fmnist",
+        "method": "H2",
+        "J": 12748800,
+        "n_seed": 3,
+        "mean_val_pct": 79.15254237288137,
+        "sd_val_pct": 0.7288135593220365,
+        "mean_samples_seen": 693244.0
+      },
+      {
+        "dataset": "fmnist",
+        "method": "H2",
+        "J": 16000000,
+        "n_seed": 3,
+        "mean_val_pct": 78.57062146892655,
+        "sd_val_pct": 1.6739665854137278,
+        "mean_samples_seen": 872725.3333333334
+      }
+    ]
+  },
+  "e6": {
+    "status": "ok",
+    "rows": [
+      {
+        "dataset": "fmnist",
+        "method": "A (fixed budget)",
+        "n_seed": 5,
+        "mean_test_pct": 76.232,
+        "sd_test_pct": 1.5904779155964441
+      },
+      {
+        "dataset": "fmnist",
+        "method": "H1",
+        "n_seed": 5,
+        "mean_test_pct": 82.81799793243408,
+        "sd_test_pct": 0.16238784113949048
+      },
+      {
+        "dataset": "mnist",
+        "method": "A (fixed budget)",
+        "n_seed": 5,
+        "mean_test_pct": 88.112,
+        "sd_test_pct": 0.47362432369970103
+      },
+      {
+        "dataset": "mnist",
+        "method": "H1",
+        "n_seed": 5,
+        "mean_test_pct": 91.03599786758423,
+        "sd_test_pct": 0.2516553921482307
+      }
+    ]
+  }
+}

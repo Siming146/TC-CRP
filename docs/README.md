@@ -26,7 +26,7 @@
 | `snn_cuda/docs/results.md` | CUDA 全时步线实验报告 |
 | `snn_cuda/docs/diagnosis.md` | MNIST 学不动的逐项诊断与修复记录（H1–H6 取证、F1–F6 改进） |
 | `fast_mech/docs/preregistration*.md` | 机制承重实验的预注册 |
-| `iclr_paper/` | 现行中文投稿草稿（工作树未跟踪） |
+| `iclr2027/` | ICLR 2027 模板与样式；旧 `iclr_paper/`（STA-HTSL 中文草稿）已于 2026-09-22 按用户要求删除 |
 
 ## 文献与诊断
 

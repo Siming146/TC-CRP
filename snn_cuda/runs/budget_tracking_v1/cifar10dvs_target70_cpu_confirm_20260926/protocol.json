@@ -1,0 +1,27 @@
+{
+  "schema": "cifar10dvs-target70-cpu-confirm-v1",
+  "test_evaluations": 0,
+  "source_train_sha256": "2a4bf6ea8f20439ad370fa0a4196a5bbfe111d645e78076a4f82bc5204a9137a",
+  "source_validation_sha256": "fdb7faaa5495caeca151cdb6ad2201af92c1f783c08020af82a1f2bffed1c066",
+  "source_frontend_sha256": "ca41f75a5bff057d13dc14ca67cc97f9772fd5b0c4623b73b311025649dc2af8",
+  "source_seed101_sha256": "640c6521018ea66751bc081a07eab0b82fa2872af7d80c879dcd6775170171d2",
+  "source_code_sha256": "3ef1ec5daf3fb5e28dc796fc7b77f6d708de73af63aaef0e5af684eb866b1c21",
+  "document_sha256": "0c8a198689a575c46f7cb38beef88e4b7d2025880b4dc6548aa5c7ad93b02fbb",
+  "seeds": [
+    101,
+    211,
+    307
+  ],
+  "reused_seed": 101,
+  "new_seeds": [
+    211,
+    307
+  ],
+  "epochs": 20,
+  "batch": 128,
+  "k": 128,
+  "bound": 1000000000,
+  "impossible_target": 3276802,
+  "max_wall_seconds": 600,
+  "note": "Fixed 20 epochs; actual J is descriptive, not an equal-J endpoint"
+}

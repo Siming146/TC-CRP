@@ -1,0 +1,25 @@
+{
+  "method": "float_linear_free",
+  "dataset": "mnist",
+  "seed": 2026,
+  "protocol": "smoke",
+  "metric_kind": "unique_max_argmax",
+  "not_matched": false,
+  "architecture": "single_layer_float_linear",
+  "n_params": 7840,
+  "time_steps": 1,
+  "points": [
+    {
+      "epoch": 1,
+      "seconds": 10.290757463073732,
+      "val_acc": 0.30000001192092896,
+      "metric_kind": "unique_max_argmax"
+    },
+    {
+      "epoch": 2,
+      "seconds": 10.307657463073731,
+      "val_acc": 0.30000001192092896,
+      "metric_kind": "unique_max_argmax"
+    }
+  ]
+}

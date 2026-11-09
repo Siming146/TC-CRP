@@ -1,0 +1,169 @@
+{
+  "kind": "reuse audit: confirmation_v1 S-H2 as the adaptive-quota comparison arm",
+  "generated_at_unix": 1789839125.466101,
+  "device": "cpu",
+  "problem_fields_match": true,
+  "shared_source_files": 86,
+  "shared_source_hashes_differing": [],
+  "shared_source_changed_on_disk": [],
+  "identity_fields_match": {
+    "mnist": true,
+    "fmnist": true
+  },
+  "fields": {
+    "batch": {
+      "confirmation_v1": 128,
+      "adaptive_quota_v1": 128,
+      "match": true
+    },
+    "k": {
+      "confirmation_v1": 128,
+      "adaptive_quota_v1": 128,
+      "match": true
+    },
+    "Q": {
+      "confirmation_v1": 65536,
+      "adaptive_quota_v1": 65536,
+      "match": true
+    },
+    "bound": {
+      "confirmation_v1": 1000000000,
+      "adaptive_quota_v1": 1000000000,
+      "match": true
+    },
+    "margin": {
+      "confirmation_v1": 1,
+      "adaptive_quota_v1": 1,
+      "match": true
+    },
+    "epochs_max": {
+      "confirmation_v1": 10,
+      "adaptive_quota_v1": 10,
+      "match": true
+    },
+    "budget": {
+      "confirmation_v1": "B=2*128*10*ceil(N_train/128)*3; points=floor_even(B/4,B/2,B)",
+      "adaptive_quota_v1": "B=2*128*10*ceil(N_train/128)*3; points=floor_even(B/4,B/2,B)",
+      "match": true
+    },
+    "split": {
+      "confirmation_v1": "cached pool; 10% validation; randperm seed=run seed",
+      "adaptive_quota_v1": "cached pool; 10% validation; randperm seed=run seed",
+      "match": true
+    },
+    "order": {
+      "confirmation_v1": "CPU torch.Generator seeded by run seed; fresh randperm per epoch",
+      "adaptive_quota_v1": "CPU torch.Generator seeded by run seed; fresh randperm per epoch",
+      "match": true
+    },
+    "probe": {
+      "confirmation_v1": "first 128 training-split rows, fixed before training",
+      "adaptive_quota_v1": "first 128 training-split rows, fixed before training",
+      "match": true
+    },
+    "primary": {
+      "confirmation_v1": "validation accuracy at B; ties wrong; no best-epoch selection",
+      "adaptive_quota_v1": "validation accuracy at B; ties wrong; no best-epoch selection",
+      "match": true
+    },
+    "test": {
+      "confirmation_v1": "no evaluation; cached test tensors discarded at load, never passed to training",
+      "adaptive_quota_v1": "no evaluation; cached test tensors discarded at load, never passed to training",
+      "match": true
+    },
+    "execution": {
+      "confirmation_v1": "CUDA float64 scores; CPU int32 W/int64 memory and reference stable pairing",
+      "adaptive_quota_v1": "CUDA float64 scores; CPU int32 W/int64 memory and reference stable pairing",
+      "match": true
+    },
+    "commit": {
+      "confirmation_v1": "single complete pair; freeze votes once; ascending rows; save cursors",
+      "adaptive_quota_v1": "single complete pair; freeze votes once; ascending rows; save cursors",
+      "match": true
+    }
+  },
+  "reused_arm": {
+    "mnist": {
+      "status": "complete",
+      "J": 3187200,
+      "B": 3187200,
+      "J_equals_B": true,
+      "identity_max_error": 0,
+      "rowsum_max_abs": 0,
+      "test_calls": 0,
+      "identity": {
+        "dataset": "mnist",
+        "seed": 17,
+        "N_train": 53100,
+        "N_val": 5900,
+        "feature_sha": "c28eadd8e5a963e2bb082eb8389ebe641fd7a99e720bbea4e2eb296dfb3c82e7",
+        "label_sha": "43cf50a8847545de5a1a79728194fc1d77eb5c615bba4312e9300c8b88955f43",
+        "split_sha": "a54b45b56d5b351f4c6f038790dcb73b9abe5c3865032becefe24b4b03cefba8",
+        "cache_file_sha": "05bfdc66173e693bda71eb71c4af58b616376dc9e8da5bf0004057d9c680f27c"
+      }
+    },
+    "fmnist": {
+      "status": "complete",
+      "J": 3187200,
+      "B": 3187200,
+      "J_equals_B": true,
+      "identity_max_error": 0,
+      "rowsum_max_abs": 0,
+      "test_calls": 0,
+      "identity": {
+        "dataset": "fmnist",
+        "seed": 17,
+        "N_train": 53100,
+        "N_val": 5900,
+        "feature_sha": "7b447d6e7cb0b5bcc055f9cdeed46f28305807b689c237dd075788719df796b6",
+        "label_sha": "fe0f214b89beca483414dc01f2ea780f818af8ea68c425add37b9acc5a442477",
+        "split_sha": "a54b45b56d5b351f4c6f038790dcb73b9abe5c3865032becefe24b4b03cefba8",
+        "cache_file_sha": "8863f7647450da52b5b841cf15529526ad99211c6baa66a30ddb7f00448f136c"
+      }
+    }
+  },
+  "adaptive_arm": {
+    "mnist": {
+      "status": "complete",
+      "J": 3187200,
+      "B": 3187200,
+      "J_equals_B": true,
+      "identity_max_error": 0,
+      "rowsum_max_abs": 0,
+      "test_calls": 0,
+      "identity": {
+        "dataset": "mnist",
+        "seed": 17,
+        "N_train": 53100,
+        "N_val": 5900,
+        "feature_sha": "c28eadd8e5a963e2bb082eb8389ebe641fd7a99e720bbea4e2eb296dfb3c82e7",
+        "label_sha": "43cf50a8847545de5a1a79728194fc1d77eb5c615bba4312e9300c8b88955f43",
+        "split_sha": "a54b45b56d5b351f4c6f038790dcb73b9abe5c3865032becefe24b4b03cefba8",
+        "cache_file_sha": "05bfdc66173e693bda71eb71c4af58b616376dc9e8da5bf0004057d9c680f27c"
+      }
+    },
+    "fmnist": {
+      "status": "complete",
+      "J": 3187200,
+      "B": 3187200,
+      "J_equals_B": true,
+      "identity_max_error": 0,
+      "rowsum_max_abs": 0,
+      "test_calls": 0,
+      "identity": {
+        "dataset": "fmnist",
+        "seed": 17,
+        "N_train": 53100,
+        "N_val": 5900,
+        "feature_sha": "7b447d6e7cb0b5bcc055f9cdeed46f28305807b689c237dd075788719df796b6",
+        "label_sha": "fe0f214b89beca483414dc01f2ea780f818af8ea68c425add37b9acc5a442477",
+        "split_sha": "a54b45b56d5b351f4c6f038790dcb73b9abe5c3865032becefe24b4b03cefba8",
+        "cache_file_sha": "8863f7647450da52b5b841cf15529526ad99211c6baa66a30ddb7f00448f136c"
+      }
+    }
+  },
+  "problems": [],
+  "reusable": true,
+  "required_approval_for_next_stage": "none granted: 2-task x 3-seed expansion is not approved",
+  "elapsed_seconds": 0.0037550926208496094
+}

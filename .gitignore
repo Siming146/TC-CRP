@@ -49,6 +49,7 @@ data/cache/
 data/FashionMNIST/
 data/*.tar.gz
 data/*.tgz
+data/CIFAR10DVS/
 
 # Regenerable feature caches and training logs
 snn_cuda/runs/**/features/*.pt
@@ -63,3 +64,26 @@ docs/related_work/*.html
 
 # Bundled TeX tools
 iclr2027/.tools/
+
+# Agent skills (local-only, not versioned)
+.agents/skills/
+
+# Local research data, caches and scratch (2026-11-09 sync)
+data/NMNIST/
+snn_cuda/data/
+/tmp/
+/.pytest_cache.zip
+docs/_codex_session_import/
+snn_cuda/runs/**/*.pt
+snn_cuda/runs/**/*.pth
+snn_cuda/runs/**/*.npy
+snn_cuda/runs/**/*.npz
+snn_cuda/runs/**/*.tar.gz
+snn_cuda/runs/**/*.lock
+
+# Manuscript build intermediates (sources, PDFs and figures stay versioned)
+*.aux
+*.blg
+*.log
+*.out
+*.synctex.gz

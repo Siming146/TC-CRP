@@ -1,0 +1,165 @@
+{
+  "status": "complete",
+  "method": "S-H2",
+  "dataset": "fmnist",
+  "seed": 43,
+  "B": 3187200,
+  "J": 3187200,
+  "protocol_sha256": "65f84b5333d494d2ea3986dfb99ed7c0e692c1b91e9f03957957190183d04faf",
+  "identity": {
+    "dataset": "fmnist",
+    "seed": 43,
+    "N_train": 53100,
+    "N_val": 5900,
+    "feature_sha": "7b447d6e7cb0b5bcc055f9cdeed46f28305807b689c237dd075788719df796b6",
+    "label_sha": "fe0f214b89beca483414dc01f2ea780f818af8ea68c425add37b9acc5a442477",
+    "split_sha": "a3959a446419e2c26156054747c84f9e674c0814b9d4abd4a949383f123773fa",
+    "cache_file_sha": "8863f7647450da52b5b841cf15529526ad99211c6baa66a30ddb7f00448f136c",
+    "sample_id_kind": "immutable cache row index; not claimed original IDX index"
+  },
+  "metrics": [
+    {
+      "budget": 796800,
+      "val": {
+        "accuracy": 0.762542372881356,
+        "hinge": 11478.6193220339,
+        "mean_margin": 75707.71830508475
+      },
+      "train_probe": {
+        "accuracy": 0.7578125,
+        "hinge": 9024.78125,
+        "mean_margin": 77610.796875
+      },
+      "diagnostics": {
+        "J": 796800,
+        "batches": 324,
+        "active_rows": 3113,
+        "dropped_pairs": 0,
+        "q_vs_V_order_diff": 757,
+        "mean_absolute_U_capacity": 3680520.1102207475,
+        "mean_absolute_q_capacity": 0.9183723820086809,
+        "net_demand_capacity": 0.08701869865494681,
+        "tracking_frobenius": 26.55841311530491,
+        "identity_max_error": 0,
+        "rowsum_max_abs": 0,
+        "weight_max_abs": 23,
+        "memory_max_abs": 90495,
+        "memory_l1": 131068952,
+        "memory_bytes": 62720,
+        "partial_batch": true,
+        "full_step_theorem_not_asserted": true
+      },
+      "samples_seen": 41472,
+      "epoch": 1,
+      "pred_sha256": "ff1b7bf89594523c2625d5558461677cfd393f4f8ef9a984b0cf5b6c04686b9b"
+    },
+    {
+      "budget": 1593600,
+      "val": {
+        "accuracy": 0.7601694915254238,
+        "hinge": 14086.528983050848,
+        "mean_margin": 69597.92711864407
+      },
+      "train_probe": {
+        "accuracy": 0.7578125,
+        "hinge": 14215.6328125,
+        "mean_margin": 66532.5625
+      },
+      "diagnostics": {
+        "J": 1593600,
+        "batches": 654,
+        "active_rows": 6225,
+        "dropped_pairs": 0,
+        "q_vs_V_order_diff": 1610,
+        "mean_absolute_U_capacity": 3346115.7777221384,
+        "mean_absolute_q_capacity": 0.9145963405318049,
+        "net_demand_capacity": 0.0683310284863514,
+        "tracking_frobenius": 26.68585989210177,
+        "identity_max_error": 0,
+        "rowsum_max_abs": 0,
+        "weight_max_abs": 38,
+        "memory_max_abs": 42164,
+        "memory_l1": 133030954,
+        "memory_bytes": 62720,
+        "partial_batch": true,
+        "full_step_theorem_not_asserted": true
+      },
+      "samples_seen": 83692,
+      "epoch": 2,
+      "pred_sha256": "176bfd0d73a5ac0f0766a630c16c5c292777007916dc97e569ad368cb82402f1"
+    },
+    {
+      "budget": 3187200,
+      "val": {
+        "accuracy": 0.7601694915254238,
+        "hinge": 15144.433728813561,
+        "mean_margin": 84576.63305084746
+      },
+      "train_probe": {
+        "accuracy": 0.765625,
+        "hinge": 16076.34375,
+        "mean_margin": 83736.6875
+      },
+      "diagnostics": {
+        "J": 3187200,
+        "batches": 1320,
+        "active_rows": 12450,
+        "dropped_pairs": 0,
+        "q_vs_V_order_diff": 3381,
+        "mean_absolute_U_capacity": 3145154.387014935,
+        "mean_absolute_q_capacity": 0.9110740389785613,
+        "net_demand_capacity": 0.055185988456848634,
+        "tracking_frobenius": 25.784712031664128,
+        "identity_max_error": 0,
+        "rowsum_max_abs": 0,
+        "weight_max_abs": 59,
+        "memory_max_abs": 40717,
+        "memory_l1": 128947978,
+        "memory_bytes": 62720,
+        "partial_batch": false,
+        "full_step_theorem_not_asserted": true
+      },
+      "samples_seen": 168900,
+      "epoch": 4,
+      "pred_sha256": "718c0082a5e1f47390748942b5000e4cac0f4273ab29260f2c7f9483b5e9c2b7"
+    }
+  ],
+  "timing_seconds": {
+    "load": 0.6382467746734619,
+    "train": 168.09519720077515,
+    "validation": 0.011415481567382812,
+    "probe": 0.003706693649291992,
+    "io": 0.030636072158813477
+  },
+  "order_hashes": [
+    "e88d0f370bf8c987ed7a340a682297e2fcdf415a9206f152739c73dc19bfaa2b",
+    "bf68e8f391154bd33b1624c6b1b78eb42fd40b87db22e65c7dbc6d6341f93f94",
+    "145df5e2dc3362ec9c95642705ac52aaf05ff71554bf159be33ca9f941519190",
+    "eb223bd2ffdbe6ed7161e844fab962446e62990b05114209fb7d072925e96760"
+  ],
+  "samples_seen": 168900,
+  "diagnostics": {
+    "J": 3187200,
+    "batches": 1320,
+    "active_rows": 12450,
+    "dropped_pairs": 0,
+    "q_vs_V_order_diff": 3381,
+    "mean_absolute_U_capacity": 3145154.387014935,
+    "mean_absolute_q_capacity": 0.9110740389785613,
+    "net_demand_capacity": 0.055185988456848634,
+    "tracking_frobenius": 25.784712031664128,
+    "identity_max_error": 0,
+    "rowsum_max_abs": 0,
+    "weight_max_abs": 59,
+    "memory_max_abs": 40717,
+    "memory_l1": 128947978,
+    "memory_bytes": 62720,
+    "partial_batch": false,
+    "full_step_theorem_not_asserted": true
+  },
+  "val_calls": 3,
+  "probe_calls": 3,
+  "test_calls": 0,
+  "peak_cuda_bytes": 232736768,
+  "peak_process_rss_kib": 1320176
+}

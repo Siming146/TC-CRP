@@ -1,0 +1,289 @@
+{
+  "schema": "tc-crp-equal-j-v1",
+  "approval_required": true,
+  "methods": [
+    "A",
+    "CUM",
+    "H2"
+  ],
+  "datasets": [
+    "mnist",
+    "fmnist"
+  ],
+  "seeds": [
+    101,
+    211,
+    307,
+    401,
+    503
+  ],
+  "classes": 10,
+  "dim": 784,
+  "batch": 128,
+  "k": 128,
+  "bound": 1000000000,
+  "margin": 1,
+  "epochs_max": 20,
+  "points": [
+    3187200,
+    6374400,
+    12748800
+  ],
+  "train_pool": 59000,
+  "validation_size": 5900,
+  "training_size": 53100,
+  "split": "CPU randperm(pool), generator seeded by run seed; first 5900 validation",
+  "order": "independent CPU generator with same run seed; fresh randperm each epoch",
+  "initialization": "zero W and memory; no hidden layer; no centering",
+  "primary": "official test accuracy at J=12748800; unique maximum required",
+  "validation": "three fixed J points, descriptive curves only; never select checkpoints",
+  "test": "one fixed-final-J evaluation per cell, only after all 30 training cells reach B",
+  "max_training_cells": 30,
+  "max_validation_points": 90,
+  "max_test_evaluations": 30,
+  "max_wall_seconds": 7200,
+  "shutdown_reserve_seconds": 30,
+  "device": "single RTX 4050; CUDA float64 scores, frozen CPU integer update core",
+  "run_order": [
+    [
+      "A",
+      "mnist",
+      101
+    ],
+    [
+      "CUM",
+      "mnist",
+      101
+    ],
+    [
+      "H2",
+      "mnist",
+      101
+    ],
+    [
+      "A",
+      "fmnist",
+      101
+    ],
+    [
+      "CUM",
+      "fmnist",
+      101
+    ],
+    [
+      "H2",
+      "fmnist",
+      101
+    ],
+    [
+      "CUM",
+      "mnist",
+      211
+    ],
+    [
+      "H2",
+      "mnist",
+      211
+    ],
+    [
+      "A",
+      "mnist",
+      211
+    ],
+    [
+      "CUM",
+      "fmnist",
+      211
+    ],
+    [
+      "H2",
+      "fmnist",
+      211
+    ],
+    [
+      "A",
+      "fmnist",
+      211
+    ],
+    [
+      "H2",
+      "mnist",
+      307
+    ],
+    [
+      "A",
+      "mnist",
+      307
+    ],
+    [
+      "CUM",
+      "mnist",
+      307
+    ],
+    [
+      "H2",
+      "fmnist",
+      307
+    ],
+    [
+      "A",
+      "fmnist",
+      307
+    ],
+    [
+      "CUM",
+      "fmnist",
+      307
+    ],
+    [
+      "A",
+      "mnist",
+      401
+    ],
+    [
+      "CUM",
+      "mnist",
+      401
+    ],
+    [
+      "H2",
+      "mnist",
+      401
+    ],
+    [
+      "A",
+      "fmnist",
+      401
+    ],
+    [
+      "CUM",
+      "fmnist",
+      401
+    ],
+    [
+      "H2",
+      "fmnist",
+      401
+    ],
+    [
+      "CUM",
+      "mnist",
+      503
+    ],
+    [
+      "H2",
+      "mnist",
+      503
+    ],
+    [
+      "A",
+      "mnist",
+      503
+    ],
+    [
+      "CUM",
+      "fmnist",
+      503
+    ],
+    [
+      "H2",
+      "fmnist",
+      503
+    ],
+    [
+      "A",
+      "fmnist",
+      503
+    ]
+  ],
+  "statistics": {
+    "contrasts": [
+      "CUM-A",
+      "H2-A",
+      "H2-CUM"
+    ],
+    "primary_budget": 12748800,
+    "n_required": 5,
+    "family_size": 6,
+    "family_alpha": 0.05,
+    "interval": "paired Student t; descriptive 95% and Bonferroni simultaneous 99.1666667%",
+    "practical_accuracy_difference": 0.005,
+    "benefit": "simultaneous lower bound > 0",
+    "exclude_meaningful_feedback_benefit": "H2-CUM simultaneous upper bound < 0.005",
+    "equivalence": "only if whole simultaneous H2-CUM interval is inside [-0.005,+0.005]",
+    "missing": "no endpoint substitution, no extra seeds, no primary inference on incomplete family"
+  },
+  "cache_records": [
+    {
+      "dataset": "mnist",
+      "path": "snn_cuda/runs/publication_v22/features/mnist_n60000_2cdf8b19703dd4b8.pt",
+      "bytes": 216939072,
+      "sha256": "05bfdc66173e693bda71eb71c4af58b616376dc9e8da5bf0004057d9c680f27c",
+      "metadata": {
+        "identity": {
+          "dataset": "mnist",
+          "max_train": 60000,
+          "max_test": 10000,
+          "loader_seed": 1701,
+          "val_peel": 1000,
+          "dim": 784,
+          "encoding": {
+            "name": "quantized_latency_first",
+            "t_max": 1024,
+            "n_levels": 256,
+            "bright_first": true,
+            "silent_sentinel": 1024,
+            "encoding_py_sha256": "feffd9c184a67c18f908276381aab55a62012f727c6b272ab2bcfae18267d2fa"
+          }
+        },
+        "feat_sha": "c28eadd8e5a963e2bb082eb8389ebe641fd7a99e720bbea4e2eb296dfb3c82e7",
+        "label_sha": "43cf50a8847545de5a1a79728194fc1d77eb5c615bba4312e9300c8b88955f43",
+        "test_feat_sha": "4de31a5b79b24646ec8eaf88cea9240bc77e6511eea16d922a06d5eed1e32843",
+        "test_label_sha": "2fd8de6bdb8d11780b4b96dc57847bcfe6953f7c32aa48bfcd8237c3b7847243",
+        "n_train_pool": 59000,
+        "n_test": 10000,
+        "dim": 784
+      }
+    },
+    {
+      "dataset": "fmnist",
+      "path": "snn_cuda/runs/publication_v22/features/fmnist_n60000_a4e295e95a7bb8af.pt",
+      "bytes": 216939080,
+      "sha256": "8863f7647450da52b5b841cf15529526ad99211c6baa66a30ddb7f00448f136c",
+      "metadata": {
+        "identity": {
+          "dataset": "fmnist",
+          "max_train": 60000,
+          "max_test": 10000,
+          "loader_seed": 1701,
+          "val_peel": 1000,
+          "dim": 784,
+          "encoding": {
+            "name": "quantized_latency_first",
+            "t_max": 1024,
+            "n_levels": 256,
+            "bright_first": true,
+            "silent_sentinel": 1024,
+            "encoding_py_sha256": "feffd9c184a67c18f908276381aab55a62012f727c6b272ab2bcfae18267d2fa"
+          }
+        },
+        "feat_sha": "7b447d6e7cb0b5bcc055f9cdeed46f28305807b689c237dd075788719df796b6",
+        "label_sha": "fe0f214b89beca483414dc01f2ea780f818af8ea68c425add37b9acc5a442477",
+        "test_feat_sha": "0c8f241d15f792a9f2d678c49a7387ff3fcbba3ad9bfb1dd6e46685e88b90e53",
+        "test_label_sha": "d51d859896c55775b9e9e219b77ff03bcec1b6ac322f313544dc3f9e7bc94fae",
+        "n_train_pool": 59000,
+        "n_test": 10000,
+        "dim": 784
+      }
+    }
+  ],
+  "source_sha256": {
+    "snn_cuda/snn_cuda/tc_crp_core.py": "4e044bae85d7b8c111fe42d4520909373faedea41efd846f257203f6ee1ecf6a",
+    "snn_cuda/snn_cuda/pairing.py": "5c8ea1e3d5dd4380831bcdca2b6e299d84bb307e830287def5ed3c9c3571aa59",
+    "snn_cuda/snn_cuda/pairing2.py": "1ab2c387ceba10807e5d6447c9d577e3745a9ed907e73a535b52ba4204e26cf5",
+    "snn_cuda/snn_cuda/experiments/run_publication_v22.py": "42515cbf6ab9657cfb976c29183b9c6227d48e9ea920e3e0ca6415469e9f677e",
+    "snn_cuda/snn_cuda/experiments/run_equal_j_confirmation.py": "3ae960b8dcefb1b7ae521ee2737c6e9de2e8272826f8fe6289ff033273ab80fe",
+    "snn_cuda/tests/test_equal_j_confirmation.py": "623e94f4ce4943c5a2596168492d0c4885f55472582fd798208a4552e4b43bd0",
+    "docs/budget_tracking_v1/equal_j_protocol_v1_20260922.md": "f06709f45bfbcc947c1790605aa1122f6b1502cfed4880ca723b592dc1dfb2ce"
+  }
+}

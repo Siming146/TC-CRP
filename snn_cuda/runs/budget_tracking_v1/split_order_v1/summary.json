@@ -1,0 +1,145 @@
+{
+  "complete": true,
+  "missing": [],
+  "full_val_B": {
+    "2026/2026": {
+      "H2": 0.7772881355932204,
+      "S-CUM": 0.7854237288135594,
+      "S-H2": 0.7962711864406781
+    },
+    "2026/17": {
+      "H2": 0.7740677966101696,
+      "S-CUM": 0.8011864406779662,
+      "S-H2": 0.7796610169491526
+    },
+    "17/2026": {
+      "H2": 0.7840677966101696,
+      "S-CUM": 0.7854237288135594,
+      "S-H2": 0.7972881355932204
+    },
+    "17/17": {
+      "H2": 0.7822033898305085,
+      "S-CUM": 0.7877966101694915,
+      "S-H2": 0.7577966101694916
+    }
+  },
+  "deltas_B": {
+    "2026/2026": {
+      "S-H2_minus_H2": 0.01898305084745766,
+      "S-H2_minus_S-CUM": 0.010847457627118695
+    },
+    "2026/17": {
+      "S-H2_minus_H2": 0.005593220338983018,
+      "S-H2_minus_S-CUM": -0.02152542372881361
+    },
+    "17/2026": {
+      "S-H2_minus_H2": 0.013220338983050861,
+      "S-H2_minus_S-CUM": 0.011864406779661052
+    },
+    "17/17": {
+      "S-H2_minus_H2": -0.024406779661016897,
+      "S-H2_minus_S-CUM": -0.029999999999999916
+    }
+  },
+  "runs": [
+    {
+      "method": "H2",
+      "split_seed": 2026,
+      "order_seed": 2026,
+      "origin": "reused",
+      "val": 0.7772881355932204,
+      "J": 3187200
+    },
+    {
+      "method": "S-CUM",
+      "split_seed": 2026,
+      "order_seed": 2026,
+      "origin": "reused",
+      "val": 0.7854237288135594,
+      "J": 3187200
+    },
+    {
+      "method": "S-H2",
+      "split_seed": 2026,
+      "order_seed": 2026,
+      "origin": "reused",
+      "val": 0.7962711864406781,
+      "J": 3187200
+    },
+    {
+      "method": "H2",
+      "split_seed": 2026,
+      "order_seed": 17,
+      "origin": "new_training",
+      "val": 0.7740677966101696,
+      "J": 3187200
+    },
+    {
+      "method": "S-CUM",
+      "split_seed": 2026,
+      "order_seed": 17,
+      "origin": "new_training",
+      "val": 0.8011864406779662,
+      "J": 3187200
+    },
+    {
+      "method": "S-H2",
+      "split_seed": 2026,
+      "order_seed": 17,
+      "origin": "new_training",
+      "val": 0.7796610169491526,
+      "J": 3187200
+    },
+    {
+      "method": "H2",
+      "split_seed": 17,
+      "order_seed": 2026,
+      "origin": "new_training",
+      "val": 0.7840677966101696,
+      "J": 3187200
+    },
+    {
+      "method": "S-CUM",
+      "split_seed": 17,
+      "order_seed": 2026,
+      "origin": "new_training",
+      "val": 0.7854237288135594,
+      "J": 3187200
+    },
+    {
+      "method": "S-H2",
+      "split_seed": 17,
+      "order_seed": 2026,
+      "origin": "new_training",
+      "val": 0.7972881355932204,
+      "J": 3187200
+    },
+    {
+      "method": "H2",
+      "split_seed": 17,
+      "order_seed": 17,
+      "origin": "reused",
+      "val": 0.7822033898305085,
+      "J": 3187200
+    },
+    {
+      "method": "S-CUM",
+      "split_seed": 17,
+      "order_seed": 17,
+      "origin": "reused",
+      "val": 0.7877966101694915,
+      "J": 3187200
+    },
+    {
+      "method": "S-H2",
+      "split_seed": 17,
+      "order_seed": 17,
+      "origin": "reused",
+      "val": 0.7577966101694916,
+      "J": 3187200
+    }
+  ],
+  "main_method": "A",
+  "no_automatic_expansion": true,
+  "note": "full 5900-val B-point only; common-panel numbers are written in analysis"
+}

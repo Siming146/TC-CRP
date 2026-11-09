@@ -1,0 +1,67 @@
+{
+  "method": "ettfs",
+  "dataset": "mnist",
+  "seed": 2026,
+  "metric_kind": "strict_ttfs",
+  "not_matched": true,
+  "decoder": "temporal_decoding",
+  "architecture": "ettfs_784_256_10",
+  "n_params": 203266,
+  "time_steps": 10,
+  "feat_sha": "not_applicable",
+  "split_hash": "not_applicable",
+  "feature_seconds": 0.36388349533081055,
+  "train_seconds": 4.8783345222473145,
+  "seconds_per_epoch": 2.4391672611236572,
+  "epochs_to_best_val": 1,
+  "seconds_to_best_val": 5.1748,
+  "validation_seconds": 0.543872594833374,
+  "test_seconds": 0.0,
+  "end_to_end_seconds": 6.438887119293213,
+  "peak_memory_bytes": 33575936,
+  "selected_val_acc": 0.15,
+  "selected_test_acc": null,
+  "history": [
+    {
+      "epoch": 1,
+      "train_acc": 0.08333333333333333,
+      "val_acc": 0.15,
+      "loss": 0.18579786287413702,
+      "train_seconds": 5.1733,
+      "seconds_train_cum": 4.6564,
+      "seconds_val_cum": 0.5121,
+      "wall_seconds_cum": 5.1748
+    },
+    {
+      "epoch": 2,
+      "train_acc": 0.09444444444444444,
+      "val_acc": 0.15,
+      "loss": 0.17875747316413457,
+      "train_seconds": 0.2538,
+      "seconds_train_cum": 4.8783,
+      "seconds_val_cum": 0.5439,
+      "wall_seconds_cum": 5.4294
+    }
+  ],
+  "stats": {
+    "stopped_by_wallclock": false,
+    "paper": "Che et al., ICML 2026"
+  },
+  "call_counts": {
+    "val_acc_calls": 2,
+    "test_eval_calls": 0
+  },
+  "note": "official ETTFS TTFS-IF + temporal decoding; not unique-max argmax",
+  "protocol": "smoke",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "vram_bytes": 6438780928,
+    "torch": "2.4.1+cu121",
+    "cuda_runtime": "12.1",
+    "python": "3.8.5",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.10",
+    "batch_size": 128,
+    "precision": "fp32",
+    "note": "wall-clock fields in this JSON were measured on this device"
+  }
+}

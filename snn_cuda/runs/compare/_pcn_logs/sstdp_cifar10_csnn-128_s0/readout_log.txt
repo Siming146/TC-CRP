@@ -1,0 +1,170 @@
+Training start : 2026-09-14 22:55:12.472319
+
+Parameters : 
+{'n_neurons': 10, 'firing_threshold': 200, 'leak_tau': None, 'decision_making': 'single', 'w_min': 0, 'w_max': 1, 'w_normal_init': True, 'w_init_mean': 0.5, 'w_init_std': 0.01, 'normalize_weights': True, 'w_mean_norm': 0.2, 'seed': 0, 'max_time': 1, 'n_epochs': 100, 'training_method': 'sstdp', 'loss_type': 'mean', 't_gap': 0.0005, 'adjust_t_gap': True, 'loss_bounds': True, 'class_wta': True, 'early_stopping': True, 'early_stop_patience': 10, 'early_stop_tuning_acc': None, 'stdp_type': 'multiplicative', 'stdp_soft_bound': False, 'stdp_ignore_silent': False, 'stdp_ap': 0.075, 'stdp_am': -0.075, 'stdp_anti_ap': -0.075, 'stdp_anti_am': 0.075, 'stdp_ltp_win': 1, 'stdp_ltd_win': 1, 'stdp_ltp_offset': 0, 'stdp_b': 1, 'modulate_lr_perf': False, 'lr_annealing': 0.98, 'dropout_in': 0, 'dropout_out': 0, 'full_logs': True}
+
+Mean weights : 0.20000000298023224+-0.010499999858438969 (min:0.1550000011920929 ; max:0.2409999966621399)
+First spk:0.9777932167053223 ; Mean spks:0.9779239296913147+-0.009064096957445145 ; Unique spks:3.5524
+Abs error: 0.0001108933625106167
+Accuracy on training set after epoch 0: 0.4499
+Accuracy on validation set after epoch 0: 0.539
+Accuracy on test set after epoch 0: 0.5292
+Mean weights : 0.20000000298023224+-0.012600000016391277 (min:0.14900000393390656 ; max:0.24899999797344208)
+First spk:0.9779452085494995 ; Mean spks:0.9781180620193481+-0.00898086279630661 ; Unique spks:4.109688888888889
+Abs error: 0.00011389405309434408
+Accuracy on training set after epoch 1: 0.567
+Accuracy on validation set after epoch 1: 0.5748
+Accuracy on test set after epoch 1: 0.5654
+Mean weights : 0.20000000298023224+-0.015799999237060547 (min:0.14000000059604645 ; max:0.257999986410141)
+First spk:0.9781453013420105 ; Mean spks:0.978329062461853+-0.008890141732990742 ; Unique spks:4.266088888888889
+Abs error: 0.00011455394854654478
+Accuracy on training set after epoch 2: 0.5973
+Accuracy on validation set after epoch 2: 0.588
+Accuracy on test set after epoch 2: 0.5798
+Mean weights : 0.20000000298023224+-0.01940000057220459 (min:0.12800000607967377 ; max:0.2669999897480011)
+First spk:0.9783444404602051 ; Mean spks:0.978539228439331+-0.008800563402473927 ; Unique spks:4.341666666666667
+Abs error: 0.00011468977680895
+Accuracy on training set after epoch 3: 0.6147
+Accuracy on validation set after epoch 3: 0.5998
+Accuracy on test set after epoch 3: 0.5908
+Mean weights : 0.20000000298023224+-0.023000000044703484 (min:0.11500000208616257 ; max:0.2759999930858612)
+First spk:0.9785352349281311 ; Mean spks:0.9787396788597107+-0.008715219795703888 ; Unique spks:4.3860222222222225
+Abs error: 0.00011395218149312468
+Accuracy on training set after epoch 4: 0.6273
+Accuracy on validation set after epoch 4: 0.6048
+Accuracy on test set after epoch 4: 0.5962
+Mean weights : 0.20000000298023224+-0.026599999517202377 (min:0.10400000214576721 ; max:0.2840000092983246)
+First spk:0.9787229895591736 ; Mean spks:0.9789317846298218+-0.008634945377707481 ; Unique spks:4.4254444444444445
+Abs error: 0.00011417171495683754
+Accuracy on training set after epoch 5: 0.6365
+Accuracy on validation set after epoch 5: 0.6096
+Accuracy on test set after epoch 5: 0.5988
+Mean weights : 0.20000000298023224+-0.03009999915957451 (min:0.09099999815225601 ; max:0.2919999957084656)
+First spk:0.9789068698883057 ; Mean spks:0.9791164994239807+-0.008557845838367939 ; Unique spks:4.445577777777777
+Abs error: 0.00011359409939813065
+Accuracy on training set after epoch 6: 0.6452
+Accuracy on validation set after epoch 6: 0.613
+Accuracy on test set after epoch 6: 0.6046
+Mean weights : 0.20000000298023224+-0.03359999880194664 (min:0.07800000160932541 ; max:0.29899999499320984)
+First spk:0.9790798425674438 ; Mean spks:0.9792917370796204+-0.008486409671604633 ; Unique spks:4.4732666666666665
+Abs error: 0.00011346633731179197
+Accuracy on training set after epoch 7: 0.6506
+Accuracy on validation set after epoch 7: 0.6178
+Accuracy on test set after epoch 7: 0.6089
+Mean weights : 0.20000000298023224+-0.03680000081658363 (min:0.06599999964237213 ; max:0.3059999942779541)
+First spk:0.979245662689209 ; Mean spks:0.9794597029685974+-0.008417606353759766 ; Unique spks:4.4976
+Abs error: 0.00011331128145775165
+Accuracy on training set after epoch 8: 0.6556
+Accuracy on validation set after epoch 8: 0.6148
+Accuracy on test set after epoch 8: 0.6076
+Mean weights : 0.20000000298023224+-0.03999999910593033 (min:0.05400000140070915 ; max:0.31299999356269836)
+First spk:0.9794024229049683 ; Mean spks:0.9796203374862671+-0.008352587930858135 ; Unique spks:4.509733333333333
+Abs error: 0.00011327949981715964
+Accuracy on training set after epoch 9: 0.6595
+Accuracy on validation set after epoch 9: 0.6146
+Accuracy on test set after epoch 9: 0.6091
+Mean weights : 0.20000000298023224+-0.0430000014603138 (min:0.04399999976158142 ; max:0.3190000057220459)
+First spk:0.9795542359352112 ; Mean spks:0.979775071144104+-0.008291072212159634 ; Unique spks:4.5294888888888885
+Abs error: 0.0001130571292288117
+Accuracy on training set after epoch 10: 0.6635
+Accuracy on validation set after epoch 10: 0.6172
+Accuracy on test set after epoch 10: 0.6106
+Mean weights : 0.20000000298023224+-0.04600000008940697 (min:0.032999999821186066 ; max:0.32600000500679016)
+First spk:0.9797029495239258 ; Mean spks:0.9799250960350037+-0.008230376057326794 ; Unique spks:4.541377777777778
+Abs error: 0.00011321605621323384
+Accuracy on training set after epoch 11: 0.6664
+Accuracy on validation set after epoch 11: 0.619
+Accuracy on test set after epoch 11: 0.6122
+Mean weights : 0.20000000298023224+-0.048700001090765 (min:0.023000000044703484 ; max:0.3330000042915344)
+First spk:0.9798467755317688 ; Mean spks:0.9800673723220825+-0.008174092508852482 ; Unique spks:4.549955555555556
+Abs error: 0.00011260346843463595
+Accuracy on training set after epoch 12: 0.6692
+Accuracy on validation set after epoch 12: 0.621
+Accuracy on test set after epoch 12: 0.6138
+Mean weights : 0.20000000298023224+-0.05139999836683273 (min:0.014000000432133675 ; max:0.33899998664855957)
+First spk:0.9799835681915283 ; Mean spks:0.9802029728889465+-0.008121558465063572 ; Unique spks:4.570044444444444
+Abs error: 0.00011284184132996467
+Accuracy on training set after epoch 13: 0.6715
+Accuracy on validation set after epoch 13: 0.6212
+Accuracy on test set after epoch 13: 0.6139
+Mean weights : 0.20000000298023224+-0.05400000140070915 (min:0.004999999888241291 ; max:0.34599998593330383)
+First spk:0.9801139831542969 ; Mean spks:0.9803337454795837+-0.008072077296674252 ; Unique spks:4.5909555555555555
+Abs error: 0.00011233052628471559
+Accuracy on training set after epoch 14: 0.6739
+Accuracy on validation set after epoch 14: 0.622
+Accuracy on test set after epoch 14: 0.6133
+Mean weights : 0.20000000298023224+-0.05640000104904175 (min:0.0 ; max:0.35199999809265137)
+First spk:0.9802406430244446 ; Mean spks:0.9804590940475464+-0.008025295101106167 ; Unique spks:4.607177777777777
+Abs error: 0.00011211527181947277
+Accuracy on training set after epoch 15: 0.6758
+Accuracy on validation set after epoch 15: 0.6228
+Accuracy on test set after epoch 15: 0.6131
+Mean weights : 0.20000000298023224+-0.058800000697374344 (min:0.0 ; max:0.3569999933242798)
+First spk:0.9803611040115356 ; Mean spks:0.980579674243927+-0.007980934344232082 ; Unique spks:4.613777777777778
+Abs error: 0.00011238003317651608
+Accuracy on training set after epoch 16: 0.6781
+Accuracy on validation set after epoch 16: 0.6252
+Accuracy on test set after epoch 16: 0.6151
+Mean weights : 0.20000000298023224+-0.06109999865293503 (min:0.0 ; max:0.3630000054836273)
+First spk:0.9804788827896118 ; Mean spks:0.9806963801383972+-0.007938952185213566 ; Unique spks:4.619511111111111
+Abs error: 0.0001123397571644488
+Accuracy on training set after epoch 17: 0.6798
+Accuracy on validation set after epoch 17: 0.6224
+Accuracy on test set after epoch 17: 0.6159
+Mean weights : 0.20000000298023224+-0.0632999986410141 (min:0.0 ; max:0.36800000071525574)
+First spk:0.9805958271026611 ; Mean spks:0.9808095693588257+-0.007898184470832348 ; Unique spks:4.6185777777777774
+Abs error: 0.00011226668620166253
+Accuracy on training set after epoch 18: 0.6831
+Accuracy on validation set after epoch 18: 0.6222
+Accuracy on test set after epoch 18: 0.6162
+Mean weights : 0.20000000298023224+-0.06539999693632126 (min:0.0 ; max:0.37299999594688416)
+First spk:0.9807028770446777 ; Mean spks:0.9809163212776184+-0.00786034669727087 ; Unique spks:4.628088888888889
+Abs error: 0.0001120299040279249
+Accuracy on training set after epoch 19: 0.6832
+Accuracy on validation set after epoch 19: 0.6228
+Accuracy on test set after epoch 19: 0.6158
+Mean weights : 0.20000000298023224+-0.0674000009894371 (min:0.0 ; max:0.3779999911785126)
+First spk:0.9808012247085571 ; Mean spks:0.9810183048248291+-0.007824813015758991 ; Unique spks:4.645644444444445
+Abs error: 0.00011219931993397896
+Accuracy on training set after epoch 20: 0.6849
+Accuracy on validation set after epoch 20: 0.6234
+Accuracy on test set after epoch 20: 0.6142
+Mean weights : 0.20000000298023224+-0.06939999759197235 (min:0.0 ; max:0.382999986410141)
+First spk:0.9808996319770813 ; Mean spks:0.9811185598373413+-0.007789858616888523 ; Unique spks:4.658044444444444
+Abs error: 0.00011227245175994869
+Accuracy on training set after epoch 21: 0.6858
+Accuracy on validation set after epoch 21: 0.6216
+Accuracy on test set after epoch 21: 0.6135
+Mean weights : 0.20000000298023224+-0.0714000016450882 (min:0.0 ; max:0.3880000114440918)
+First spk:0.9810014963150024 ; Mean spks:0.9812175631523132+-0.007755612023174763 ; Unique spks:4.659244444444444
+Abs error: 0.00011207596867856476
+Accuracy on training set after epoch 22: 0.6873
+Accuracy on validation set after epoch 22: 0.6222
+Accuracy on test set after epoch 22: 0.6145
+Mean weights : 0.20000000298023224+-0.07320000231266022 (min:0.0 ; max:0.3919999897480011)
+First spk:0.9810941219329834 ; Mean spks:0.9813126921653748+-0.007723660208284855 ; Unique spks:4.657111111111111
+Abs error: 0.00011203986393000439
+Accuracy on training set after epoch 23: 0.6876
+Accuracy on validation set after epoch 23: 0.6212
+Accuracy on test set after epoch 23: 0.6137
+Mean weights : 0.20000000298023224+-0.07500000298023224 (min:0.0 ; max:0.3959999978542328)
+First spk:0.9811853170394897 ; Mean spks:0.9814034700393677+-0.00769354123622179 ; Unique spks:4.664777777777778
+Abs error: 0.00011177601421520457
+Accuracy on training set after epoch 24: 0.6882
+Accuracy on validation set after epoch 24: 0.623
+Accuracy on test set after epoch 24: 0.6134
+Mean weights : 0.20000000298023224+-0.07670000195503235 (min:0.0 ; max:0.4000000059604645)
+First spk:0.9812745451927185 ; Mean spks:0.9814915060997009+-0.007664177566766739 ; Unique spks:4.675088888888889
+Abs error: 0.00011222173397860392
+Accuracy on training set after epoch 25: 0.6894
+Accuracy on validation set after epoch 25: 0.6226
+Accuracy on test set after epoch 25: 0.6129
+Mean weights : 0.20000000298023224+-0.07840000092983246 (min:0.0 ; max:0.40400001406669617)
+First spk:0.9813598990440369 ; Mean spks:0.9815772771835327+-0.007636154070496559 ; Unique spks:4.6844222222222225
+Abs error: 0.00011214774962741137
+Accuracy on training set after epoch 26: 0.6906
+Accuracy on validation set after epoch 26: 0.6228
+[INFO] Early stopping triggered (max val_acc:0.6252)
+Accuracy on test set after epoch 26: 0.6126
+
+Training end : 2026-09-15 00:56:17.329093 (duration: 2:01:04.856774)

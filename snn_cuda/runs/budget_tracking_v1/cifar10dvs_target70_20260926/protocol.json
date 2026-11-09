@@ -1,0 +1,69 @@
+{
+  "schema": "cifar10dvs-target70-pilot-v1",
+  "approval_required": true,
+  "input": "10 equal-event slices, 2 polarities, 64x64, full clip; log1p(count)/log1p(255)",
+  "train_rows": 8100,
+  "validation_rows": 900,
+  "test_rows_loaded": 0,
+  "split_sha256": "0cefa27b80efa427843aef8c056dfbe2664da725a2c399e2a6caab2e53a564ea",
+  "train_pool_sha256": "cbc5eacc8ea3f2418b627512a3cf4998eadfd25f137cf5bcfe1add0e542e2014",
+  "frame_manifest_sha256": "26aa9eb8856f4919eeb7ca7842fabae638beca64cef8a34cd117d48058351b4b",
+  "frame_sha256": "194dec6f3754a41a5daa5e41318eaf9f911330f16107ae39c88da1a0859db119",
+  "frontend": "EventResNetFrontend; 20-channel time-as-channels residual CNN; 2048 nonnegative features",
+  "frontend_seed": 101,
+  "epochs": 120,
+  "batch": 32,
+  "optimizer": "AdamW",
+  "lr": 0.0005,
+  "weight_decay": 0.0001,
+  "scheduler": "cosine to zero",
+  "label_smoothing": 0.05,
+  "augmentation": "random horizontal flip, shared-batch random translation <= 4 pixels",
+  "checkpoints": [
+    40,
+    80,
+    120
+  ],
+  "quantization": "each checkpoint: train-only 99.9 percentile; nonnegative int32 [0,1024]",
+  "head": "unchanged TCCRPCore A",
+  "head_seeds": [
+    101,
+    211,
+    307
+  ],
+  "head_k": 128,
+  "head_batch": 128,
+  "head_bound": 1000000000,
+  "head_points": [
+    491520,
+    983040,
+    1966080
+  ],
+  "head_max_epochs": 20,
+  "endpoint": "all float and A validation results at fixed 40/80/120 epochs; no test",
+  "hardware": "single RTX 4050 6GB GPU; A head CPU",
+  "max_wall_seconds": 7200,
+  "source_sha256": {
+    "snn_cuda/snn_cuda/cifar10dvs_event_volume.py": "34b4c31582aa38e994f9a63943bdf5c5cf8542e98138abf105159051ba6dc9c1",
+    "snn_cuda/snn_cuda/cifar10dvs_event_frontend.py": "eb04299d19a9886ba4f741a4ee1241dde19583e758c50740b5202f4f32a71c53",
+    "snn_cuda/snn_cuda/experiments/run_cifar10dvs_target70.py": "fde54e838966311883362e0bfc5ee408d73c1d48841fffe1fddfc27fc76f47ec",
+    "snn_cuda/snn_cuda/tc_crp_core.py": "4e044bae85d7b8c111fe42d4520909373faedea41efd846f257203f6ee1ecf6a",
+    "snn_cuda/snn_cuda/pairing.py": "5c8ea1e3d5dd4380831bcdca2b6e299d84bb307e830287def5ed3c9c3571aa59",
+    "snn_cuda/snn_cuda/experiments/run_cifar10dvs_full.py": "887c8fcefa3b1915b2bf3d33bce211f69420e0b8fc87dd8f15858b3aeeed1f2d",
+    "docs/budget_tracking_v1/cifar10dvs_target70_protocol_20260926.md": "6a7d2a20806cd55a9078928386f1e144570c8ee71b61fd8c3cb4703fcc3b7b11"
+  },
+  "self_check": {
+    "input_shape": [
+      2,
+      20,
+      64,
+      64
+    ],
+    "embedding_shape": [
+      2,
+      2048
+    ],
+    "parameter_count": 3281290
+  },
+  "claim_boundary": "Only the A head follows zero-sum integer +/-1 updates; frontend uses AdamW"
+}

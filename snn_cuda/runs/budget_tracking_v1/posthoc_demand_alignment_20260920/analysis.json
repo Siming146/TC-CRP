@@ -1,0 +1,40 @@
+{
+  "kind": "demand-direction alignment of kept vs dropped pairs (corrected pending state)",
+  "device": "cpu",
+  "gpu_used": false,
+  "new_training_runs": 0,
+  "new_vote_batches": 0,
+  "test_evaluations": 0,
+  "environment": {
+    "python": "/home/fail/anaconda3/bin/python",
+    "torch": "2.4.1+cu121",
+    "cuda_available": false
+  },
+  "checkpoints": 16,
+  "kept_pairs_total": 7967,
+  "dropped_pairs_total": 1761,
+  "kept_projection_per_action": 0.38120016387943284,
+  "dropped_projection_per_action": 0.1503596915093963,
+  "kept_direction_correct_fraction": 0.9854399397514748,
+  "dropped_direction_correct_fraction": 0.7234525837592277,
+  "definitions": {
+    "projection": "inner product of the unit pair move with z = q/Q for that row",
+    "per_action": "summed projection divided by 2*pairs",
+    "direction_correct": "pair projection > 0",
+    "source_traversal": "analyze_pending_counterfactual_v2.pending_plan (reused, not rebuilt)"
+  },
+  "source_manifest": {
+    "snn_cuda/tools/analyze_demand_alignment.py": "bb622ad842ce88f3246802cf759c838722fb9cab5c8e668293a4adf11498b355",
+    "snn_cuda/tools/adaptive_quota_core.py": "ff94f27bfffcbcb340331f8b55ed708f4fd79e59db857ee3fc6759f02e49ae18",
+    "snn_cuda/tools/analyze_pending_counterfactual_v2.py": "ce119af03f054adc1bf8149d5d765ac1f9679cd044f95808d9d6399155d0cbeb",
+    "snn_cuda/snn_cuda/pairing.py": "5c8ea1e3d5dd4380831bcdca2b6e299d84bb307e830287def5ed3c9c3571aa59"
+  },
+  "elapsed_seconds": 0.2266404628753662,
+  "limits": [
+    "Within-step measurement on the reference trajectory's remaining rows.",
+    "Projection onto the demand is a property of the action, not a learning outcome.",
+    "Validation checkpoints only; no test evaluation and no accuracy gate re-evaluated.",
+    "Explains a recorded negative result; it must not be used to select a new variant."
+  ],
+  "dropped_over_kept_projection": 0.39443763606815374
+}

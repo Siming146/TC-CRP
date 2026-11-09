@@ -1,0 +1,14 @@
+{
+  "event": "budget ceiling discovered: the largest E5 point is unreachable within 20 epochs",
+  "ledger_status": "not_reached",
+  "cells": {
+    "A/mnist/seed_101": {
+      "status": "not_reached",
+      "J": 19675904
+    }
+  },
+  "elapsed_window_seconds": 31.178990364074707,
+  "analysis": "with 53100 training samples per epoch, 415 batches per epoch and at most 1280 committed pairs per batch, the per-epoch action ceiling is about 1.06e6, so 20 epochs cap J near 2.12e7; the first cell stopped at J=19675904 against the requested 25497600",
+  "action": "the E5 point list was reduced to four points ending at 19123200, which lies inside the epoch-reachable range; the stale protocol and ledger were removed and the queue restarted",
+  "recorded_at_unix": 1790126749.388291
+}

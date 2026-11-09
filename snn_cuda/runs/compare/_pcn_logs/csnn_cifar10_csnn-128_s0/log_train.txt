@@ -1,0 +1,117 @@
+21:23:32 13/9/2026
+Random seed: 0
+
+Run start at 21:23:32 13/9/2026
+Input data [32, 32, 3]
+Train:
+#1: CIFAR10(snn_cuda/runs/compare/_pcn_data/cifar10/with-val//X_train.bin, snn_cuda/runs/compare/_pcn_data/cifar10/with-val//y_train.bin)
+Test:
+
+WhitenPatchesLoader 1:  [32, 32, 3]
+Process.WhitenPatchesLoader {
+	eps: 0.010000
+	max_sample: 1000000
+	patch_size: 9
+	pca_compress: 1.000000
+	stride: 2
+}
+
+SeparateSign 2:  [32, 32, 6]
+Process.SeparateSign {
+}
+
+FeatureScaling 3:  [32, 32, 6]
+Process.FeatureScaling {
+}
+
+LatencyCoding 4:  [32, 32, 6]
+InputConverter.LatencyCoding {
+}
+
+Convolution 5: conv1 [28, 28, 128]
+Layer.Convolution (conv1) {
+	annealing: 0.950000
+	epoch: 100
+	filter_height: 5
+	filter_number: 128
+	filter_width: 5
+	lr_th: 1.000000
+	min_th: 2.000000
+	padding_x: 0
+	padding_y: 0
+	stdp: STDP.Multiplicative {
+		am: 0.100000
+		ap: 0.100000
+		beta: 1.000000
+	}
+	stride_x: 1
+	stride_y: 1
+	t_obj: 0.950000
+	th: 10.000000 [128]
+	w: Gaussian(mean: 0.500000, dev: 0.010000) [5, 5, 6, 128]
+	wta_infer: 0
+}
+
+Pooling 6: pool1 [7, 7, 128]
+Layer.Pooling (pool1) {
+	filter_height: 4
+	filter_number: 128
+	filter_width: 4
+	padding_x: 0
+	padding_y: 0
+	stride_x: 4
+	stride_y: 4
+}
+
+
+Output 1 of conv1 [28, 28, 128]: train-conv1
+OutputConverter.DefaultOutput {
+	max: 1.000000
+	min: 0.000000
+}
+
+Output 1, Analysis: 1
+Analysis.Coherence {
+}
+
+Output 2 of pool1 [7, 7, 128]: train-pool1
+OutputConverter.DefaultOutput {
+	max: 1.000000
+	min: 0.000000
+}
+
+Output 2, Analysis: 1
+Analysis.Activity {
+}
+
+Output 3 of pool1 [7, 7, 128]: train-pool1
+OutputConverter.SpikeTiming {
+}
+
+Output 3, Analysis: 1
+Analysis.SaveFeatureNumpy {
+}
+
+Load 45000 train samples from CIFAR10(snn_cuda/runs/compare/_pcn_data/cifar10/with-val//X_train.bin, snn_cuda/runs/compare/_pcn_data/cifar10/with-val//y_train.bin)
+Save trained parameters at snn_cuda/runs/compare/_pcn_logs/csnn_cifar10_csnn-128_s0//model//Process.FeatureScaling/
+train-conv1, analysis Coherence:
+===Coherence===
+Mean weights: 0.314075
+------
+N: 8128
+Min: 4.9395e-05
+Q1: 0.314087
+Q2: 0.395564
+Q3: 0.474096
+Max: 0.925049
+
+Save trained parameters at snn_cuda/runs/compare/_pcn_logs/csnn_cifar10_csnn-128_s0//model//Layer.Convolution.conv1/
+train-pool1, analysis Activity:
+===Activity===
+* train set:
+Sparsity: 0.581704
+Active unit: 39.1084%
+Quiet: 0%
+train-pool1, analysis SaveFeatureNumpy:
+Run end at 21:36:30 13/9/2026
+Duration: 0h 12m 57s

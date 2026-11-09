@@ -1,0 +1,134 @@
+{
+  "status": "complete",
+  "started_at_unix": 1790358583.2220094,
+  "test_cache_sha256": "98a7261de4ae7940ae45d123ec5154121a96e4467382e2c39c9f0f77515fd629",
+  "representations": {
+    "random_conv": {
+      "scale": 0.40939223766326904,
+      "quantized_test_sha256": "238bd2b081c4192ead8efbdaacf3a48d4187b13e8855a8c0a1ff3fe278becbbd"
+    },
+    "scrambled_conv": {
+      "scale": 7.624458312988281,
+      "quantized_test_sha256": "db16dff2e00b44890db105ed7f4c86f1c07ff44e808e35af673fd47ffdf9ebab"
+    },
+    "learned_conv": {
+      "scale": 8.960559844970703,
+      "quantized_test_sha256": "363c03514d9daa4b1f288829524bcd4c3f2909153e32708cd8506ba4a991fccc"
+    }
+  },
+  "evaluations": {
+    "raw/float_linear": {
+      "accuracy": 0.27,
+      "n": 1000,
+      "correct": 270,
+      "ties": 0,
+      "prediction_sha256": "0f4be701c25889cd9b01fc10beea6bd751b4597bebe8b26ce214021744bc030d"
+    },
+    "raw/A/101": {
+      "accuracy": 0.193,
+      "n": 1000,
+      "correct": 193,
+      "ties": 0,
+      "prediction_sha256": "190a5179fd8b0f10516fe709f75baef0fee858689d4c1f3e1043fd714a409d90"
+    },
+    "raw/A/211": {
+      "accuracy": 0.199,
+      "n": 1000,
+      "correct": 199,
+      "ties": 0,
+      "prediction_sha256": "a692b6f7b57f9deea2c846a0d913ceaca05fc013a6b789995af13b0d62898d56"
+    },
+    "raw/A/307": {
+      "accuracy": 0.205,
+      "n": 1000,
+      "correct": 205,
+      "ties": 0,
+      "prediction_sha256": "cc344da26afa739323762fa54a48f4c6c5ef573507290db76b988a8ba0702f30"
+    },
+    "random_conv/float_linear": {
+      "accuracy": 0.294,
+      "n": 1000,
+      "correct": 294,
+      "ties": 0,
+      "prediction_sha256": "5c4f9104c18142fb2dd5518786383b354727eeccb13d48dbcce4052bd9bcb1be"
+    },
+    "random_conv/A/101": {
+      "accuracy": 0.175,
+      "n": 1000,
+      "correct": 175,
+      "ties": 0,
+      "prediction_sha256": "bbd50a9578f92f3e2cbdef2e3deeca6111efa12caf6d0db617e5ad40e364e525"
+    },
+    "random_conv/A/211": {
+      "accuracy": 0.219,
+      "n": 1000,
+      "correct": 219,
+      "ties": 0,
+      "prediction_sha256": "56a6583ffaa69e1b7dc2ec02e3f9495212cf1aea480edf669bdf81769e17d174"
+    },
+    "random_conv/A/307": {
+      "accuracy": 0.193,
+      "n": 1000,
+      "correct": 193,
+      "ties": 0,
+      "prediction_sha256": "d4e2467f3b45085502f6ea06ec0e3fea26b071dc305b38b0440c507c854ae99f"
+    },
+    "scrambled_conv/float_linear": {
+      "accuracy": 0.323,
+      "n": 1000,
+      "correct": 323,
+      "ties": 0,
+      "prediction_sha256": "e4f0795aead6c4d582e7b5ab690cf17e021eff41ea8a9a00fe5b81e476a1cf86"
+    },
+    "scrambled_conv/A/101": {
+      "accuracy": 0.253,
+      "n": 1000,
+      "correct": 253,
+      "ties": 0,
+      "prediction_sha256": "1f384ba82348a50773f1813dad16737e4eac58df9171eadec6757001fd6e910b"
+    },
+    "scrambled_conv/A/211": {
+      "accuracy": 0.274,
+      "n": 1000,
+      "correct": 274,
+      "ties": 0,
+      "prediction_sha256": "7568652a49b8d2ee45cbc39475e027cb62a28ed1f9eb6a4dee96346d5e4a11cd"
+    },
+    "scrambled_conv/A/307": {
+      "accuracy": 0.255,
+      "n": 1000,
+      "correct": 255,
+      "ties": 0,
+      "prediction_sha256": "d3afe1d87ab02f088955e67bfb88e6c7385379538b4806095a06bf64ff716b07"
+    },
+    "learned_conv/float_linear": {
+      "accuracy": 0.373,
+      "n": 1000,
+      "correct": 373,
+      "ties": 0,
+      "prediction_sha256": "940b1fb3bdb195b50f0727d45b0ee42195709f0409594d6e8e4bed44d0bf44a8"
+    },
+    "learned_conv/A/101": {
+      "accuracy": 0.327,
+      "n": 1000,
+      "correct": 327,
+      "ties": 0,
+      "prediction_sha256": "29f8a8d9fbe22c89ae254da0dfd6391e6d238c5b5d68e35388c32c506d56932b"
+    },
+    "learned_conv/A/211": {
+      "accuracy": 0.316,
+      "n": 1000,
+      "correct": 316,
+      "ties": 0,
+      "prediction_sha256": "24923433b30f2aa9477fb1dd3a3284cee80f13e4d317e3c40f62604fd1b80bc9"
+    },
+    "learned_conv/A/307": {
+      "accuracy": 0.316,
+      "n": 1000,
+      "correct": 316,
+      "ties": 0,
+      "prediction_sha256": "7dd989ba96923fca2bb52906da5b255a31cb01dbc8f6dc73264ddd0d0a5807b8"
+    }
+  },
+  "elapsed_seconds": 0.4770166873931885
+}

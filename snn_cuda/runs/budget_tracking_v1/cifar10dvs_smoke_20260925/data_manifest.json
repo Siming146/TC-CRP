@@ -1,0 +1,45 @@
+{
+  "schema": "tc-crp-cifar10dvs-features-v1",
+  "classes": [
+    "airplane",
+    "automobile"
+  ],
+  "encoding": {
+    "window_us": 1000000,
+    "levels": 1024,
+    "dim": 2048,
+    "pool": 4,
+    "sensor": 128,
+    "polarity": "both",
+    "rule": "earliest event per 4x4x2 pooled coordinate; 1024 = never fired"
+  },
+  "split": {
+    "rule": "per class, numeric clip order, first train then test",
+    "train_per_class": 900,
+    "test_per_class": 100,
+    "standard_cifar10_convention": true
+  },
+  "source": "data/CIFAR10DVS/raw",
+  "splits": {
+    "train": {
+      "n": 1800,
+      "sha256": "19b2422e1516cb45bea7ff595dacff5b35cf96f04068b7dd6076476b8dc61d70",
+      "per_class": {
+        "airplane": 900,
+        "automobile": 900
+      },
+      "never_fired": 0.09939480251736112,
+      "mean_latency": 57.03269075127011
+    },
+    "test": {
+      "n": 200,
+      "sha256": "e5ee05b692840895923ea358635a8adbed34a56123fdc2d712a89baddea9536a",
+      "per_class": {
+        "airplane": 100,
+        "automobile": 100
+      },
+      "never_fired": 0.0859716796875,
+      "mean_latency": 57.32743478655719
+    }
+  }
+}

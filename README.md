@@ -1,6 +1,6 @@
 # TC-CRP：守恒受体池下的时间竞争学习
 
-> **最新交接（2026-09-16 / V2.2）**：供其他 AI 执行的新任务见 [gpt_plan.md 的 §10](gpt_plan.md)：增量查新 → 协议修正 → 默认 H1 诊断 → 有限的贡献验证 → 发文就绪性报告。当前 A 保持稳定参照，不把 H1 自动升级为主方法。本次只更新计划，新 S0–S5 尚未执行；已有 V2 调研、70 份对照及冻结权重审计不重跑。结论限制见 [审计报告](docs/novelty_audit_20260916.md)；监督同源不等于整算法等价，旧计时不是纯训练成本。
+> **最新交接（2026-09-17 / V2.3）**：唯一新任务见 [gpt_plan.md 的 Q0–Q4](gpt_plan.md)：定向调研 → 历史累积与残差反馈诊断 → 最近邻有限对比 → 条件确认 → 贡献判断。V2 的 70 份对照、审计、V2.2 的 S0–S5 和 H1/H2 确认已有产物，不重跑。A 仍为稳定参照，H2 为候选。用户已确认借鉴/适配/消融不自动违反创新边界，但不能把前人结论直接当创新。本次仅更新计划，新 Q0–Q4 尚未执行；恢复入口为 [V2.3 NEXT](docs/publication_v23/NEXT.md)。
 
 > **现行身份（2026-09-15 V2 收口）**：研究对象是输入线首脉冲时刻（`raw_ttfs`）上的单层分类器——每行权重和为零的带符号整数、按任务投票做的成对 ±1 转移、得分唯一最大 `argmax`。R0 关卡为 conditional-go。短周期对照见 [docs/novelty_evidence_v2.md](docs/novelty_evidence_v2.md) 与 `snn_cuda/docs/results_mechanism.md` §6.65：方法 A 复核了历史 MNIST / Fashion-MNIST 的 5-seed 数字；同特征下无约束浮点线性读出与适配多类感知机更高；随机配对接近乱猜；公共偏移抵消由零和行共享。当前不包装新学习规则、不恢复严格输出 TTFS / 隐藏层 / STA 全流程。具体创新硬边界仍待用户写入 `must.md`。执行入口：[gpt_plan.md](gpt_plan.md) V2；新实验只写 `snn_cuda/runs/novelty_v2/`。下文关于严格输出 TTFS、隐藏层信用、全程 CUDA 与亮度免疫的旧概述是历史叙述，不能当作现行主线。
 
@@ -52,7 +52,7 @@ snn_cuda/                    唯一主线：TC-CRP 的 CUDA 实现、实验与�
   docs/                      design.md（设计）/ results.md（数字）/ diagnosis.md（历史诊断）
 data/                        仓库自带的小数据集片段
 third_party/                 对照仓库的 gitlink（工作树里克隆目录为空）
-iclr_paper/  iclr2027/       投稿草稿与官方模板（本轮不修改）
+iclr2027/                    投稿模板与样式（旧 iclr_paper/ 已于 2026-09-22 按用户要求删除）
 .agents/                     本地 agent 配置
 ```
 

@@ -1,0 +1,69 @@
+{
+  "schema": "tc-crp-cifar10dvs-features-v1",
+  "classes": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "encoding": {
+    "window_us": 1000000,
+    "levels": 1024,
+    "dim": 2048,
+    "pool": 4,
+    "sensor": 128,
+    "polarity": "both",
+    "rule": "earliest event per 4x4x2 pooled coordinate; 1024 = never fired"
+  },
+  "split": {
+    "rule": "per class, numeric clip order, first train then test",
+    "train_per_class": 900,
+    "test_per_class": 100,
+    "standard_cifar10_convention": true
+  },
+  "source": "data/CIFAR10DVS/raw",
+  "splits": {
+    "train": {
+      "n": 9000,
+      "sha256": "cbc5eacc8ea3f2418b627512a3cf4998eadfd25f137cf5bcfe1add0e542e2014",
+      "per_class": {
+        "airplane": 900,
+        "automobile": 900,
+        "bird": 900,
+        "cat": 900,
+        "deer": 900,
+        "dog": 900,
+        "frog": 900,
+        "horse": 900,
+        "ship": 900,
+        "truck": 900
+      },
+      "never_fired": 0.07534092881944444,
+      "mean_latency": 54.109664868033896
+    },
+    "test": {
+      "n": 1000,
+      "sha256": "98a7261de4ae7940ae45d123ec5154121a96e4467382e2c39c9f0f77515fd629",
+      "per_class": {
+        "airplane": 100,
+        "automobile": 100,
+        "bird": 100,
+        "cat": 100,
+        "deer": 100,
+        "dog": 100,
+        "frog": 100,
+        "horse": 100,
+        "ship": 100,
+        "truck": 100
+      },
+      "never_fired": 0.06645166015625,
+      "mean_latency": 54.8006979418978
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "cifar10dvs-loss-cause-test-v1",
+  "test_rows": 1000,
+  "rows": {
+    "raw": {
+      "A_by_seed": {
+        "101": 0.193,
+        "211": 0.199,
+        "307": 0.205
+      },
+      "A_mean": 0.19899999999999998,
+      "float_linear": 0.27
+    },
+    "random_conv": {
+      "A_by_seed": {
+        "101": 0.175,
+        "211": 0.219,
+        "307": 0.193
+      },
+      "A_mean": 0.19566666666666666,
+      "float_linear": 0.294
+    },
+    "scrambled_conv": {
+      "A_by_seed": {
+        "101": 0.253,
+        "211": 0.274,
+        "307": 0.255
+      },
+      "A_mean": 0.26066666666666666,
+      "float_linear": 0.323
+    },
+    "learned_conv": {
+      "A_by_seed": {
+        "101": 0.327,
+        "211": 0.316,
+        "307": 0.316
+      },
+      "A_mean": 0.3196666666666667,
+      "float_linear": 0.373
+    }
+  },
+  "contrasts": {
+    "natural_minus_scrambled": {
+      "by_seed": {
+        "101": 0.07400000000000001,
+        "211": 0.04199999999999998,
+        "307": 0.061
+      },
+      "mean": 0.059
+    },
+    "learned_minus_random": {
+      "by_seed": {
+        "101": 0.15200000000000002,
+        "211": 0.097,
+        "307": 0.123
+      },
+      "mean": 0.124
+    },
+    "learned_minus_raw": {
+      "by_seed": {
+        "101": 0.134,
+        "211": 0.11699999999999999,
+        "307": 0.11100000000000002
+      },
+      "mean": 0.12066666666666666
+    },
+    "raw_float_minus_A": 0.07100000000000004,
+    "random_conv_float_minus_A": 0.09833333333333333,
+    "scrambled_conv_float_minus_A": 0.06233333333333335,
+    "learned_conv_float_minus_A": 0.05333333333333329
+  },
+  "no_retraining": true
+}

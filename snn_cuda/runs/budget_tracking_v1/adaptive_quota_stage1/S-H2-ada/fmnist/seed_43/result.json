@@ -1,0 +1,205 @@
+{
+  "status": "complete",
+  "method": "S-H2-ada",
+  "dataset": "fmnist",
+  "seed": 43,
+  "B": 3187200,
+  "J": 3187200,
+  "protocol_sha256": "9dba87cfc88f734550b76794745a53ce15181faa2e454d5b919c8eadcd158088",
+  "identity": {
+    "dataset": "fmnist",
+    "seed": 43,
+    "N_train": 53100,
+    "N_val": 5900,
+    "feature_sha": "7b447d6e7cb0b5bcc055f9cdeed46f28305807b689c237dd075788719df796b6",
+    "label_sha": "fe0f214b89beca483414dc01f2ea780f818af8ea68c425add37b9acc5a442477",
+    "split_sha": "a3959a446419e2c26156054747c84f9e674c0814b9d4abd4a949383f123773fa",
+    "cache_file_sha": "8863f7647450da52b5b841cf15529526ad99211c6baa66a30ddb7f00448f136c",
+    "sample_id_kind": "immutable cache row index; not claimed original IDX index"
+  },
+  "metrics": [
+    {
+      "budget": 796800,
+      "val": {
+        "accuracy": 0.802542372881356,
+        "hinge": 9802.312542372882,
+        "mean_margin": 75641.36711864408
+      },
+      "train_probe": {
+        "accuracy": 0.765625,
+        "hinge": 9241.8203125,
+        "mean_margin": 75710.4921875
+      },
+      "diagnostics": {
+        "J": 796800,
+        "batches": 365,
+        "active_rows": 3497,
+        "dropped_pairs": 49123,
+        "q_vs_V_order_diff": 871,
+        "mean_absolute_U_capacity": 3565713.46333241,
+        "mean_absolute_q_capacity": 0.9148197254522343,
+        "net_demand_capacity": 0.07501546733884563,
+        "tracking_frobenius": 26.66775531953695,
+        "identity_max_error": 0,
+        "rowsum_max_abs": 0,
+        "weight_max_abs": 24,
+        "memory_max_abs": 58648,
+        "memory_l1": 132695478,
+        "memory_bytes": 62720,
+        "partial_batch": true,
+        "full_step_theorem_not_asserted": true,
+        "kept_pairs": 398493,
+        "proposed_pairs": 447616,
+        "kept_pair_ratio": 0.8902563804689734,
+        "rows_kept_zero": 1,
+        "rows_full_quota": 1321,
+        "rows_full_quota_ratio": 0.37775235916499855
+      },
+      "samples_seen": 46720,
+      "epoch": 1,
+      "pred_sha256": "4791c58b51a884f03f06daad946f81601d8dac8841b9ee9df6a7cbe40e95651c"
+    },
+    {
+      "budget": 1593600,
+      "val": {
+        "accuracy": 0.7754237288135594,
+        "hinge": 13298.771355932204,
+        "mean_margin": 73459.5786440678
+      },
+      "train_probe": {
+        "accuracy": 0.765625,
+        "hinge": 12716.3125,
+        "mean_margin": 70372.5078125
+      },
+      "diagnostics": {
+        "J": 1593600,
+        "batches": 735,
+        "active_rows": 6976,
+        "dropped_pairs": 96099,
+        "q_vs_V_order_diff": 1820,
+        "mean_absolute_U_capacity": 3265153.37449716,
+        "mean_absolute_q_capacity": 0.9123172432594343,
+        "net_demand_capacity": 0.061401534107846954,
+        "tracking_frobenius": 25.829768581049958,
+        "identity_max_error": 0,
+        "rowsum_max_abs": 0,
+        "weight_max_abs": 41,
+        "memory_max_abs": 38046,
+        "memory_l1": 129919116,
+        "memory_bytes": 62720,
+        "partial_batch": true,
+        "full_step_theorem_not_asserted": true,
+        "kept_pairs": 796829,
+        "proposed_pairs": 892928,
+        "kept_pair_ratio": 0.8923776609088303,
+        "rows_kept_zero": 1,
+        "rows_full_quota": 2419,
+        "rows_full_quota_ratio": 0.3467603211009174
+      },
+      "samples_seen": 94060,
+      "epoch": 2,
+      "pred_sha256": "68d653746d8813550d6e50a6d7b5bb44c6f13236272d44b15b10c5154c9afaec"
+    },
+    {
+      "budget": 3187200,
+      "val": {
+        "accuracy": 0.7427118644067797,
+        "hinge": 15127.576779661018,
+        "mean_margin": 76393.07457627119
+      },
+      "train_probe": {
+        "accuracy": 0.6796875,
+        "hinge": 16048.484375,
+        "mean_margin": 64686.2890625
+      },
+      "diagnostics": {
+        "J": 3187200,
+        "batches": 1478,
+        "active_rows": 13952,
+        "dropped_pairs": 192194,
+        "q_vs_V_order_diff": 3825,
+        "mean_absolute_U_capacity": 3080459.3825398018,
+        "mean_absolute_q_capacity": 0.9089828737661105,
+        "net_demand_capacity": 0.05472013170600211,
+        "tracking_frobenius": 26.161700712965782,
+        "identity_max_error": 0,
+        "rowsum_max_abs": 0,
+        "weight_max_abs": 67,
+        "memory_max_abs": 60545,
+        "memory_l1": 130932836,
+        "memory_bytes": 62720,
+        "partial_batch": true,
+        "full_step_theorem_not_asserted": true,
+        "kept_pairs": 1593662,
+        "proposed_pairs": 1785856,
+        "kept_pair_ratio": 0.892379900731078,
+        "rows_kept_zero": 1,
+        "rows_full_quota": 4756,
+        "rows_full_quota_ratio": 0.34088302752293576
+      },
+      "samples_seen": 189124,
+      "epoch": 4,
+      "pred_sha256": "f8320e94df3b69f9d20a03d207fa6b4fcd1964473dcfdcfe8e36161b6694a7c1"
+    }
+  ],
+  "timing_seconds": {
+    "load": 1.034552812576294,
+    "train": 240.89307045936584,
+    "validation": 0.017909526824951172,
+    "probe": 0.005806446075439453,
+    "io": 0.04844331741333008
+  },
+  "order_hashes": [
+    "e88d0f370bf8c987ed7a340a682297e2fcdf415a9206f152739c73dc19bfaa2b",
+    "bf68e8f391154bd33b1624c6b1b78eb42fd40b87db22e65c7dbc6d6341f93f94",
+    "145df5e2dc3362ec9c95642705ac52aaf05ff71554bf159be33ca9f941519190",
+    "eb223bd2ffdbe6ed7161e844fab962446e62990b05114209fb7d072925e96760"
+  ],
+  "samples_seen": 189124,
+  "diagnostics": {
+    "J": 3187200,
+    "batches": 1478,
+    "active_rows": 13952,
+    "dropped_pairs": 192194,
+    "q_vs_V_order_diff": 3825,
+    "mean_absolute_U_capacity": 3080459.3825398018,
+    "mean_absolute_q_capacity": 0.9089828737661105,
+    "net_demand_capacity": 0.05472013170600211,
+    "tracking_frobenius": 26.161700712965782,
+    "identity_max_error": 0,
+    "rowsum_max_abs": 0,
+    "weight_max_abs": 67,
+    "memory_max_abs": 60545,
+    "memory_l1": 130932836,
+    "memory_bytes": 62720,
+    "partial_batch": true,
+    "full_step_theorem_not_asserted": true,
+    "kept_pairs": 1593662,
+    "proposed_pairs": 1785856,
+    "kept_pair_ratio": 0.892379900731078,
+    "rows_kept_zero": 1,
+    "rows_full_quota": 4756,
+    "rows_full_quota_ratio": 0.34088302752293576
+  },
+  "val_calls": 4,
+  "batch_metrics": [
+    {
+      "target_batches": 1320,
+      "batches": 1320,
+      "samples_seen": 168900,
+      "J": 2849572,
+      "val": {
+        "accuracy": 0.7515254237288136,
+        "hinge": 14651.069152542374,
+        "mean_margin": 83944.14745762713
+      },
+      "kept_pair_ratio": 0.8921357839798044,
+      "pred_sha256": "c0c1bfa39271b5086d8f1ba5a648b9670c411311ce2b744c89449e82ae49a2b5"
+    }
+  ],
+  "batch_points_not_reached": [],
+  "probe_calls": 3,
+  "test_calls": 0,
+  "peak_cuda_bytes": 232736768,
+  "peak_process_rss_kib": 1316556
+}

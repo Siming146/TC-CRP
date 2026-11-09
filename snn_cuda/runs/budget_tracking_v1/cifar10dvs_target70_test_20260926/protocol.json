@@ -1,0 +1,34 @@
+{
+  "schema": "cifar10dvs-target70-single-test-v1",
+  "model": "epoch40 full-event frontend plus fixed-20-epoch A heads",
+  "seeds": [
+    101,
+    211,
+    307
+  ],
+  "test_rows": 1000,
+  "test_evaluations_max": 3,
+  "max_wall_seconds": 600,
+  "gpu_seconds": 0,
+  "original_test_sha256": "98a7261de4ae7940ae45d123ec5154121a96e4467382e2c39c9f0f77515fd629",
+  "frozen_frontend_sha256": "ca41f75a5bff057d13dc14ca67cc97f9772fd5b0c4623b73b311025649dc2af8",
+  "frozen_train_features_sha256": "2a4bf6ea8f20439ad370fa0a4196a5bbfe111d645e78076a4f82bc5204a9137a",
+  "frozen_head_sha256": {
+    "101": "640c6521018ea66751bc081a07eab0b82fa2872af7d80c879dcd6775170171d2",
+    "211": "5707898e21da6b57d96d64746630550cc012067f846aeb3967c29b9f18909725",
+    "307": "33ba5f0ba026bc5893ca9650ae0722da2668127404d3252c899d6bfa8fc5c34c"
+  },
+  "confirmation_summary_sha256": "d65a60a2150ef5f8df6e59ce0e7d6911980271d2a696ce74d5d84740e3ddf840",
+  "train_volume_sha256": "194dec6f3754a41a5daa5e41318eaf9f911330f16107ae39c88da1a0859db119",
+  "train_split_sha256": "0cefa27b80efa427843aef8c056dfbe2664da725a2c399e2a6caab2e53a564ea",
+  "source_sha256": {
+    "snn_cuda/snn_cuda/cifar10dvs_first_spike.py": "2a16349d16eed230b371a9f275d9407644c7f88bb08d36e3c6442462778ff306",
+    "snn_cuda/snn_cuda/cifar10dvs_event_volume.py": "34b4c31582aa38e994f9a63943bdf5c5cf8542e98138abf105159051ba6dc9c1",
+    "snn_cuda/snn_cuda/cifar10dvs_event_frontend.py": "eb04299d19a9886ba4f741a4ee1241dde19583e758c50740b5202f4f32a71c53",
+    "snn_cuda/snn_cuda/experiments/run_cifar10dvs_target70.py": "fde54e838966311883362e0bfc5ee408d73c1d48841fffe1fddfc27fc76f47ec",
+    "snn_cuda/snn_cuda/experiments/run_cifar10dvs_target70_test.py": "1a43079286731c795517a49e6b8233c20970acc0aeccf142a978e03bcf148bb1",
+    "snn_cuda/snn_cuda/tc_crp_core.py": "4e044bae85d7b8c111fe42d4520909373faedea41efd846f257203f6ee1ecf6a",
+    "docs/budget_tracking_v1/cifar10dvs_target70_test_protocol_20260926.md": "24cf035f1abbc25e9009b2a787365f6813d4f83fd2dcb7c432442d90b0cdf429"
+  },
+  "note": "Historical test split was used in earlier project stages; not project-level blind"
+}

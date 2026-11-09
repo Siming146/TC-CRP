@@ -1,0 +1,182 @@
+{
+  "status": "complete",
+  "cell": {
+    "method": "CUM",
+    "tau": null,
+    "bound": 1000000000,
+    "dataset": "fmnist",
+    "seed": 211
+  },
+  "J": 16000000,
+  "protocol_sha256": "a8c926026a99ca47399c4ad2df5e2f8a0fdf5481b07d8c841f9a2c363992d634",
+  "identity": {
+    "dataset": "fmnist",
+    "seed": 211,
+    "cache_sha256": "8863f7647450da52b5b841cf15529526ad99211c6baa66a30ddb7f00448f136c",
+    "split_sha256": "47e40d7185c107f4dcb4e86b49d6a5f5ba74bc087af627b2c612730dcf9a6373",
+    "train_ids_sha256": "2cea15a7d975ae8be98590c0a507bf4cf3c67de2a7a12caccd69f71051fd8854",
+    "val_ids_sha256": "1d92ae0e20fab0129762fc857dd7edebbf529cbf1875b341228f4fd915c8737d",
+    "N_train": 53100,
+    "N_val": 5900,
+    "method": "CUM",
+    "tau": null,
+    "bound": 1000000000
+  },
+  "metrics": [
+    {
+      "J": 3187200,
+      "validation": {
+        "accuracy": 0.7901694915254237,
+        "n": 5900,
+        "correct": 4662,
+        "ties": 0,
+        "prediction_sha256": "c3b5a91745b40d504c0250f389b92d3f921b9c697c06d872bcf366b60a5cdac5"
+      },
+      "samples_seen": 170308,
+      "epoch": 4,
+      "weight_sha256": "28e4bde138c0c4ef66963c4f5877075a010cd85668e6fdabc72890b8abfe4f00",
+      "partial_batch": true,
+      "weight_summary": {
+        "max_abs_W": 1213,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 1862546,
+        "row_L1_max": 247788,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 1594112,
+          "kept_pairs": 1594112,
+          "dropped_pairs": 0,
+          "active_row_steps": 12454,
+          "zero_vote_row_steps": 856
+        }
+      }
+    },
+    {
+      "J": 6374400,
+      "validation": {
+        "accuracy": 0.7864406779661017,
+        "n": 5900,
+        "correct": 4640,
+        "ties": 0,
+        "prediction_sha256": "888787674e4d3e8556b20cea812b6f370509a628dea0058ad6e2e0f5c2a845bf"
+      },
+      "samples_seen": 342664,
+      "epoch": 7,
+      "weight_sha256": "439f249bfb64940a6beb30cd4c9ac07806deae1c0839a938b7578900d54e1d9c",
+      "partial_batch": false,
+      "weight_summary": {
+        "max_abs_W": 2367,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 3495118,
+        "row_L1_max": 458212,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 3187200,
+          "kept_pairs": 3187200,
+          "dropped_pairs": 0,
+          "active_row_steps": 24900,
+          "zero_vote_row_steps": 1880
+        }
+      }
+    },
+    {
+      "J": 12748800,
+      "validation": {
+        "accuracy": 0.8020338983050848,
+        "n": 5900,
+        "correct": 4732,
+        "ties": 0,
+        "prediction_sha256": "350a7ef81738aa40f089eff64777c0a62626c9338c97af5b8d83ad65a65d7c2d"
+      },
+      "samples_seen": 692732,
+      "epoch": 14,
+      "weight_sha256": "f962f4339a734940f6afe7d5df2f0d3d17e016bc65032759a8ec727728cc14ef",
+      "partial_batch": true,
+      "weight_summary": {
+        "max_abs_W": 4704,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 6584508,
+        "row_L1_max": 854690,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 6375040,
+          "kept_pairs": 6375040,
+          "dropped_pairs": 0,
+          "active_row_steps": 49805,
+          "zero_vote_row_steps": 4335
+        }
+      }
+    },
+    {
+      "J": 16000000,
+      "validation": {
+        "accuracy": 0.7815254237288135,
+        "n": 5900,
+        "correct": 4611,
+        "ties": 0,
+        "prediction_sha256": "65d324afc17f2dce5abfe0bfb3729b1385c91ace8e1b181f24e5e6fb2419c8f2"
+      },
+      "samples_seen": 871872,
+      "epoch": 17,
+      "weight_sha256": "e0bad09d35c48bb260ac387915cac173db32f317745f1d9b33244ccd6310cf03",
+      "partial_batch": true,
+      "weight_summary": {
+        "max_abs_W": 5912,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 8061574,
+        "row_L1_max": 1041916,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 8000384,
+          "kept_pairs": 8000384,
+          "dropped_pairs": 0,
+          "active_row_steps": 62503,
+          "zero_vote_row_steps": 5637
+        }
+      }
+    }
+  ],
+  "samples_seen": 871872,
+  "vote_calls": 6814,
+  "order_hashes": [
+    "6c715f4e13f855d08ff0ee93b837c9f13bfc1593f4602c7d0c8c34d64ab0a41f",
+    "2d13f1367a99a309004e1e0cc96e1452bff16abaf349ca0265cec5e0179d91ce",
+    "e1fc61d63e1928708a26b0580cd79d83eaafc7b80e68c2dfb598e4fb03e8e460",
+    "0a4f737cc60b7ea7a39986313af7301068aa9fafa2c034f68822c946c93c104b",
+    "08637ccf875e58e1839c975e3a2bdf9ff1d71c0b1a0d1524f3fec641603f1bd5",
+    "737012ef42a3d96f95089eeba4992de68c7207181356d2f9aa5441064525398f",
+    "800a9cd5fa6f2e743f17adcf0c0db1bd4a6acf97ef45ae9dbd838c5ba0937264",
+    "92205277630965cac9ea14f9730d9e0556e9afd40f768fd53ade012397883182",
+    "7a0814a497d92d5c756af85d8d24b05e4f15a8bd30078fd1c8d2a85090e788cb",
+    "99ad144cdf1eeb688f48319411318ccad2610afeca5d70890ca00b25b11b9410",
+    "e8f80d3d1af0bea6af861ef33c1c31d82ecfbb76db461fbe9c3a992a0b34ad10",
+    "0f9092c29afeb3a3a20852e030efe6a8beebce316eb220bfe5189f5672f288d4",
+    "79d428b982ef3a2d3995b04a17d9b3f93ac5c574a0049a02e607e8265a0f20fe",
+    "c82cb39ff57b3e856548cd2e6a1126901989ed5a876c9559e4472c6a4ed365eb",
+    "3d59d20af21c088a3317e1638ecefe4c0897a869867dd54c69b131c690d5d115",
+    "f76700feaa46c6c912faf7dc44e3b1e4295a77e213ec34096f5a3b42ae0faf22",
+    "3b2e58ff8ff48ae8187978ce840e61b117b789aa6c0e02eeed3fa875c0dd1da7"
+  ],
+  "elapsed_seconds": 31.22025156021118,
+  "test_calls_in_training": 0,
+  "weight_summary": {
+    "max_abs_W": 5912,
+    "bound": 1000000000,
+    "coordinates_at_bound": 0,
+    "W_l1": 8061574,
+    "row_L1_max": 1041916,
+    "row_sums_zero": true,
+    "stats": {
+      "proposed_pairs": 8000384,
+      "kept_pairs": 8000384,
+      "dropped_pairs": 0,
+      "active_row_steps": 62503,
+      "zero_vote_row_steps": 5637
+    }
+  },
+  "integer_rowsum_bound_budget_checks_passed": true
+}

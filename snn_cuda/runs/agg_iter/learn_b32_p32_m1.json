@@ -1,0 +1,1525 @@
+{
+  "args": {
+    "n_hidden": 1024,
+    "bound": 32,
+    "pairs": 32,
+    "margin": 1,
+    "epochs": 150,
+    "max_train": 60000,
+    "max_test": 10000,
+    "batch": 128,
+    "v_th": 24,
+    "v_th_hidden": 8,
+    "seed": 2026,
+    "shift_norm": false,
+    "shift_lo": -4,
+    "shift_hi": 8,
+    "init": "zero",
+    "out": "runs/agg_iter/learn_b32_p32_m1.json"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "test_acc": 0.8470999598503113,
+      "applied": 144512,
+      "blocked": 0,
+      "violations": 10981,
+      "rowsum_max": 0,
+      "max_abs": 19,
+      "seconds": 5.3
+    },
+    {
+      "epoch": 2,
+      "test_acc": 0.8578000068664551,
+      "applied": 142302,
+      "blocked": 2,
+      "violations": 8745,
+      "rowsum_max": 0,
+      "max_abs": 31,
+      "seconds": 4.9
+    },
+    {
+      "epoch": 3,
+      "test_acc": 0.8605999946594238,
+      "applied": 141710,
+      "blocked": 82,
+      "violations": 8061,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 5.1
+    },
+    {
+      "epoch": 4,
+      "test_acc": 0.8604999780654907,
+      "applied": 139997,
+      "blocked": 515,
+      "violations": 7735,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.4
+    },
+    {
+      "epoch": 5,
+      "test_acc": 0.8534999489784241,
+      "applied": 139421,
+      "blocked": 1091,
+      "violations": 7546,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.3
+    },
+    {
+      "epoch": 6,
+      "test_acc": 0.8641999959945679,
+      "applied": 137854,
+      "blocked": 1858,
+      "violations": 7445,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.5
+    },
+    {
+      "epoch": 7,
+      "test_acc": 0.8583999872207642,
+      "applied": 137256,
+      "blocked": 2584,
+      "violations": 7251,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.2
+    },
+    {
+      "epoch": 8,
+      "test_acc": 0.85589998960495,
+      "applied": 136211,
+      "blocked": 3341,
+      "violations": 7185,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.3
+    },
+    {
+      "epoch": 9,
+      "test_acc": 0.8608999848365784,
+      "applied": 135632,
+      "blocked": 4016,
+      "violations": 7079,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.4
+    },
+    {
+      "epoch": 10,
+      "test_acc": 0.8621999621391296,
+      "applied": 134505,
+      "blocked": 4535,
+      "violations": 7028,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.3
+    },
+    {
+      "epoch": 11,
+      "test_acc": 0.8625999689102173,
+      "applied": 134581,
+      "blocked": 4491,
+      "violations": 6966,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.2
+    },
+    {
+      "epoch": 12,
+      "test_acc": 0.8615999817848206,
+      "applied": 134300,
+      "blocked": 4900,
+      "violations": 7012,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.1
+    },
+    {
+      "epoch": 13,
+      "test_acc": 0.8644999861717224,
+      "applied": 133975,
+      "blocked": 5385,
+      "violations": 6941,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.2
+    },
+    {
+      "epoch": 14,
+      "test_acc": 0.8639999628067017,
+      "applied": 132333,
+      "blocked": 6515,
+      "violations": 6929,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.1
+    },
+    {
+      "epoch": 15,
+      "test_acc": 0.8622999787330627,
+      "applied": 132199,
+      "blocked": 6457,
+      "violations": 6842,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.0
+    },
+    {
+      "epoch": 16,
+      "test_acc": 0.8628999590873718,
+      "applied": 131693,
+      "blocked": 6835,
+      "violations": 6962,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.1
+    },
+    {
+      "epoch": 17,
+      "test_acc": 0.8642999529838562,
+      "applied": 131779,
+      "blocked": 7549,
+      "violations": 7033,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.0
+    },
+    {
+      "epoch": 18,
+      "test_acc": 0.8648999929428101,
+      "applied": 131780,
+      "blocked": 7132,
+      "violations": 6931,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.9
+    },
+    {
+      "epoch": 19,
+      "test_acc": 0.8585999608039856,
+      "applied": 130785,
+      "blocked": 7487,
+      "violations": 6925,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.9
+    },
+    {
+      "epoch": 20,
+      "test_acc": 0.861799955368042,
+      "applied": 131118,
+      "blocked": 7666,
+      "violations": 6918,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.8
+    },
+    {
+      "epoch": 21,
+      "test_acc": 0.8610000014305115,
+      "applied": 131144,
+      "blocked": 7608,
+      "violations": 6950,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.9
+    },
+    {
+      "epoch": 22,
+      "test_acc": 0.8651999831199646,
+      "applied": 131256,
+      "blocked": 7976,
+      "violations": 7009,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.8
+    },
+    {
+      "epoch": 23,
+      "test_acc": 0.8626999855041504,
+      "applied": 130498,
+      "blocked": 8094,
+      "violations": 6988,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.9
+    },
+    {
+      "epoch": 24,
+      "test_acc": 0.8614999651908875,
+      "applied": 131233,
+      "blocked": 7487,
+      "violations": 6875,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.6
+    },
+    {
+      "epoch": 25,
+      "test_acc": 0.8634999990463257,
+      "applied": 130742,
+      "blocked": 7818,
+      "violations": 6840,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.6
+    },
+    {
+      "epoch": 26,
+      "test_acc": 0.8639000058174133,
+      "applied": 131171,
+      "blocked": 8221,
+      "violations": 6886,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.6
+    },
+    {
+      "epoch": 27,
+      "test_acc": 0.8605999946594238,
+      "applied": 130584,
+      "blocked": 8040,
+      "violations": 6866,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.4
+    },
+    {
+      "epoch": 28,
+      "test_acc": 0.8639000058174133,
+      "applied": 130090,
+      "blocked": 8822,
+      "violations": 6844,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.4
+    },
+    {
+      "epoch": 29,
+      "test_acc": 0.8642999529838562,
+      "applied": 129749,
+      "blocked": 8555,
+      "violations": 6862,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.5
+    },
+    {
+      "epoch": 30,
+      "test_acc": 0.8587999939918518,
+      "applied": 130010,
+      "blocked": 8902,
+      "violations": 6921,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.5
+    },
+    {
+      "epoch": 31,
+      "test_acc": 0.8629999756813049,
+      "applied": 130576,
+      "blocked": 8688,
+      "violations": 6856,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.4
+    },
+    {
+      "epoch": 32,
+      "test_acc": 0.863599956035614,
+      "applied": 129321,
+      "blocked": 8759,
+      "violations": 6929,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.5
+    },
+    {
+      "epoch": 33,
+      "test_acc": 0.8643999695777893,
+      "applied": 130514,
+      "blocked": 8558,
+      "violations": 6928,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.6
+    },
+    {
+      "epoch": 34,
+      "test_acc": 0.8637999892234802,
+      "applied": 130269,
+      "blocked": 8451,
+      "violations": 6865,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.7
+    },
+    {
+      "epoch": 35,
+      "test_acc": 0.8633999824523926,
+      "applied": 129697,
+      "blocked": 8479,
+      "violations": 6950,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.7
+    },
+    {
+      "epoch": 36,
+      "test_acc": 0.8616999983787537,
+      "applied": 129873,
+      "blocked": 8783,
+      "violations": 6796,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.6
+    },
+    {
+      "epoch": 37,
+      "test_acc": 0.8654999732971191,
+      "applied": 129606,
+      "blocked": 8538,
+      "violations": 6916,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.5
+    },
+    {
+      "epoch": 38,
+      "test_acc": 0.8616999983787537,
+      "applied": 129961,
+      "blocked": 9335,
+      "violations": 6990,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.7
+    },
+    {
+      "epoch": 39,
+      "test_acc": 0.8637999892234802,
+      "applied": 130544,
+      "blocked": 8688,
+      "violations": 6940,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.6
+    },
+    {
+      "epoch": 40,
+      "test_acc": 0.8640999794006348,
+      "applied": 130660,
+      "blocked": 8700,
+      "violations": 6961,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.6
+    },
+    {
+      "epoch": 41,
+      "test_acc": 0.8613999485969543,
+      "applied": 129776,
+      "blocked": 8560,
+      "violations": 6913,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.6
+    },
+    {
+      "epoch": 42,
+      "test_acc": 0.8590999841690063,
+      "applied": 130517,
+      "blocked": 8811,
+      "violations": 6939,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.7
+    },
+    {
+      "epoch": 43,
+      "test_acc": 0.8622999787330627,
+      "applied": 129475,
+      "blocked": 8797,
+      "violations": 6913,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.6
+    },
+    {
+      "epoch": 44,
+      "test_acc": 0.861799955368042,
+      "applied": 128885,
+      "blocked": 8747,
+      "violations": 6770,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.5
+    },
+    {
+      "epoch": 45,
+      "test_acc": 0.8631999492645264,
+      "applied": 129987,
+      "blocked": 8413,
+      "violations": 6827,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.6
+    },
+    {
+      "epoch": 46,
+      "test_acc": 0.8611999750137329,
+      "applied": 128785,
+      "blocked": 9135,
+      "violations": 6845,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.6
+    },
+    {
+      "epoch": 47,
+      "test_acc": 0.8614999651908875,
+      "applied": 128776,
+      "blocked": 9496,
+      "violations": 6851,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.6
+    },
+    {
+      "epoch": 48,
+      "test_acc": 0.8610000014305115,
+      "applied": 130387,
+      "blocked": 9581,
+      "violations": 6877,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.7
+    },
+    {
+      "epoch": 49,
+      "test_acc": 0.8631999492645264,
+      "applied": 129513,
+      "blocked": 8503,
+      "violations": 6793,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.7
+    },
+    {
+      "epoch": 50,
+      "test_acc": 0.8555999994277954,
+      "applied": 130636,
+      "blocked": 8852,
+      "violations": 6969,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.7
+    },
+    {
+      "epoch": 51,
+      "test_acc": 0.8579999804496765,
+      "applied": 129373,
+      "blocked": 8867,
+      "violations": 6846,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.7
+    },
+    {
+      "epoch": 52,
+      "test_acc": 0.8605999946594238,
+      "applied": 129771,
+      "blocked": 9109,
+      "violations": 7011,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.8
+    },
+    {
+      "epoch": 53,
+      "test_acc": 0.8544999957084656,
+      "applied": 129767,
+      "blocked": 9561,
+      "violations": 7071,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.9
+    },
+    {
+      "epoch": 54,
+      "test_acc": 0.85999995470047,
+      "applied": 129512,
+      "blocked": 9016,
+      "violations": 6864,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.8
+    },
+    {
+      "epoch": 55,
+      "test_acc": 0.8598999977111816,
+      "applied": 130311,
+      "blocked": 8185,
+      "violations": 6837,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.7
+    },
+    {
+      "epoch": 56,
+      "test_acc": 0.8623999953269958,
+      "applied": 129839,
+      "blocked": 8817,
+      "violations": 6795,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.7
+    },
+    {
+      "epoch": 57,
+      "test_acc": 0.8549999594688416,
+      "applied": 130219,
+      "blocked": 9141,
+      "violations": 6899,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.8
+    },
+    {
+      "epoch": 58,
+      "test_acc": 0.8568999767303467,
+      "applied": 129333,
+      "blocked": 8907,
+      "violations": 6900,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.8
+    },
+    {
+      "epoch": 59,
+      "test_acc": 0.8616999983787537,
+      "applied": 128799,
+      "blocked": 9409,
+      "violations": 6875,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.8
+    },
+    {
+      "epoch": 60,
+      "test_acc": 0.8574999570846558,
+      "applied": 129871,
+      "blocked": 8913,
+      "violations": 6810,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.9
+    },
+    {
+      "epoch": 61,
+      "test_acc": 0.8615999817848206,
+      "applied": 129362,
+      "blocked": 9262,
+      "violations": 6893,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.8
+    },
+    {
+      "epoch": 62,
+      "test_acc": 0.858299970626831,
+      "applied": 129772,
+      "blocked": 8788,
+      "violations": 6756,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.9
+    },
+    {
+      "epoch": 63,
+      "test_acc": 0.8619999885559082,
+      "applied": 128717,
+      "blocked": 9683,
+      "violations": 6763,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.1
+    },
+    {
+      "epoch": 64,
+      "test_acc": 0.8604999780654907,
+      "applied": 129786,
+      "blocked": 9446,
+      "violations": 6908,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.0
+    },
+    {
+      "epoch": 65,
+      "test_acc": 0.8610999584197998,
+      "applied": 129505,
+      "blocked": 9407,
+      "violations": 6945,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.0
+    },
+    {
+      "epoch": 66,
+      "test_acc": 0.8574999570846558,
+      "applied": 129380,
+      "blocked": 9020,
+      "violations": 6938,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.1
+    },
+    {
+      "epoch": 67,
+      "test_acc": 0.8567999601364136,
+      "applied": 130221,
+      "blocked": 9203,
+      "violations": 6958,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.1
+    },
+    {
+      "epoch": 68,
+      "test_acc": 0.8574999570846558,
+      "applied": 129793,
+      "blocked": 9215,
+      "violations": 7049,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.9
+    },
+    {
+      "epoch": 69,
+      "test_acc": 0.859499990940094,
+      "applied": 129549,
+      "blocked": 8787,
+      "violations": 6987,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.0
+    },
+    {
+      "epoch": 70,
+      "test_acc": 0.8608999848365784,
+      "applied": 129704,
+      "blocked": 9112,
+      "violations": 6927,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.9
+    },
+    {
+      "epoch": 71,
+      "test_acc": 0.8583999872207642,
+      "applied": 129841,
+      "blocked": 9103,
+      "violations": 6924,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.9
+    },
+    {
+      "epoch": 72,
+      "test_acc": 0.861299991607666,
+      "applied": 130508,
+      "blocked": 9332,
+      "violations": 6917,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.9
+    },
+    {
+      "epoch": 73,
+      "test_acc": 0.8572999835014343,
+      "applied": 129416,
+      "blocked": 9464,
+      "violations": 6907,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.0
+    },
+    {
+      "epoch": 74,
+      "test_acc": 0.8568999767303467,
+      "applied": 130059,
+      "blocked": 9525,
+      "violations": 7011,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.0
+    },
+    {
+      "epoch": 75,
+      "test_acc": 0.8567999601364136,
+      "applied": 129259,
+      "blocked": 9461,
+      "violations": 6976,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.9
+    },
+    {
+      "epoch": 76,
+      "test_acc": 0.85999995470047,
+      "applied": 129181,
+      "blocked": 9667,
+      "violations": 6848,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.9
+    },
+    {
+      "epoch": 77,
+      "test_acc": 0.8589999675750732,
+      "applied": 128828,
+      "blocked": 9188,
+      "violations": 6882,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.9
+    },
+    {
+      "epoch": 78,
+      "test_acc": 0.8585000038146973,
+      "applied": 129158,
+      "blocked": 9530,
+      "violations": 6970,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.9
+    },
+    {
+      "epoch": 79,
+      "test_acc": 0.859499990940094,
+      "applied": 128631,
+      "blocked": 9481,
+      "violations": 6966,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.9
+    },
+    {
+      "epoch": 80,
+      "test_acc": 0.8603000044822693,
+      "applied": 129310,
+      "blocked": 8578,
+      "violations": 6878,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.1
+    },
+    {
+      "epoch": 81,
+      "test_acc": 0.8601999878883362,
+      "applied": 130533,
+      "blocked": 8923,
+      "violations": 6948,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.1
+    },
+    {
+      "epoch": 82,
+      "test_acc": 0.8601999878883362,
+      "applied": 129924,
+      "blocked": 8508,
+      "violations": 6817,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.0
+    },
+    {
+      "epoch": 83,
+      "test_acc": 0.8642999529838562,
+      "applied": 130095,
+      "blocked": 8657,
+      "violations": 6836,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.0
+    },
+    {
+      "epoch": 84,
+      "test_acc": 0.8596999645233154,
+      "applied": 129767,
+      "blocked": 8729,
+      "violations": 6831,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.8
+    },
+    {
+      "epoch": 85,
+      "test_acc": 0.8667999505996704,
+      "applied": 130259,
+      "blocked": 9197,
+      "violations": 6941,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.8
+    },
+    {
+      "epoch": 86,
+      "test_acc": 0.8600999712944031,
+      "applied": 129577,
+      "blocked": 9143,
+      "violations": 6907,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.7
+    },
+    {
+      "epoch": 87,
+      "test_acc": 0.8643999695777893,
+      "applied": 129710,
+      "blocked": 9170,
+      "violations": 6883,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.8
+    },
+    {
+      "epoch": 88,
+      "test_acc": 0.8613999485969543,
+      "applied": 129930,
+      "blocked": 9046,
+      "violations": 6862,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.8
+    },
+    {
+      "epoch": 89,
+      "test_acc": 0.8632999658584595,
+      "applied": 129302,
+      "blocked": 9290,
+      "violations": 6909,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.8
+    },
+    {
+      "epoch": 90,
+      "test_acc": 0.8615999817848206,
+      "applied": 128878,
+      "blocked": 9362,
+      "violations": 6887,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.8
+    },
+    {
+      "epoch": 91,
+      "test_acc": 0.8606999516487122,
+      "applied": 129505,
+      "blocked": 9375,
+      "violations": 6883,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.7
+    },
+    {
+      "epoch": 92,
+      "test_acc": 0.8615999817848206,
+      "applied": 128516,
+      "blocked": 9468,
+      "violations": 6752,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.9
+    },
+    {
+      "epoch": 93,
+      "test_acc": 0.8610000014305115,
+      "applied": 128503,
+      "blocked": 9065,
+      "violations": 6792,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.7
+    },
+    {
+      "epoch": 94,
+      "test_acc": 0.8600999712944031,
+      "applied": 129610,
+      "blocked": 9302,
+      "violations": 6809,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.7
+    },
+    {
+      "epoch": 95,
+      "test_acc": 0.8631999492645264,
+      "applied": 129040,
+      "blocked": 9392,
+      "violations": 6843,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.6
+    },
+    {
+      "epoch": 96,
+      "test_acc": 0.8628000020980835,
+      "applied": 129623,
+      "blocked": 9033,
+      "violations": 6866,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.7
+    },
+    {
+      "epoch": 97,
+      "test_acc": 0.8675000071525574,
+      "applied": 129979,
+      "blocked": 8485,
+      "violations": 6758,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.7
+    },
+    {
+      "epoch": 98,
+      "test_acc": 0.861799955368042,
+      "applied": 129602,
+      "blocked": 9150,
+      "violations": 6858,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.7
+    },
+    {
+      "epoch": 99,
+      "test_acc": 0.8636999726295471,
+      "applied": 129064,
+      "blocked": 9112,
+      "violations": 6959,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.6
+    },
+    {
+      "epoch": 100,
+      "test_acc": 0.863099992275238,
+      "applied": 130088,
+      "blocked": 8600,
+      "violations": 6853,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.6
+    },
+    {
+      "epoch": 101,
+      "test_acc": 0.8621000051498413,
+      "applied": 130220,
+      "blocked": 8980,
+      "violations": 6858,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.6
+    },
+    {
+      "epoch": 102,
+      "test_acc": 0.8610999584197998,
+      "applied": 130347,
+      "blocked": 8949,
+      "violations": 6924,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.8
+    },
+    {
+      "epoch": 103,
+      "test_acc": 0.8603000044822693,
+      "applied": 129528,
+      "blocked": 9352,
+      "violations": 6956,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.8
+    },
+    {
+      "epoch": 104,
+      "test_acc": 0.8588999509811401,
+      "applied": 129609,
+      "blocked": 9335,
+      "violations": 6948,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.6
+    },
+    {
+      "epoch": 105,
+      "test_acc": 0.8622999787330627,
+      "applied": 129705,
+      "blocked": 9207,
+      "violations": 6960,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.6
+    },
+    {
+      "epoch": 106,
+      "test_acc": 0.8587999939918518,
+      "applied": 129899,
+      "blocked": 8661,
+      "violations": 6892,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.7
+    },
+    {
+      "epoch": 107,
+      "test_acc": 0.85999995470047,
+      "applied": 130386,
+      "blocked": 8846,
+      "violations": 6891,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.6
+    },
+    {
+      "epoch": 108,
+      "test_acc": 0.8633999824523926,
+      "applied": 130091,
+      "blocked": 8789,
+      "violations": 6932,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.6
+    },
+    {
+      "epoch": 109,
+      "test_acc": 0.863099992275238,
+      "applied": 130369,
+      "blocked": 8351,
+      "violations": 6974,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.5
+    },
+    {
+      "epoch": 110,
+      "test_acc": 0.8598999977111816,
+      "applied": 129288,
+      "blocked": 8856,
+      "violations": 6975,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.6
+    },
+    {
+      "epoch": 111,
+      "test_acc": 0.8596999645233154,
+      "applied": 130394,
+      "blocked": 8710,
+      "violations": 6903,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.7
+    },
+    {
+      "epoch": 112,
+      "test_acc": 0.857699990272522,
+      "applied": 129417,
+      "blocked": 8791,
+      "violations": 6888,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.7
+    },
+    {
+      "epoch": 113,
+      "test_acc": 0.8615999817848206,
+      "applied": 129330,
+      "blocked": 9070,
+      "violations": 6950,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.7
+    },
+    {
+      "epoch": 114,
+      "test_acc": 0.8646999597549438,
+      "applied": 130641,
+      "blocked": 8655,
+      "violations": 6927,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.8
+    },
+    {
+      "epoch": 115,
+      "test_acc": 0.8557999730110168,
+      "applied": 130065,
+      "blocked": 9135,
+      "violations": 6915,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.7
+    },
+    {
+      "epoch": 116,
+      "test_acc": 0.8614999651908875,
+      "applied": 129647,
+      "blocked": 8977,
+      "violations": 6894,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.7
+    },
+    {
+      "epoch": 117,
+      "test_acc": 0.8586999773979187,
+      "applied": 129742,
+      "blocked": 9522,
+      "violations": 6868,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.9
+    },
+    {
+      "epoch": 118,
+      "test_acc": 0.8606999516487122,
+      "applied": 129748,
+      "blocked": 9388,
+      "violations": 6923,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.1
+    },
+    {
+      "epoch": 119,
+      "test_acc": 0.85999995470047,
+      "applied": 129252,
+      "blocked": 9628,
+      "violations": 6831,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.0
+    },
+    {
+      "epoch": 120,
+      "test_acc": 0.8600999712944031,
+      "applied": 129009,
+      "blocked": 8591,
+      "violations": 6855,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.7
+    },
+    {
+      "epoch": 121,
+      "test_acc": 0.8621000051498413,
+      "applied": 129693,
+      "blocked": 9027,
+      "violations": 6916,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.8
+    },
+    {
+      "epoch": 122,
+      "test_acc": 0.8613999485969543,
+      "applied": 130064,
+      "blocked": 9072,
+      "violations": 6861,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.9
+    },
+    {
+      "epoch": 123,
+      "test_acc": 0.8623999953269958,
+      "applied": 129336,
+      "blocked": 8584,
+      "violations": 6789,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.8
+    },
+    {
+      "epoch": 124,
+      "test_acc": 0.861299991607666,
+      "applied": 129349,
+      "blocked": 9627,
+      "violations": 6950,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.8
+    },
+    {
+      "epoch": 125,
+      "test_acc": 0.8556999564170837,
+      "applied": 129092,
+      "blocked": 9532,
+      "violations": 6955,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.9
+    },
+    {
+      "epoch": 126,
+      "test_acc": 0.8628999590873718,
+      "applied": 130015,
+      "blocked": 9249,
+      "violations": 7038,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.9
+    },
+    {
+      "epoch": 127,
+      "test_acc": 0.8616999983787537,
+      "applied": 129457,
+      "blocked": 9007,
+      "violations": 6788,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.9
+    },
+    {
+      "epoch": 128,
+      "test_acc": 0.8619999885559082,
+      "applied": 129107,
+      "blocked": 8877,
+      "violations": 6837,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.0
+    },
+    {
+      "epoch": 129,
+      "test_acc": 0.8626999855041504,
+      "applied": 129553,
+      "blocked": 9039,
+      "violations": 6912,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.3
+    },
+    {
+      "epoch": 130,
+      "test_acc": 0.8610000014305115,
+      "applied": 129997,
+      "blocked": 9491,
+      "violations": 6963,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.1
+    },
+    {
+      "epoch": 131,
+      "test_acc": 0.857699990272522,
+      "applied": 130003,
+      "blocked": 9357,
+      "violations": 6866,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.1
+    },
+    {
+      "epoch": 132,
+      "test_acc": 0.8587999939918518,
+      "applied": 128775,
+      "blocked": 9625,
+      "violations": 6896,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.1
+    },
+    {
+      "epoch": 133,
+      "test_acc": 0.8643999695777893,
+      "applied": 128478,
+      "blocked": 9634,
+      "violations": 6845,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.0
+    },
+    {
+      "epoch": 134,
+      "test_acc": 0.8610999584197998,
+      "applied": 129348,
+      "blocked": 8924,
+      "violations": 6898,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.1
+    },
+    {
+      "epoch": 135,
+      "test_acc": 0.85999995470047,
+      "applied": 129811,
+      "blocked": 8909,
+      "violations": 6853,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.2
+    },
+    {
+      "epoch": 136,
+      "test_acc": 0.8592000007629395,
+      "applied": 129654,
+      "blocked": 9130,
+      "violations": 6907,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.0
+    },
+    {
+      "epoch": 137,
+      "test_acc": 0.8621000051498413,
+      "applied": 130014,
+      "blocked": 8578,
+      "violations": 6761,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.1
+    },
+    {
+      "epoch": 138,
+      "test_acc": 0.8619999885559082,
+      "applied": 129326,
+      "blocked": 9138,
+      "violations": 6831,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.2
+    },
+    {
+      "epoch": 139,
+      "test_acc": 0.8605999946594238,
+      "applied": 129232,
+      "blocked": 9168,
+      "violations": 6859,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.1
+    },
+    {
+      "epoch": 140,
+      "test_acc": 0.8606999516487122,
+      "applied": 129295,
+      "blocked": 9521,
+      "violations": 6854,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.1
+    },
+    {
+      "epoch": 141,
+      "test_acc": 0.8590999841690063,
+      "applied": 129798,
+      "blocked": 8890,
+      "violations": 6867,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.1
+    },
+    {
+      "epoch": 142,
+      "test_acc": 0.8603000044822693,
+      "applied": 129561,
+      "blocked": 9543,
+      "violations": 6871,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.2
+    },
+    {
+      "epoch": 143,
+      "test_acc": 0.8601999878883362,
+      "applied": 129278,
+      "blocked": 9442,
+      "violations": 6932,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.3
+    },
+    {
+      "epoch": 144,
+      "test_acc": 0.8605999946594238,
+      "applied": 129666,
+      "blocked": 9022,
+      "violations": 6907,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.1
+    },
+    {
+      "epoch": 145,
+      "test_acc": 0.8597999811172485,
+      "applied": 130265,
+      "blocked": 9287,
+      "violations": 6927,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.1
+    },
+    {
+      "epoch": 146,
+      "test_acc": 0.8580999970436096,
+      "applied": 128730,
+      "blocked": 9638,
+      "violations": 6907,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.0
+    },
+    {
+      "epoch": 147,
+      "test_acc": 0.857699990272522,
+      "applied": 129950,
+      "blocked": 9378,
+      "violations": 6928,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.1
+    },
+    {
+      "epoch": 148,
+      "test_acc": 0.8585999608039856,
+      "applied": 128651,
+      "blocked": 9429,
+      "violations": 6881,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.0
+    },
+    {
+      "epoch": 149,
+      "test_acc": 0.8589999675750732,
+      "applied": 129819,
+      "blocked": 9221,
+      "violations": 6935,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 4.0
+    },
+    {
+      "epoch": 150,
+      "test_acc": 0.8585000038146973,
+      "applied": 129481,
+      "blocked": 9303,
+      "violations": 6905,
+      "rowsum_max": 0,
+      "max_abs": 32,
+      "seconds": 3.9
+    }
+  ],
+  "best_acc": 0.8675000071525574,
+  "best_epoch": 97,
+  "final_acc": 0.8585000038146973
+}

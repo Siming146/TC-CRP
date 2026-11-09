@@ -1,0 +1,43 @@
+{
+  "status": "prepared_awaiting_specific_resource_approval",
+  "protocol_sha256": "5d79f95f42936cd68f89767221dccca399a136d7e8df05fdfa9042920585ec37",
+  "pytest": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "48",
+    "time": "4.973",
+    "timestamp": "2026-09-22T01:50:01.472681",
+    "hostname": "伍生"
+  },
+  "environment": {
+    "python": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
+    "torch": "2.12.0+cu126",
+    "pytest": "7.4.4",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "device": "cpu"
+  },
+  "legacy_sources_unchanged": true,
+  "frozen_core_unchanged": true,
+  "snapshot_hashes_match": true,
+  "no_active_approval": true,
+  "real_dataset_vote_calls": 0,
+  "real_dataset_evaluation_calls": 0,
+  "real_training_runs": 0,
+  "gpu_allocation": false,
+  "verification_scope": [
+    "synthetic CPU stream and partial-batch resume",
+    "data-order RNG and sample consumption",
+    "memory identity audit",
+    "deadline and epoch cap",
+    "approval before host/GPU/data access",
+    "paired interval interpretation",
+    "complete-family and prediction/checkpoint identity checks"
+  ],
+  "limitations": [
+    "CUDA execution compatibility not yet exercised",
+    "7200 seconds is a proposed total wall window, not a measured completion time",
+    "event experiment excluded from this protocol"
+  ]
+}

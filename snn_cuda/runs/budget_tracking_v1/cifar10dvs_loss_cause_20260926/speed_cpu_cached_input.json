@@ -1,0 +1,48 @@
+{
+  "schema": "cifar10dvs-cpu-cached-inference-speed-v1",
+  "device": "Windows CPU",
+  "python": "3.12.7",
+  "pytorch": "2.12.0+cu126",
+  "threads": 4,
+  "batch": 128,
+  "input_rows": 1000,
+  "warmups": 5,
+  "repeats": 40,
+  "single_sample_repeats": 200,
+  "excludes": "one-second acquisition window, AEDAT parsing and first-event encoding, disk/model loading",
+  "includes": "activity transform when needed, conv, quantization, linear score and argmax",
+  "results": {
+    "raw_A": {
+      "median_ms_per_1000": 1.4256499998737127,
+      "p10_ms_per_1000": 1.2094100020476617,
+      "p90_ms_per_1000": 1.9661700091091916,
+      "median_samples_per_second": 701434.4334784711,
+      "median_ms_batch1": 0.06259999645408243,
+      "p90_ms_batch1": 0.08182999736163765
+    },
+    "raw_float": {
+      "median_ms_per_1000": 1.6535999966436066,
+      "p10_ms_per_1000": 1.3811199969495647,
+      "p90_ms_per_1000": 2.3348399976384826,
+      "median_samples_per_second": 604741.1720063796,
+      "median_ms_batch1": 0.08299999899463728,
+      "p90_ms_batch1": 0.10187000298174098
+    },
+    "conv_A": {
+      "median_ms_per_1000": 70.71890000224812,
+      "p10_ms_per_1000": 66.68973000196274,
+      "p90_ms_per_1000": 74.07281000050716,
+      "median_samples_per_second": 14140.49143818994,
+      "median_ms_batch1": 0.38949999725446105,
+      "p90_ms_batch1": 0.5466800008434802
+    },
+    "conv_float": {
+      "median_ms_per_1000": 69.29179999860935,
+      "p10_ms_per_1000": 65.62002000428038,
+      "p90_ms_per_1000": 73.7656999961473,
+      "median_samples_per_second": 14431.722079958516,
+      "median_ms_batch1": 0.39665000076638535,
+      "p90_ms_batch1": 0.5353900007321499
+    }
+  }
+}

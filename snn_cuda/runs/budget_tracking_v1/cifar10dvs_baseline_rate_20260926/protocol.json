@@ -1,0 +1,39 @@
+{
+  "schema": "cifar10dvs-baseline-rate-v1",
+  "train_rows": 8100,
+  "validation_rows": 900,
+  "original_test_rows_loaded": 0,
+  "device": "CPU",
+  "threads": 4,
+  "batch": 128,
+  "seed": 101,
+  "methods": [
+    "A",
+    "float_linear",
+    "mlp",
+    "cnn"
+  ],
+  "A_points": [
+    491520,
+    983040,
+    1966080
+  ],
+  "A_k": 128,
+  "A_epochs_max": 20,
+  "float_epochs": 100,
+  "mlp_epochs": 100,
+  "cnn_epochs": 40,
+  "optimizer": "AdamW",
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "timing": "training loops only; A fit_arm includes frozen core checkpoint/invariant cost",
+  "max_wall_seconds": 600,
+  "train_sha256": "cbc5eacc8ea3f2418b627512a3cf4998eadfd25f137cf5bcfe1add0e542e2014",
+  "split_sha256": "0cefa27b80efa427843aef8c056dfbe2664da725a2c399e2a6caab2e53a564ea",
+  "source_sha256": {
+    "snn_cuda/snn_cuda/experiments/run_cifar10dvs_baseline_rate.py": "53fdaf6cd21fb683bf013c2aaeb9b12d01d50efed07f51f5cde8c4fa5168f1de",
+    "docs/budget_tracking_v1/cifar10dvs_baseline_rate_protocol_20260926.md": "e3a0cfd598f38fedb9468fad321d801150e9c1d16433ee4159943b9f74fd9eb3",
+    "snn_cuda/snn_cuda/tc_crp_core.py": "4e044bae85d7b8c111fe42d4520909373faedea41efd846f257203f6ee1ecf6a",
+    "snn_cuda/snn_cuda/experiments/run_cifar10dvs_full.py": "887c8fcefa3b1915b2bf3d33bce211f69420e0b8fc87dd8f15858b3aeeed1f2d"
+  }
+}

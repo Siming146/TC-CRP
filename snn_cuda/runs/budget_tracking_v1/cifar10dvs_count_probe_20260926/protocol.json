@@ -1,0 +1,46 @@
+{
+  "schema": "cifar10dvs-count-probe-v1",
+  "authorization": "User: 做来试试看",
+  "purpose": "A-only development validation of full-clip event counts vs frozen first event",
+  "encoders": [
+    "first",
+    "count"
+  ],
+  "method": "A",
+  "seeds": [
+    101,
+    211,
+    307
+  ],
+  "split_seed": 20260926,
+  "train_rows": 8100,
+  "validation_rows": 900,
+  "test_rows_loaded": 0,
+  "classes": 10,
+  "dim": 2048,
+  "k": 128,
+  "batch": 128,
+  "bound": 1000000000,
+  "margin": 1,
+  "epochs_max": 20,
+  "capacity_per_epoch": 163840,
+  "points": [
+    491520,
+    983040,
+    1966080
+  ],
+  "primary": "paired count minus first validation accuracy at largest fixed J",
+  "secondary": "validation curves at all three predeclared J points",
+  "evaluation_rule": "fit all six cells first; then validation only; no original test access",
+  "execution": "CPU only",
+  "max_prepare_seconds": 1800,
+  "max_run_seconds": 600,
+  "data_manifest_sha256": "883b2bf799e9d47647165f12076155e808488ef255a14b6fddd4489eb5b8f283",
+  "source_sha256": {
+    "snn_cuda/snn_cuda/experiments/run_cifar10dvs_count_probe.py": "0669bf78d4bd102652c2a90d09b193bd6056df420a700da9e67e60d15ff5fdf4",
+    "docs/budget_tracking_v1/cifar10dvs_count_probe_protocol_20260926.md": "bac7ff7f9895900156460a3be8ae8b78797b4af682a655bd0bec0b59ea4b2f1f",
+    "snn_cuda/snn_cuda/tc_crp_core.py": "4e044bae85d7b8c111fe42d4520909373faedea41efd846f257203f6ee1ecf6a",
+    "snn_cuda/snn_cuda/pairing.py": "5c8ea1e3d5dd4380831bcdca2b6e299d84bb307e830287def5ed3c9c3571aa59",
+    "snn_cuda/snn_cuda/experiments/run_publication_v22.py": "42515cbf6ab9657cfb976c29183b9c6227d48e9ea920e3e0ca6415469e9f677e"
+  }
+}

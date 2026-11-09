@@ -1,0 +1,46 @@
+{
+  "schema": "tc-crp-nmnist-probe-v1",
+  "seed": 101,
+  "capacity_per_epoch": 1200640,
+  "epochs_max": 20,
+  "arms": {
+    "A": {
+      "status": "not_reached",
+      "J": 22990336,
+      "epochs": 20,
+      "samples_seen": 1200000,
+      "multiples_of_capacity": 19.1484,
+      "elapsed_seconds": 58.77
+    },
+    "CUM": {
+      "status": "not_reached",
+      "J": 20180224,
+      "epochs": 20,
+      "samples_seen": 1200000,
+      "multiples_of_capacity": 16.8079,
+      "elapsed_seconds": 64.16
+    },
+    "H2": {
+      "status": "not_reached",
+      "J": 20264704,
+      "epochs": 20,
+      "samples_seen": 1200000,
+      "multiples_of_capacity": 16.8783,
+      "elapsed_seconds": 65.94
+    }
+  },
+  "gpu": {
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "memory_used_mb": 1060.5,
+    "memory_total_mb": 6140.5,
+    "idle_ceiling_mb": 2048,
+    "checked_at_unix": 1790366911.273416
+  },
+  "note": "reachability only: the test split is never loaded and no accuracy number is computed",
+  "min_reachable_J": 20180224,
+  "approved_multiples": [
+    3,
+    6,
+    12
+  ]
+}

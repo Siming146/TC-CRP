@@ -1,0 +1,50 @@
+{
+  "schema": "tc-crp-events-minimal-v1",
+  "methods": [
+    "A",
+    "CUM",
+    "H2"
+  ],
+  "seeds": [
+    101,
+    211,
+    307
+  ],
+  "authorization": "User: 下一步做什么，你执行就好; prior selection: 保留 events，补最小事件实验",
+  "max_wall_seconds": 1800,
+  "primary": "fixed largest J test accuracy, descriptive three-seed supplement",
+  "classes": 11,
+  "dim": 2048,
+  "k": 128,
+  "bound": 1000000000,
+  "batch": 128,
+  "margin": 1,
+  "epochs_max": 20,
+  "points": [
+    84480,
+    168960,
+    337920
+  ],
+  "ridge_lambda": 1.0,
+  "ridge_fits": 1,
+  "test_evaluations": 10,
+  "validation_evaluations": 0,
+  "manifest_sha256": "dc2037489f1e91a4bfdd31b2f9ed54cd1ec40b6f9c9091688e90df07a2cb1d2b",
+  "source_sha256": {
+    "snn_cuda/snn_cuda/tc_crp_core.py": "4e044bae85d7b8c111fe42d4520909373faedea41efd846f257203f6ee1ecf6a",
+    "snn_cuda/snn_cuda/pairing.py": "5c8ea1e3d5dd4380831bcdca2b6e299d84bb307e830287def5ed3c9c3571aa59",
+    "snn_cuda/snn_cuda/pairing2.py": "1ab2c387ceba10807e5d6447c9d577e3745a9ed907e73a535b52ba4204e26cf5",
+    "snn_cuda/snn_cuda/experiments/run_publication_v22.py": "42515cbf6ab9657cfb976c29183b9c6227d48e9ea920e3e0ca6415469e9f677e",
+    "snn_cuda/snn_cuda/experiments/run_equal_j_confirmation.py": "3ae960b8dcefb1b7ae521ee2737c6e9de2e8272826f8fe6289ff033273ab80fe",
+    "snn_cuda/snn_cuda/events_first_spike.py": "e7e10d0960a1728b50d2a3c762b743fee3f0c3a27608378082513137f7e6de08",
+    "snn_cuda/snn_cuda/experiments/run_events_minimal.py": "94fe8ab3e93d3b15c336485c48c63499c84113b7ac8ddafe31e51564a15dcd98",
+    "snn_cuda/tools/download_events_minimal.py": "9035e9e51d49b8c94151a9de3d7cb8c4b7b9d25ae0d9d8c3365acb5917fe53c0",
+    "snn_cuda/tools/prepare_events_minimal.py": "d436fe73f853897d41226b56f72c3b6ea5dbebf682aca36ac48da00579f562ec",
+    "snn_cuda/tests/test_events_minimal.py": "e11bd89699b7444eb98e2f2d26d0705629c235c406a97d6cdcf5fb79b8fcc53c",
+    "docs/budget_tracking_v1/events_minimal_protocol_20260922.md": "43ff0271917cedfceb2d67fbf57255d50aa6b1cde5b4932fb0aecaed1096cda2"
+  },
+  "data_sha256": {
+    "train": "1b629d98d3df5a5427d119997da3dfb0fb63078e45caedb71bb1dc3ce8dc14bd",
+    "test": "34c18c70946b61c1870d3eaabf1996fcb68760c14f3a37f24a4a241d75ab8864"
+  }
+}

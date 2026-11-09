@@ -1,0 +1,98 @@
+{
+  "schema": "tc-crp-nmnist-full-v1",
+  "kind": "full ten-class N-MNIST event run of the frozen publication core",
+  "authorization": "User: 换一份从没被这些实验看过的数据重测; N-MNIST chosen because no earlier project experiment ever loaded it",
+  "held_out_note": "the official N-MNIST Train/Test trees were never used by any earlier run in this project, unlike the CIFAR10-DVS test split",
+  "methods": [
+    "A",
+    "CUM",
+    "H2"
+  ],
+  "seeds": [
+    101,
+    211,
+    307,
+    401,
+    503
+  ],
+  "classes": 10,
+  "dim": 2312,
+  "k": 128,
+  "bound": 1000000000,
+  "batch": 128,
+  "margin": 1,
+  "epochs_max": 20,
+  "points": [
+    3601920,
+    7203840,
+    14407680
+  ],
+  "capacity_per_epoch": 1200640,
+  "capacity_multiples": [
+    3,
+    6,
+    12
+  ],
+  "capacity_rule": "2 * k * classes * ceil(n_train / batch): one full epoch of maximal action supply",
+  "endpoint_rule": "endpoints are capacity multiples reachable by every arm in the frozen reachability probe, which never used the test split or any accuracy number",
+  "probe_sha256": "7eb88ed9cb396f8ea28fb508bdca72221e9ca174dde3dd0aa42efde0f2aca4f2",
+  "probe_seed": 101,
+  "probe_arms": {
+    "A": {
+      "status": "not_reached",
+      "J": 22990336,
+      "epochs": 20,
+      "samples_seen": 1200000,
+      "multiples_of_capacity": 19.1484,
+      "elapsed_seconds": 58.77
+    },
+    "CUM": {
+      "status": "not_reached",
+      "J": 20180224,
+      "epochs": 20,
+      "samples_seen": 1200000,
+      "multiples_of_capacity": 16.8079,
+      "elapsed_seconds": 64.16
+    },
+    "H2": {
+      "status": "not_reached",
+      "J": 20264704,
+      "epochs": 20,
+      "samples_seen": 1200000,
+      "multiples_of_capacity": 16.8783,
+      "elapsed_seconds": 65.94
+    }
+  },
+  "train_size": 60000,
+  "test_size": 10000,
+  "split": "published N-MNIST Train/Test trees, used as-is; class counts unequal by design",
+  "source": "data/NMNIST/raw",
+  "primary": "largest fixed J test accuracy, three arms at five training-order seeds",
+  "test_rule": "test tensors are first loaded only after every training cell reaches the largest endpoint",
+  "test_evaluations": 15,
+  "validation_evaluations": 0,
+  "max_wall_seconds": 7200,
+  "statistics": {
+    "contrasts": [
+      "CUM-A",
+      "H2-A",
+      "H2-CUM"
+    ],
+    "interval": "paired Student t, descriptive 95% over five seeds",
+    "inference": "training-order seeds only; descriptive, not a population or multiplicity-adjusted claim"
+  },
+  "data_manifest_sha256": "e59b47e63a78e148dbe2cc2fea2e7bb1a4b8c15fd60e8065a3bc1d02f0688492",
+  "data_sha256": {
+    "train": "9dda5dd9360537b852c324eda34a38b43008cc6f09d0eede1649ffad9ad5464d",
+    "test": "ce886509a9dbf7b6f313dfae4ad1de4430973ab70fa0a4b0ead6fde00f13c26e"
+  },
+  "source_sha256": {
+    "snn_cuda/snn_cuda/tc_crp_core.py": "4e044bae85d7b8c111fe42d4520909373faedea41efd846f257203f6ee1ecf6a",
+    "snn_cuda/snn_cuda/pairing.py": "5c8ea1e3d5dd4380831bcdca2b6e299d84bb307e830287def5ed3c9c3571aa59",
+    "snn_cuda/snn_cuda/experiments/run_publication_v22.py": "42515cbf6ab9657cfb976c29183b9c6227d48e9ea920e3e0ca6415469e9f677e",
+    "snn_cuda/snn_cuda/nmnist_first_spike.py": "d685afbf579b643c59e735570c2d583f13efabefd9800f6fb3a28ba9469aba50",
+    "snn_cuda/snn_cuda/experiments/run_nmnist_full.py": "09c50b52b56960895cfac86c7fd17137a49c09348b43aaa2bc3c8289553d8edf",
+    "snn_cuda/tools/download_nmnist.py": "9066a573ab31955a128a8b98e7f306e93a9d6dec1b61e8f4ed5d8dd751e4824b",
+    "snn_cuda/tools/prepare_nmnist.py": "37a4204cba06916087d63e44ec338238467877d471a585cc18f11e48743cc3db"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "tc-crp-cifar10dvs-full-v1",
+  "kind": "full ten-class CIFAR10-DVS event run of the frozen publication core",
+  "authorization": "User: 完成下载全量 10 类、标准 9000/100 划分、补齐 A/CUM/H2 与三个以上种子、事先冻结协议再跑",
+  "methods": [
+    "A",
+    "CUM",
+    "H2"
+  ],
+  "seeds": [
+    101,
+    211,
+    307,
+    401,
+    503
+  ],
+  "classes": 10,
+  "dim": 2048,
+  "k": 128,
+  "bound": 1000000000,
+  "batch": 128,
+  "margin": 1,
+  "epochs_max": 20,
+  "points": [
+    545280,
+    1090560,
+    2181120
+  ],
+  "capacity_per_epoch": 181760,
+  "capacity_multiples": [
+    3,
+    6,
+    12
+  ],
+  "capacity_rule": "2 * k * classes * ceil(n_train / batch): one full epoch of maximal action supply",
+  "endpoint_rule": "endpoints are capacity multiples reachable by every arm in the frozen reachability probe, which never used the test split or any accuracy number",
+  "probe_sha256": "23e49fafd9d65a790e6bf48624ecd53f7266df7b5747b35116e157a082bef319",
+  "probe_seed": 101,
+  "probe_arms": {
+    "A": {
+      "status": "not_reached",
+      "J": 3634944,
+      "epochs": 20,
+      "samples_seen": 180000,
+      "multiples_of_capacity": 19.9986,
+      "elapsed_seconds": 6.67
+    },
+    "CUM": {
+      "status": "not_reached",
+      "J": 3634432,
+      "epochs": 20,
+      "samples_seen": 180000,
+      "multiples_of_capacity": 19.9958,
+      "elapsed_seconds": 7.04
+    },
+    "H2": {
+      "status": "not_reached",
+      "J": 3634432,
+      "epochs": 20,
+      "samples_seen": 180000,
+      "multiples_of_capacity": 19.9958,
+      "elapsed_seconds": 7.23
+    }
+  },
+  "train_size": 9000,
+  "test_size": 1000,
+  "split": "per class, numeric clip order, first train then test",
+  "primary": "largest fixed J test accuracy, three arms at five training-order seeds",
+  "test_rule": "test tensors are first loaded only after every training cell reaches the largest endpoint",
+  "test_evaluations": 15,
+  "validation_evaluations": 0,
+  "max_wall_seconds": 3600,
+  "statistics": {
+    "contrasts": [
+      "CUM-A",
+      "H2-A",
+      "H2-CUM"
+    ],
+    "interval": "paired Student t, descriptive 95% over five seeds",
+    "inference": "training-order seeds only; descriptive, not a population or multiplicity-adjusted claim"
+  },
+  "data_manifest_sha256": "1ba49dbbf3f73e43dd0392b251cac41a800ee11c9683939e21ac9f04129a1d63",
+  "data_sha256": {
+    "train": "cbc5eacc8ea3f2418b627512a3cf4998eadfd25f137cf5bcfe1add0e542e2014",
+    "test": "98a7261de4ae7940ae45d123ec5154121a96e4467382e2c39c9f0f77515fd629"
+  },
+  "source_sha256": {
+    "snn_cuda/snn_cuda/tc_crp_core.py": "4e044bae85d7b8c111fe42d4520909373faedea41efd846f257203f6ee1ecf6a",
+    "snn_cuda/snn_cuda/pairing.py": "5c8ea1e3d5dd4380831bcdca2b6e299d84bb307e830287def5ed3c9c3571aa59",
+    "snn_cuda/snn_cuda/experiments/run_publication_v22.py": "42515cbf6ab9657cfb976c29183b9c6227d48e9ea920e3e0ca6415469e9f677e",
+    "snn_cuda/snn_cuda/cifar10dvs_first_spike.py": "2a16349d16eed230b371a9f275d9407644c7f88bb08d36e3c6442462778ff306",
+    "snn_cuda/snn_cuda/experiments/run_cifar10dvs_full.py": "887c8fcefa3b1915b2bf3d33bce211f69420e0b8fc87dd8f15858b3aeeed1f2d",
+    "snn_cuda/tools/download_cifar10dvs.py": "326ea4e322a8d6df661e97cb3bf04ea10e3a0a3994789a0d8beec2312004014b",
+    "snn_cuda/tools/prepare_cifar10dvs.py": "d43cc9c654871a322e6fa0ff5a21d632555dccfa852dc314d0eaaa74c95fb503"
+  }
+}

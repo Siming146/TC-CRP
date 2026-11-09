@@ -1,0 +1,25 @@
+{
+  "identity": {
+    "dataset": "mnist",
+    "max_train": 200,
+    "max_test": 200,
+    "loader_seed": 1701,
+    "val_peel": 1000,
+    "dim": 784,
+    "encoding": {
+      "name": "quantized_latency_first",
+      "t_max": 1024,
+      "n_levels": 256,
+      "bright_first": true,
+      "silent_sentinel": 1024,
+      "encoding_py_sha256": "feffd9c184a67c18f908276381aab55a62012f727c6b272ab2bcfae18267d2fa"
+    }
+  },
+  "feat_sha": "48e85d151adccc2a842dd763011a1a085b64f9a2b9707374be107c8da5fc9f15",
+  "label_sha": "f6f5d8b779598e1c801abf2726db3e9c1ea46e32373d5dfd5e3dad0b3d22a864",
+  "test_feat_sha": "ba1e482219698cd7a500143dcdb058d83c88fb0816442adcd2c9a8dfdb078920",
+  "test_label_sha": "da7f2703def944efe765ca288252560f04f9d92058c8e1a665bd14bf57bbee72",
+  "n_train_pool": 200,
+  "n_test": 200,
+  "dim": 784
+}

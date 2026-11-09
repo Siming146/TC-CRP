@@ -1,0 +1,160 @@
+{
+  "normalization_reversal": {
+    "raw_sum": [
+      98,
+      98,
+      -98,
+      -98
+    ],
+    "normalized_sum": [
+      -0.5,
+      -0.5,
+      0.5,
+      0.5
+    ]
+  },
+  "tracking_counterexample": [
+    {
+      "t": 1,
+      "CUM_W": [
+        1,
+        0,
+        0,
+        -1
+      ],
+      "H2_W": [
+        1,
+        0,
+        0,
+        -1
+      ],
+      "CUM_error_squared": 1.0,
+      "H2_error_squared": 1.0
+    },
+    {
+      "t": 2,
+      "CUM_W": [
+        2,
+        0,
+        0,
+        -2
+      ],
+      "H2_W": [
+        1,
+        1,
+        -1,
+        -1
+      ],
+      "CUM_error_squared": 4.0,
+      "H2_error_squared": 0.0
+    },
+    {
+      "t": 3,
+      "CUM_W": [
+        3,
+        0,
+        0,
+        -3
+      ],
+      "H2_W": [
+        2,
+        1,
+        -1,
+        -2
+      ],
+      "CUM_error_squared": 9.0,
+      "H2_error_squared": 1.0
+    },
+    {
+      "t": 4,
+      "CUM_W": [
+        4,
+        0,
+        0,
+        -4
+      ],
+      "H2_W": [
+        2,
+        2,
+        -2,
+        -2
+      ],
+      "CUM_error_squared": 16.0,
+      "H2_error_squared": 0.0
+    },
+    {
+      "t": 5,
+      "CUM_W": [
+        5,
+        0,
+        0,
+        -5
+      ],
+      "H2_W": [
+        3,
+        2,
+        -2,
+        -3
+      ],
+      "CUM_error_squared": 25.0,
+      "H2_error_squared": 1.0
+    },
+    {
+      "t": 6,
+      "CUM_W": [
+        6,
+        0,
+        0,
+        -6
+      ],
+      "H2_W": [
+        3,
+        3,
+        -3,
+        -3
+      ],
+      "CUM_error_squared": 36.0,
+      "H2_error_squared": 0.0
+    },
+    {
+      "t": 7,
+      "CUM_W": [
+        7,
+        0,
+        0,
+        -7
+      ],
+      "H2_W": [
+        4,
+        3,
+        -3,
+        -4
+      ],
+      "CUM_error_squared": 49.0,
+      "H2_error_squared": 1.0
+    },
+    {
+      "t": 8,
+      "CUM_W": [
+        8,
+        0,
+        0,
+        -8
+      ],
+      "H2_W": [
+        4,
+        4,
+        -4,
+        -4
+      ],
+      "CUM_error_squared": 64.0,
+      "H2_error_squared": 0.0
+    }
+  ],
+  "rank_gap_sufficient_condition": {
+    "examined": 45619,
+    "certified": 1476,
+    "all_certified_endpoint_sets_equal": true
+  },
+  "meaning": "Synthetic arithmetic only; no dataset scoring, training, vote generation or GPU use."
+}

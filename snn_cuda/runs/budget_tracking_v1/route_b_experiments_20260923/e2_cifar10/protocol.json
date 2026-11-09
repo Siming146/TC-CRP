@@ -1,0 +1,203 @@
+{
+  "schema": "tc-crp-routeb-v1",
+  "experiment": "e2",
+  "name": "e2_cifar10",
+  "purpose": "Do the ranked/memory/random differences of the image tasks reappear on a harder TTFS-encoded task?",
+  "datasets": [
+    "cifar10"
+  ],
+  "methods": [
+    "A",
+    "CUM",
+    "H2",
+    "RAND"
+  ],
+  "taus": [
+    null
+  ],
+  "bounds": [
+    1000000000
+  ],
+  "seeds": [
+    101,
+    211,
+    307
+  ],
+  "points": [
+    3187200,
+    6374400,
+    12748800
+  ],
+  "classes": {
+    "cifar10": 10
+  },
+  "dim": {
+    "cifar10": 1024
+  },
+  "batch": 128,
+  "k": 128,
+  "margin": 1,
+  "epochs_max": 20,
+  "val_size": {
+    "cifar10": 5000
+  },
+  "pool_size": {
+    "cifar10": 50000
+  },
+  "split": "CPU randperm(pool) seeded by the run seed; first val_size indices held out",
+  "order": "independent CPU generator with the same run seed; fresh randperm each epoch",
+  "initialization": "zero W and memory; no hidden layer; no centering",
+  "pair_seed_rule": "1000003 + run seed for every stochastic selector",
+  "temperature_rule": "logits = g / (tau * max|g| + 1e-12); positive endpoints are the Gumbel-top-k of logits, negative endpoints the Gumbel-top-k of -logits restricted to the remaining coordinates",
+  "primary": "official test accuracy at the largest budget point of the experiment",
+  "validation": "every listed point is evaluated on the held-out split; no selection",
+  "max_cells": 12,
+  "max_wall_seconds": 2700,
+  "shutdown_reserve_seconds": 30,
+  "device": "single RTX 4050; CUDA float64 scores, frozen CPU integer update core",
+  "run_order": [
+    "A/cifar10/seed_101",
+    "A/cifar10/seed_211",
+    "A/cifar10/seed_307",
+    "CUM/cifar10/seed_101",
+    "CUM/cifar10/seed_211",
+    "CUM/cifar10/seed_307",
+    "H2/cifar10/seed_101",
+    "H2/cifar10/seed_211",
+    "H2/cifar10/seed_307",
+    "RAND/cifar10/seed_101",
+    "RAND/cifar10/seed_211",
+    "RAND/cifar10/seed_307"
+  ],
+  "queue": [
+    {
+      "method": "A",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "cifar10",
+      "seed": 101
+    },
+    {
+      "method": "A",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "cifar10",
+      "seed": 211
+    },
+    {
+      "method": "A",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "cifar10",
+      "seed": 307
+    },
+    {
+      "method": "CUM",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "cifar10",
+      "seed": 101
+    },
+    {
+      "method": "CUM",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "cifar10",
+      "seed": 211
+    },
+    {
+      "method": "CUM",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "cifar10",
+      "seed": 307
+    },
+    {
+      "method": "H2",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "cifar10",
+      "seed": 101
+    },
+    {
+      "method": "H2",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "cifar10",
+      "seed": 211
+    },
+    {
+      "method": "H2",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "cifar10",
+      "seed": 307
+    },
+    {
+      "method": "RAND",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "cifar10",
+      "seed": 101
+    },
+    {
+      "method": "RAND",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "cifar10",
+      "seed": 211
+    },
+    {
+      "method": "RAND",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "cifar10",
+      "seed": 307
+    }
+  ],
+  "cache_records": [
+    {
+      "path": "snn_cuda/runs/budget_tracking_v1/route_b_experiments_20260923/inventory/cifar10_ttfs_n50000_34e9aa91d8ba3d2d.pt",
+      "sha256": "fe47602e71c6c348a4302c158513a14c0b78c42db5ea35ee1f21386dab655f13",
+      "bytes": 246242296,
+      "metadata": {
+        "dataset": "cifar10",
+        "encoding": "quantized_latency_first",
+        "t_max": 1024,
+        "n_levels": 256,
+        "v_max": 255,
+        "channels": "rec601_grey",
+        "source_archive": "data/cifar-10-python-full.tar.gz",
+        "archive_bytes": 170498071,
+        "archive_md5": "c58f30108f718f92721af3b95e74349a",
+        "archive_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+        "feat_sha": "34e9aa91d8ba3d2d387ee9cacf048ac377d16eaa94972598a3808e5bfe249ff6",
+        "label_sha": "f5cfe00b0f00968c0cc5ff3b1d2de51b10e33efa277c2986f4e0fa63e58c9f4f",
+        "test_feat_sha": "1f0e06a20c6a9edd0e95e154802d1f411adffc0bd01118de866c4070cae8298f",
+        "test_label_sha": "cbb7365de8ed11f05cc4c3a1e7f78144127c5e851efd83762fb18202461230bb",
+        "n_train_pool": 50000,
+        "n_test": 10000,
+        "dim": 1024
+      },
+      "dataset": "cifar10",
+      "pool_size": 50000,
+      "val_size": 5000,
+      "classes": 10,
+      "dim": 1024
+    }
+  ],
+  "source_sha256": {
+    "snn_cuda/snn_cuda/tc_crp_core.py": "4e044bae85d7b8c111fe42d4520909373faedea41efd846f257203f6ee1ecf6a",
+    "snn_cuda/snn_cuda/pairing.py": "5c8ea1e3d5dd4380831bcdca2b6e299d84bb307e830287def5ed3c9c3571aa59",
+    "snn_cuda/snn_cuda/random_pair_control_core.py": "c9220306d8632eea7cbf0d081cb33f2ce7723927fc6d9f0b8f5ed750aa787fea",
+    "snn_cuda/snn_cuda/route_b_core.py": "ee810b32c7251b229ee268ffb7d0e3bf3ef77c7ef88c8468a06e7fb28a27d2d6",
+    "snn_cuda/snn_cuda/experiments/run_publication_v22.py": "42515cbf6ab9657cfb976c29183b9c6227d48e9ea920e3e0ca6415469e9f677e",
+    "snn_cuda/snn_cuda/experiments/run_route_b_confirmation.py": "a46b9c9071a2e0e67d426cc8b439390c3b58420093d1a298e53cfc55279f351e",
+    "snn_cuda/tests/test_route_b_core.py": "c7737f890a053dc69ebacaf65e7c0fae1f8f66837f4de380aca23f250b66dfb2",
+    "snn_cuda/tools/prepare_route_b_caches.py": "3142812bbcc17d8a49b395fb2fc7d682b3e93bbd9778ac8c2c38e606df2dba53"
+  },
+  "budget": {
+    "total_wall_seconds": 14400,
+    "total_cells": 164
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "cifar10dvs-loss-cause-v1",
+  "train_rows": 8100,
+  "validation_rows": 900,
+  "representations": [
+    "raw",
+    "random_conv",
+    "scrambled_conv",
+    "learned_conv"
+  ],
+  "constrained_head_seeds": [
+    101,
+    211,
+    307
+  ],
+  "constrained_head_J": 1966080,
+  "float_head_seed": 101,
+  "float_head_epochs": 100,
+  "float_head_batch": 128,
+  "front_epochs": 40,
+  "front_batch": 128,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "spatial_seed": 20260926,
+  "training_order": "torch.randperm for each epoch with generator seed 101",
+  "quantization": "train-only 99.9 percentile, clamp/round to int32 [0,1024]",
+  "max_cpu_seconds": 600,
+  "test_rows_loaded": 0,
+  "comparison": "learned vs scrambled vs random conv A; float linear vs A within representation",
+  "source_train_sha256": "cbc5eacc8ea3f2418b627512a3cf4998eadfd25f137cf5bcfe1add0e542e2014",
+  "test_cache_sha256": "98a7261de4ae7940ae45d123ec5154121a96e4467382e2c39c9f0f77515fd629",
+  "frozen_artifact_sha256": {
+    "learned_front": "bc6d176746676eb85933c0ce557854ed14b7cad91467e6e0548f7550b86189e5",
+    "learned_train": "69a5f465efeea8de9e94186387de6ef08d3727d37bb06216dab49ffc26e1f71d",
+    "learned_validation": "d8c49980706a57981629e976a41d06f1980084d31dcebd2d9cdb1faa20e3722a",
+    "learned_ledger": "78b3b81df04486622d5379b8e0b8eabaa66451543625bb66d8567a7c7da87c82",
+    "indices": "0cefa27b80efa427843aef8c056dfbe2664da725a2c399e2a6caab2e53a564ea",
+    "raw_A_101": "9e64a4cee927308a35afecc1ff92e372d10d5484efc5f36fd7a25734e3fd9361",
+    "learned_A_101": "64253b3a0bb12b00b059359d11dc9aabac9f42af8fde09563220c915e8ab24b3",
+    "raw_A_211": "8414702533f680c3973017cd39b063f445987e7d163872d2347243522f29d43d",
+    "learned_A_211": "fe5c2fe1704ab7e6d7f9d41affcbae1bdf4fd8ba6ba0fcac3434439c152e7923",
+    "raw_A_307": "9fc31758abd748685500183cf78f7d4e81aba7a068ebb469f7bf20e153909113",
+    "learned_A_307": "6b8bf6dfa758483a288bdb3d239c75e0b769868b68e63394244dd0dcfd18c1f2"
+  },
+  "source_sha256": {
+    "snn_cuda/snn_cuda/experiments/run_cifar10dvs_loss_cause.py": "b49a90de62fe4534354aac644c04c78931415368deecb89c7a4ea5239989ba7f",
+    "docs/budget_tracking_v1/cifar10dvs_loss_cause_protocol_20260926.md": "b10a07da96cf00ca198948ccfd8733ac5455e190a77f0492ab84820d83a43938",
+    "snn_cuda/snn_cuda/tc_crp_core.py": "4e044bae85d7b8c111fe42d4520909373faedea41efd846f257203f6ee1ecf6a",
+    "snn_cuda/snn_cuda/experiments/run_cifar10dvs_full.py": "887c8fcefa3b1915b2bf3d33bce211f69420e0b8fc87dd8f15858b3aeeed1f2d"
+  }
+}

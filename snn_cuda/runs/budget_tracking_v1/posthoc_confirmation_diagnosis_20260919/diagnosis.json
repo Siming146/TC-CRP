@@ -1,0 +1,3563 @@
+{
+  "new_training": 0,
+  "gpu_used": false,
+  "new_test_evaluations": 0,
+  "checks": {
+    "same_fixed_configuration": true,
+    "original_sources_unchanged_in_new_snapshot": true,
+    "same_training_computation_ast": true,
+    "frozen_plan_approval_hashes_match": true,
+    "summary_matches_raw_runs_and_recomputed_gate": true,
+    "inputs_unchanged": true
+  },
+  "resource_gate_passed": false,
+  "feedback_gate_passed": false,
+  "trajectories": [
+    {
+      "stage": "pilot",
+      "dataset": "mnist",
+      "reference": "H2",
+      "fraction": 0.25,
+      "mean_delta_pp": -0.771186440677966,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "delta_pp": -2.864406779661017
+        },
+        {
+          "seed": 1,
+          "delta_pp": 1.3220338983050848
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "mnist",
+      "reference": "H2",
+      "fraction": 0.5,
+      "mean_delta_pp": 0.2033898305084746,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "delta_pp": -1.1186440677966103
+        },
+        {
+          "seed": 1,
+          "delta_pp": 1.5254237288135595
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "mnist",
+      "reference": "H2",
+      "fraction": 1.0,
+      "mean_delta_pp": -0.15254237288135594,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "delta_pp": -0.1016949152542373
+        },
+        {
+          "seed": 1,
+          "delta_pp": -0.2033898305084746
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "mnist",
+      "reference": "S-CUM",
+      "fraction": 0.25,
+      "mean_delta_pp": 0.8728813559322035,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "delta_pp": -0.6949152542372881
+        },
+        {
+          "seed": 1,
+          "delta_pp": 2.440677966101695
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "mnist",
+      "reference": "S-CUM",
+      "fraction": 0.5,
+      "mean_delta_pp": 0.19491525423728817,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "delta_pp": -0.13559322033898305
+        },
+        {
+          "seed": 1,
+          "delta_pp": 0.5254237288135594
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "mnist",
+      "reference": "S-CUM",
+      "fraction": 1.0,
+      "mean_delta_pp": -0.4152542372881356,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "delta_pp": -0.5254237288135594
+        },
+        {
+          "seed": 1,
+          "delta_pp": -0.3050847457627119
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "fmnist",
+      "reference": "H2",
+      "fraction": 0.25,
+      "mean_delta_pp": -4.677966101694915,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "delta_pp": -6.152542372881356
+        },
+        {
+          "seed": 1,
+          "delta_pp": -3.203389830508475
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "fmnist",
+      "reference": "H2",
+      "fraction": 0.5,
+      "mean_delta_pp": -0.5338983050847458,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "delta_pp": -2.6779661016949152
+        },
+        {
+          "seed": 1,
+          "delta_pp": 1.6101694915254237
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "fmnist",
+      "reference": "H2",
+      "fraction": 1.0,
+      "mean_delta_pp": 1.2542372881355932,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "delta_pp": 1.8983050847457625
+        },
+        {
+          "seed": 1,
+          "delta_pp": 0.6101694915254238
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "fmnist",
+      "reference": "S-CUM",
+      "fraction": 0.25,
+      "mean_delta_pp": -3.9152542372881354,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "delta_pp": -6.067796610169491
+        },
+        {
+          "seed": 1,
+          "delta_pp": -1.7627118644067796
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "fmnist",
+      "reference": "S-CUM",
+      "fraction": 0.5,
+      "mean_delta_pp": 0.0847457627118644,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "delta_pp": -0.3220338983050847
+        },
+        {
+          "seed": 1,
+          "delta_pp": 0.4915254237288135
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "fmnist",
+      "reference": "S-CUM",
+      "fraction": 1.0,
+      "mean_delta_pp": 0.9830508474576272,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "delta_pp": 1.0847457627118644
+        },
+        {
+          "seed": 1,
+          "delta_pp": 0.8813559322033898
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "mnist",
+      "reference": "H2",
+      "fraction": 0.25,
+      "mean_delta_pp": -3.214689265536723,
+      "per_seed": [
+        {
+          "seed": 17,
+          "delta_pp": -9.440677966101694
+        },
+        {
+          "seed": 29,
+          "delta_pp": -0.6949152542372881
+        },
+        {
+          "seed": 43,
+          "delta_pp": 0.4915254237288135
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "mnist",
+      "reference": "H2",
+      "fraction": 0.5,
+      "mean_delta_pp": -0.08474576271186447,
+      "per_seed": [
+        {
+          "seed": 17,
+          "delta_pp": -1.0338983050847457
+        },
+        {
+          "seed": 29,
+          "delta_pp": -1.2203389830508475
+        },
+        {
+          "seed": 43,
+          "delta_pp": 2.0
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "mnist",
+      "reference": "H2",
+      "fraction": 1.0,
+      "mean_delta_pp": -1.225988700564972,
+      "per_seed": [
+        {
+          "seed": 17,
+          "delta_pp": -1.9152542372881356
+        },
+        {
+          "seed": 29,
+          "delta_pp": -3.2372881355932206
+        },
+        {
+          "seed": 43,
+          "delta_pp": 1.4745762711864407
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "mnist",
+      "reference": "S-CUM",
+      "fraction": 0.25,
+      "mean_delta_pp": -3.254237288135593,
+      "per_seed": [
+        {
+          "seed": 17,
+          "delta_pp": -8.898305084745763
+        },
+        {
+          "seed": 29,
+          "delta_pp": -1.8813559322033897
+        },
+        {
+          "seed": 43,
+          "delta_pp": 1.0169491525423728
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "mnist",
+      "reference": "S-CUM",
+      "fraction": 0.5,
+      "mean_delta_pp": 1.0903954802259888,
+      "per_seed": [
+        {
+          "seed": 17,
+          "delta_pp": 0.9152542372881356
+        },
+        {
+          "seed": 29,
+          "delta_pp": -0.5423728813559322
+        },
+        {
+          "seed": 43,
+          "delta_pp": 2.898305084745763
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "mnist",
+      "reference": "S-CUM",
+      "fraction": 1.0,
+      "mean_delta_pp": -0.6892655367231638,
+      "per_seed": [
+        {
+          "seed": 17,
+          "delta_pp": -1.0169491525423728
+        },
+        {
+          "seed": 29,
+          "delta_pp": -2.694915254237288
+        },
+        {
+          "seed": 43,
+          "delta_pp": 1.6440677966101696
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "fmnist",
+      "reference": "H2",
+      "fraction": 0.25,
+      "mean_delta_pp": -4.864406779661016,
+      "per_seed": [
+        {
+          "seed": 17,
+          "delta_pp": -9.23728813559322
+        },
+        {
+          "seed": 29,
+          "delta_pp": -2.271186440677966
+        },
+        {
+          "seed": 43,
+          "delta_pp": -3.084745762711864
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "fmnist",
+      "reference": "H2",
+      "fraction": 0.5,
+      "mean_delta_pp": -1.6497175141242935,
+      "per_seed": [
+        {
+          "seed": 17,
+          "delta_pp": -1.3898305084745761
+        },
+        {
+          "seed": 29,
+          "delta_pp": -4.4576271186440675
+        },
+        {
+          "seed": 43,
+          "delta_pp": 0.8983050847457628
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "fmnist",
+      "reference": "H2",
+      "fraction": 1.0,
+      "mean_delta_pp": -2.2429378531073447,
+      "per_seed": [
+        {
+          "seed": 17,
+          "delta_pp": -2.440677966101695
+        },
+        {
+          "seed": 29,
+          "delta_pp": -1.8983050847457625
+        },
+        {
+          "seed": 43,
+          "delta_pp": -2.3898305084745766
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "fmnist",
+      "reference": "S-CUM",
+      "fraction": 0.25,
+      "mean_delta_pp": -3.050847457627119,
+      "per_seed": [
+        {
+          "seed": 17,
+          "delta_pp": -7.288135593220339
+        },
+        {
+          "seed": 29,
+          "delta_pp": 0.03389830508474576
+        },
+        {
+          "seed": 43,
+          "delta_pp": -1.8983050847457625
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "fmnist",
+      "reference": "S-CUM",
+      "fraction": 0.5,
+      "mean_delta_pp": -1.2768361581920902,
+      "per_seed": [
+        {
+          "seed": 17,
+          "delta_pp": 0.9322033898305085
+        },
+        {
+          "seed": 29,
+          "delta_pp": -4.745762711864407
+        },
+        {
+          "seed": 43,
+          "delta_pp": -0.01694915254237288
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "fmnist",
+      "reference": "S-CUM",
+      "fraction": 1.0,
+      "mean_delta_pp": -2.5819209039548023,
+      "per_seed": [
+        {
+          "seed": 17,
+          "delta_pp": -3.0
+        },
+        {
+          "seed": 29,
+          "delta_pp": -1.5254237288135595
+        },
+        {
+          "seed": 43,
+          "delta_pp": -3.2203389830508473
+        }
+      ]
+    }
+  ],
+  "class_rows": [
+    {
+      "stage": "pilot",
+      "dataset": "mnist",
+      "reference": "H2",
+      "class": 0,
+      "mean_recall_delta_pp": -0.6823700825643517,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 0,
+          "support": 580,
+          "repaired": 1,
+          "broken": 13,
+          "net_correct": -12,
+          "delta_recall_pp": -2.0689655172413794,
+          "candidate_recall": 0.9396551724137931,
+          "reference_recall": 0.9603448275862069
+        },
+        {
+          "seed": 1,
+          "class_id": 0,
+          "support": 568,
+          "repaired": 13,
+          "broken": 9,
+          "net_correct": 4,
+          "delta_recall_pp": 0.704225352112676,
+          "candidate_recall": 0.954225352112676,
+          "reference_recall": 0.9471830985915493
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "mnist",
+      "reference": "H2",
+      "class": 1,
+      "mean_recall_delta_pp": -1.762360446570973,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 1,
+          "support": 684,
+          "repaired": 9,
+          "broken": 30,
+          "net_correct": -21,
+          "delta_recall_pp": -3.0701754385964914,
+          "candidate_recall": 0.9166666666666666,
+          "reference_recall": 0.9473684210526315
+        },
+        {
+          "seed": 1,
+          "class_id": 1,
+          "support": 660,
+          "repaired": 7,
+          "broken": 10,
+          "net_correct": -3,
+          "delta_recall_pp": -0.45454545454545453,
+          "candidate_recall": 0.9742424242424242,
+          "reference_recall": 0.9787878787878788
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "mnist",
+      "reference": "H2",
+      "class": 2,
+      "mean_recall_delta_pp": 5.248968348478431,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 2,
+          "support": 593,
+          "repaired": 68,
+          "broken": 2,
+          "net_correct": 66,
+          "delta_recall_pp": 11.129848229342327,
+          "candidate_recall": 0.9359190556492412,
+          "reference_recall": 0.8246205733558178
+        },
+        {
+          "seed": 1,
+          "class_id": 2,
+          "support": 633,
+          "repaired": 18,
+          "broken": 22,
+          "net_correct": -4,
+          "delta_recall_pp": -0.631911532385466,
+          "candidate_recall": 0.9146919431279621,
+          "reference_recall": 0.9210110584518167
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "mnist",
+      "reference": "H2",
+      "class": 3,
+      "mean_recall_delta_pp": -6.037103222121921,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 3,
+          "support": 527,
+          "repaired": 21,
+          "broken": 13,
+          "net_correct": 8,
+          "delta_recall_pp": 1.5180265654648957,
+          "candidate_recall": 0.9184060721062619,
+          "reference_recall": 0.9032258064516129
+        },
+        {
+          "seed": 1,
+          "class_id": 3,
+          "support": 618,
+          "repaired": 14,
+          "broken": 98,
+          "net_correct": -84,
+          "delta_recall_pp": -13.592233009708737,
+          "candidate_recall": 0.6715210355987055,
+          "reference_recall": 0.8074433656957929
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "mnist",
+      "reference": "H2",
+      "class": 4,
+      "mean_recall_delta_pp": 3.4405458089668617,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 4,
+          "support": 570,
+          "repaired": 20,
+          "broken": 23,
+          "net_correct": -3,
+          "delta_recall_pp": -0.5263157894736842,
+          "candidate_recall": 0.9087719298245615,
+          "reference_recall": 0.9140350877192982
+        },
+        {
+          "seed": 1,
+          "class_id": 4,
+          "support": 567,
+          "repaired": 49,
+          "broken": 7,
+          "net_correct": 42,
+          "delta_recall_pp": 7.407407407407407,
+          "candidate_recall": 0.9611992945326279,
+          "reference_recall": 0.8871252204585538
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "mnist",
+      "reference": "H2",
+      "class": 5,
+      "mean_recall_delta_pp": -2.800825476698659,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 5,
+          "support": 538,
+          "repaired": 43,
+          "broken": 67,
+          "net_correct": -24,
+          "delta_recall_pp": -4.4609665427509295,
+          "candidate_recall": 0.6988847583643123,
+          "reference_recall": 0.7434944237918215
+        },
+        {
+          "seed": 1,
+          "class_id": 5,
+          "support": 526,
+          "repaired": 21,
+          "broken": 27,
+          "net_correct": -6,
+          "delta_recall_pp": -1.1406844106463878,
+          "candidate_recall": 0.8479087452471483,
+          "reference_recall": 0.8593155893536122
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "mnist",
+      "reference": "H2",
+      "class": 6,
+      "mean_recall_delta_pp": 2.453960738898918,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 6,
+          "support": 628,
+          "repaired": 9,
+          "broken": 14,
+          "net_correct": -5,
+          "delta_recall_pp": -0.7961783439490446,
+          "candidate_recall": 0.945859872611465,
+          "reference_recall": 0.9538216560509554
+        },
+        {
+          "seed": 1,
+          "class_id": 6,
+          "support": 561,
+          "repaired": 34,
+          "broken": 2,
+          "net_correct": 32,
+          "delta_recall_pp": 5.704099821746881,
+          "candidate_recall": 0.9750445632798574,
+          "reference_recall": 0.9180035650623886
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "mnist",
+      "reference": "H2",
+      "class": 7,
+      "mean_recall_delta_pp": -0.5565194532071503,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 7,
+          "support": 600,
+          "repaired": 13,
+          "broken": 14,
+          "net_correct": -1,
+          "delta_recall_pp": -0.16666666666666666,
+          "candidate_recall": 0.9333333333333333,
+          "reference_recall": 0.935
+        },
+        {
+          "seed": 1,
+          "class_id": 7,
+          "support": 634,
+          "repaired": 22,
+          "broken": 28,
+          "net_correct": -6,
+          "delta_recall_pp": -0.9463722397476341,
+          "candidate_recall": 0.8785488958990536,
+          "reference_recall": 0.88801261829653
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "mnist",
+      "reference": "H2",
+      "class": 8,
+      "mean_recall_delta_pp": -0.1850331358864583,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 8,
+          "support": 578,
+          "repaired": 20,
+          "broken": 77,
+          "net_correct": -57,
+          "delta_recall_pp": -9.86159169550173,
+          "candidate_recall": 0.7577854671280276,
+          "reference_recall": 0.856401384083045
+        },
+        {
+          "seed": 1,
+          "class_id": 8,
+          "support": 590,
+          "repaired": 93,
+          "broken": 37,
+          "net_correct": 56,
+          "delta_recall_pp": 9.491525423728813,
+          "candidate_recall": 0.7627118644067796,
+          "reference_recall": 0.6677966101694915
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "mnist",
+      "reference": "H2",
+      "class": 9,
+      "mean_recall_delta_pp": -0.388055774796106,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 9,
+          "support": 602,
+          "repaired": 80,
+          "broken": 37,
+          "net_correct": 43,
+          "delta_recall_pp": 7.142857142857143,
+          "candidate_recall": 0.7558139534883721,
+          "reference_recall": 0.6843853820598007
+        },
+        {
+          "seed": 1,
+          "class_id": 9,
+          "support": 543,
+          "repaired": 35,
+          "broken": 78,
+          "net_correct": -43,
+          "delta_recall_pp": -7.918968692449355,
+          "candidate_recall": 0.7403314917127072,
+          "reference_recall": 0.8195211786372008
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "mnist",
+      "reference": "S-CUM",
+      "class": 0,
+      "mean_recall_delta_pp": 1.7605633802816902,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 0,
+          "support": 580,
+          "repaired": 9,
+          "broken": 9,
+          "net_correct": 0,
+          "delta_recall_pp": 0.0,
+          "candidate_recall": 0.9396551724137931,
+          "reference_recall": 0.9396551724137931
+        },
+        {
+          "seed": 1,
+          "class_id": 0,
+          "support": 568,
+          "repaired": 28,
+          "broken": 8,
+          "net_correct": 20,
+          "delta_recall_pp": 3.5211267605633805,
+          "candidate_recall": 0.954225352112676,
+          "reference_recall": 0.9190140845070423
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "mnist",
+      "reference": "S-CUM",
+      "class": 1,
+      "mean_recall_delta_pp": -2.4641148325358855,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 1,
+          "support": 684,
+          "repaired": 0,
+          "broken": 42,
+          "net_correct": -42,
+          "delta_recall_pp": -6.140350877192983,
+          "candidate_recall": 0.9166666666666666,
+          "reference_recall": 0.9780701754385965
+        },
+        {
+          "seed": 1,
+          "class_id": 1,
+          "support": 660,
+          "repaired": 13,
+          "broken": 5,
+          "net_correct": 8,
+          "delta_recall_pp": 1.2121212121212122,
+          "candidate_recall": 0.9742424242424242,
+          "reference_recall": 0.9621212121212122
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "mnist",
+      "reference": "S-CUM",
+      "class": 2,
+      "mean_recall_delta_pp": 6.61655597558669,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 2,
+          "support": 593,
+          "repaired": 47,
+          "broken": 6,
+          "net_correct": 41,
+          "delta_recall_pp": 6.913996627318719,
+          "candidate_recall": 0.9359190556492412,
+          "reference_recall": 0.866779089376054
+        },
+        {
+          "seed": 1,
+          "class_id": 2,
+          "support": 633,
+          "repaired": 50,
+          "broken": 10,
+          "net_correct": 40,
+          "delta_recall_pp": 6.3191153238546605,
+          "candidate_recall": 0.9146919431279621,
+          "reference_recall": 0.8515007898894155
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "mnist",
+      "reference": "S-CUM",
+      "class": 3,
+      "mean_recall_delta_pp": -2.200739362453406,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 3,
+          "support": 527,
+          "repaired": 36,
+          "broken": 14,
+          "net_correct": 22,
+          "delta_recall_pp": 4.174573055028463,
+          "candidate_recall": 0.9184060721062619,
+          "reference_recall": 0.8766603415559773
+        },
+        {
+          "seed": 1,
+          "class_id": 3,
+          "support": 618,
+          "repaired": 21,
+          "broken": 74,
+          "net_correct": -53,
+          "delta_recall_pp": -8.576051779935275,
+          "candidate_recall": 0.6715210355987055,
+          "reference_recall": 0.7572815533980582
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "mnist",
+      "reference": "S-CUM",
+      "class": 4,
+      "mean_recall_delta_pp": 7.647823261858349,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 4,
+          "support": 570,
+          "repaired": 61,
+          "broken": 9,
+          "net_correct": 52,
+          "delta_recall_pp": 9.12280701754386,
+          "candidate_recall": 0.9087719298245615,
+          "reference_recall": 0.8175438596491228
+        },
+        {
+          "seed": 1,
+          "class_id": 4,
+          "support": 567,
+          "repaired": 41,
+          "broken": 6,
+          "net_correct": 35,
+          "delta_recall_pp": 6.172839506172839,
+          "candidate_recall": 0.9611992945326279,
+          "reference_recall": 0.8994708994708994
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "mnist",
+      "reference": "S-CUM",
+      "class": 5,
+      "mean_recall_delta_pp": -7.417982387945779,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 5,
+          "support": 538,
+          "repaired": 12,
+          "broken": 100,
+          "net_correct": -88,
+          "delta_recall_pp": -16.356877323420075,
+          "candidate_recall": 0.6988847583643123,
+          "reference_recall": 0.862453531598513
+        },
+        {
+          "seed": 1,
+          "class_id": 5,
+          "support": 526,
+          "repaired": 33,
+          "broken": 25,
+          "net_correct": 8,
+          "delta_recall_pp": 1.520912547528517,
+          "candidate_recall": 0.8479087452471483,
+          "reference_recall": 0.8326996197718631
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "mnist",
+      "reference": "S-CUM",
+      "class": 6,
+      "mean_recall_delta_pp": 2.409965144135245,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 6,
+          "support": 628,
+          "repaired": 20,
+          "broken": 11,
+          "net_correct": 9,
+          "delta_recall_pp": 1.4331210191082802,
+          "candidate_recall": 0.945859872611465,
+          "reference_recall": 0.9315286624203821
+        },
+        {
+          "seed": 1,
+          "class_id": 6,
+          "support": 561,
+          "repaired": 21,
+          "broken": 2,
+          "net_correct": 19,
+          "delta_recall_pp": 3.3868092691622103,
+          "candidate_recall": 0.9750445632798574,
+          "reference_recall": 0.9411764705882353
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "mnist",
+      "reference": "S-CUM",
+      "class": 7,
+      "mean_recall_delta_pp": 4.166666666666667,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 7,
+          "support": 600,
+          "repaired": 53,
+          "broken": 3,
+          "net_correct": 50,
+          "delta_recall_pp": 8.333333333333334,
+          "candidate_recall": 0.9333333333333333,
+          "reference_recall": 0.85
+        },
+        {
+          "seed": 1,
+          "class_id": 7,
+          "support": 634,
+          "repaired": 32,
+          "broken": 32,
+          "net_correct": 0,
+          "delta_recall_pp": 0.0,
+          "candidate_recall": 0.8785488958990536,
+          "reference_recall": 0.8785488958990536
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "mnist",
+      "reference": "S-CUM",
+      "class": 8,
+      "mean_recall_delta_pp": -5.459210603483667,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 8,
+          "support": 578,
+          "repaired": 80,
+          "broken": 52,
+          "net_correct": 28,
+          "delta_recall_pp": 4.844290657439446,
+          "candidate_recall": 0.7577854671280276,
+          "reference_recall": 0.7093425605536332
+        },
+        {
+          "seed": 1,
+          "class_id": 8,
+          "support": 590,
+          "repaired": 6,
+          "broken": 99,
+          "net_correct": -93,
+          "delta_recall_pp": -15.76271186440678,
+          "candidate_recall": 0.7627118644067796,
+          "reference_recall": 0.9203389830508475
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "mnist",
+      "reference": "S-CUM",
+      "class": 9,
+      "mean_recall_delta_pp": -8.73897933836261,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 9,
+          "support": 602,
+          "repaired": 4,
+          "broken": 107,
+          "net_correct": -103,
+          "delta_recall_pp": -17.109634551495017,
+          "candidate_recall": 0.7558139534883721,
+          "reference_recall": 0.9269102990033222
+        },
+        {
+          "seed": 1,
+          "class_id": 9,
+          "support": 543,
+          "repaired": 54,
+          "broken": 56,
+          "net_correct": -2,
+          "delta_recall_pp": -0.3683241252302026,
+          "candidate_recall": 0.7403314917127072,
+          "reference_recall": 0.7440147329650092
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "fmnist",
+      "reference": "H2",
+      "class": 0,
+      "mean_recall_delta_pp": -2.9204053141774757,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 0,
+          "support": 563,
+          "repaired": 37,
+          "broken": 73,
+          "net_correct": -36,
+          "delta_recall_pp": -6.394316163410302,
+          "candidate_recall": 0.6749555950266429,
+          "reference_recall": 0.738898756660746
+        },
+        {
+          "seed": 1,
+          "class_id": 0,
+          "support": 542,
+          "repaired": 29,
+          "broken": 26,
+          "net_correct": 3,
+          "delta_recall_pp": 0.5535055350553506,
+          "candidate_recall": 0.7675276752767528,
+          "reference_recall": 0.7619926199261993
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "fmnist",
+      "reference": "H2",
+      "class": 1,
+      "mean_recall_delta_pp": -1.2283192312552598,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 1,
+          "support": 623,
+          "repaired": 2,
+          "broken": 10,
+          "net_correct": -8,
+          "delta_recall_pp": -1.2841091492776886,
+          "candidate_recall": 0.9582664526484751,
+          "reference_recall": 0.971107544141252
+        },
+        {
+          "seed": 1,
+          "class_id": 1,
+          "support": 597,
+          "repaired": 7,
+          "broken": 14,
+          "net_correct": -7,
+          "delta_recall_pp": -1.1725293132328307,
+          "candidate_recall": 0.948073701842546,
+          "reference_recall": 0.9597989949748744
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "fmnist",
+      "reference": "H2",
+      "class": 2,
+      "mean_recall_delta_pp": -11.794835143891747,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 2,
+          "support": 594,
+          "repaired": 33,
+          "broken": 90,
+          "net_correct": -57,
+          "delta_recall_pp": -9.595959595959595,
+          "candidate_recall": 0.5538720538720538,
+          "reference_recall": 0.6498316498316499
+        },
+        {
+          "seed": 1,
+          "class_id": 2,
+          "support": 636,
+          "repaired": 44,
+          "broken": 133,
+          "net_correct": -89,
+          "delta_recall_pp": -13.9937106918239,
+          "candidate_recall": 0.5518867924528302,
+          "reference_recall": 0.6918238993710691
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "fmnist",
+      "reference": "H2",
+      "class": 3,
+      "mean_recall_delta_pp": 5.89964973982732,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 3,
+          "support": 583,
+          "repaired": 49,
+          "broken": 39,
+          "net_correct": 10,
+          "delta_recall_pp": 1.7152658662092624,
+          "candidate_recall": 0.7958833619210978,
+          "reference_recall": 0.7787307032590052
+        },
+        {
+          "seed": 1,
+          "class_id": 3,
+          "support": 595,
+          "repaired": 60,
+          "broken": 0,
+          "net_correct": 60,
+          "delta_recall_pp": 10.084033613445378,
+          "candidate_recall": 0.9647058823529412,
+          "reference_recall": 0.8638655462184874
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "fmnist",
+      "reference": "H2",
+      "class": 4,
+      "mean_recall_delta_pp": 9.961465647659555,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 4,
+          "support": 597,
+          "repaired": 102,
+          "broken": 1,
+          "net_correct": 101,
+          "delta_recall_pp": 16.917922948073702,
+          "candidate_recall": 0.964824120603015,
+          "reference_recall": 0.7956448911222781
+        },
+        {
+          "seed": 1,
+          "class_id": 4,
+          "support": 599,
+          "repaired": 127,
+          "broken": 109,
+          "net_correct": 18,
+          "delta_recall_pp": 3.005008347245409,
+          "candidate_recall": 0.6494156928213689,
+          "reference_recall": 0.6193656093489148
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "fmnist",
+      "reference": "H2",
+      "class": 5,
+      "mean_recall_delta_pp": -5.435857403070518,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 5,
+          "support": 549,
+          "repaired": 17,
+          "broken": 61,
+          "net_correct": -44,
+          "delta_recall_pp": -8.014571948998178,
+          "candidate_recall": 0.825136612021858,
+          "reference_recall": 0.9052823315118397
+        },
+        {
+          "seed": 1,
+          "class_id": 5,
+          "support": 595,
+          "repaired": 17,
+          "broken": 34,
+          "net_correct": -17,
+          "delta_recall_pp": -2.857142857142857,
+          "candidate_recall": 0.9025210084033614,
+          "reference_recall": 0.9310924369747899
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "fmnist",
+      "reference": "H2",
+      "class": 6,
+      "mean_recall_delta_pp": 0.6504565220430933,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 6,
+          "support": 601,
+          "repaired": 106,
+          "broken": 80,
+          "net_correct": 26,
+          "delta_recall_pp": 4.3261231281198,
+          "candidate_recall": 0.39600665557404324,
+          "reference_recall": 0.3527454242928453
+        },
+        {
+          "seed": 1,
+          "class_id": 6,
+          "support": 595,
+          "repaired": 61,
+          "broken": 79,
+          "net_correct": -18,
+          "delta_recall_pp": -3.0252100840336134,
+          "candidate_recall": 0.4638655462184874,
+          "reference_recall": 0.49411764705882355
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "fmnist",
+      "reference": "H2",
+      "class": 7,
+      "mean_recall_delta_pp": 13.176176910275576,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 7,
+          "support": 605,
+          "repaired": 96,
+          "broken": 14,
+          "net_correct": 82,
+          "delta_recall_pp": 13.553719008264462,
+          "candidate_recall": 0.9355371900826446,
+          "reference_recall": 0.8
+        },
+        {
+          "seed": 1,
+          "class_id": 7,
+          "support": 586,
+          "repaired": 77,
+          "broken": 2,
+          "net_correct": 75,
+          "delta_recall_pp": 12.79863481228669,
+          "candidate_recall": 0.9505119453924915,
+          "reference_recall": 0.8225255972696246
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "fmnist",
+      "reference": "H2",
+      "class": 8,
+      "mean_recall_delta_pp": 3.6953251562138396,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 8,
+          "support": 596,
+          "repaired": 18,
+          "broken": 13,
+          "net_correct": 5,
+          "delta_recall_pp": 0.8389261744966443,
+          "candidate_recall": 0.9278523489932886,
+          "reference_recall": 0.9194630872483222
+        },
+        {
+          "seed": 1,
+          "class_id": 8,
+          "support": 580,
+          "repaired": 48,
+          "broken": 10,
+          "net_correct": 38,
+          "delta_recall_pp": 6.551724137931035,
+          "candidate_recall": 0.9189655172413793,
+          "reference_recall": 0.853448275862069
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "fmnist",
+      "reference": "H2",
+      "class": 9,
+      "mean_recall_delta_pp": 0.453532147338894,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 9,
+          "support": 589,
+          "repaired": 50,
+          "broken": 17,
+          "net_correct": 33,
+          "delta_recall_pp": 5.602716468590832,
+          "candidate_recall": 0.9202037351443124,
+          "reference_recall": 0.8641765704584041
+        },
+        {
+          "seed": 1,
+          "class_id": 9,
+          "support": 575,
+          "repaired": 7,
+          "broken": 34,
+          "net_correct": -27,
+          "delta_recall_pp": -4.695652173913044,
+          "candidate_recall": 0.8921739130434783,
+          "reference_recall": 0.9391304347826087
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "fmnist",
+      "reference": "S-CUM",
+      "class": 0,
+      "mean_recall_delta_pp": 9.340774580037097,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 0,
+          "support": 563,
+          "repaired": 66,
+          "broken": 46,
+          "net_correct": 20,
+          "delta_recall_pp": 3.552397868561279,
+          "candidate_recall": 0.6749555950266429,
+          "reference_recall": 0.6394316163410302
+        },
+        {
+          "seed": 1,
+          "class_id": 0,
+          "support": 542,
+          "repaired": 115,
+          "broken": 33,
+          "net_correct": 82,
+          "delta_recall_pp": 15.129151291512915,
+          "candidate_recall": 0.7675276752767528,
+          "reference_recall": 0.6162361623616236
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "fmnist",
+      "reference": "S-CUM",
+      "class": 1,
+      "mean_recall_delta_pp": -0.25125628140703515,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 1,
+          "support": 623,
+          "repaired": 6,
+          "broken": 6,
+          "net_correct": 0,
+          "delta_recall_pp": 0.0,
+          "candidate_recall": 0.9582664526484751,
+          "reference_recall": 0.9582664526484751
+        },
+        {
+          "seed": 1,
+          "class_id": 1,
+          "support": 597,
+          "repaired": 10,
+          "broken": 13,
+          "net_correct": -3,
+          "delta_recall_pp": -0.5025125628140703,
+          "candidate_recall": 0.948073701842546,
+          "reference_recall": 0.9530988274706867
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "fmnist",
+      "reference": "S-CUM",
+      "class": 2,
+      "mean_recall_delta_pp": -11.432723461025349,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 2,
+          "support": 594,
+          "repaired": 65,
+          "broken": 71,
+          "net_correct": -6,
+          "delta_recall_pp": -1.0101010101010102,
+          "candidate_recall": 0.5538720538720538,
+          "reference_recall": 0.563973063973064
+        },
+        {
+          "seed": 1,
+          "class_id": 2,
+          "support": 636,
+          "repaired": 17,
+          "broken": 156,
+          "net_correct": -139,
+          "delta_recall_pp": -21.855345911949687,
+          "candidate_recall": 0.5518867924528302,
+          "reference_recall": 0.7704402515723271
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "fmnist",
+      "reference": "S-CUM",
+      "class": 3,
+      "mean_recall_delta_pp": 8.24567219683757,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 3,
+          "support": 583,
+          "repaired": 38,
+          "broken": 32,
+          "net_correct": 6,
+          "delta_recall_pp": 1.0291595197255574,
+          "candidate_recall": 0.7958833619210978,
+          "reference_recall": 0.7855917667238422
+        },
+        {
+          "seed": 1,
+          "class_id": 3,
+          "support": 595,
+          "repaired": 94,
+          "broken": 2,
+          "net_correct": 92,
+          "delta_recall_pp": 15.46218487394958,
+          "candidate_recall": 0.9647058823529412,
+          "reference_recall": 0.8100840336134454
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "fmnist",
+      "reference": "S-CUM",
+      "class": 4,
+      "mean_recall_delta_pp": 6.4578596935708035,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 4,
+          "support": 597,
+          "repaired": 112,
+          "broken": 3,
+          "net_correct": 109,
+          "delta_recall_pp": 18.257956448911223,
+          "candidate_recall": 0.964824120603015,
+          "reference_recall": 0.7822445561139029
+        },
+        {
+          "seed": 1,
+          "class_id": 4,
+          "support": 599,
+          "repaired": 85,
+          "broken": 117,
+          "net_correct": -32,
+          "delta_recall_pp": -5.342237061769616,
+          "candidate_recall": 0.6494156928213689,
+          "reference_recall": 0.7028380634390651
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "fmnist",
+      "reference": "S-CUM",
+      "class": 5,
+      "mean_recall_delta_pp": -1.3867842218854756,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 5,
+          "support": 549,
+          "repaired": 23,
+          "broken": 29,
+          "net_correct": -6,
+          "delta_recall_pp": -1.092896174863388,
+          "candidate_recall": 0.825136612021858,
+          "reference_recall": 0.8360655737704918
+        },
+        {
+          "seed": 1,
+          "class_id": 5,
+          "support": 595,
+          "repaired": 13,
+          "broken": 23,
+          "net_correct": -10,
+          "delta_recall_pp": -1.680672268907563,
+          "candidate_recall": 0.9025210084033614,
+          "reference_recall": 0.9193277310924369
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "fmnist",
+      "reference": "S-CUM",
+      "class": 6,
+      "mean_recall_delta_pp": -5.902627273871278,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 6,
+          "support": 601,
+          "repaired": 48,
+          "broken": 124,
+          "net_correct": -76,
+          "delta_recall_pp": -12.645590682196339,
+          "candidate_recall": 0.39600665557404324,
+          "reference_recall": 0.5224625623960066
+        },
+        {
+          "seed": 1,
+          "class_id": 6,
+          "support": 595,
+          "repaired": 104,
+          "broken": 99,
+          "net_correct": 5,
+          "delta_recall_pp": 0.8403361344537815,
+          "candidate_recall": 0.4638655462184874,
+          "reference_recall": 0.45546218487394957
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "fmnist",
+      "reference": "S-CUM",
+      "class": 7,
+      "mean_recall_delta_pp": 3.2476800270781037,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 7,
+          "support": 605,
+          "repaired": 15,
+          "broken": 17,
+          "net_correct": -2,
+          "delta_recall_pp": -0.3305785123966942,
+          "candidate_recall": 0.9355371900826446,
+          "reference_recall": 0.9388429752066115
+        },
+        {
+          "seed": 1,
+          "class_id": 7,
+          "support": 586,
+          "repaired": 45,
+          "broken": 5,
+          "net_correct": 40,
+          "delta_recall_pp": 6.825938566552901,
+          "candidate_recall": 0.9505119453924915,
+          "reference_recall": 0.8822525597269625
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "fmnist",
+      "reference": "S-CUM",
+      "class": 8,
+      "mean_recall_delta_pp": -0.5218699375144643,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 8,
+          "support": 596,
+          "repaired": 20,
+          "broken": 18,
+          "net_correct": 2,
+          "delta_recall_pp": 0.33557046979865773,
+          "candidate_recall": 0.9278523489932886,
+          "reference_recall": 0.924496644295302
+        },
+        {
+          "seed": 1,
+          "class_id": 8,
+          "support": 580,
+          "repaired": 9,
+          "broken": 17,
+          "net_correct": -8,
+          "delta_recall_pp": -1.3793103448275863,
+          "candidate_recall": 0.9189655172413793,
+          "reference_recall": 0.9327586206896552
+        }
+      ]
+    },
+    {
+      "stage": "pilot",
+      "dataset": "fmnist",
+      "reference": "S-CUM",
+      "class": 9,
+      "mean_recall_delta_pp": 3.6170369823577175,
+      "per_seed": [
+        {
+          "seed": 2026,
+          "class_id": 9,
+          "support": 589,
+          "repaired": 26,
+          "broken": 9,
+          "net_correct": 17,
+          "delta_recall_pp": 2.8862478777589136,
+          "candidate_recall": 0.9202037351443124,
+          "reference_recall": 0.8913412563667232
+        },
+        {
+          "seed": 1,
+          "class_id": 9,
+          "support": 575,
+          "repaired": 45,
+          "broken": 20,
+          "net_correct": 25,
+          "delta_recall_pp": 4.3478260869565215,
+          "candidate_recall": 0.8921739130434783,
+          "reference_recall": 0.8486956521739131
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "mnist",
+      "reference": "H2",
+      "class": 0,
+      "mean_recall_delta_pp": 0.6935080876298607,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 0,
+          "support": 563,
+          "repaired": 6,
+          "broken": 9,
+          "net_correct": -3,
+          "delta_recall_pp": -0.5328596802841918,
+          "candidate_recall": 0.955595026642984,
+          "reference_recall": 0.9609236234458259
+        },
+        {
+          "seed": 29,
+          "class_id": 0,
+          "support": 568,
+          "repaired": 13,
+          "broken": 8,
+          "net_correct": 5,
+          "delta_recall_pp": 0.8802816901408451,
+          "candidate_recall": 0.9419014084507042,
+          "reference_recall": 0.9330985915492958
+        },
+        {
+          "seed": 43,
+          "class_id": 0,
+          "support": 577,
+          "repaired": 14,
+          "broken": 4,
+          "net_correct": 10,
+          "delta_recall_pp": 1.733102253032929,
+          "candidate_recall": 0.9636048526863085,
+          "reference_recall": 0.9462738301559792
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "mnist",
+      "reference": "H2",
+      "class": 1,
+      "mean_recall_delta_pp": 0.6076986932771403,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 1,
+          "support": 631,
+          "repaired": 19,
+          "broken": 5,
+          "net_correct": 14,
+          "delta_recall_pp": 2.218700475435816,
+          "candidate_recall": 0.9746434231378764,
+          "reference_recall": 0.9524564183835182
+        },
+        {
+          "seed": 29,
+          "class_id": 1,
+          "support": 700,
+          "repaired": 7,
+          "broken": 41,
+          "net_correct": -34,
+          "delta_recall_pp": -4.857142857142857,
+          "candidate_recall": 0.9057142857142857,
+          "reference_recall": 0.9542857142857143
+        },
+        {
+          "seed": 43,
+          "class_id": 1,
+          "support": 650,
+          "repaired": 31,
+          "broken": 2,
+          "net_correct": 29,
+          "delta_recall_pp": 4.461538461538462,
+          "candidate_recall": 0.9815384615384616,
+          "reference_recall": 0.936923076923077
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "mnist",
+      "reference": "H2",
+      "class": 2,
+      "mean_recall_delta_pp": -3.3369201838155074,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 2,
+          "support": 599,
+          "repaired": 22,
+          "broken": 46,
+          "net_correct": -24,
+          "delta_recall_pp": -4.006677796327212,
+          "candidate_recall": 0.8113522537562604,
+          "reference_recall": 0.8514190317195326
+        },
+        {
+          "seed": 29,
+          "class_id": 2,
+          "support": 608,
+          "repaired": 16,
+          "broken": 31,
+          "net_correct": -15,
+          "delta_recall_pp": -2.4671052631578947,
+          "candidate_recall": 0.8717105263157895,
+          "reference_recall": 0.8963815789473685
+        },
+        {
+          "seed": 43,
+          "class_id": 2,
+          "support": 622,
+          "repaired": 23,
+          "broken": 45,
+          "net_correct": -22,
+          "delta_recall_pp": -3.536977491961415,
+          "candidate_recall": 0.815112540192926,
+          "reference_recall": 0.8504823151125402
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "mnist",
+      "reference": "H2",
+      "class": 3,
+      "mean_recall_delta_pp": -6.5200558347292015,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 3,
+          "support": 600,
+          "repaired": 13,
+          "broken": 70,
+          "net_correct": -57,
+          "delta_recall_pp": -9.5,
+          "candidate_recall": 0.765,
+          "reference_recall": 0.86
+        },
+        {
+          "seed": 29,
+          "class_id": 3,
+          "support": 597,
+          "repaired": 42,
+          "broken": 82,
+          "net_correct": -40,
+          "delta_recall_pp": -6.700167504187605,
+          "candidate_recall": 0.6884422110552764,
+          "reference_recall": 0.7554438860971524
+        },
+        {
+          "seed": 43,
+          "class_id": 3,
+          "support": 625,
+          "repaired": 18,
+          "broken": 39,
+          "net_correct": -21,
+          "delta_recall_pp": -3.36,
+          "candidate_recall": 0.832,
+          "reference_recall": 0.8656
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "mnist",
+      "reference": "H2",
+      "class": 4,
+      "mean_recall_delta_pp": 8.231151355090235,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 4,
+          "support": 558,
+          "repaired": 47,
+          "broken": 12,
+          "net_correct": 35,
+          "delta_recall_pp": 6.272401433691757,
+          "candidate_recall": 0.8817204301075269,
+          "reference_recall": 0.8189964157706093
+        },
+        {
+          "seed": 29,
+          "class_id": 4,
+          "support": 570,
+          "repaired": 106,
+          "broken": 1,
+          "net_correct": 105,
+          "delta_recall_pp": 18.42105263157895,
+          "candidate_recall": 0.9842105263157894,
+          "reference_recall": 0.8
+        },
+        {
+          "seed": 43,
+          "class_id": 4,
+          "support": 549,
+          "repaired": 11,
+          "broken": 11,
+          "net_correct": 0,
+          "delta_recall_pp": 0.0,
+          "candidate_recall": 0.9398907103825137,
+          "reference_recall": 0.9398907103825137
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "mnist",
+      "reference": "H2",
+      "class": 5,
+      "mean_recall_delta_pp": -5.20135179480383,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 5,
+          "support": 571,
+          "repaired": 37,
+          "broken": 116,
+          "net_correct": -79,
+          "delta_recall_pp": -13.8353765323993,
+          "candidate_recall": 0.6672504378283712,
+          "reference_recall": 0.8056042031523643
+        },
+        {
+          "seed": 29,
+          "class_id": 5,
+          "support": 528,
+          "repaired": 22,
+          "broken": 63,
+          "net_correct": -41,
+          "delta_recall_pp": -7.765151515151516,
+          "candidate_recall": 0.7613636363636364,
+          "reference_recall": 0.8390151515151515
+        },
+        {
+          "seed": 43,
+          "class_id": 5,
+          "support": 567,
+          "repaired": 76,
+          "broken": 42,
+          "net_correct": 34,
+          "delta_recall_pp": 5.99647266313933,
+          "candidate_recall": 0.7918871252204586,
+          "reference_recall": 0.7319223985890653
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "mnist",
+      "reference": "H2",
+      "class": 6,
+      "mean_recall_delta_pp": -1.2844442703771752,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 6,
+          "support": 550,
+          "repaired": 4,
+          "broken": 24,
+          "net_correct": -20,
+          "delta_recall_pp": -3.6363636363636362,
+          "candidate_recall": 0.9254545454545454,
+          "reference_recall": 0.9618181818181818
+        },
+        {
+          "seed": 29,
+          "class_id": 6,
+          "support": 591,
+          "repaired": 2,
+          "broken": 24,
+          "net_correct": -22,
+          "delta_recall_pp": -3.7225042301184432,
+          "candidate_recall": 0.934010152284264,
+          "reference_recall": 0.9712351945854484
+        },
+        {
+          "seed": 43,
+          "class_id": 6,
+          "support": 542,
+          "repaired": 21,
+          "broken": 2,
+          "net_correct": 19,
+          "delta_recall_pp": 3.5055350553505535,
+          "candidate_recall": 0.955719557195572,
+          "reference_recall": 0.9206642066420664
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "mnist",
+      "reference": "H2",
+      "class": 7,
+      "mean_recall_delta_pp": -0.2545693716761421,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 7,
+          "support": 635,
+          "repaired": 12,
+          "broken": 87,
+          "net_correct": -75,
+          "delta_recall_pp": -11.811023622047244,
+          "candidate_recall": 0.8094488188976378,
+          "reference_recall": 0.9275590551181102
+        },
+        {
+          "seed": 29,
+          "class_id": 7,
+          "support": 601,
+          "repaired": 59,
+          "broken": 18,
+          "net_correct": 41,
+          "delta_recall_pp": 6.821963394342762,
+          "candidate_recall": 0.9101497504159733,
+          "reference_recall": 0.8419301164725458
+        },
+        {
+          "seed": 43,
+          "class_id": 7,
+          "support": 639,
+          "repaired": 34,
+          "broken": 7,
+          "net_correct": 27,
+          "delta_recall_pp": 4.225352112676056,
+          "candidate_recall": 0.9420970266040689,
+          "reference_recall": 0.8998435054773083
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "mnist",
+      "reference": "H2",
+      "class": 8,
+      "mean_recall_delta_pp": 8.583496468168274,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 8,
+          "support": 599,
+          "repaired": 68,
+          "broken": 16,
+          "net_correct": 52,
+          "delta_recall_pp": 8.681135225375627,
+          "candidate_recall": 0.9065108514190318,
+          "reference_recall": 0.8196994991652755
+        },
+        {
+          "seed": 29,
+          "class_id": 8,
+          "support": 551,
+          "repaired": 94,
+          "broken": 2,
+          "net_correct": 92,
+          "delta_recall_pp": 16.696914700544465,
+          "candidate_recall": 0.9237749546279492,
+          "reference_recall": 0.7568058076225045
+        },
+        {
+          "seed": 43,
+          "class_id": 8,
+          "support": 537,
+          "repaired": 30,
+          "broken": 28,
+          "net_correct": 2,
+          "delta_recall_pp": 0.37243947858473,
+          "candidate_recall": 0.8752327746741154,
+          "reference_recall": 0.8715083798882681
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "mnist",
+      "reference": "H2",
+      "class": 9,
+      "mean_recall_delta_pp": -13.065063072173425,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 9,
+          "support": 594,
+          "repaired": 64,
+          "broken": 20,
+          "net_correct": 44,
+          "delta_recall_pp": 7.407407407407407,
+          "candidate_recall": 0.9040404040404041,
+          "reference_recall": 0.82996632996633
+        },
+        {
+          "seed": 29,
+          "class_id": 9,
+          "support": 586,
+          "repaired": 8,
+          "broken": 290,
+          "net_correct": -282,
+          "delta_recall_pp": -48.122866894197955,
+          "candidate_recall": 0.39590443686006827,
+          "reference_recall": 0.8771331058020477
+        },
+        {
+          "seed": 43,
+          "class_id": 9,
+          "support": 592,
+          "repaired": 56,
+          "broken": 47,
+          "net_correct": 9,
+          "delta_recall_pp": 1.5202702702702702,
+          "candidate_recall": 0.8074324324324325,
+          "reference_recall": 0.7922297297297297
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "mnist",
+      "reference": "S-CUM",
+      "class": 0,
+      "mean_recall_delta_pp": 1.1131663569616597,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 0,
+          "support": 563,
+          "repaired": 17,
+          "broken": 3,
+          "net_correct": 14,
+          "delta_recall_pp": 2.4866785079928952,
+          "candidate_recall": 0.955595026642984,
+          "reference_recall": 0.9307282415630551
+        },
+        {
+          "seed": 29,
+          "class_id": 0,
+          "support": 568,
+          "repaired": 4,
+          "broken": 9,
+          "net_correct": -5,
+          "delta_recall_pp": -0.8802816901408451,
+          "candidate_recall": 0.9419014084507042,
+          "reference_recall": 0.9507042253521126
+        },
+        {
+          "seed": 43,
+          "class_id": 0,
+          "support": 577,
+          "repaired": 15,
+          "broken": 5,
+          "net_correct": 10,
+          "delta_recall_pp": 1.733102253032929,
+          "candidate_recall": 0.9636048526863085,
+          "reference_recall": 0.9462738301559792
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "mnist",
+      "reference": "S-CUM",
+      "class": 1,
+      "mean_recall_delta_pp": 1.8487022750097235,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 1,
+          "support": 631,
+          "repaired": 26,
+          "broken": 3,
+          "net_correct": 23,
+          "delta_recall_pp": 3.6450079239302693,
+          "candidate_recall": 0.9746434231378764,
+          "reference_recall": 0.9381933438985737
+        },
+        {
+          "seed": 29,
+          "class_id": 1,
+          "support": 700,
+          "repaired": 41,
+          "broken": 32,
+          "net_correct": 9,
+          "delta_recall_pp": 1.2857142857142858,
+          "candidate_recall": 0.9057142857142857,
+          "reference_recall": 0.8928571428571429
+        },
+        {
+          "seed": 43,
+          "class_id": 1,
+          "support": 650,
+          "repaired": 7,
+          "broken": 3,
+          "net_correct": 4,
+          "delta_recall_pp": 0.6153846153846154,
+          "candidate_recall": 0.9815384615384616,
+          "reference_recall": 0.9753846153846154
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "mnist",
+      "reference": "S-CUM",
+      "class": 2,
+      "mean_recall_delta_pp": -1.5380048053990436,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 2,
+          "support": 599,
+          "repaired": 16,
+          "broken": 51,
+          "net_correct": -35,
+          "delta_recall_pp": -5.843071786310517,
+          "candidate_recall": 0.8113522537562604,
+          "reference_recall": 0.8697829716193656
+        },
+        {
+          "seed": 29,
+          "class_id": 2,
+          "support": 608,
+          "repaired": 45,
+          "broken": 17,
+          "net_correct": 28,
+          "delta_recall_pp": 4.605263157894737,
+          "candidate_recall": 0.8717105263157895,
+          "reference_recall": 0.8256578947368421
+        },
+        {
+          "seed": 43,
+          "class_id": 2,
+          "support": 622,
+          "repaired": 30,
+          "broken": 51,
+          "net_correct": -21,
+          "delta_recall_pp": -3.3762057877813505,
+          "candidate_recall": 0.815112540192926,
+          "reference_recall": 0.8488745980707395
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "mnist",
+      "reference": "S-CUM",
+      "class": 3,
+      "mean_recall_delta_pp": -9.180134003350084,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 3,
+          "support": 600,
+          "repaired": 40,
+          "broken": 55,
+          "net_correct": -15,
+          "delta_recall_pp": -2.5,
+          "candidate_recall": 0.765,
+          "reference_recall": 0.79
+        },
+        {
+          "seed": 29,
+          "class_id": 3,
+          "support": 597,
+          "repaired": 10,
+          "broken": 106,
+          "net_correct": -96,
+          "delta_recall_pp": -16.08040201005025,
+          "candidate_recall": 0.6884422110552764,
+          "reference_recall": 0.8492462311557789
+        },
+        {
+          "seed": 43,
+          "class_id": 3,
+          "support": 625,
+          "repaired": 7,
+          "broken": 63,
+          "net_correct": -56,
+          "delta_recall_pp": -8.96,
+          "candidate_recall": 0.832,
+          "reference_recall": 0.9216
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "mnist",
+      "reference": "S-CUM",
+      "class": 4,
+      "mean_recall_delta_pp": 4.093443550706486,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 4,
+          "support": 558,
+          "repaired": 10,
+          "broken": 35,
+          "net_correct": -25,
+          "delta_recall_pp": -4.480286738351254,
+          "candidate_recall": 0.8817204301075269,
+          "reference_recall": 0.9265232974910395
+        },
+        {
+          "seed": 29,
+          "class_id": 4,
+          "support": 570,
+          "repaired": 81,
+          "broken": 0,
+          "net_correct": 81,
+          "delta_recall_pp": 14.210526315789474,
+          "candidate_recall": 0.9842105263157894,
+          "reference_recall": 0.8421052631578947
+        },
+        {
+          "seed": 43,
+          "class_id": 4,
+          "support": 549,
+          "repaired": 21,
+          "broken": 7,
+          "net_correct": 14,
+          "delta_recall_pp": 2.5500910746812386,
+          "candidate_recall": 0.9398907103825137,
+          "reference_recall": 0.9143897996357013
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "mnist",
+      "reference": "S-CUM",
+      "class": 5,
+      "mean_recall_delta_pp": -4.794093723116879,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 5,
+          "support": 571,
+          "repaired": 25,
+          "broken": 105,
+          "net_correct": -80,
+          "delta_recall_pp": -14.010507880910684,
+          "candidate_recall": 0.6672504378283712,
+          "reference_recall": 0.8073555166374781
+        },
+        {
+          "seed": 29,
+          "class_id": 5,
+          "support": 528,
+          "repaired": 47,
+          "broken": 62,
+          "net_correct": -15,
+          "delta_recall_pp": -2.840909090909091,
+          "candidate_recall": 0.7613636363636364,
+          "reference_recall": 0.7897727272727273
+        },
+        {
+          "seed": 43,
+          "class_id": 5,
+          "support": 567,
+          "repaired": 61,
+          "broken": 47,
+          "net_correct": 14,
+          "delta_recall_pp": 2.4691358024691357,
+          "candidate_recall": 0.7918871252204586,
+          "reference_recall": 0.7671957671957672
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "mnist",
+      "reference": "S-CUM",
+      "class": 6,
+      "mean_recall_delta_pp": -0.15095567660798906,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 6,
+          "support": 550,
+          "repaired": 14,
+          "broken": 23,
+          "net_correct": -9,
+          "delta_recall_pp": -1.6363636363636365,
+          "candidate_recall": 0.9254545454545454,
+          "reference_recall": 0.9418181818181818
+        },
+        {
+          "seed": 29,
+          "class_id": 6,
+          "support": 591,
+          "repaired": 10,
+          "broken": 15,
+          "net_correct": -5,
+          "delta_recall_pp": -0.8460236886632826,
+          "candidate_recall": 0.934010152284264,
+          "reference_recall": 0.9424703891708968
+        },
+        {
+          "seed": 43,
+          "class_id": 6,
+          "support": 542,
+          "repaired": 21,
+          "broken": 10,
+          "net_correct": 11,
+          "delta_recall_pp": 2.029520295202952,
+          "candidate_recall": 0.955719557195572,
+          "reference_recall": 0.9354243542435424
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "mnist",
+      "reference": "S-CUM",
+      "class": 7,
+      "mean_recall_delta_pp": -0.13196836096159004,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 7,
+          "support": 635,
+          "repaired": 37,
+          "broken": 49,
+          "net_correct": -12,
+          "delta_recall_pp": -1.889763779527559,
+          "candidate_recall": 0.8094488188976378,
+          "reference_recall": 0.8283464566929134
+        },
+        {
+          "seed": 29,
+          "class_id": 7,
+          "support": 601,
+          "repaired": 6,
+          "broken": 29,
+          "net_correct": -23,
+          "delta_recall_pp": -3.826955074875208,
+          "candidate_recall": 0.9101497504159733,
+          "reference_recall": 0.9484193011647255
+        },
+        {
+          "seed": 43,
+          "class_id": 7,
+          "support": 639,
+          "repaired": 42,
+          "broken": 8,
+          "net_correct": 34,
+          "delta_recall_pp": 5.320813771517997,
+          "candidate_recall": 0.9420970266040689,
+          "reference_recall": 0.8888888888888888
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "mnist",
+      "reference": "S-CUM",
+      "class": 8,
+      "mean_recall_delta_pp": 12.568574477172746,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 8,
+          "support": 599,
+          "repaired": 43,
+          "broken": 22,
+          "net_correct": 21,
+          "delta_recall_pp": 3.5058430717863107,
+          "candidate_recall": 0.9065108514190318,
+          "reference_recall": 0.8714524207011686
+        },
+        {
+          "seed": 29,
+          "class_id": 8,
+          "support": 551,
+          "repaired": 63,
+          "broken": 10,
+          "net_correct": 53,
+          "delta_recall_pp": 9.618874773139746,
+          "candidate_recall": 0.9237749546279492,
+          "reference_recall": 0.8275862068965517
+        },
+        {
+          "seed": 43,
+          "class_id": 8,
+          "support": 537,
+          "repaired": 146,
+          "broken": 14,
+          "net_correct": 132,
+          "delta_recall_pp": 24.58100558659218,
+          "candidate_recall": 0.8752327746741154,
+          "reference_recall": 0.6294227188081937
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "mnist",
+      "reference": "S-CUM",
+      "class": 9,
+      "mean_recall_delta_pp": -9.859218640504192,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 9,
+          "support": 594,
+          "repaired": 73,
+          "broken": 15,
+          "net_correct": 58,
+          "delta_recall_pp": 9.764309764309765,
+          "candidate_recall": 0.9040404040404041,
+          "reference_recall": 0.8063973063973064
+        },
+        {
+          "seed": 29,
+          "class_id": 9,
+          "support": 586,
+          "repaired": 33,
+          "broken": 219,
+          "net_correct": -186,
+          "delta_recall_pp": -31.74061433447099,
+          "candidate_recall": 0.39590443686006827,
+          "reference_recall": 0.7133105802047781
+        },
+        {
+          "seed": 43,
+          "class_id": 9,
+          "support": 592,
+          "repaired": 28,
+          "broken": 73,
+          "net_correct": -45,
+          "delta_recall_pp": -7.601351351351352,
+          "candidate_recall": 0.8074324324324325,
+          "reference_recall": 0.8834459459459459
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "fmnist",
+      "reference": "H2",
+      "class": 0,
+      "mean_recall_delta_pp": 4.194445065964749,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 0,
+          "support": 556,
+          "repaired": 110,
+          "broken": 9,
+          "net_correct": 101,
+          "delta_recall_pp": 18.165467625899282,
+          "candidate_recall": 0.9190647482014388,
+          "reference_recall": 0.737410071942446
+        },
+        {
+          "seed": 29,
+          "class_id": 0,
+          "support": 584,
+          "repaired": 25,
+          "broken": 91,
+          "net_correct": -66,
+          "delta_recall_pp": -11.301369863013699,
+          "candidate_recall": 0.6044520547945206,
+          "reference_recall": 0.7174657534246576
+        },
+        {
+          "seed": 43,
+          "class_id": 0,
+          "support": 577,
+          "repaired": 67,
+          "broken": 34,
+          "net_correct": 33,
+          "delta_recall_pp": 5.719237435008665,
+          "candidate_recall": 0.8578856152512998,
+          "reference_recall": 0.8006932409012132
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "fmnist",
+      "reference": "H2",
+      "class": 1,
+      "mean_recall_delta_pp": -2.2321659434471366,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 1,
+          "support": 602,
+          "repaired": 4,
+          "broken": 10,
+          "net_correct": -6,
+          "delta_recall_pp": -0.9966777408637874,
+          "candidate_recall": 0.9551495016611296,
+          "reference_recall": 0.9651162790697675
+        },
+        {
+          "seed": 29,
+          "class_id": 1,
+          "support": 587,
+          "repaired": 6,
+          "broken": 23,
+          "net_correct": -17,
+          "delta_recall_pp": -2.8960817717206133,
+          "candidate_recall": 0.9114139693356048,
+          "reference_recall": 0.9403747870528109
+        },
+        {
+          "seed": 43,
+          "class_id": 1,
+          "support": 535,
+          "repaired": 0,
+          "broken": 15,
+          "net_correct": -15,
+          "delta_recall_pp": -2.803738317757009,
+          "candidate_recall": 0.9476635514018692,
+          "reference_recall": 0.9757009345794393
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "fmnist",
+      "reference": "H2",
+      "class": 2,
+      "mean_recall_delta_pp": 5.8161185626427,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 2,
+          "support": 618,
+          "repaired": 297,
+          "broken": 13,
+          "net_correct": 284,
+          "delta_recall_pp": 45.954692556634306,
+          "candidate_recall": 0.8802588996763754,
+          "reference_recall": 0.42071197411003236
+        },
+        {
+          "seed": 29,
+          "class_id": 2,
+          "support": 637,
+          "repaired": 103,
+          "broken": 36,
+          "net_correct": 67,
+          "delta_recall_pp": 10.518053375196232,
+          "candidate_recall": 0.6593406593406593,
+          "reference_recall": 0.554160125588697
+        },
+        {
+          "seed": 43,
+          "class_id": 2,
+          "support": 615,
+          "repaired": 6,
+          "broken": 246,
+          "net_correct": -240,
+          "delta_recall_pp": -39.02439024390244,
+          "candidate_recall": 0.4211382113821138,
+          "reference_recall": 0.8113821138211382
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "fmnist",
+      "reference": "H2",
+      "class": 3,
+      "mean_recall_delta_pp": 14.61252812921357,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 3,
+          "support": 618,
+          "repaired": 139,
+          "broken": 4,
+          "net_correct": 135,
+          "delta_recall_pp": 21.844660194174757,
+          "candidate_recall": 0.8495145631067961,
+          "reference_recall": 0.6310679611650486
+        },
+        {
+          "seed": 29,
+          "class_id": 3,
+          "support": 586,
+          "repaired": 58,
+          "broken": 12,
+          "net_correct": 46,
+          "delta_recall_pp": 7.849829351535837,
+          "candidate_recall": 0.9505119453924915,
+          "reference_recall": 0.8720136518771331
+        },
+        {
+          "seed": 43,
+          "class_id": 3,
+          "support": 601,
+          "repaired": 97,
+          "broken": 12,
+          "net_correct": 85,
+          "delta_recall_pp": 14.143094841930116,
+          "candidate_recall": 0.8968386023294509,
+          "reference_recall": 0.7554076539101497
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "fmnist",
+      "reference": "H2",
+      "class": 4,
+      "mean_recall_delta_pp": -0.6358875100774396,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 4,
+          "support": 602,
+          "repaired": 9,
+          "broken": 344,
+          "net_correct": -335,
+          "delta_recall_pp": -55.647840531561464,
+          "candidate_recall": 0.15282392026578073,
+          "reference_recall": 0.7093023255813954
+        },
+        {
+          "seed": 29,
+          "class_id": 4,
+          "support": 532,
+          "repaired": 137,
+          "broken": 6,
+          "net_correct": 131,
+          "delta_recall_pp": 24.62406015037594,
+          "candidate_recall": 0.8966165413533834,
+          "reference_recall": 0.650375939849624
+        },
+        {
+          "seed": 43,
+          "class_id": 4,
+          "support": 577,
+          "repaired": 174,
+          "broken": 6,
+          "net_correct": 168,
+          "delta_recall_pp": 29.116117850953206,
+          "candidate_recall": 0.9306759098786829,
+          "reference_recall": 0.6395147313691508
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "fmnist",
+      "reference": "H2",
+      "class": 5,
+      "mean_recall_delta_pp": -5.487842546448573,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 5,
+          "support": 567,
+          "repaired": 17,
+          "broken": 27,
+          "net_correct": -10,
+          "delta_recall_pp": -1.763668430335097,
+          "candidate_recall": 0.8818342151675485,
+          "reference_recall": 0.8994708994708994
+        },
+        {
+          "seed": 29,
+          "class_id": 5,
+          "support": 601,
+          "repaired": 24,
+          "broken": 43,
+          "net_correct": -19,
+          "delta_recall_pp": -3.1613976705490847,
+          "candidate_recall": 0.8053244592346089,
+          "reference_recall": 0.8369384359400999
+        },
+        {
+          "seed": 43,
+          "class_id": 5,
+          "support": 598,
+          "repaired": 20,
+          "broken": 89,
+          "net_correct": -69,
+          "delta_recall_pp": -11.538461538461538,
+          "candidate_recall": 0.7876254180602007,
+          "reference_recall": 0.903010033444816
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "fmnist",
+      "reference": "H2",
+      "class": 6,
+      "mean_recall_delta_pp": -35.4011149856905,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 6,
+          "support": 573,
+          "repaired": 7,
+          "broken": 303,
+          "net_correct": -296,
+          "delta_recall_pp": -51.65794066317626,
+          "candidate_recall": 0.2094240837696335,
+          "reference_recall": 0.7260034904013961
+        },
+        {
+          "seed": 29,
+          "class_id": 6,
+          "support": 568,
+          "repaired": 17,
+          "broken": 243,
+          "net_correct": -226,
+          "delta_recall_pp": -39.7887323943662,
+          "candidate_recall": 0.2323943661971831,
+          "reference_recall": 0.6302816901408451
+        },
+        {
+          "seed": 43,
+          "class_id": 6,
+          "support": 637,
+          "repaired": 51,
+          "broken": 145,
+          "net_correct": -94,
+          "delta_recall_pp": -14.756671899529042,
+          "candidate_recall": 0.2370486656200942,
+          "reference_recall": 0.38461538461538464
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "fmnist",
+      "reference": "H2",
+      "class": 7,
+      "mean_recall_delta_pp": 2.2566718204194616,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 7,
+          "support": 590,
+          "repaired": 5,
+          "broken": 54,
+          "net_correct": -49,
+          "delta_recall_pp": -8.305084745762711,
+          "candidate_recall": 0.8423728813559322,
+          "reference_recall": 0.9254237288135593
+        },
+        {
+          "seed": 29,
+          "class_id": 7,
+          "support": 622,
+          "repaired": 17,
+          "broken": 34,
+          "net_correct": -17,
+          "delta_recall_pp": -2.733118971061093,
+          "candidate_recall": 0.8102893890675241,
+          "reference_recall": 0.837620578778135
+        },
+        {
+          "seed": 43,
+          "class_id": 7,
+          "support": 584,
+          "repaired": 104,
+          "broken": 0,
+          "net_correct": 104,
+          "delta_recall_pp": 17.80821917808219,
+          "candidate_recall": 0.9914383561643836,
+          "reference_recall": 0.8133561643835616
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "fmnist",
+      "reference": "H2",
+      "class": 8,
+      "mean_recall_delta_pp": 1.3840515867155878,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 8,
+          "support": 583,
+          "repaired": 8,
+          "broken": 17,
+          "net_correct": -9,
+          "delta_recall_pp": -1.5437392795883362,
+          "candidate_recall": 0.9210977701543739,
+          "reference_recall": 0.9365351629502573
+        },
+        {
+          "seed": 29,
+          "class_id": 8,
+          "support": 625,
+          "repaired": 21,
+          "broken": 33,
+          "net_correct": -12,
+          "delta_recall_pp": -1.92,
+          "candidate_recall": 0.896,
+          "reference_recall": 0.9152
+        },
+        {
+          "seed": 43,
+          "class_id": 8,
+          "support": 604,
+          "repaired": 58,
+          "broken": 12,
+          "net_correct": 46,
+          "delta_recall_pp": 7.6158940397351,
+          "candidate_recall": 0.9238410596026491,
+          "reference_recall": 0.847682119205298
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "fmnist",
+      "reference": "H2",
+      "class": 9,
+      "mean_recall_delta_pp": -6.893532360209943,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 9,
+          "support": 591,
+          "repaired": 46,
+          "broken": 5,
+          "net_correct": 41,
+          "delta_recall_pp": 6.937394247038917,
+          "candidate_recall": 0.9644670050761421,
+          "reference_recall": 0.8950930626057529
+        },
+        {
+          "seed": 29,
+          "class_id": 9,
+          "support": 558,
+          "repaired": 10,
+          "broken": 9,
+          "net_correct": 1,
+          "delta_recall_pp": 0.17921146953405018,
+          "candidate_recall": 0.9731182795698925,
+          "reference_recall": 0.9713261648745519
+        },
+        {
+          "seed": 43,
+          "class_id": 9,
+          "support": 572,
+          "repaired": 0,
+          "broken": 159,
+          "net_correct": -159,
+          "delta_recall_pp": -27.797202797202797,
+          "candidate_recall": 0.6800699300699301,
+          "reference_recall": 0.958041958041958
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "fmnist",
+      "reference": "S-CUM",
+      "class": 0,
+      "mean_recall_delta_pp": 14.573838661792962,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 0,
+          "support": 556,
+          "repaired": 150,
+          "broken": 2,
+          "net_correct": 148,
+          "delta_recall_pp": 26.618705035971225,
+          "candidate_recall": 0.9190647482014388,
+          "reference_recall": 0.6528776978417267
+        },
+        {
+          "seed": 29,
+          "class_id": 0,
+          "support": 584,
+          "repaired": 44,
+          "broken": 101,
+          "net_correct": -57,
+          "delta_recall_pp": -9.76027397260274,
+          "candidate_recall": 0.6044520547945206,
+          "reference_recall": 0.702054794520548
+        },
+        {
+          "seed": 43,
+          "class_id": 0,
+          "support": 577,
+          "repaired": 165,
+          "broken": 10,
+          "net_correct": 155,
+          "delta_recall_pp": 26.863084922010398,
+          "candidate_recall": 0.8578856152512998,
+          "reference_recall": 0.5892547660311959
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "fmnist",
+      "reference": "S-CUM",
+      "class": 1,
+      "mean_recall_delta_pp": -1.6494811115638301,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 1,
+          "support": 602,
+          "repaired": 3,
+          "broken": 5,
+          "net_correct": -2,
+          "delta_recall_pp": -0.33222591362126247,
+          "candidate_recall": 0.9551495016611296,
+          "reference_recall": 0.9584717607973422
+        },
+        {
+          "seed": 29,
+          "class_id": 1,
+          "support": 587,
+          "repaired": 3,
+          "broken": 29,
+          "net_correct": -26,
+          "delta_recall_pp": -4.429301533219761,
+          "candidate_recall": 0.9114139693356048,
+          "reference_recall": 0.9557069846678024
+        },
+        {
+          "seed": 43,
+          "class_id": 1,
+          "support": 535,
+          "repaired": 7,
+          "broken": 8,
+          "net_correct": -1,
+          "delta_recall_pp": -0.18691588785046728,
+          "candidate_recall": 0.9476635514018692,
+          "reference_recall": 0.9495327102803738
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "fmnist",
+      "reference": "S-CUM",
+      "class": 2,
+      "mean_recall_delta_pp": -4.8663426827223715,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 2,
+          "support": 618,
+          "repaired": 136,
+          "broken": 23,
+          "net_correct": 113,
+          "delta_recall_pp": 18.284789644012946,
+          "candidate_recall": 0.8802588996763754,
+          "reference_recall": 0.6974110032362459
+        },
+        {
+          "seed": 29,
+          "class_id": 2,
+          "support": 637,
+          "repaired": 30,
+          "broken": 139,
+          "net_correct": -109,
+          "delta_recall_pp": -17.111459968602826,
+          "candidate_recall": 0.6593406593406593,
+          "reference_recall": 0.8304552590266876
+        },
+        {
+          "seed": 43,
+          "class_id": 2,
+          "support": 615,
+          "repaired": 38,
+          "broken": 135,
+          "net_correct": -97,
+          "delta_recall_pp": -15.772357723577235,
+          "candidate_recall": 0.4211382113821138,
+          "reference_recall": 0.5788617886178862
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "fmnist",
+      "reference": "S-CUM",
+      "class": 3,
+      "mean_recall_delta_pp": 8.337480493461179,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 3,
+          "support": 618,
+          "repaired": 27,
+          "broken": 38,
+          "net_correct": -11,
+          "delta_recall_pp": -1.779935275080906,
+          "candidate_recall": 0.8495145631067961,
+          "reference_recall": 0.8673139158576052
+        },
+        {
+          "seed": 29,
+          "class_id": 3,
+          "support": 586,
+          "repaired": 82,
+          "broken": 3,
+          "net_correct": 79,
+          "delta_recall_pp": 13.481228668941979,
+          "candidate_recall": 0.9505119453924915,
+          "reference_recall": 0.8156996587030717
+        },
+        {
+          "seed": 43,
+          "class_id": 3,
+          "support": 601,
+          "repaired": 91,
+          "broken": 11,
+          "net_correct": 80,
+          "delta_recall_pp": 13.311148086522463,
+          "candidate_recall": 0.8968386023294509,
+          "reference_recall": 0.7637271214642263
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "fmnist",
+      "reference": "S-CUM",
+      "class": 4,
+      "mean_recall_delta_pp": 4.377542845465604,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 4,
+          "support": 602,
+          "repaired": 19,
+          "broken": 228,
+          "net_correct": -209,
+          "delta_recall_pp": -34.71760797342193,
+          "candidate_recall": 0.15282392026578073,
+          "reference_recall": 0.5
+        },
+        {
+          "seed": 29,
+          "class_id": 4,
+          "support": 532,
+          "repaired": 159,
+          "broken": 16,
+          "net_correct": 143,
+          "delta_recall_pp": 26.8796992481203,
+          "candidate_recall": 0.8966165413533834,
+          "reference_recall": 0.6278195488721805
+        },
+        {
+          "seed": 43,
+          "class_id": 4,
+          "support": 577,
+          "repaired": 122,
+          "broken": 1,
+          "net_correct": 121,
+          "delta_recall_pp": 20.97053726169844,
+          "candidate_recall": 0.9306759098786829,
+          "reference_recall": 0.7209705372616985
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "fmnist",
+      "reference": "S-CUM",
+      "class": 5,
+      "mean_recall_delta_pp": -5.621516991054075,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 5,
+          "support": 567,
+          "repaired": 23,
+          "broken": 24,
+          "net_correct": -1,
+          "delta_recall_pp": -0.1763668430335097,
+          "candidate_recall": 0.8818342151675485,
+          "reference_recall": 0.8835978835978836
+        },
+        {
+          "seed": 29,
+          "class_id": 5,
+          "support": 601,
+          "repaired": 10,
+          "broken": 51,
+          "net_correct": -41,
+          "delta_recall_pp": -6.821963394342762,
+          "candidate_recall": 0.8053244592346089,
+          "reference_recall": 0.8735440931780366
+        },
+        {
+          "seed": 43,
+          "class_id": 5,
+          "support": 598,
+          "repaired": 15,
+          "broken": 74,
+          "net_correct": -59,
+          "delta_recall_pp": -9.866220735785953,
+          "candidate_recall": 0.7876254180602007,
+          "reference_recall": 0.8862876254180602
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "fmnist",
+      "reference": "S-CUM",
+      "class": 6,
+      "mean_recall_delta_pp": -31.222133252114187,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 6,
+          "support": 573,
+          "repaired": 7,
+          "broken": 229,
+          "net_correct": -222,
+          "delta_recall_pp": -38.7434554973822,
+          "candidate_recall": 0.2094240837696335,
+          "reference_recall": 0.5968586387434555
+        },
+        {
+          "seed": 29,
+          "class_id": 6,
+          "support": 568,
+          "repaired": 59,
+          "broken": 99,
+          "net_correct": -40,
+          "delta_recall_pp": -7.042253521126761,
+          "candidate_recall": 0.2323943661971831,
+          "reference_recall": 0.3028169014084507
+        },
+        {
+          "seed": 43,
+          "class_id": 6,
+          "support": 637,
+          "repaired": 7,
+          "broken": 312,
+          "net_correct": -305,
+          "delta_recall_pp": -47.880690737833596,
+          "candidate_recall": 0.2370486656200942,
+          "reference_recall": 0.7158555729984302
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "fmnist",
+      "reference": "S-CUM",
+      "class": 7,
+      "mean_recall_delta_pp": -0.8000342671057433,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 7,
+          "support": 590,
+          "repaired": 34,
+          "broken": 33,
+          "net_correct": 1,
+          "delta_recall_pp": 0.1694915254237288,
+          "candidate_recall": 0.8423728813559322,
+          "reference_recall": 0.8406779661016949
+        },
+        {
+          "seed": 29,
+          "class_id": 7,
+          "support": 622,
+          "repaired": 21,
+          "broken": 70,
+          "net_correct": -49,
+          "delta_recall_pp": -7.877813504823151,
+          "candidate_recall": 0.8102893890675241,
+          "reference_recall": 0.8890675241157556
+        },
+        {
+          "seed": 43,
+          "class_id": 7,
+          "support": 584,
+          "repaired": 32,
+          "broken": 1,
+          "net_correct": 31,
+          "delta_recall_pp": 5.308219178082192,
+          "candidate_recall": 0.9914383561643836,
+          "reference_recall": 0.9383561643835616
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "fmnist",
+      "reference": "S-CUM",
+      "class": 8,
+      "mean_recall_delta_pp": 0.7824327998212791,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 8,
+          "support": 583,
+          "repaired": 17,
+          "broken": 13,
+          "net_correct": 4,
+          "delta_recall_pp": 0.6861063464837049,
+          "candidate_recall": 0.9210977701543739,
+          "reference_recall": 0.9142367066895368
+        },
+        {
+          "seed": 29,
+          "class_id": 8,
+          "support": 625,
+          "repaired": 14,
+          "broken": 15,
+          "net_correct": -1,
+          "delta_recall_pp": -0.16,
+          "candidate_recall": 0.896,
+          "reference_recall": 0.8976
+        },
+        {
+          "seed": 43,
+          "class_id": 8,
+          "support": 604,
+          "repaired": 22,
+          "broken": 11,
+          "net_correct": 11,
+          "delta_recall_pp": 1.8211920529801324,
+          "candidate_recall": 0.9238410596026491,
+          "reference_recall": 0.9056291390728477
+        }
+      ]
+    },
+    {
+      "stage": "confirmation_v1",
+      "dataset": "fmnist",
+      "reference": "S-CUM",
+      "class": 9,
+      "mean_recall_delta_pp": -6.572745462544053,
+      "per_seed": [
+        {
+          "seed": 17,
+          "class_id": 9,
+          "support": 591,
+          "repaired": 12,
+          "broken": 10,
+          "net_correct": 2,
+          "delta_recall_pp": 0.338409475465313,
+          "candidate_recall": 0.9644670050761421,
+          "reference_recall": 0.961082910321489
+        },
+        {
+          "seed": 29,
+          "class_id": 9,
+          "support": 558,
+          "repaired": 20,
+          "broken": 9,
+          "net_correct": 11,
+          "delta_recall_pp": 1.971326164874552,
+          "candidate_recall": 0.9731182795698925,
+          "reference_recall": 0.953405017921147
+        },
+        {
+          "seed": 43,
+          "class_id": 9,
+          "support": 572,
+          "repaired": 5,
+          "broken": 131,
+          "net_correct": -126,
+          "delta_recall_pp": -22.027972027972027,
+          "candidate_recall": 0.6800699300699301,
+          "reference_recall": 0.9003496503496503
+        }
+      ]
+    }
+  ],
+  "shared_validation_panels": [
+    {
+      "dataset": "mnist",
+      "old_seed": 2026,
+      "new_seed": 17,
+      "shared_validation_n": 574,
+      "old_delta_pp": 1.7421602787456445,
+      "new_delta_pp": -4.181184668989547,
+      "change_pp": -5.923344947735192
+    },
+    {
+      "dataset": "mnist",
+      "old_seed": 2026,
+      "new_seed": 29,
+      "shared_validation_n": 571,
+      "old_delta_pp": -1.5761821366024518,
+      "new_delta_pp": -3.1523642732049035,
+      "change_pp": -1.5761821366024518
+    },
+    {
+      "dataset": "mnist",
+      "old_seed": 2026,
+      "new_seed": 43,
+      "shared_validation_n": 580,
+      "old_delta_pp": -1.896551724137931,
+      "new_delta_pp": 1.5517241379310345,
+      "change_pp": 3.4482758620689653
+    },
+    {
+      "dataset": "mnist",
+      "old_seed": 1,
+      "new_seed": 17,
+      "shared_validation_n": 570,
+      "old_delta_pp": 0.3508771929824561,
+      "new_delta_pp": -5.087719298245614,
+      "change_pp": -5.43859649122807
+    },
+    {
+      "dataset": "mnist",
+      "old_seed": 1,
+      "new_seed": 29,
+      "shared_validation_n": 597,
+      "old_delta_pp": -0.16750418760469013,
+      "new_delta_pp": -4.0201005025125625,
+      "change_pp": -3.8525963149078724
+    },
+    {
+      "dataset": "mnist",
+      "old_seed": 1,
+      "new_seed": 43,
+      "shared_validation_n": 602,
+      "old_delta_pp": -1.3289036544850499,
+      "new_delta_pp": 1.6611295681063125,
+      "change_pp": 2.9900332225913626
+    },
+    {
+      "dataset": "fmnist",
+      "old_seed": 2026,
+      "new_seed": 17,
+      "shared_validation_n": 574,
+      "old_delta_pp": 1.2195121951219512,
+      "new_delta_pp": -1.5679442508710801,
+      "change_pp": -2.7874564459930316
+    },
+    {
+      "dataset": "fmnist",
+      "old_seed": 2026,
+      "new_seed": 29,
+      "shared_validation_n": 571,
+      "old_delta_pp": 1.7513134851138354,
+      "new_delta_pp": -1.4010507880910683,
+      "change_pp": -3.1523642732049035
+    },
+    {
+      "dataset": "fmnist",
+      "old_seed": 2026,
+      "new_seed": 43,
+      "shared_validation_n": 580,
+      "old_delta_pp": -0.1724137931034483,
+      "new_delta_pp": -2.7586206896551726,
+      "change_pp": -2.586206896551724
+    },
+    {
+      "dataset": "fmnist",
+      "old_seed": 1,
+      "new_seed": 17,
+      "shared_validation_n": 570,
+      "old_delta_pp": 2.456140350877193,
+      "new_delta_pp": -3.1578947368421053,
+      "change_pp": -5.614035087719298
+    },
+    {
+      "dataset": "fmnist",
+      "old_seed": 1,
+      "new_seed": 29,
+      "shared_validation_n": 597,
+      "old_delta_pp": 1.340033500837521,
+      "new_delta_pp": -3.015075376884422,
+      "change_pp": -4.355108877721943
+    },
+    {
+      "dataset": "fmnist",
+      "old_seed": 1,
+      "new_seed": 43,
+      "shared_validation_n": 602,
+      "old_delta_pp": -0.9966777408637874,
+      "new_delta_pp": -0.9966777408637874,
+      "change_pp": 0.0
+    }
+  ],
+  "source_manifest": {
+    "snn_cuda/runs/budget_tracking_v1/posthoc_20260919/analysis.json": "b914b01afc2c0802fe72461183fa8f0296f9f4c4953bba6c920e44edb348149e",
+    "snn_cuda/runs/budget_tracking_v1/posthoc_confirmation_20260919/analysis.json": "fb33232f4a5aef7fa7319a67e30421ccb6abdc927e760e95cbfc1c4e7a2a04c3",
+    "snn_cuda/runs/budget_tracking_v1/pilot/protocol.json": "0b3e3803f870616e34badedde73355237a454627672f55d64ffeb83642281e5d",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/protocol.json": "65f84b5333d494d2ea3986dfb99ed7c0e692c1b91e9f03957957190183d04faf",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/plan_snapshot.md": "19b5d94fb119d60cdf58182d24f3c39a4eae8d6ce6b4557cac09e453aa48daa7",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/approval.json": "fa5978af22610a4f4d167c811d36443fae4e27a47ede5dd19d79491a4b9e129c",
+    "snn_cuda/runs/budget_tracking_v1/pilot/source_snapshot/snn_cuda/snn_cuda/experiments/run_budget_tracking_pilot.py": "6057c6ad496a1270fd43e988c46b75783bd7bef0ce4ccf679b288e38214ff338",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/source_snapshot/snn_cuda/snn_cuda/experiments/run_budget_tracking_confirmation.py": "fa3d996d9d1ae5b83b531d7bac072d7738ba9429e7bd0a81b7f0dc43a438e3f7",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/summary.json": "499e2f84c458e01dd2c7e449c72da661d3e334b0a9ef44d72e05555e1bee569f",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/H2/mnist/seed_17/result.json": "e6d5fab2780cc7c9f1277349c7f5a2eeb8a2904e81a4843a0b67877571a9d891",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-CUM/mnist/seed_17/result.json": "61b4500f5d1f39ef013b255d60ff63c6cd8a775623a173517dfd65bf0fdc8a4c",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_17/result.json": "1cb1b5fd8686a4dfebaebd1900f379eba64a9a2ca5f405b508dd43e0cb59bab6",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/H2/mnist/seed_29/result.json": "6420cfb89221c92c93dea397ee3bc5a1d24cd29676856e86844debd1d9f57f72",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-CUM/mnist/seed_29/result.json": "5d04156032ea14d6955cc2fda1ebb83ddf2eb6960ca3f91c1dcab6f5a109d3a0",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_29/result.json": "bb3c9c06d6a7132b80f365c09d6dab2c5c68b2da7c998256d448871e9f7e0e2a",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/H2/mnist/seed_43/result.json": "c50a9943b1841af27932b3baf423d66b4fbd717269dda063799916a3acf8d83f",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-CUM/mnist/seed_43/result.json": "3505032b7d7abe9e65a50845d5026b7546eb49c72065e04634524bd6fd7b3082",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_43/result.json": "aab3e5b9d8d4ef5c63ee45e7828319344af0d6ee2e58970e2ef7feab78bd9264",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/H2/fmnist/seed_17/result.json": "04ff9f2df352916ebaba9a5b7632ed5f9695ba3b061c0e02b44c8881476aa2e1",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-CUM/fmnist/seed_17/result.json": "a50d98cc9b7e37c67475be2bfbd1d6fe994eaecdbe8ec2182ecaea1066e22cd1",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_17/result.json": "e10c2ed6f47d5e485e7cc01952b494ecb5fafd2aec50c280329e6bbde7b88eee",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/H2/fmnist/seed_29/result.json": "5391940ffdca9c1a9dcfc3a789ab741dfe142397792569562b24af125af68994",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-CUM/fmnist/seed_29/result.json": "0cebc0389435271f1c6a838b3b2a66ddaabbf7ba66d86022c75ad12090a5e09d",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_29/result.json": "f2a61ee5f82d1200aacdee51d72d233bb60687c8065d554cbee93518348b2a09",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/H2/fmnist/seed_43/result.json": "4f244a3c8c8817a9d5b1a34af5c3d95fea9c7b58c4ac0f102668c583d7bf37a2",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-CUM/fmnist/seed_43/result.json": "9c36f90a00bcf108035c5bb064c878e591223fd514601a2d748500952c0eb38a",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_43/result.json": "c0bc0945cee3c55e672fe472013ce2fa11b54f1b117c65a8ecdac9e27e8dbdd1",
+    "snn_cuda/runs/publication_v22/features/mnist_n60000_2cdf8b19703dd4b8.pt": "05bfdc66173e693bda71eb71c4af58b616376dc9e8da5bf0004057d9c680f27c",
+    "snn_cuda/runs/budget_tracking_v1/pilot/H2/mnist/seed_2026/budget_3187200.pt": "5fcae4b736c94ee3c94cc7af5d15a1aa4a9a06eac4258bf4996e339b6761df04",
+    "snn_cuda/runs/budget_tracking_v1/pilot/S-H2/mnist/seed_2026/budget_3187200.pt": "96f8ba63e576a8e275687a2d983fac0ff0d3aa8b6eb28734d7a7ab9fb38b4187",
+    "snn_cuda/runs/budget_tracking_v1/pilot/H2/mnist/seed_1/budget_3187200.pt": "8906f5404cd7928cf7337afe8952c59453a0844fd5348cd4ae5abf9c988d1f92",
+    "snn_cuda/runs/budget_tracking_v1/pilot/S-H2/mnist/seed_1/budget_3187200.pt": "69d5aed8294bde9d3cfc33f5f346941697bcf8d9739f57c40d445c34fb8131d4",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/H2/mnist/seed_17/budget_3187200.pt": "1550356d5dedd986871e2a9b5f3e6951720ef106277ab75e1d631605648789e2",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_17/budget_3187200.pt": "76510a1a54ff7e375e58a84596733e24019e6f3e50fc8ba6f582971f9df0021e",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/H2/mnist/seed_29/budget_3187200.pt": "cfc4024003a72bd7b376736dfbca48e5167d6b6a75aff5c92ecfc620c71690f8",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_29/budget_3187200.pt": "dd0275618841eeaf15d0b80915db0df23a2e9210cbd35003b9c71352b530c6fc",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/H2/mnist/seed_43/budget_3187200.pt": "18c3fb4ca0e182e7afa6f2d3acd7346011e1a15285bceb4e91f0374aefbd2b63",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/mnist/seed_43/budget_3187200.pt": "bbd3b42b83982a391084fde52c03def4b059d6dca1fdd07986d68d219218a0af",
+    "snn_cuda/runs/publication_v22/features/fmnist_n60000_a4e295e95a7bb8af.pt": "8863f7647450da52b5b841cf15529526ad99211c6baa66a30ddb7f00448f136c",
+    "snn_cuda/runs/budget_tracking_v1/pilot/H2/fmnist/seed_2026/budget_3187200.pt": "cf18a6796e40ca9cc8cb82bf986e6e7115a32a4e866cc50de3702de8423dcbf4",
+    "snn_cuda/runs/budget_tracking_v1/pilot/S-H2/fmnist/seed_2026/budget_3187200.pt": "c468590384f0cdcf0548d8a1665293da33aac6a61b3ace969503350b7fedc373",
+    "snn_cuda/runs/budget_tracking_v1/pilot/H2/fmnist/seed_1/budget_3187200.pt": "57face88498471b840655346e59ae3305f4da7b8265d7c780b0e50d63dede438",
+    "snn_cuda/runs/budget_tracking_v1/pilot/S-H2/fmnist/seed_1/budget_3187200.pt": "2267abf3487e28d8ca1a7bda5d24af62972df46bd75551dce93fcd1b912ca3b3",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/H2/fmnist/seed_17/budget_3187200.pt": "76941a466287e030836a9bfcc95b97a655ec8a570a632fa85dadca098052bb9a",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_17/budget_3187200.pt": "51c0e2d4515b64b40875957821ce2222c546cea19a864915c4ed59592073e970",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/H2/fmnist/seed_29/budget_3187200.pt": "1e93faf09c43d879b523cc746e1d0114ef8420b0f740cccdaa9ce832e70adcc9",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_29/budget_3187200.pt": "8aa95bd0f504db2ccadab333f8e366f4b312658bebbc70b6e1b445fcd29820aa",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/H2/fmnist/seed_43/budget_3187200.pt": "5f9b029cbde7bd4089e7adf443efe393cb413c9d6e9815c0e3a6098a4aeea57e",
+    "snn_cuda/runs/budget_tracking_v1/confirmation_v1/S-H2/fmnist/seed_43/budget_3187200.pt": "77ef2b6d1fd0f86a37d6054788bbd84ee3f4a87b95477b75ab0ad5e8203b89f0"
+  },
+  "script_sha256": "98968226ab6fd24f6565f09b465005fae2fcb2ccbe57f1ec318ae63ce857bef6",
+  "limits": [
+    "post-hoc validation-only diagnosis",
+    "panels overlap; not independent replicates",
+    "shared-panel comparison controls evaluation membership only, not training split or order",
+    "no new checkpoint selection, training, or causal intervention"
+  ]
+}

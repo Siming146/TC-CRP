@@ -1,0 +1,548 @@
+{
+  "passed": true,
+  "scope": "saved JSON arithmetic and hashes only",
+  "new_training": 0,
+  "new_votes": 0,
+  "new_model_evaluations": 0,
+  "gpu_calls": 0,
+  "source_files_checked": 18,
+  "image_test_records": 30,
+  "image_checkpoint_hashes": 90,
+  "event_test_records": 10,
+  "event_checkpoint_hashes": 9,
+  "baseline_p1_records": 30,
+  "image_cells": {
+    "mnist/A": {
+      "n": 5,
+      "mean_percent": 88.112,
+      "sample_sd_percent": 0.4736243236997029
+    },
+    "mnist/CUM": {
+      "n": 5,
+      "mean_percent": 88.454,
+      "sample_sd_percent": 0.3793810749101753
+    },
+    "mnist/H2": {
+      "n": 5,
+      "mean_percent": 88.876,
+      "sample_sd_percent": 0.5461501625011204
+    },
+    "fmnist/A": {
+      "n": 5,
+      "mean_percent": 76.232,
+      "sample_sd_percent": 1.5904779155964401
+    },
+    "fmnist/CUM": {
+      "n": 5,
+      "mean_percent": 79.298,
+      "sample_sd_percent": 0.440193139428591
+    },
+    "fmnist/H2": {
+      "n": 5,
+      "mean_percent": 78.102,
+      "sample_sd_percent": 0.9542903122216015
+    }
+  },
+  "image_contrasts": {
+    "mnist/CUM-A": {
+      "n": 5,
+      "paired_differences": [
+        0.005299999999999971,
+        0.0029000000000000137,
+        0.007800000000000029,
+        0.0008000000000000229,
+        0.00029999999999996696
+      ],
+      "mean": 0.0034200000000000007,
+      "sample_sd": 0.00314594977709436,
+      "ci95": [
+        -0.0004862125783752307,
+        0.007326212578375232
+      ],
+      "simultaneous_ci": [
+        -0.0034049396191357527,
+        0.010244939619135755
+      ],
+      "zero_observed_seed_variance": false,
+      "positive_lower_bound": false
+    },
+    "mnist/H2-A": {
+      "n": 5,
+      "paired_differences": [
+        0.019299999999999984,
+        0.011499999999999955,
+        0.011300000000000088,
+        -0.0035000000000000586,
+        -0.00039999999999995595
+      ],
+      "mean": 0.007640000000000003,
+      "sample_sd": 0.009394040664165774,
+      "ci95": [
+        -0.004024242090356837,
+        0.019304242090356843
+      ],
+      "simultaneous_ci": [
+        -0.012739778717209408,
+        0.028019778717209412
+      ],
+      "zero_observed_seed_variance": false,
+      "positive_lower_bound": false
+    },
+    "mnist/H2-CUM": {
+      "n": 5,
+      "paired_differences": [
+        0.014000000000000012,
+        0.008599999999999941,
+        0.0035000000000000586,
+        -0.0043000000000000815,
+        -0.0006999999999999229
+      ],
+      "mean": 0.0042200000000000015,
+      "sample_sd": 0.007282650616362155,
+      "ci95": [
+        -0.004822605081833357,
+        0.01326260508183336
+      ],
+      "simultaneous_ci": [
+        -0.011579251178714119,
+        0.02001925117871412
+      ],
+      "zero_observed_seed_variance": false,
+      "positive_lower_bound": false,
+      "excludes_gain_at_least_0_5pp": false,
+      "equivalent_within_0_5pp": false
+    },
+    "fmnist/CUM-A": {
+      "n": 5,
+      "paired_differences": [
+        0.01979999999999993,
+        0.0242,
+        0.0532999999999999,
+        0.038000000000000034,
+        0.018000000000000016
+      ],
+      "mean": 0.030659999999999975,
+      "sample_sd": 0.01488616807643926,
+      "ci95": [
+        0.012176381028275132,
+        0.04914361897172482
+      ],
+      "simultaneous_ci": [
+        -0.0016346027370598183,
+        0.06295460273705977
+      ],
+      "zero_observed_seed_variance": false,
+      "positive_lower_bound": false
+    },
+    "fmnist/H2-A": {
+      "n": 5,
+      "paired_differences": [
+        0.006099999999999994,
+        0.011600000000000055,
+        0.05599999999999994,
+        0.021299999999999986,
+        -0.0015000000000000568
+      ],
+      "mean": 0.018699999999999984,
+      "sample_sd": 0.02244582366499388,
+      "ci95": [
+        -0.009170171154853038,
+        0.046570171154853006
+      ],
+      "simultaneous_ci": [
+        -0.02999479873160633,
+        0.0673947987316063
+      ],
+      "zero_observed_seed_variance": false,
+      "positive_lower_bound": false
+    },
+    "fmnist/H2-CUM": {
+      "n": 5,
+      "paired_differences": [
+        -0.013699999999999934,
+        -0.012599999999999945,
+        0.0027000000000000357,
+        -0.016700000000000048,
+        -0.019500000000000073
+      ],
+      "mean": -0.011959999999999993,
+      "sample_sd": 0.008626586810552629,
+      "ci95": [
+        -0.02267132227004265,
+        -0.0012486777299573378
+      ],
+      "simultaneous_ci": [
+        -0.03067483598687107,
+        0.006754835986871084
+      ],
+      "zero_observed_seed_variance": false,
+      "positive_lower_bound": false,
+      "excludes_gain_at_least_0_5pp": false,
+      "equivalent_within_0_5pp": false
+    }
+  },
+  "event_methods": {
+    "A": {
+      "accuracies": [
+        0.3958333333333333,
+        0.3402777777777778,
+        0.3576388888888889
+      ],
+      "mean": 0.3645833333333333,
+      "sample_sd": 0.02842136379122377
+    },
+    "CUM": {
+      "accuracies": [
+        0.3923611111111111,
+        0.3993055555555556,
+        0.4201388888888889
+      ],
+      "mean": 0.4039351851851852,
+      "sample_sd": 0.01445601388518148
+    },
+    "H2": {
+      "accuracies": [
+        0.3958333333333333,
+        0.4131944444444444,
+        0.4340277777777778
+      ],
+      "mean": 0.4143518518518518,
+      "sample_sd": 0.019123508844743425
+    }
+  },
+  "event_contrasts": {
+    "CUM-A": {
+      "differences": [
+        -0.00347222222222221,
+        0.05902777777777779,
+        0.0625
+      ],
+      "mean": 0.03935185185185186,
+      "sample_sd": 0.037127349380429255,
+      "descriptive_ci95": [
+        -0.052877596884871245,
+        0.13158130058857498
+      ]
+    },
+    "H2-A": {
+      "differences": [
+        0.0,
+        0.07291666666666663,
+        0.0763888888888889
+      ],
+      "mean": 0.04976851851851851,
+      "sample_sd": 0.04313575267033384,
+      "descriptive_ci95": [
+        -0.05738663141862265,
+        0.15692366845565967
+      ]
+    },
+    "H2-CUM": {
+      "differences": [
+        0.00347222222222221,
+        0.01388888888888884,
+        0.013888888888888895
+      ],
+      "mean": 0.010416666666666649,
+      "sample_sd": 0.006014065304058597,
+      "descriptive_ci95": [
+        -0.004523099756636378,
+        0.025356433089969675
+      ]
+    }
+  },
+  "baseline_p1": {
+    "mnist/A": {
+      "n": 3,
+      "mean_validation_percent": 87.97740141550699
+    },
+    "mnist/CUM": {
+      "n": 3,
+      "mean_validation_percent": 88.61017028490701
+    },
+    "mnist/H2": {
+      "n": 3,
+      "mean_validation_percent": 88.65536650021872
+    },
+    "mnist/float_linear_free": {
+      "n": 3,
+      "mean_validation_percent": 90.2203400929769
+    },
+    "mnist/perceptron_multiclass": {
+      "n": 3,
+      "mean_validation_percent": 90.4519776503245
+    },
+    "fmnist/A": {
+      "n": 3,
+      "mean_validation_percent": 78.68926525115967
+    },
+    "fmnist/CUM": {
+      "n": 3,
+      "mean_validation_percent": 81.16384347279867
+    },
+    "fmnist/H2": {
+      "n": 3,
+      "mean_validation_percent": 81.35028282801309
+    },
+    "fmnist/float_linear_free": {
+      "n": 3,
+      "mean_validation_percent": 82.79661138852438
+    },
+    "fmnist/perceptron_multiclass": {
+      "n": 3,
+      "mean_validation_percent": 84.25988753636679
+    }
+  },
+  "mechanism": {
+    "mnist": {
+      "dataset": "mnist",
+      "seed": 2026,
+      "n_batches": 32,
+      "batch": 128,
+      "split_hash": "e0f37bf1163635d35c2140338789f8a1948e1a8901fa1bdae78b7359a08b5d74",
+      "feat_sha": "c28eadd8e5a963e2bb082eb8389ebe641fd7a99e720bbea4e2eb296dfb3c82e7",
+      "V_sequence_sha256": "b9730339c565ebd8a5ad406f83922d38e1241c57d4ee19c8050e7426343e2540",
+      "generator": "A_from_zero_on_first_32_train_batches",
+      "identities_ok": true,
+      "n_steps_H2_CUM_W_or_pairs_differ": 31,
+      "final_W_L1_diff": 4008,
+      "final_pairs_H2": 40832,
+      "final_pairs_CUM": 40832
+    },
+    "fmnist": {
+      "dataset": "fmnist",
+      "seed": 2026,
+      "n_batches": 32,
+      "batch": 128,
+      "split_hash": "e0f37bf1163635d35c2140338789f8a1948e1a8901fa1bdae78b7359a08b5d74",
+      "feat_sha": "7b447d6e7cb0b5bcc055f9cdeed46f28305807b689c237dd075788719df796b6",
+      "V_sequence_sha256": "6557217cdc88d0cbb25cd9dd5126b5b6fb794d9bad60936c1fbe98395c2f74b4",
+      "generator": "A_from_zero_on_first_32_train_batches",
+      "identities_ok": true,
+      "n_steps_H2_CUM_W_or_pairs_differ": 31,
+      "final_W_L1_diff": 604,
+      "final_pairs_H2": 40832,
+      "final_pairs_CUM": 40832
+    }
+  },
+  "absolute_demand": {
+    "mnist": {
+      "sum_of_batch_l1": 272030641078,
+      "active_row_steps": 319,
+      "mean_absolute_demand_capacity_ratio": 3331096.212259992,
+      "not_net_demand_or_clearance_time": true
+    },
+    "fmnist": {
+      "sum_of_batch_l1": 443631399900,
+      "active_row_steps": 319,
+      "mean_absolute_demand_capacity_ratio": 5432398.60770964,
+      "not_net_demand_or_clearance_time": true
+    }
+  },
+  "input_sha256": {
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/protocol.json": "5d79f95f42936cd68f89767221dccca399a136d7e8df05fdfa9042920585ec37",
+    "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/protocol.json": "305189c62d1dc711c6262aad032689644ae908dfe58daa6feea934a3f1570c02",
+    "snn_cuda/snn_cuda/tc_crp_core.py": "4e044bae85d7b8c111fe42d4520909373faedea41efd846f257203f6ee1ecf6a",
+    "snn_cuda/snn_cuda/pairing.py": "5c8ea1e3d5dd4380831bcdca2b6e299d84bb307e830287def5ed3c9c3571aa59",
+    "snn_cuda/snn_cuda/pairing2.py": "1ab2c387ceba10807e5d6447c9d577e3745a9ed907e73a535b52ba4204e26cf5",
+    "snn_cuda/snn_cuda/experiments/run_publication_v22.py": "42515cbf6ab9657cfb976c29183b9c6227d48e9ea920e3e0ca6415469e9f677e",
+    "snn_cuda/snn_cuda/experiments/run_equal_j_confirmation.py": "3ae960b8dcefb1b7ae521ee2737c6e9de2e8272826f8fe6289ff033273ab80fe",
+    "snn_cuda/tests/test_equal_j_confirmation.py": "623e94f4ce4943c5a2596168492d0c4885f55472582fd798208a4552e4b43bd0",
+    "docs/budget_tracking_v1/equal_j_protocol_v1_20260922.md": "f06709f45bfbcc947c1790605aa1122f6b1502cfed4880ca723b592dc1dfb2ce",
+    "snn_cuda/snn_cuda/events_first_spike.py": "e7e10d0960a1728b50d2a3c762b743fee3f0c3a27608378082513137f7e6de08",
+    "snn_cuda/snn_cuda/experiments/run_events_minimal.py": "94fe8ab3e93d3b15c336485c48c63499c84113b7ac8ddafe31e51564a15dcd98",
+    "snn_cuda/snn_cuda/experiments/run_events_minimal_v2.py": "2ed0897c4d65d509f1f679b9f12c62fb5c92e07bdfddb8c413d62b4f8eb5a30d",
+    "snn_cuda/tools/download_events_minimal.py": "9035e9e51d49b8c94151a9de3d7cb8c4b7b9d25ae0d9d8c3365acb5917fe53c0",
+    "snn_cuda/tools/prepare_events_minimal.py": "d436fe73f853897d41226b56f72c3b6ea5dbebf682aca36ac48da00579f562ec",
+    "snn_cuda/tests/test_events_minimal.py": "e11bd89699b7444eb98e2f2d26d0705629c235c406a97d6cdcf5fb79b8fcc53c",
+    "docs/budget_tracking_v1/events_minimal_protocol_20260922.md": "43ff0271917cedfceb2d67fbf57255d50aa6b1cde5b4932fb0aecaed1096cda2",
+    "snn_cuda/tests/test_events_minimal_v2.py": "c682c323982c3dc288c98866be940de4b647d7535766a6e3fb1c5bfc2f4ff8a5",
+    "docs/budget_tracking_v1/events_minimal_v2_protocol_20260922.md": "caf0a4a5eb2ccdae0f482837fb8df62ff62ab150d170a7bbf8bd6368ec1c1777",
+    "snn_cuda/runs/budget_tracking_v1/core_freeze_v1_20260922/verification.json": "e59a78cf9260f7cea66b666e624be35c95a94cb136b6e0dfbbaae1a75be822e4",
+    "snn_cuda/snn_cuda/experiments/run_publication_v23.py": "eaf643fa32149bd4a083791b53b6b0fe770f31c47caec2b44550c6735931c5de",
+    "snn_cuda/snn_cuda/experiments/run_accuracy_efficiency.py": "bf7fa9d762188ab348d036829d3e21f32bee5a3e829262b8aa7d266ea5ebae17",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/summary.json": "4d463376fa66d35acad4fbffd12bf2c5db86a6ea57fcb4f89a3fcbdcaf5c7387",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/artifact_audit.json": "fed1fe05570f8c7871abaec2d093dea5c7ad15b04f134b6168fd92028b8c2a9b",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_101/budget_3187200.pt": "200a4926fedef2f7ac4f3d426c2eb0f1d64d93da52382fd9379999d59da26b41",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_101/budget_6374400.pt": "49cddefd888dc9a629084d399855fbb1f3655fcc0b09d72bfd68e210b42b6689",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_101/budget_12748800.pt": "cf86bfd935bf3fdfe39417bad798d59f7b3f559bf76797eec67e983c10bea43c",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_101/budget_3187200.pt": "7f985b4bef30184f05707ab7cfd508130c2f998ba909d59a5638f0ddab9ab953",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_101/budget_6374400.pt": "83ee2d9763f9abf9dcfeaa6c43a3fcf50b9007d39380224b13d7c1750ef0f8b2",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_101/budget_12748800.pt": "44196ede03b0d420c5d8c166dff03d7f3de7d422909967ba386b29cd65267d0f",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_101/budget_3187200.pt": "79bd8eecf156e6e9e8954b3b94f13f44d85828f672d6d84818dea2fe43c8c5c2",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_101/budget_6374400.pt": "f5f8f5a6cb3017edb40d13864749965f4e1024b3feeba0734313423505211780",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_101/budget_12748800.pt": "434c3941b2d1142ad0820526f5a4db31089c7a01e4bfe40cf821cac341877b54",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_101/budget_3187200.pt": "7288d0aeb852cac6f40f868c4020a3055849746159944b4a634324c59266b1f5",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_101/budget_6374400.pt": "e461ccc62872bcd4c7633e250a88da154cef4cc4daccfd1e5f626be9c9e97130",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_101/budget_12748800.pt": "a82439b441b7996594611b860e40c2b07487381964807094befb91c64e816cb2",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_101/budget_3187200.pt": "b410c80001ba525d4f351a887821a4da3931dda694529d6d4e6c59c33eb76a16",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_101/budget_6374400.pt": "337a414a979f3e93817a571e26df1379a8df7bc6cc75875e4f324b6c0800515b",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_101/budget_12748800.pt": "7b4c469a08f860e6b99c7ae87fa00b786917cbbcf3f5071cc999fbb4c6e3decc",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_101/budget_3187200.pt": "d52514b1aa1ee9e4630c90e042338776d407a2441c51bb85f5a0bf9cfcb789bc",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_101/budget_6374400.pt": "5c758c4e01f3ba44a06fcc5af83f30ad421040f6e74b5cf57a6d9bdadfdaec46",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_101/budget_12748800.pt": "02d7f05436f50d5f368d47949fe811c350280cf3787c2908c4f9c7c4378ce65c",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_211/budget_3187200.pt": "91c950bf63913ff72e907ac10046f6701a01996d88819504b1bc718ae42687ef",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_211/budget_6374400.pt": "b8e1d8fa51002947cb1ac0a0f17e45560479d800d9dcdedb6e6d60f3564c083b",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_211/budget_12748800.pt": "dcbd16fe9ec5d62e60810dfbeb563ddadded76d8197377bae7112e845caee05f",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_211/budget_3187200.pt": "1e80ef44c304b56417b724f2c4f7f9fd250d7eefd6bccfca6c44d3acdc63a7e5",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_211/budget_6374400.pt": "9bc59a89f35df722ec971e17f4faff48db076c2dff3995554f435a3d9c91910c",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_211/budget_12748800.pt": "9d60de3507bb4ba56b2fb630642f36502e5441f75884f77f5020c32c87ddf8a7",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_211/budget_3187200.pt": "c8024a80dfd56988143e775eac7be48fff5953cfbfedfa934d98b3d4ec0b3373",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_211/budget_6374400.pt": "a6ca4a88ef933dd0fc05a70b5e3863fa6db163e7a9bf3a713770d57ab855b1ac",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_211/budget_12748800.pt": "3daaec3ca367fe05805fa1151a5b69d0587b7a1ccbd7ee8ec9dc4e4ee2ba92db",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_211/budget_3187200.pt": "96feede6c9222529d78367880f6d6cc584a2f4ea6068007c2207e902b05de740",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_211/budget_6374400.pt": "fdfcaf6e3bc05165c478c8500a19020949d318b010f614bee0223c5d6710cb7c",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_211/budget_12748800.pt": "ebb7f1901d73deb35a2695986c9390691b48be316d0367c9dfa70c9622d7a1f9",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_211/budget_3187200.pt": "9a80554e85f896e6a40cef059fecec3727dd3109dc62b3b9fb0052b57c0c4705",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_211/budget_6374400.pt": "15c09755361d1ef5a7cc64af5ff4ee7cfcd26f27d64efe8b26f6de074f0afc86",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_211/budget_12748800.pt": "a8f44229d255b2b4044993f5898840e61861e5cd7525db376f184073a924619b",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_211/budget_3187200.pt": "26faf8a17e36af7a82ff0b3a48c0916064c9a485148d21062b8acecda2ea4c48",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_211/budget_6374400.pt": "9f46bb806376db160027852a9f2945acd37fe81c600e76c4e906d978cbd9e5ba",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_211/budget_12748800.pt": "282dc810d03512433cac2bad06a3a4ae5b8459b95443a60de072b0b2b34fc660",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_307/budget_3187200.pt": "1078a641b426be63aaa3d81f8054ac890d711ac571d5706e700af4dd2f6a8f43",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_307/budget_6374400.pt": "68d2cd395a6ff38c90f183f1586bb0e0cda16a5c249300ec651b7f1c4b8b9b55",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_307/budget_12748800.pt": "6a174d18e90cbc23dfd0b79cc5c3d4b68987c9cded44152f11b1209e57e0c5ec",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_307/budget_3187200.pt": "30768180caeefde4eb4fcb95afa1e2789056f5c35bfb1894a635c2492ededf79",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_307/budget_6374400.pt": "b178bd5454e52a9f3d16ce47481cb64159f33b032c1b60fc52c32c485feef9a5",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_307/budget_12748800.pt": "55c5955d7362ca6975b5d1dbc14150008b749eadb52360e072aa1bdc2d946394",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_307/budget_3187200.pt": "4ba178e4e3aace691bf8e64ddcec12f656b4507a5528930cafb5e95f7db3531a",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_307/budget_6374400.pt": "03f8b7b4c4f6ebadf6ecfff382066681b106a20317f738735e8c19d75976d446",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_307/budget_12748800.pt": "8b14bd02c3ef5318ccfa55111d46996b69b6b5ace850d353b2b273e42a967110",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_307/budget_3187200.pt": "af700899ce22fdd45cf52dedca0feb9812e29e99025f1386ddb41170429a0579",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_307/budget_6374400.pt": "a0001fbb6ce9226cefabc127928747f6eeaa1ca23f8f484cc55b206e857a4b14",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_307/budget_12748800.pt": "f33593bd49efbe3a6a24c69f72d1918915981dce0e89af1f1237bdeb5730a138",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_307/budget_3187200.pt": "b03b4fb84958d5cd684ff9ea449edd1950c657e05f5a405700b6673d3c8bf72b",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_307/budget_6374400.pt": "dfb0857221d0c1c038d6f133730639d725d52ea10076c810c4af04f63afd7dd1",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_307/budget_12748800.pt": "d0b3ba5b3f81193888b1f3bb1d36fe590897d90c81418098e7d28e61b3cd0ab7",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_307/budget_3187200.pt": "fac4d98a019fe7a6694c17980f5a231e922cdf39626df8649dfc7d80b53311cf",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_307/budget_6374400.pt": "bdda5b7fc20ac50541e7ef798a8be7d0bbc86a80a13fdfab9ea429342ed8b15b",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_307/budget_12748800.pt": "95ebf1f976f0ac4fd9d054a7c514caeb17228421ab5a632cc28b93536b277d37",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_401/budget_3187200.pt": "a6b279afc73c16dfc89383d91a6e22a4381b975cd79de40e53cb1a4e3c114879",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_401/budget_6374400.pt": "283474489db8e4a33cd441498beb2b72204e6b9c46e143559188d47a530eb333",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_401/budget_12748800.pt": "d65bf57494250b7ed22eac8d2c395a119eeaaf39770b08912bb4acf4015eb310",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_401/budget_3187200.pt": "0de57b9bf108916b00b92e1064befaff6153390bab24b9442dfeccb678125ca0",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_401/budget_6374400.pt": "9e7af6aab9ed528c7bbd914454bcc3c55def8617891e93d95eaf7120574992a8",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_401/budget_12748800.pt": "e6e127c9f8e1fd1a7b3aadee62bab191ee7d955c8c63b1828771dfdd432e640f",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_401/budget_3187200.pt": "94c363eda8fc91a047ec40f139460a6a02b32bd898f06c110ecc2d3c596c0c76",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_401/budget_6374400.pt": "646737a0a1449232bb9d86968ddcdf687c4ca9385eb495d58a676fc4b7914998",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_401/budget_12748800.pt": "a17170e90ab8d9c99930cd221d69fb7c43f176b660e449015771ed762ab71789",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_401/budget_3187200.pt": "0485dc90f21b7ba3f9e557bff9f3afa3b4ceb4df24348f26e92b190501af56ed",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_401/budget_6374400.pt": "2cf56e686dc7f616781114bc411cbe3b2a29f303055ebbd494bf4db5fce131c2",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_401/budget_12748800.pt": "995df1cf36e471b1c4f42c7caaad2fd7aaa6508f3be374f79c355a9c6ebebcc4",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_401/budget_3187200.pt": "ed005d7cde6f8d7501234356bdd015156d4cd35b7202396a36d18dff4ad5feb8",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_401/budget_6374400.pt": "b26be2de50e6d26cf92a09188a2f385eb393d4e2349bb0c24061c68df108abd5",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_401/budget_12748800.pt": "497ac179e69476854d7b2b18bfac1f7d1339eca9be7511ffe9d335e41b3ae0da",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_401/budget_3187200.pt": "0bd85741f226a0edef63bf190a29c5f5c317a3c182e4016aa2e23990de964dd5",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_401/budget_6374400.pt": "274587e023b1f7ed9be57be512ccb60e72cdafbb6b7bc7f211e1dd2547c6e88b",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_401/budget_12748800.pt": "c973746b93d9d2e6536eaeed08a3cc5a457b3bf0b7eafe5a1e5a1e262f40887d",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_503/budget_3187200.pt": "a69ad86448e6ff685c2002add6634ebe691e041689a0b8ca612c0eb9c6f82e50",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_503/budget_6374400.pt": "8d6c4be79ea065fa720c048ba2e5773c0fc68695d35ce9b757b0915b099caaf6",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_503/budget_12748800.pt": "829259efbf55c1760f0a47cb431531987f8cc3f597074f4911218fd614208ea2",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_503/budget_3187200.pt": "40087c04c3b79f5cfd5259f4b70a8cb9a1f3c650c19e32aea54d60cfc9137c64",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_503/budget_6374400.pt": "f3c6291440af4e5c0a57cc3a82f2936ca8a2ad95f61c13b23fec42b8a1f20d43",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_503/budget_12748800.pt": "eae25a1fc3cccf328d0d4bb75bb1b9bc97fdf0ab7bb018d6be491503834ab53c",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_503/budget_3187200.pt": "1ff1c0be9bec793bfffc561ebacdbab03c1098ee5225cc6547945e694648b2e9",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_503/budget_6374400.pt": "ae3537bafcd18c89c4f87076ae50e42f3ebc1254d300d97cb954b9626ab7793f",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_503/budget_12748800.pt": "2350940ab8880f223d9bd98a6068388f6e22b114dd1311c9d684fd0b23ef83e1",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_503/budget_3187200.pt": "8ff4441d618ce839d041123d89ddb41db4720d3262b091066d4a85c38eb55294",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_503/budget_6374400.pt": "d095bf2dfb44f3ace2b8f6159a0f71b55668a9f1d4270cd0d7fee1a6056adb36",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_503/budget_12748800.pt": "389d65e5caabcbc030961d2921e604b90f6e3071a2927cb4b9011231cdbd98ac",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_503/budget_3187200.pt": "1cdebedb25d7713318ee810523ad2db38b3601cf7f5ff3fd436391dad6b56a15",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_503/budget_6374400.pt": "2891abdc6c4b169cb0bfe765d8894bc350cda7a95f749f93c8a8b44f565aac16",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_503/budget_12748800.pt": "6a2b012796717acfef18aa40e28aa385a5ee43e302c176ba629197e936cb59aa",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_503/budget_3187200.pt": "948f8a3d434d6176a9d2d3344a7fcf099edac3a24fa06dd0a75453adaecaf649",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_503/budget_6374400.pt": "9cd1534681d789dbfded4b3fe901b377faa9b5650fcb2eadfcb00e21888a453b",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_503/budget_12748800.pt": "017bb6a4e4dfb9f0b888c3308ecce262cf7fa1ec15abde4b6a8c985ce87dc04e",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_101/test.json": "ccf0b497fe3560a22b1719af2ffad2149e6b531c8b7ad9f93870a9b16f3b7dd2",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_211/test.json": "cf26e4b166ecf241f7ab0e8be66212afcb304db26edbdc14dc251e28dd823c51",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_307/test.json": "66ec0d77098a3b3b4ab25eb38a40ea7bd10f97d64e38c79f8bb9490044e90e44",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_401/test.json": "a54a5f0c1b7aeb8e3701f26759e4fc84e6fc74d05d8bb5077921646efb8904ff",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_503/test.json": "c3d9980fe26acd8074d2586a93aba9b1fd61dc7553a905a20522d6a41f7bae0e",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_101/test.json": "476b07b45d898bd59c3d51f4128bb22e2d952f49da1a65317c7bd7ac9dc69d0a",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_211/test.json": "ba736cd288a93805b45fba1038d8a83609137802955ffffc4bda58f670636ef8",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_307/test.json": "a6589330bfdb4eb539dbd1f15db0d7eca251e39c5120e4ad18e80c731fb64482",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_401/test.json": "9afba85e890c09b41b057851d3ab63ee416dae2eb44bb2e80dcf8a2173f1c734",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_503/test.json": "5c0765247aa04b27b15198f098d25aa327fe48d322bfc8d0ab7f1fb766643ba3",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_101/test.json": "40baefca0a2845dd7af5c5ddef8586c3db3779487e44e74a3f55da4dec891149",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_211/test.json": "f5d92e28417b5c04913b1cc35bd1876f833dae33f1efa1a156bea75c2b2f50b4",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_307/test.json": "6bd4c6c01c17e7993dc86eb14d635899ed09ea216bd59b24806dfe0acee98475",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_401/test.json": "8208a34ff57df8fbb5dc3810293d12ab10183463f033546db1bd465562d43983",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_503/test.json": "9732f8da0517a61d9e466ecc405d2353a0fa401ef0d42e006ddbd1a775a18118",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_101/test.json": "b689ef122bba8be78deecfb47a079c0781c1660cc23e56ec914d4898198084ed",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_211/test.json": "9b677910a9e5c5b0459a49db7c16d317ec0e3c31eb8407c314a1da4eb0f56d14",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_307/test.json": "f65ead9c7af2509ac2f94efa56aa5fa1a132e13eb6874bcb28606c225f0c2f64",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_401/test.json": "81dbb39d11f518036dc8bc8efb38c237a40bb6ab4f166880d59cd6871ac18de0",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_503/test.json": "553ef9977f32669832ac5a0ca5fbf73aab9fea7397f570c0a2a8b1ceb47b2230",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_101/test.json": "c6cd04e7120d71ec3a72555eae578a3e9a144174f37701bd52eaa7f1ffa1dd38",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_211/test.json": "487755d2c7521cdcead70e34e14bc217018ee391be1817fff43e373d0786e9ec",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_307/test.json": "1be4452290c6bddfc18f145de4296ac504755f8604be614b1a383094b91bbc3c",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_401/test.json": "105354d750c6a0a2171a4d17a6d8f4a6690aa78cf549ddd3b0cf6b2ae11585cf",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_503/test.json": "c3e4a1e1cb180687d8107c3b6a701e29c1e5d98a247ef5364a497e0441e323ff",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_101/test.json": "a726563c0672566756c3987b417ebd2462bbd4a55550c1c45dea62b0e3d0353a",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_211/test.json": "964c22d3179861647802cf83d8caab71bde9b8b8fa03b8b61170850fa24951c4",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_307/test.json": "b08446b47ba9a35111d5c6a1b5a316d9a17cf7068adc67e9063abf92af751a0d",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_401/test.json": "ec8c18d0a307812b2868e9e0b0b6ddf42f210b96a1889c29b25a134933bf7be9",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_503/test.json": "677277f4f90a81592f688671ebb2cbbe6f96c487e21b7e18dd21ace31116ff8b",
+    "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/summary.json": "2f1fdd2f300319734e6aed9cf86f6f9b34029c9000076f6148e4cbb09bfca54a",
+    "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/artifact_audit.json": "500bf79240203082762e19167f415889d029dc5b626ba6a695c04a4e0aa76ebf",
+    "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/A/seed_101/test.json": "843abcc82e3e18d4711641057eb24d57bb495f51564fd3bf559f577280344f5c",
+    "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/A/seed_101/final.pt": "c64d372e32b218067bab5775c20e5586bcfce5bb9cbaa7cdcd1e481373f56d3b",
+    "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/CUM/seed_101/test.json": "56ca47791dbb19894df39a361dafdbbe9a37730bcbb97f35c0a6478b65166ec7",
+    "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/CUM/seed_101/final.pt": "11a531a14c71e9cf8d80e162a344240bbcb07e6db9c9f1d8c4f34af85742cd52",
+    "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/H2/seed_101/test.json": "0805c72ad167d4061fed373a8537d56386b416550cf4994e3afd70fa6895bd93",
+    "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/H2/seed_101/final.pt": "9b1781e6f4b03295d119101ff08cce4690fe488b4084e532227212df31d86730",
+    "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/CUM/seed_211/test.json": "9cea9bf3ef56eabf21ba22c734eb5a794faf7030e19d73adcb4bc6e2ab0c35ea",
+    "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/CUM/seed_211/final.pt": "829fca69265fdad6bab67e8a9f84ed435ad96aaab5902c0adecdf5c58bd71cff",
+    "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/H2/seed_211/test.json": "db7d0eb04da145e30f8edbc41516b3c2b33977ace0e9f872b5b882e07c02b20e",
+    "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/H2/seed_211/final.pt": "399383ee6c9cc2d0f6d1a17827788c25ad7038d0543ac38e697f6aa65e9244bd",
+    "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/A/seed_211/test.json": "a2acb4a49fc76960b9696860ab971cb7d05fbe8b25546dddc259d7db04169031",
+    "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/A/seed_211/final.pt": "b97af505f0f97175ddf126fbf868243a55ca4aa7c39a4996c85dfeddc788ad21",
+    "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/H2/seed_307/test.json": "86e71b1dfe60f973e9a28ddd268658cb6f0fb18cb8ffc94be57aa7d848d6e0cf",
+    "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/H2/seed_307/final.pt": "2e04f6f9c62c8e075f4eadd51eeb66cee9dcfaac5393ee9bef4296d62ffc59f0",
+    "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/A/seed_307/test.json": "ba2feeed2f73b0c9a6bd0949fffbff74429c26b3a8826f6e373501f0dda76e9f",
+    "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/A/seed_307/final.pt": "86b47a96dd95d9d60e6ef6a8cafe303d80a21ceec6fe47dad3a2fd677d3b7592",
+    "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/CUM/seed_307/test.json": "4828d6408120efa442d0e0de478948f3cf03cf5754f1c3808328762a8098a815",
+    "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/CUM/seed_307/final.pt": "abbc724068bd23296448d7bae8c12f0ca8f41c1cf614e129e2a2caad0edfebde",
+    "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/RIDGE/seed_0/test.json": "79cf8dc9c6933aeb6a28bd79e913b0b5d59f122c249b9a127e41b0c6bbd15061",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/A/mnist/seed_2026.json": "6570b925f5320b0dca6091637f5fda37461958370e725788b61e6ce83477e28a",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/A/mnist/seed_1.json": "c745ec70c824fec8058066ee52c4ec2c9466de094574a5fbc19874839276c09d",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/A/mnist/seed_2.json": "33eed824a31aab74bdd63b881e9375b78990090c594178112223012482b59061",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/CUM/mnist/seed_2026.json": "3faa7546ff4f82cf344ce662c3bb27696e33ec689ace6f31478d8578cb63c750",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/CUM/mnist/seed_1.json": "ab0e4e0ea2519c9264a9c0bf345ac3db36d626852e2776764e630043c880d3ce",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/CUM/mnist/seed_2.json": "3a5e78266c9f1896e0785e1b4555324dedd3ac67c7135e5e3c688f14c4f2f764",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/H2/mnist/seed_2026.json": "0afa447d80c63b9cabfe10b2ca1c1aa50bb8b4d5489fdd4e38343574d095448e",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/H2/mnist/seed_1.json": "139e1f7e8cae15d9253874ea3609d82825b78d8b82d52137f8548333497dc008",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/H2/mnist/seed_2.json": "b2ff7da4054830d71387e2fcd975dae327e32195e25f3c903a90a59b8b77b5f8",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/float_linear_free/mnist/seed_2026.json": "964db796676b4882a5275e3b9f64f908c654866013c6d33305a9d238201599e8",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/float_linear_free/mnist/seed_1.json": "02be3c883b5dd132324d9ec034cb7bd05238e706489e823c7473a5160d282334",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/float_linear_free/mnist/seed_2.json": "7df3fb8a54badbd9bc2eaa6e22052cf09f246df043af4c1cdbda5b6b855d066c",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/perceptron_multiclass/mnist/seed_2026.json": "9390b36711c85a7a6e958b81e93d15be11de7dfff97254c3098c5bd8f8c8a61d",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/perceptron_multiclass/mnist/seed_1.json": "21718c0371cb1e27a257005c5131cd04e1c51269eb16217006443191397e7d07",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/perceptron_multiclass/mnist/seed_2.json": "eac04ff92b2baa835b3690fff11f6112ba14f6d05a96dc6897f5d199746639fa",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/A/fmnist/seed_2026.json": "079b43d0fb835f464c4232c1732227ad9130102d27d38b99860eda3702b93045",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/A/fmnist/seed_1.json": "7c9e0575926829f2cb68924f199167929c3e40ddaac5e4b0c4964ff4890777eb",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/A/fmnist/seed_2.json": "02f3b4621edbc7568268109b330ca9fcef2de2f18983a3a8d1c03a76c8cb5f01",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/CUM/fmnist/seed_2026.json": "f2c6335753af7ed68243c61c994d84479eb6c99410473180cb73ca8e2a1019a6",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/CUM/fmnist/seed_1.json": "81fcc550cd26b49e20675e82b0eb5c044a0d3f095869c54dc996f083fb347490",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/CUM/fmnist/seed_2.json": "982a4225dca1bb173bf5512f1c84b27041c2c703f3fffbb87bfc47d3a3cd41f2",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/H2/fmnist/seed_2026.json": "2412be17673e68c8a19eec55fa06e139275ea306c69a74cc783adc90caced468",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/H2/fmnist/seed_1.json": "fc82caa259733ca8cda638790b2931c027e8a2a2ff7ae79c73b3c6fdce264031",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/H2/fmnist/seed_2.json": "bc728fdbef951954164f303a5f2135fef3d69594d7a51ba7f9fec20608ae1c0a",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/float_linear_free/fmnist/seed_2026.json": "cbeb30773991ba4ef5effa0b627f0c5675ca75da2e3df094ac1a91770d866b53",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/float_linear_free/fmnist/seed_1.json": "ba0696020be1ad2cb7fae85a830f4b1ba17a7ef450e0201deda6d3ea1747f5b5",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/float_linear_free/fmnist/seed_2.json": "6fa9bda183bce96a9288f6885253043f206704283e0b2dbb4af72202db7eca66",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/perceptron_multiclass/fmnist/seed_2026.json": "f434957ce07d0217a64cf542c91cfae6873594767913c23524b8e6ea47b93b3b",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/perceptron_multiclass/fmnist/seed_1.json": "3b9469ec7b37e6fbca35c301b891cbf47a37882ccf47567df5f88666354555c0",
+    "snn_cuda/runs/publication_v24/compare_efficiency/P1/perceptron_multiclass/fmnist/seed_2.json": "5fa46426427ac162da7fe7e131ef19fa90ead0d5525769f08840db885b1dce7c",
+    "snn_cuda/runs/publication_v23/frozen_sequence/summary.json": "3108ddaca5c1eb43aed6b5faabb2595a2b893bed5a83ea798f77ebc0ded8bce9",
+    "snn_cuda/runs/budget_tracking_v1/frozen_sequence/mnist_replay.json": "2b7919255da70a35b13a21a6b1c957ef5c7a9ec177698f0167b07a35ce5cc893",
+    "snn_cuda/runs/budget_tracking_v1/frozen_sequence/fmnist_replay.json": "98eca4a640d9b693516b02cd0552535eb9f6a1c8c217a5d2eadb39af217cc4d3",
+    "snn_cuda/runs/budget_tracking_v1/alignment_20260922/draft_deletion_manifest.json": "0a2cc79c9f50fefb51131957adace6810ab3ac3fd14793fd82c710671a5d891f"
+  },
+  "limitations": [
+    "Does not recompute predictions or replay training",
+    "Intervals and their protocol are retained, not reselected",
+    "Hash identity is not independent validation of historical execution"
+  ],
+  "audit_script_sha256": "e585b5cb03fac345b2aad4a46b091596311f94516f91f03897fa335ac81adfa1"
+}

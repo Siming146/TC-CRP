@@ -1,0 +1,2574 @@
+{
+  "scope": "file hashes and existing JSON fields only; no tensor inference",
+  "image": {
+    "artifact_audit_path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/artifact_audit.json",
+    "artifact_audit_sha256": "fed1fe05570f8c7871abaec2d093dea5c7ad15b04f134b6168fd92028b8c2a9b",
+    "checkpoint_count_recorded": 90,
+    "checkpoint_count_live": 90,
+    "checkpoints_missing": [],
+    "checkpoints_mismatch": [],
+    "validation_rows_recorded": 90,
+    "test_prediction_sets_recorded": 30,
+    "final_rows_recorded": 30,
+    "duplicate_validation_points": {},
+    "paired_arm_identity": {
+      "mnist/seed_101": {
+        "arms": [
+          {
+            "method": "A",
+            "split_sha256": "0336dd5bca04f4460e26dd3d69475ee958c7c4edcae785dff5a1ab01c16327a7",
+            "train_ids_sha256": "f4472e810024b528e577cb345751878892e4cd439f6ced2647375ab14b70978c",
+            "val_ids_sha256": "d794ea795f17903850dac43b88154804af160bc0cc91b67f246c60092893cccc",
+            "cache_sha256": "05bfdc66173e693bda71eb71c4af58b616376dc9e8da5bf0004057d9c680f27c",
+            "N_train": 53100,
+            "N_val": 5900
+          },
+          {
+            "method": "CUM",
+            "split_sha256": "0336dd5bca04f4460e26dd3d69475ee958c7c4edcae785dff5a1ab01c16327a7",
+            "train_ids_sha256": "f4472e810024b528e577cb345751878892e4cd439f6ced2647375ab14b70978c",
+            "val_ids_sha256": "d794ea795f17903850dac43b88154804af160bc0cc91b67f246c60092893cccc",
+            "cache_sha256": "05bfdc66173e693bda71eb71c4af58b616376dc9e8da5bf0004057d9c680f27c",
+            "N_train": 53100,
+            "N_val": 5900
+          },
+          {
+            "method": "H2",
+            "split_sha256": "0336dd5bca04f4460e26dd3d69475ee958c7c4edcae785dff5a1ab01c16327a7",
+            "train_ids_sha256": "f4472e810024b528e577cb345751878892e4cd439f6ced2647375ab14b70978c",
+            "val_ids_sha256": "d794ea795f17903850dac43b88154804af160bc0cc91b67f246c60092893cccc",
+            "cache_sha256": "05bfdc66173e693bda71eb71c4af58b616376dc9e8da5bf0004057d9c680f27c",
+            "N_train": 53100,
+            "N_val": 5900
+          }
+        ],
+        "shared_split": true,
+        "shared_cache": true,
+        "shared_train_ids": true,
+        "shared_val_ids": true
+      },
+      "mnist/seed_211": {
+        "arms": [
+          {
+            "method": "A",
+            "split_sha256": "47e40d7185c107f4dcb4e86b49d6a5f5ba74bc087af627b2c612730dcf9a6373",
+            "train_ids_sha256": "2cea15a7d975ae8be98590c0a507bf4cf3c67de2a7a12caccd69f71051fd8854",
+            "val_ids_sha256": "1d92ae0e20fab0129762fc857dd7edebbf529cbf1875b341228f4fd915c8737d",
+            "cache_sha256": "05bfdc66173e693bda71eb71c4af58b616376dc9e8da5bf0004057d9c680f27c",
+            "N_train": 53100,
+            "N_val": 5900
+          },
+          {
+            "method": "CUM",
+            "split_sha256": "47e40d7185c107f4dcb4e86b49d6a5f5ba74bc087af627b2c612730dcf9a6373",
+            "train_ids_sha256": "2cea15a7d975ae8be98590c0a507bf4cf3c67de2a7a12caccd69f71051fd8854",
+            "val_ids_sha256": "1d92ae0e20fab0129762fc857dd7edebbf529cbf1875b341228f4fd915c8737d",
+            "cache_sha256": "05bfdc66173e693bda71eb71c4af58b616376dc9e8da5bf0004057d9c680f27c",
+            "N_train": 53100,
+            "N_val": 5900
+          },
+          {
+            "method": "H2",
+            "split_sha256": "47e40d7185c107f4dcb4e86b49d6a5f5ba74bc087af627b2c612730dcf9a6373",
+            "train_ids_sha256": "2cea15a7d975ae8be98590c0a507bf4cf3c67de2a7a12caccd69f71051fd8854",
+            "val_ids_sha256": "1d92ae0e20fab0129762fc857dd7edebbf529cbf1875b341228f4fd915c8737d",
+            "cache_sha256": "05bfdc66173e693bda71eb71c4af58b616376dc9e8da5bf0004057d9c680f27c",
+            "N_train": 53100,
+            "N_val": 5900
+          }
+        ],
+        "shared_split": true,
+        "shared_cache": true,
+        "shared_train_ids": true,
+        "shared_val_ids": true
+      },
+      "mnist/seed_307": {
+        "arms": [
+          {
+            "method": "A",
+            "split_sha256": "af1e0973c5f74614205fbd1138e23cab7aa3bb562562a0784d5b8a452faa3d15",
+            "train_ids_sha256": "f59399ff1be7a1b0c21863c53c06b0c108d2f078575c8e00df8f0d4184d9823e",
+            "val_ids_sha256": "621b4f9e5023b269f5447cf972ff6cb6ca1d8d69ba52f5586e0ef499fb6fcd91",
+            "cache_sha256": "05bfdc66173e693bda71eb71c4af58b616376dc9e8da5bf0004057d9c680f27c",
+            "N_train": 53100,
+            "N_val": 5900
+          },
+          {
+            "method": "CUM",
+            "split_sha256": "af1e0973c5f74614205fbd1138e23cab7aa3bb562562a0784d5b8a452faa3d15",
+            "train_ids_sha256": "f59399ff1be7a1b0c21863c53c06b0c108d2f078575c8e00df8f0d4184d9823e",
+            "val_ids_sha256": "621b4f9e5023b269f5447cf972ff6cb6ca1d8d69ba52f5586e0ef499fb6fcd91",
+            "cache_sha256": "05bfdc66173e693bda71eb71c4af58b616376dc9e8da5bf0004057d9c680f27c",
+            "N_train": 53100,
+            "N_val": 5900
+          },
+          {
+            "method": "H2",
+            "split_sha256": "af1e0973c5f74614205fbd1138e23cab7aa3bb562562a0784d5b8a452faa3d15",
+            "train_ids_sha256": "f59399ff1be7a1b0c21863c53c06b0c108d2f078575c8e00df8f0d4184d9823e",
+            "val_ids_sha256": "621b4f9e5023b269f5447cf972ff6cb6ca1d8d69ba52f5586e0ef499fb6fcd91",
+            "cache_sha256": "05bfdc66173e693bda71eb71c4af58b616376dc9e8da5bf0004057d9c680f27c",
+            "N_train": 53100,
+            "N_val": 5900
+          }
+        ],
+        "shared_split": true,
+        "shared_cache": true,
+        "shared_train_ids": true,
+        "shared_val_ids": true
+      },
+      "mnist/seed_401": {
+        "arms": [
+          {
+            "method": "A",
+            "split_sha256": "d1e62506acf4d9d559eae19caf2d799ef974457631c547b537ac41caec22fa82",
+            "train_ids_sha256": "60713440ea85dd86bd9c8a5d54ff71195bb867eef56c4767334e112159e1f060",
+            "val_ids_sha256": "900dc829887c2de8d93b83ca00a10ab2aa9ce955b604fe53e4bd031a3b7813c2",
+            "cache_sha256": "05bfdc66173e693bda71eb71c4af58b616376dc9e8da5bf0004057d9c680f27c",
+            "N_train": 53100,
+            "N_val": 5900
+          },
+          {
+            "method": "CUM",
+            "split_sha256": "d1e62506acf4d9d559eae19caf2d799ef974457631c547b537ac41caec22fa82",
+            "train_ids_sha256": "60713440ea85dd86bd9c8a5d54ff71195bb867eef56c4767334e112159e1f060",
+            "val_ids_sha256": "900dc829887c2de8d93b83ca00a10ab2aa9ce955b604fe53e4bd031a3b7813c2",
+            "cache_sha256": "05bfdc66173e693bda71eb71c4af58b616376dc9e8da5bf0004057d9c680f27c",
+            "N_train": 53100,
+            "N_val": 5900
+          },
+          {
+            "method": "H2",
+            "split_sha256": "d1e62506acf4d9d559eae19caf2d799ef974457631c547b537ac41caec22fa82",
+            "train_ids_sha256": "60713440ea85dd86bd9c8a5d54ff71195bb867eef56c4767334e112159e1f060",
+            "val_ids_sha256": "900dc829887c2de8d93b83ca00a10ab2aa9ce955b604fe53e4bd031a3b7813c2",
+            "cache_sha256": "05bfdc66173e693bda71eb71c4af58b616376dc9e8da5bf0004057d9c680f27c",
+            "N_train": 53100,
+            "N_val": 5900
+          }
+        ],
+        "shared_split": true,
+        "shared_cache": true,
+        "shared_train_ids": true,
+        "shared_val_ids": true
+      },
+      "mnist/seed_503": {
+        "arms": [
+          {
+            "method": "A",
+            "split_sha256": "a09a2e2aad2f30ee7c6bdc5a6139aa40af1be26b2fbfd4a8d5653e0d69385134",
+            "train_ids_sha256": "3de433789675f5df09ddbfa7d3c198c9c0eef698cea5da74ab0c95173ba60304",
+            "val_ids_sha256": "39c084cb1587e988d238d607b87d4dee1b1bd67c8718e2f0ebf1cef6019a8a3b",
+            "cache_sha256": "05bfdc66173e693bda71eb71c4af58b616376dc9e8da5bf0004057d9c680f27c",
+            "N_train": 53100,
+            "N_val": 5900
+          },
+          {
+            "method": "CUM",
+            "split_sha256": "a09a2e2aad2f30ee7c6bdc5a6139aa40af1be26b2fbfd4a8d5653e0d69385134",
+            "train_ids_sha256": "3de433789675f5df09ddbfa7d3c198c9c0eef698cea5da74ab0c95173ba60304",
+            "val_ids_sha256": "39c084cb1587e988d238d607b87d4dee1b1bd67c8718e2f0ebf1cef6019a8a3b",
+            "cache_sha256": "05bfdc66173e693bda71eb71c4af58b616376dc9e8da5bf0004057d9c680f27c",
+            "N_train": 53100,
+            "N_val": 5900
+          },
+          {
+            "method": "H2",
+            "split_sha256": "a09a2e2aad2f30ee7c6bdc5a6139aa40af1be26b2fbfd4a8d5653e0d69385134",
+            "train_ids_sha256": "3de433789675f5df09ddbfa7d3c198c9c0eef698cea5da74ab0c95173ba60304",
+            "val_ids_sha256": "39c084cb1587e988d238d607b87d4dee1b1bd67c8718e2f0ebf1cef6019a8a3b",
+            "cache_sha256": "05bfdc66173e693bda71eb71c4af58b616376dc9e8da5bf0004057d9c680f27c",
+            "N_train": 53100,
+            "N_val": 5900
+          }
+        ],
+        "shared_split": true,
+        "shared_cache": true,
+        "shared_train_ids": true,
+        "shared_val_ids": true
+      },
+      "fmnist/seed_101": {
+        "arms": [
+          {
+            "method": "A",
+            "split_sha256": "0336dd5bca04f4460e26dd3d69475ee958c7c4edcae785dff5a1ab01c16327a7",
+            "train_ids_sha256": "f4472e810024b528e577cb345751878892e4cd439f6ced2647375ab14b70978c",
+            "val_ids_sha256": "d794ea795f17903850dac43b88154804af160bc0cc91b67f246c60092893cccc",
+            "cache_sha256": "8863f7647450da52b5b841cf15529526ad99211c6baa66a30ddb7f00448f136c",
+            "N_train": 53100,
+            "N_val": 5900
+          },
+          {
+            "method": "CUM",
+            "split_sha256": "0336dd5bca04f4460e26dd3d69475ee958c7c4edcae785dff5a1ab01c16327a7",
+            "train_ids_sha256": "f4472e810024b528e577cb345751878892e4cd439f6ced2647375ab14b70978c",
+            "val_ids_sha256": "d794ea795f17903850dac43b88154804af160bc0cc91b67f246c60092893cccc",
+            "cache_sha256": "8863f7647450da52b5b841cf15529526ad99211c6baa66a30ddb7f00448f136c",
+            "N_train": 53100,
+            "N_val": 5900
+          },
+          {
+            "method": "H2",
+            "split_sha256": "0336dd5bca04f4460e26dd3d69475ee958c7c4edcae785dff5a1ab01c16327a7",
+            "train_ids_sha256": "f4472e810024b528e577cb345751878892e4cd439f6ced2647375ab14b70978c",
+            "val_ids_sha256": "d794ea795f17903850dac43b88154804af160bc0cc91b67f246c60092893cccc",
+            "cache_sha256": "8863f7647450da52b5b841cf15529526ad99211c6baa66a30ddb7f00448f136c",
+            "N_train": 53100,
+            "N_val": 5900
+          }
+        ],
+        "shared_split": true,
+        "shared_cache": true,
+        "shared_train_ids": true,
+        "shared_val_ids": true
+      },
+      "fmnist/seed_211": {
+        "arms": [
+          {
+            "method": "A",
+            "split_sha256": "47e40d7185c107f4dcb4e86b49d6a5f5ba74bc087af627b2c612730dcf9a6373",
+            "train_ids_sha256": "2cea15a7d975ae8be98590c0a507bf4cf3c67de2a7a12caccd69f71051fd8854",
+            "val_ids_sha256": "1d92ae0e20fab0129762fc857dd7edebbf529cbf1875b341228f4fd915c8737d",
+            "cache_sha256": "8863f7647450da52b5b841cf15529526ad99211c6baa66a30ddb7f00448f136c",
+            "N_train": 53100,
+            "N_val": 5900
+          },
+          {
+            "method": "CUM",
+            "split_sha256": "47e40d7185c107f4dcb4e86b49d6a5f5ba74bc087af627b2c612730dcf9a6373",
+            "train_ids_sha256": "2cea15a7d975ae8be98590c0a507bf4cf3c67de2a7a12caccd69f71051fd8854",
+            "val_ids_sha256": "1d92ae0e20fab0129762fc857dd7edebbf529cbf1875b341228f4fd915c8737d",
+            "cache_sha256": "8863f7647450da52b5b841cf15529526ad99211c6baa66a30ddb7f00448f136c",
+            "N_train": 53100,
+            "N_val": 5900
+          },
+          {
+            "method": "H2",
+            "split_sha256": "47e40d7185c107f4dcb4e86b49d6a5f5ba74bc087af627b2c612730dcf9a6373",
+            "train_ids_sha256": "2cea15a7d975ae8be98590c0a507bf4cf3c67de2a7a12caccd69f71051fd8854",
+            "val_ids_sha256": "1d92ae0e20fab0129762fc857dd7edebbf529cbf1875b341228f4fd915c8737d",
+            "cache_sha256": "8863f7647450da52b5b841cf15529526ad99211c6baa66a30ddb7f00448f136c",
+            "N_train": 53100,
+            "N_val": 5900
+          }
+        ],
+        "shared_split": true,
+        "shared_cache": true,
+        "shared_train_ids": true,
+        "shared_val_ids": true
+      },
+      "fmnist/seed_307": {
+        "arms": [
+          {
+            "method": "A",
+            "split_sha256": "af1e0973c5f74614205fbd1138e23cab7aa3bb562562a0784d5b8a452faa3d15",
+            "train_ids_sha256": "f59399ff1be7a1b0c21863c53c06b0c108d2f078575c8e00df8f0d4184d9823e",
+            "val_ids_sha256": "621b4f9e5023b269f5447cf972ff6cb6ca1d8d69ba52f5586e0ef499fb6fcd91",
+            "cache_sha256": "8863f7647450da52b5b841cf15529526ad99211c6baa66a30ddb7f00448f136c",
+            "N_train": 53100,
+            "N_val": 5900
+          },
+          {
+            "method": "CUM",
+            "split_sha256": "af1e0973c5f74614205fbd1138e23cab7aa3bb562562a0784d5b8a452faa3d15",
+            "train_ids_sha256": "f59399ff1be7a1b0c21863c53c06b0c108d2f078575c8e00df8f0d4184d9823e",
+            "val_ids_sha256": "621b4f9e5023b269f5447cf972ff6cb6ca1d8d69ba52f5586e0ef499fb6fcd91",
+            "cache_sha256": "8863f7647450da52b5b841cf15529526ad99211c6baa66a30ddb7f00448f136c",
+            "N_train": 53100,
+            "N_val": 5900
+          },
+          {
+            "method": "H2",
+            "split_sha256": "af1e0973c5f74614205fbd1138e23cab7aa3bb562562a0784d5b8a452faa3d15",
+            "train_ids_sha256": "f59399ff1be7a1b0c21863c53c06b0c108d2f078575c8e00df8f0d4184d9823e",
+            "val_ids_sha256": "621b4f9e5023b269f5447cf972ff6cb6ca1d8d69ba52f5586e0ef499fb6fcd91",
+            "cache_sha256": "8863f7647450da52b5b841cf15529526ad99211c6baa66a30ddb7f00448f136c",
+            "N_train": 53100,
+            "N_val": 5900
+          }
+        ],
+        "shared_split": true,
+        "shared_cache": true,
+        "shared_train_ids": true,
+        "shared_val_ids": true
+      },
+      "fmnist/seed_401": {
+        "arms": [
+          {
+            "method": "A",
+            "split_sha256": "d1e62506acf4d9d559eae19caf2d799ef974457631c547b537ac41caec22fa82",
+            "train_ids_sha256": "60713440ea85dd86bd9c8a5d54ff71195bb867eef56c4767334e112159e1f060",
+            "val_ids_sha256": "900dc829887c2de8d93b83ca00a10ab2aa9ce955b604fe53e4bd031a3b7813c2",
+            "cache_sha256": "8863f7647450da52b5b841cf15529526ad99211c6baa66a30ddb7f00448f136c",
+            "N_train": 53100,
+            "N_val": 5900
+          },
+          {
+            "method": "CUM",
+            "split_sha256": "d1e62506acf4d9d559eae19caf2d799ef974457631c547b537ac41caec22fa82",
+            "train_ids_sha256": "60713440ea85dd86bd9c8a5d54ff71195bb867eef56c4767334e112159e1f060",
+            "val_ids_sha256": "900dc829887c2de8d93b83ca00a10ab2aa9ce955b604fe53e4bd031a3b7813c2",
+            "cache_sha256": "8863f7647450da52b5b841cf15529526ad99211c6baa66a30ddb7f00448f136c",
+            "N_train": 53100,
+            "N_val": 5900
+          },
+          {
+            "method": "H2",
+            "split_sha256": "d1e62506acf4d9d559eae19caf2d799ef974457631c547b537ac41caec22fa82",
+            "train_ids_sha256": "60713440ea85dd86bd9c8a5d54ff71195bb867eef56c4767334e112159e1f060",
+            "val_ids_sha256": "900dc829887c2de8d93b83ca00a10ab2aa9ce955b604fe53e4bd031a3b7813c2",
+            "cache_sha256": "8863f7647450da52b5b841cf15529526ad99211c6baa66a30ddb7f00448f136c",
+            "N_train": 53100,
+            "N_val": 5900
+          }
+        ],
+        "shared_split": true,
+        "shared_cache": true,
+        "shared_train_ids": true,
+        "shared_val_ids": true
+      },
+      "fmnist/seed_503": {
+        "arms": [
+          {
+            "method": "A",
+            "split_sha256": "a09a2e2aad2f30ee7c6bdc5a6139aa40af1be26b2fbfd4a8d5653e0d69385134",
+            "train_ids_sha256": "3de433789675f5df09ddbfa7d3c198c9c0eef698cea5da74ab0c95173ba60304",
+            "val_ids_sha256": "39c084cb1587e988d238d607b87d4dee1b1bd67c8718e2f0ebf1cef6019a8a3b",
+            "cache_sha256": "8863f7647450da52b5b841cf15529526ad99211c6baa66a30ddb7f00448f136c",
+            "N_train": 53100,
+            "N_val": 5900
+          },
+          {
+            "method": "CUM",
+            "split_sha256": "a09a2e2aad2f30ee7c6bdc5a6139aa40af1be26b2fbfd4a8d5653e0d69385134",
+            "train_ids_sha256": "3de433789675f5df09ddbfa7d3c198c9c0eef698cea5da74ab0c95173ba60304",
+            "val_ids_sha256": "39c084cb1587e988d238d607b87d4dee1b1bd67c8718e2f0ebf1cef6019a8a3b",
+            "cache_sha256": "8863f7647450da52b5b841cf15529526ad99211c6baa66a30ddb7f00448f136c",
+            "N_train": 53100,
+            "N_val": 5900
+          },
+          {
+            "method": "H2",
+            "split_sha256": "a09a2e2aad2f30ee7c6bdc5a6139aa40af1be26b2fbfd4a8d5653e0d69385134",
+            "train_ids_sha256": "3de433789675f5df09ddbfa7d3c198c9c0eef698cea5da74ab0c95173ba60304",
+            "val_ids_sha256": "39c084cb1587e988d238d607b87d4dee1b1bd67c8718e2f0ebf1cef6019a8a3b",
+            "cache_sha256": "8863f7647450da52b5b841cf15529526ad99211c6baa66a30ddb7f00448f136c",
+            "N_train": 53100,
+            "N_val": 5900
+          }
+        ],
+        "shared_split": true,
+        "shared_cache": true,
+        "shared_train_ids": true,
+        "shared_val_ids": true
+      }
+    },
+    "checkpoints": [
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 101,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_101/budget_3187200.pt",
+        "expected_sha256": "200a4926fedef2f7ac4f3d426c2eb0f1d64d93da52382fd9379999d59da26b41",
+        "actual_sha256": "200a4926fedef2f7ac4f3d426c2eb0f1d64d93da52382fd9379999d59da26b41",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 101,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_101/budget_6374400.pt",
+        "expected_sha256": "49cddefd888dc9a629084d399855fbb1f3655fcc0b09d72bfd68e210b42b6689",
+        "actual_sha256": "49cddefd888dc9a629084d399855fbb1f3655fcc0b09d72bfd68e210b42b6689",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 101,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_101/budget_12748800.pt",
+        "expected_sha256": "cf86bfd935bf3fdfe39417bad798d59f7b3f559bf76797eec67e983c10bea43c",
+        "actual_sha256": "cf86bfd935bf3fdfe39417bad798d59f7b3f559bf76797eec67e983c10bea43c",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 101,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_101/budget_3187200.pt",
+        "expected_sha256": "7f985b4bef30184f05707ab7cfd508130c2f998ba909d59a5638f0ddab9ab953",
+        "actual_sha256": "7f985b4bef30184f05707ab7cfd508130c2f998ba909d59a5638f0ddab9ab953",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 101,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_101/budget_6374400.pt",
+        "expected_sha256": "83ee2d9763f9abf9dcfeaa6c43a3fcf50b9007d39380224b13d7c1750ef0f8b2",
+        "actual_sha256": "83ee2d9763f9abf9dcfeaa6c43a3fcf50b9007d39380224b13d7c1750ef0f8b2",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 101,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_101/budget_12748800.pt",
+        "expected_sha256": "44196ede03b0d420c5d8c166dff03d7f3de7d422909967ba386b29cd65267d0f",
+        "actual_sha256": "44196ede03b0d420c5d8c166dff03d7f3de7d422909967ba386b29cd65267d0f",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 101,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_101/budget_3187200.pt",
+        "expected_sha256": "79bd8eecf156e6e9e8954b3b94f13f44d85828f672d6d84818dea2fe43c8c5c2",
+        "actual_sha256": "79bd8eecf156e6e9e8954b3b94f13f44d85828f672d6d84818dea2fe43c8c5c2",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 101,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_101/budget_6374400.pt",
+        "expected_sha256": "f5f8f5a6cb3017edb40d13864749965f4e1024b3feeba0734313423505211780",
+        "actual_sha256": "f5f8f5a6cb3017edb40d13864749965f4e1024b3feeba0734313423505211780",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 101,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_101/budget_12748800.pt",
+        "expected_sha256": "434c3941b2d1142ad0820526f5a4db31089c7a01e4bfe40cf821cac341877b54",
+        "actual_sha256": "434c3941b2d1142ad0820526f5a4db31089c7a01e4bfe40cf821cac341877b54",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 101,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_101/budget_3187200.pt",
+        "expected_sha256": "7288d0aeb852cac6f40f868c4020a3055849746159944b4a634324c59266b1f5",
+        "actual_sha256": "7288d0aeb852cac6f40f868c4020a3055849746159944b4a634324c59266b1f5",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 101,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_101/budget_6374400.pt",
+        "expected_sha256": "e461ccc62872bcd4c7633e250a88da154cef4cc4daccfd1e5f626be9c9e97130",
+        "actual_sha256": "e461ccc62872bcd4c7633e250a88da154cef4cc4daccfd1e5f626be9c9e97130",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 101,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_101/budget_12748800.pt",
+        "expected_sha256": "a82439b441b7996594611b860e40c2b07487381964807094befb91c64e816cb2",
+        "actual_sha256": "a82439b441b7996594611b860e40c2b07487381964807094befb91c64e816cb2",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 101,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_101/budget_3187200.pt",
+        "expected_sha256": "b410c80001ba525d4f351a887821a4da3931dda694529d6d4e6c59c33eb76a16",
+        "actual_sha256": "b410c80001ba525d4f351a887821a4da3931dda694529d6d4e6c59c33eb76a16",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 101,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_101/budget_6374400.pt",
+        "expected_sha256": "337a414a979f3e93817a571e26df1379a8df7bc6cc75875e4f324b6c0800515b",
+        "actual_sha256": "337a414a979f3e93817a571e26df1379a8df7bc6cc75875e4f324b6c0800515b",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 101,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_101/budget_12748800.pt",
+        "expected_sha256": "7b4c469a08f860e6b99c7ae87fa00b786917cbbcf3f5071cc999fbb4c6e3decc",
+        "actual_sha256": "7b4c469a08f860e6b99c7ae87fa00b786917cbbcf3f5071cc999fbb4c6e3decc",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 101,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_101/budget_3187200.pt",
+        "expected_sha256": "d52514b1aa1ee9e4630c90e042338776d407a2441c51bb85f5a0bf9cfcb789bc",
+        "actual_sha256": "d52514b1aa1ee9e4630c90e042338776d407a2441c51bb85f5a0bf9cfcb789bc",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 101,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_101/budget_6374400.pt",
+        "expected_sha256": "5c758c4e01f3ba44a06fcc5af83f30ad421040f6e74b5cf57a6d9bdadfdaec46",
+        "actual_sha256": "5c758c4e01f3ba44a06fcc5af83f30ad421040f6e74b5cf57a6d9bdadfdaec46",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 101,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_101/budget_12748800.pt",
+        "expected_sha256": "02d7f05436f50d5f368d47949fe811c350280cf3787c2908c4f9c7c4378ce65c",
+        "actual_sha256": "02d7f05436f50d5f368d47949fe811c350280cf3787c2908c4f9c7c4378ce65c",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 211,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_211/budget_3187200.pt",
+        "expected_sha256": "91c950bf63913ff72e907ac10046f6701a01996d88819504b1bc718ae42687ef",
+        "actual_sha256": "91c950bf63913ff72e907ac10046f6701a01996d88819504b1bc718ae42687ef",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 211,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_211/budget_6374400.pt",
+        "expected_sha256": "b8e1d8fa51002947cb1ac0a0f17e45560479d800d9dcdedb6e6d60f3564c083b",
+        "actual_sha256": "b8e1d8fa51002947cb1ac0a0f17e45560479d800d9dcdedb6e6d60f3564c083b",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 211,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_211/budget_12748800.pt",
+        "expected_sha256": "dcbd16fe9ec5d62e60810dfbeb563ddadded76d8197377bae7112e845caee05f",
+        "actual_sha256": "dcbd16fe9ec5d62e60810dfbeb563ddadded76d8197377bae7112e845caee05f",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 211,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_211/budget_3187200.pt",
+        "expected_sha256": "1e80ef44c304b56417b724f2c4f7f9fd250d7eefd6bccfca6c44d3acdc63a7e5",
+        "actual_sha256": "1e80ef44c304b56417b724f2c4f7f9fd250d7eefd6bccfca6c44d3acdc63a7e5",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 211,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_211/budget_6374400.pt",
+        "expected_sha256": "9bc59a89f35df722ec971e17f4faff48db076c2dff3995554f435a3d9c91910c",
+        "actual_sha256": "9bc59a89f35df722ec971e17f4faff48db076c2dff3995554f435a3d9c91910c",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 211,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_211/budget_12748800.pt",
+        "expected_sha256": "9d60de3507bb4ba56b2fb630642f36502e5441f75884f77f5020c32c87ddf8a7",
+        "actual_sha256": "9d60de3507bb4ba56b2fb630642f36502e5441f75884f77f5020c32c87ddf8a7",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 211,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_211/budget_3187200.pt",
+        "expected_sha256": "c8024a80dfd56988143e775eac7be48fff5953cfbfedfa934d98b3d4ec0b3373",
+        "actual_sha256": "c8024a80dfd56988143e775eac7be48fff5953cfbfedfa934d98b3d4ec0b3373",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 211,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_211/budget_6374400.pt",
+        "expected_sha256": "a6ca4a88ef933dd0fc05a70b5e3863fa6db163e7a9bf3a713770d57ab855b1ac",
+        "actual_sha256": "a6ca4a88ef933dd0fc05a70b5e3863fa6db163e7a9bf3a713770d57ab855b1ac",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 211,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_211/budget_12748800.pt",
+        "expected_sha256": "3daaec3ca367fe05805fa1151a5b69d0587b7a1ccbd7ee8ec9dc4e4ee2ba92db",
+        "actual_sha256": "3daaec3ca367fe05805fa1151a5b69d0587b7a1ccbd7ee8ec9dc4e4ee2ba92db",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 211,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_211/budget_3187200.pt",
+        "expected_sha256": "96feede6c9222529d78367880f6d6cc584a2f4ea6068007c2207e902b05de740",
+        "actual_sha256": "96feede6c9222529d78367880f6d6cc584a2f4ea6068007c2207e902b05de740",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 211,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_211/budget_6374400.pt",
+        "expected_sha256": "fdfcaf6e3bc05165c478c8500a19020949d318b010f614bee0223c5d6710cb7c",
+        "actual_sha256": "fdfcaf6e3bc05165c478c8500a19020949d318b010f614bee0223c5d6710cb7c",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 211,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_211/budget_12748800.pt",
+        "expected_sha256": "ebb7f1901d73deb35a2695986c9390691b48be316d0367c9dfa70c9622d7a1f9",
+        "actual_sha256": "ebb7f1901d73deb35a2695986c9390691b48be316d0367c9dfa70c9622d7a1f9",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 211,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_211/budget_3187200.pt",
+        "expected_sha256": "9a80554e85f896e6a40cef059fecec3727dd3109dc62b3b9fb0052b57c0c4705",
+        "actual_sha256": "9a80554e85f896e6a40cef059fecec3727dd3109dc62b3b9fb0052b57c0c4705",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 211,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_211/budget_6374400.pt",
+        "expected_sha256": "15c09755361d1ef5a7cc64af5ff4ee7cfcd26f27d64efe8b26f6de074f0afc86",
+        "actual_sha256": "15c09755361d1ef5a7cc64af5ff4ee7cfcd26f27d64efe8b26f6de074f0afc86",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 211,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_211/budget_12748800.pt",
+        "expected_sha256": "a8f44229d255b2b4044993f5898840e61861e5cd7525db376f184073a924619b",
+        "actual_sha256": "a8f44229d255b2b4044993f5898840e61861e5cd7525db376f184073a924619b",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 211,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_211/budget_3187200.pt",
+        "expected_sha256": "26faf8a17e36af7a82ff0b3a48c0916064c9a485148d21062b8acecda2ea4c48",
+        "actual_sha256": "26faf8a17e36af7a82ff0b3a48c0916064c9a485148d21062b8acecda2ea4c48",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 211,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_211/budget_6374400.pt",
+        "expected_sha256": "9f46bb806376db160027852a9f2945acd37fe81c600e76c4e906d978cbd9e5ba",
+        "actual_sha256": "9f46bb806376db160027852a9f2945acd37fe81c600e76c4e906d978cbd9e5ba",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 211,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_211/budget_12748800.pt",
+        "expected_sha256": "282dc810d03512433cac2bad06a3a4ae5b8459b95443a60de072b0b2b34fc660",
+        "actual_sha256": "282dc810d03512433cac2bad06a3a4ae5b8459b95443a60de072b0b2b34fc660",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 307,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_307/budget_3187200.pt",
+        "expected_sha256": "1078a641b426be63aaa3d81f8054ac890d711ac571d5706e700af4dd2f6a8f43",
+        "actual_sha256": "1078a641b426be63aaa3d81f8054ac890d711ac571d5706e700af4dd2f6a8f43",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 307,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_307/budget_6374400.pt",
+        "expected_sha256": "68d2cd395a6ff38c90f183f1586bb0e0cda16a5c249300ec651b7f1c4b8b9b55",
+        "actual_sha256": "68d2cd395a6ff38c90f183f1586bb0e0cda16a5c249300ec651b7f1c4b8b9b55",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 307,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_307/budget_12748800.pt",
+        "expected_sha256": "6a174d18e90cbc23dfd0b79cc5c3d4b68987c9cded44152f11b1209e57e0c5ec",
+        "actual_sha256": "6a174d18e90cbc23dfd0b79cc5c3d4b68987c9cded44152f11b1209e57e0c5ec",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 307,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_307/budget_3187200.pt",
+        "expected_sha256": "30768180caeefde4eb4fcb95afa1e2789056f5c35bfb1894a635c2492ededf79",
+        "actual_sha256": "30768180caeefde4eb4fcb95afa1e2789056f5c35bfb1894a635c2492ededf79",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 307,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_307/budget_6374400.pt",
+        "expected_sha256": "b178bd5454e52a9f3d16ce47481cb64159f33b032c1b60fc52c32c485feef9a5",
+        "actual_sha256": "b178bd5454e52a9f3d16ce47481cb64159f33b032c1b60fc52c32c485feef9a5",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 307,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_307/budget_12748800.pt",
+        "expected_sha256": "55c5955d7362ca6975b5d1dbc14150008b749eadb52360e072aa1bdc2d946394",
+        "actual_sha256": "55c5955d7362ca6975b5d1dbc14150008b749eadb52360e072aa1bdc2d946394",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 307,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_307/budget_3187200.pt",
+        "expected_sha256": "4ba178e4e3aace691bf8e64ddcec12f656b4507a5528930cafb5e95f7db3531a",
+        "actual_sha256": "4ba178e4e3aace691bf8e64ddcec12f656b4507a5528930cafb5e95f7db3531a",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 307,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_307/budget_6374400.pt",
+        "expected_sha256": "03f8b7b4c4f6ebadf6ecfff382066681b106a20317f738735e8c19d75976d446",
+        "actual_sha256": "03f8b7b4c4f6ebadf6ecfff382066681b106a20317f738735e8c19d75976d446",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 307,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_307/budget_12748800.pt",
+        "expected_sha256": "8b14bd02c3ef5318ccfa55111d46996b69b6b5ace850d353b2b273e42a967110",
+        "actual_sha256": "8b14bd02c3ef5318ccfa55111d46996b69b6b5ace850d353b2b273e42a967110",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 307,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_307/budget_3187200.pt",
+        "expected_sha256": "af700899ce22fdd45cf52dedca0feb9812e29e99025f1386ddb41170429a0579",
+        "actual_sha256": "af700899ce22fdd45cf52dedca0feb9812e29e99025f1386ddb41170429a0579",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 307,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_307/budget_6374400.pt",
+        "expected_sha256": "a0001fbb6ce9226cefabc127928747f6eeaa1ca23f8f484cc55b206e857a4b14",
+        "actual_sha256": "a0001fbb6ce9226cefabc127928747f6eeaa1ca23f8f484cc55b206e857a4b14",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 307,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_307/budget_12748800.pt",
+        "expected_sha256": "f33593bd49efbe3a6a24c69f72d1918915981dce0e89af1f1237bdeb5730a138",
+        "actual_sha256": "f33593bd49efbe3a6a24c69f72d1918915981dce0e89af1f1237bdeb5730a138",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 307,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_307/budget_3187200.pt",
+        "expected_sha256": "b03b4fb84958d5cd684ff9ea449edd1950c657e05f5a405700b6673d3c8bf72b",
+        "actual_sha256": "b03b4fb84958d5cd684ff9ea449edd1950c657e05f5a405700b6673d3c8bf72b",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 307,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_307/budget_6374400.pt",
+        "expected_sha256": "dfb0857221d0c1c038d6f133730639d725d52ea10076c810c4af04f63afd7dd1",
+        "actual_sha256": "dfb0857221d0c1c038d6f133730639d725d52ea10076c810c4af04f63afd7dd1",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 307,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_307/budget_12748800.pt",
+        "expected_sha256": "d0b3ba5b3f81193888b1f3bb1d36fe590897d90c81418098e7d28e61b3cd0ab7",
+        "actual_sha256": "d0b3ba5b3f81193888b1f3bb1d36fe590897d90c81418098e7d28e61b3cd0ab7",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 307,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_307/budget_3187200.pt",
+        "expected_sha256": "fac4d98a019fe7a6694c17980f5a231e922cdf39626df8649dfc7d80b53311cf",
+        "actual_sha256": "fac4d98a019fe7a6694c17980f5a231e922cdf39626df8649dfc7d80b53311cf",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 307,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_307/budget_6374400.pt",
+        "expected_sha256": "bdda5b7fc20ac50541e7ef798a8be7d0bbc86a80a13fdfab9ea429342ed8b15b",
+        "actual_sha256": "bdda5b7fc20ac50541e7ef798a8be7d0bbc86a80a13fdfab9ea429342ed8b15b",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 307,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_307/budget_12748800.pt",
+        "expected_sha256": "95ebf1f976f0ac4fd9d054a7c514caeb17228421ab5a632cc28b93536b277d37",
+        "actual_sha256": "95ebf1f976f0ac4fd9d054a7c514caeb17228421ab5a632cc28b93536b277d37",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 401,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_401/budget_3187200.pt",
+        "expected_sha256": "a6b279afc73c16dfc89383d91a6e22a4381b975cd79de40e53cb1a4e3c114879",
+        "actual_sha256": "a6b279afc73c16dfc89383d91a6e22a4381b975cd79de40e53cb1a4e3c114879",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 401,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_401/budget_6374400.pt",
+        "expected_sha256": "283474489db8e4a33cd441498beb2b72204e6b9c46e143559188d47a530eb333",
+        "actual_sha256": "283474489db8e4a33cd441498beb2b72204e6b9c46e143559188d47a530eb333",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 401,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_401/budget_12748800.pt",
+        "expected_sha256": "d65bf57494250b7ed22eac8d2c395a119eeaaf39770b08912bb4acf4015eb310",
+        "actual_sha256": "d65bf57494250b7ed22eac8d2c395a119eeaaf39770b08912bb4acf4015eb310",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 401,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_401/budget_3187200.pt",
+        "expected_sha256": "0de57b9bf108916b00b92e1064befaff6153390bab24b9442dfeccb678125ca0",
+        "actual_sha256": "0de57b9bf108916b00b92e1064befaff6153390bab24b9442dfeccb678125ca0",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 401,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_401/budget_6374400.pt",
+        "expected_sha256": "9e7af6aab9ed528c7bbd914454bcc3c55def8617891e93d95eaf7120574992a8",
+        "actual_sha256": "9e7af6aab9ed528c7bbd914454bcc3c55def8617891e93d95eaf7120574992a8",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 401,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_401/budget_12748800.pt",
+        "expected_sha256": "e6e127c9f8e1fd1a7b3aadee62bab191ee7d955c8c63b1828771dfdd432e640f",
+        "actual_sha256": "e6e127c9f8e1fd1a7b3aadee62bab191ee7d955c8c63b1828771dfdd432e640f",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 401,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_401/budget_3187200.pt",
+        "expected_sha256": "94c363eda8fc91a047ec40f139460a6a02b32bd898f06c110ecc2d3c596c0c76",
+        "actual_sha256": "94c363eda8fc91a047ec40f139460a6a02b32bd898f06c110ecc2d3c596c0c76",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 401,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_401/budget_6374400.pt",
+        "expected_sha256": "646737a0a1449232bb9d86968ddcdf687c4ca9385eb495d58a676fc4b7914998",
+        "actual_sha256": "646737a0a1449232bb9d86968ddcdf687c4ca9385eb495d58a676fc4b7914998",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 401,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_401/budget_12748800.pt",
+        "expected_sha256": "a17170e90ab8d9c99930cd221d69fb7c43f176b660e449015771ed762ab71789",
+        "actual_sha256": "a17170e90ab8d9c99930cd221d69fb7c43f176b660e449015771ed762ab71789",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 401,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_401/budget_3187200.pt",
+        "expected_sha256": "0485dc90f21b7ba3f9e557bff9f3afa3b4ceb4df24348f26e92b190501af56ed",
+        "actual_sha256": "0485dc90f21b7ba3f9e557bff9f3afa3b4ceb4df24348f26e92b190501af56ed",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 401,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_401/budget_6374400.pt",
+        "expected_sha256": "2cf56e686dc7f616781114bc411cbe3b2a29f303055ebbd494bf4db5fce131c2",
+        "actual_sha256": "2cf56e686dc7f616781114bc411cbe3b2a29f303055ebbd494bf4db5fce131c2",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 401,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_401/budget_12748800.pt",
+        "expected_sha256": "995df1cf36e471b1c4f42c7caaad2fd7aaa6508f3be374f79c355a9c6ebebcc4",
+        "actual_sha256": "995df1cf36e471b1c4f42c7caaad2fd7aaa6508f3be374f79c355a9c6ebebcc4",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 401,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_401/budget_3187200.pt",
+        "expected_sha256": "ed005d7cde6f8d7501234356bdd015156d4cd35b7202396a36d18dff4ad5feb8",
+        "actual_sha256": "ed005d7cde6f8d7501234356bdd015156d4cd35b7202396a36d18dff4ad5feb8",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 401,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_401/budget_6374400.pt",
+        "expected_sha256": "b26be2de50e6d26cf92a09188a2f385eb393d4e2349bb0c24061c68df108abd5",
+        "actual_sha256": "b26be2de50e6d26cf92a09188a2f385eb393d4e2349bb0c24061c68df108abd5",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 401,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_401/budget_12748800.pt",
+        "expected_sha256": "497ac179e69476854d7b2b18bfac1f7d1339eca9be7511ffe9d335e41b3ae0da",
+        "actual_sha256": "497ac179e69476854d7b2b18bfac1f7d1339eca9be7511ffe9d335e41b3ae0da",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 401,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_401/budget_3187200.pt",
+        "expected_sha256": "0bd85741f226a0edef63bf190a29c5f5c317a3c182e4016aa2e23990de964dd5",
+        "actual_sha256": "0bd85741f226a0edef63bf190a29c5f5c317a3c182e4016aa2e23990de964dd5",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 401,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_401/budget_6374400.pt",
+        "expected_sha256": "274587e023b1f7ed9be57be512ccb60e72cdafbb6b7bc7f211e1dd2547c6e88b",
+        "actual_sha256": "274587e023b1f7ed9be57be512ccb60e72cdafbb6b7bc7f211e1dd2547c6e88b",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 401,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_401/budget_12748800.pt",
+        "expected_sha256": "c973746b93d9d2e6536eaeed08a3cc5a457b3bf0b7eafe5a1e5a1e262f40887d",
+        "actual_sha256": "c973746b93d9d2e6536eaeed08a3cc5a457b3bf0b7eafe5a1e5a1e262f40887d",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 503,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_503/budget_3187200.pt",
+        "expected_sha256": "a69ad86448e6ff685c2002add6634ebe691e041689a0b8ca612c0eb9c6f82e50",
+        "actual_sha256": "a69ad86448e6ff685c2002add6634ebe691e041689a0b8ca612c0eb9c6f82e50",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 503,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_503/budget_6374400.pt",
+        "expected_sha256": "8d6c4be79ea065fa720c048ba2e5773c0fc68695d35ce9b757b0915b099caaf6",
+        "actual_sha256": "8d6c4be79ea065fa720c048ba2e5773c0fc68695d35ce9b757b0915b099caaf6",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 503,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_503/budget_12748800.pt",
+        "expected_sha256": "829259efbf55c1760f0a47cb431531987f8cc3f597074f4911218fd614208ea2",
+        "actual_sha256": "829259efbf55c1760f0a47cb431531987f8cc3f597074f4911218fd614208ea2",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 503,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_503/budget_3187200.pt",
+        "expected_sha256": "40087c04c3b79f5cfd5259f4b70a8cb9a1f3c650c19e32aea54d60cfc9137c64",
+        "actual_sha256": "40087c04c3b79f5cfd5259f4b70a8cb9a1f3c650c19e32aea54d60cfc9137c64",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 503,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_503/budget_6374400.pt",
+        "expected_sha256": "f3c6291440af4e5c0a57cc3a82f2936ca8a2ad95f61c13b23fec42b8a1f20d43",
+        "actual_sha256": "f3c6291440af4e5c0a57cc3a82f2936ca8a2ad95f61c13b23fec42b8a1f20d43",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 503,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_503/budget_12748800.pt",
+        "expected_sha256": "eae25a1fc3cccf328d0d4bb75bb1b9bc97fdf0ab7bb018d6be491503834ab53c",
+        "actual_sha256": "eae25a1fc3cccf328d0d4bb75bb1b9bc97fdf0ab7bb018d6be491503834ab53c",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 503,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_503/budget_3187200.pt",
+        "expected_sha256": "1ff1c0be9bec793bfffc561ebacdbab03c1098ee5225cc6547945e694648b2e9",
+        "actual_sha256": "1ff1c0be9bec793bfffc561ebacdbab03c1098ee5225cc6547945e694648b2e9",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 503,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_503/budget_6374400.pt",
+        "expected_sha256": "ae3537bafcd18c89c4f87076ae50e42f3ebc1254d300d97cb954b9626ab7793f",
+        "actual_sha256": "ae3537bafcd18c89c4f87076ae50e42f3ebc1254d300d97cb954b9626ab7793f",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 503,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_503/budget_12748800.pt",
+        "expected_sha256": "2350940ab8880f223d9bd98a6068388f6e22b114dd1311c9d684fd0b23ef83e1",
+        "actual_sha256": "2350940ab8880f223d9bd98a6068388f6e22b114dd1311c9d684fd0b23ef83e1",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 503,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_503/budget_3187200.pt",
+        "expected_sha256": "8ff4441d618ce839d041123d89ddb41db4720d3262b091066d4a85c38eb55294",
+        "actual_sha256": "8ff4441d618ce839d041123d89ddb41db4720d3262b091066d4a85c38eb55294",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 503,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_503/budget_6374400.pt",
+        "expected_sha256": "d095bf2dfb44f3ace2b8f6159a0f71b55668a9f1d4270cd0d7fee1a6056adb36",
+        "actual_sha256": "d095bf2dfb44f3ace2b8f6159a0f71b55668a9f1d4270cd0d7fee1a6056adb36",
+        "match": true
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 503,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_503/budget_12748800.pt",
+        "expected_sha256": "389d65e5caabcbc030961d2921e604b90f6e3071a2927cb4b9011231cdbd98ac",
+        "actual_sha256": "389d65e5caabcbc030961d2921e604b90f6e3071a2927cb4b9011231cdbd98ac",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 503,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_503/budget_3187200.pt",
+        "expected_sha256": "1cdebedb25d7713318ee810523ad2db38b3601cf7f5ff3fd436391dad6b56a15",
+        "actual_sha256": "1cdebedb25d7713318ee810523ad2db38b3601cf7f5ff3fd436391dad6b56a15",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 503,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_503/budget_6374400.pt",
+        "expected_sha256": "2891abdc6c4b169cb0bfe765d8894bc350cda7a95f749f93c8a8b44f565aac16",
+        "actual_sha256": "2891abdc6c4b169cb0bfe765d8894bc350cda7a95f749f93c8a8b44f565aac16",
+        "match": true
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 503,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_503/budget_12748800.pt",
+        "expected_sha256": "6a2b012796717acfef18aa40e28aa385a5ee43e302c176ba629197e936cb59aa",
+        "actual_sha256": "6a2b012796717acfef18aa40e28aa385a5ee43e302c176ba629197e936cb59aa",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 503,
+        "J": 3187200,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_503/budget_3187200.pt",
+        "expected_sha256": "948f8a3d434d6176a9d2d3344a7fcf099edac3a24fa06dd0a75453adaecaf649",
+        "actual_sha256": "948f8a3d434d6176a9d2d3344a7fcf099edac3a24fa06dd0a75453adaecaf649",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 503,
+        "J": 6374400,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_503/budget_6374400.pt",
+        "expected_sha256": "9cd1534681d789dbfded4b3fe901b377faa9b5650fcb2eadfcb00e21888a453b",
+        "actual_sha256": "9cd1534681d789dbfded4b3fe901b377faa9b5650fcb2eadfcb00e21888a453b",
+        "match": true
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 503,
+        "J": 12748800,
+        "path": "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_503/budget_12748800.pt",
+        "expected_sha256": "017bb6a4e4dfb9f0b888c3308ecce262cf7fa1ec15abde4b6a8c985ce87dc04e",
+        "actual_sha256": "017bb6a4e4dfb9f0b888c3308ecce262cf7fa1ec15abde4b6a8c985ce87dc04e",
+        "match": true
+      }
+    ],
+    "validation_rows": [
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 101,
+        "J": 3187200,
+        "accuracy": 0.8508474576271187,
+        "samples_seen": 169156,
+        "epoch": 4
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 101,
+        "J": 6374400,
+        "accuracy": 0.8554237288135593,
+        "samples_seen": 341000,
+        "epoch": 7
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 101,
+        "J": 12748800,
+        "accuracy": 0.8686440677966102,
+        "samples_seen": 685968,
+        "epoch": 13
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 101,
+        "J": 3187200,
+        "accuracy": 0.8705084745762712,
+        "samples_seen": 173892,
+        "epoch": 4
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 101,
+        "J": 6374400,
+        "accuracy": 0.8866101694915254,
+        "samples_seen": 350984,
+        "epoch": 7
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 101,
+        "J": 12748800,
+        "accuracy": 0.8777966101694915,
+        "samples_seen": 710652,
+        "epoch": 14
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 101,
+        "J": 3187200,
+        "accuracy": 0.86,
+        "samples_seen": 173252,
+        "epoch": 4
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 101,
+        "J": 6374400,
+        "accuracy": 0.8766101694915254,
+        "samples_seen": 350344,
+        "epoch": 7
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 101,
+        "J": 12748800,
+        "accuracy": 0.8835593220338983,
+        "samples_seen": 709756,
+        "epoch": 14
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 101,
+        "J": 3187200,
+        "accuracy": 0.765593220338983,
+        "samples_seen": 163652,
+        "epoch": 4
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 101,
+        "J": 6374400,
+        "accuracy": 0.775593220338983,
+        "samples_seen": 329096,
+        "epoch": 7
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 101,
+        "J": 12748800,
+        "accuracy": 0.7877966101694915,
+        "samples_seen": 660624,
+        "epoch": 13
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 101,
+        "J": 3187200,
+        "accuracy": 0.7928813559322034,
+        "samples_seen": 170052,
+        "epoch": 4
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 101,
+        "J": 6374400,
+        "accuracy": 0.800677966101695,
+        "samples_seen": 343048,
+        "epoch": 7
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 101,
+        "J": 12748800,
+        "accuracy": 0.801864406779661,
+        "samples_seen": 693372,
+        "epoch": 14
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 101,
+        "J": 3187200,
+        "accuracy": 0.7971186440677966,
+        "samples_seen": 169668,
+        "epoch": 4
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 101,
+        "J": 6374400,
+        "accuracy": 0.8049152542372882,
+        "samples_seen": 343048,
+        "epoch": 7
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 101,
+        "J": 12748800,
+        "accuracy": 0.7833898305084745,
+        "samples_seen": 694780,
+        "epoch": 14
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 211,
+        "J": 3187200,
+        "accuracy": 0.8796610169491526,
+        "samples_seen": 172996,
+        "epoch": 4
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 211,
+        "J": 6374400,
+        "accuracy": 0.8883050847457628,
+        "samples_seen": 351112,
+        "epoch": 7
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 211,
+        "J": 12748800,
+        "accuracy": 0.8757627118644068,
+        "samples_seen": 710396,
+        "epoch": 14
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 211,
+        "J": 3187200,
+        "accuracy": 0.8857627118644068,
+        "samples_seen": 173124,
+        "epoch": 4
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 211,
+        "J": 6374400,
+        "accuracy": 0.8891525423728813,
+        "samples_seen": 351112,
+        "epoch": 7
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 211,
+        "J": 12748800,
+        "accuracy": 0.8872881355932203,
+        "samples_seen": 706940,
+        "epoch": 14
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 211,
+        "J": 3187200,
+        "accuracy": 0.8693220338983051,
+        "samples_seen": 169028,
+        "epoch": 4
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 211,
+        "J": 6374400,
+        "accuracy": 0.8661016949152542,
+        "samples_seen": 339976,
+        "epoch": 7
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 211,
+        "J": 12748800,
+        "accuracy": 0.8725423728813559,
+        "samples_seen": 683536,
+        "epoch": 13
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 211,
+        "J": 3187200,
+        "accuracy": 0.7901694915254237,
+        "samples_seen": 170308,
+        "epoch": 4
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 211,
+        "J": 6374400,
+        "accuracy": 0.7864406779661017,
+        "samples_seen": 342664,
+        "epoch": 7
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 211,
+        "J": 12748800,
+        "accuracy": 0.8020338983050848,
+        "samples_seen": 692732,
+        "epoch": 14
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 211,
+        "J": 3187200,
+        "accuracy": 0.798135593220339,
+        "samples_seen": 169796,
+        "epoch": 4
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 211,
+        "J": 6374400,
+        "accuracy": 0.7961016949152543,
+        "samples_seen": 342920,
+        "epoch": 7
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 211,
+        "J": 12748800,
+        "accuracy": 0.793728813559322,
+        "samples_seen": 693372,
+        "epoch": 14
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 211,
+        "J": 3187200,
+        "accuracy": 0.7576271186440678,
+        "samples_seen": 163780,
+        "epoch": 4
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 211,
+        "J": 6374400,
+        "accuracy": 0.7735593220338983,
+        "samples_seen": 328072,
+        "epoch": 7
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 211,
+        "J": 12748800,
+        "accuracy": 0.7847457627118644,
+        "samples_seen": 658960,
+        "epoch": 13
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 307,
+        "J": 3187200,
+        "accuracy": 0.8716949152542373,
+        "samples_seen": 173764,
+        "epoch": 4
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 307,
+        "J": 6374400,
+        "accuracy": 0.8779661016949153,
+        "samples_seen": 351240,
+        "epoch": 7
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 307,
+        "J": 12748800,
+        "accuracy": 0.8811864406779661,
+        "samples_seen": 709116,
+        "epoch": 14
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 307,
+        "J": 3187200,
+        "accuracy": 0.8747457627118644,
+        "samples_seen": 168772,
+        "epoch": 4
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 307,
+        "J": 6374400,
+        "accuracy": 0.8691525423728813,
+        "samples_seen": 340232,
+        "epoch": 7
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 307,
+        "J": 12748800,
+        "accuracy": 0.867457627118644,
+        "samples_seen": 686096,
+        "epoch": 13
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 307,
+        "J": 3187200,
+        "accuracy": 0.8803389830508475,
+        "samples_seen": 173892,
+        "epoch": 4
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 307,
+        "J": 6374400,
+        "accuracy": 0.8649152542372881,
+        "samples_seen": 352136,
+        "epoch": 7
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 307,
+        "J": 12748800,
+        "accuracy": 0.8805084745762712,
+        "samples_seen": 709756,
+        "epoch": 14
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 307,
+        "J": 3187200,
+        "accuracy": 0.788135593220339,
+        "samples_seen": 169540,
+        "epoch": 4
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 307,
+        "J": 6374400,
+        "accuracy": 0.8047457627118644,
+        "samples_seen": 342664,
+        "epoch": 7
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 307,
+        "J": 12748800,
+        "accuracy": 0.7974576271186441,
+        "samples_seen": 691580,
+        "epoch": 14
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 307,
+        "J": 3187200,
+        "accuracy": 0.7298305084745763,
+        "samples_seen": 163780,
+        "epoch": 4
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 307,
+        "J": 6374400,
+        "accuracy": 0.7720338983050847,
+        "samples_seen": 328712,
+        "epoch": 7
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 307,
+        "J": 12748800,
+        "accuracy": 0.7493220338983051,
+        "samples_seen": 659600,
+        "epoch": 13
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 307,
+        "J": 3187200,
+        "accuracy": 0.7822033898305085,
+        "samples_seen": 170308,
+        "epoch": 4
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 307,
+        "J": 6374400,
+        "accuracy": 0.7822033898305085,
+        "samples_seen": 345352,
+        "epoch": 7
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 307,
+        "J": 12748800,
+        "accuracy": 0.7966101694915254,
+        "samples_seen": 693500,
+        "epoch": 14
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 401,
+        "J": 3187200,
+        "accuracy": 0.8659322033898305,
+        "samples_seen": 169412,
+        "epoch": 4
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 401,
+        "J": 6374400,
+        "accuracy": 0.8608474576271187,
+        "samples_seen": 342280,
+        "epoch": 7
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 401,
+        "J": 12748800,
+        "accuracy": 0.8727118644067796,
+        "samples_seen": 687632,
+        "epoch": 13
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 401,
+        "J": 3187200,
+        "accuracy": 0.8813559322033898,
+        "samples_seen": 173764,
+        "epoch": 4
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 401,
+        "J": 6374400,
+        "accuracy": 0.8806779661016949,
+        "samples_seen": 351368,
+        "epoch": 7
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 401,
+        "J": 12748800,
+        "accuracy": 0.8715254237288136,
+        "samples_seen": 708604,
+        "epoch": 14
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 401,
+        "J": 3187200,
+        "accuracy": 0.8793220338983051,
+        "samples_seen": 173508,
+        "epoch": 4
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 401,
+        "J": 6374400,
+        "accuracy": 0.8762711864406779,
+        "samples_seen": 351112,
+        "epoch": 7
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 401,
+        "J": 12748800,
+        "accuracy": 0.8772881355932204,
+        "samples_seen": 708476,
+        "epoch": 14
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 401,
+        "J": 3187200,
+        "accuracy": 0.7896610169491526,
+        "samples_seen": 164164,
+        "epoch": 4
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 401,
+        "J": 6374400,
+        "accuracy": 0.7613559322033898,
+        "samples_seen": 328968,
+        "epoch": 7
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 401,
+        "J": 12748800,
+        "accuracy": 0.77,
+        "samples_seen": 660112,
+        "epoch": 13
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 401,
+        "J": 3187200,
+        "accuracy": 0.7684745762711864,
+        "samples_seen": 169284,
+        "epoch": 4
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 401,
+        "J": 6374400,
+        "accuracy": 0.7979661016949152,
+        "samples_seen": 342280,
+        "epoch": 7
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 401,
+        "J": 12748800,
+        "accuracy": 0.8094915254237288,
+        "samples_seen": 692604,
+        "epoch": 14
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 401,
+        "J": 3187200,
+        "accuracy": 0.7942372881355932,
+        "samples_seen": 169412,
+        "epoch": 4
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 401,
+        "J": 6374400,
+        "accuracy": 0.7876271186440678,
+        "samples_seen": 341768,
+        "epoch": 7
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 401,
+        "J": 12748800,
+        "accuracy": 0.7942372881355932,
+        "samples_seen": 692092,
+        "epoch": 14
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 503,
+        "J": 3187200,
+        "accuracy": 0.8793220338983051,
+        "samples_seen": 173252,
+        "epoch": 4
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 503,
+        "J": 6374400,
+        "accuracy": 0.8832203389830509,
+        "samples_seen": 350984,
+        "epoch": 7
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 503,
+        "J": 12748800,
+        "accuracy": 0.8752542372881356,
+        "samples_seen": 709628,
+        "epoch": 14
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 503,
+        "J": 3187200,
+        "accuracy": 0.8738983050847458,
+        "samples_seen": 173380,
+        "epoch": 4
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 503,
+        "J": 6374400,
+        "accuracy": 0.8764406779661017,
+        "samples_seen": 351624,
+        "epoch": 7
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 503,
+        "J": 12748800,
+        "accuracy": 0.8771186440677966,
+        "samples_seen": 709116,
+        "epoch": 14
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 503,
+        "J": 3187200,
+        "accuracy": 0.855593220338983,
+        "samples_seen": 169156,
+        "epoch": 4
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 503,
+        "J": 6374400,
+        "accuracy": 0.8796610169491526,
+        "samples_seen": 339720,
+        "epoch": 7
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 503,
+        "J": 12748800,
+        "accuracy": 0.8769491525423729,
+        "samples_seen": 684304,
+        "epoch": 13
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 503,
+        "J": 3187200,
+        "accuracy": 0.7938983050847458,
+        "samples_seen": 169796,
+        "epoch": 4
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 503,
+        "J": 6374400,
+        "accuracy": 0.7976271186440678,
+        "samples_seen": 342792,
+        "epoch": 7
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 503,
+        "J": 12748800,
+        "accuracy": 0.7876271186440678,
+        "samples_seen": 690428,
+        "epoch": 14
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 503,
+        "J": 3187200,
+        "accuracy": 0.8157627118644067,
+        "samples_seen": 170052,
+        "epoch": 4
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 503,
+        "J": 6374400,
+        "accuracy": 0.7913559322033898,
+        "samples_seen": 343304,
+        "epoch": 7
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 503,
+        "J": 12748800,
+        "accuracy": 0.7703389830508475,
+        "samples_seen": 693244,
+        "epoch": 14
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 503,
+        "J": 3187200,
+        "accuracy": 0.7059322033898305,
+        "samples_seen": 163524,
+        "epoch": 4
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 503,
+        "J": 6374400,
+        "accuracy": 0.7377966101694915,
+        "samples_seen": 328200,
+        "epoch": 7
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 503,
+        "J": 12748800,
+        "accuracy": 0.78,
+        "samples_seen": 659216,
+        "epoch": 13
+      }
+    ],
+    "final_rows": [
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 101,
+        "J": 12748800,
+        "test_accuracy": 0.8772,
+        "samples_seen": 685968,
+        "epoch": 13,
+        "elapsed_seconds": 18.85707712173462,
+        "test_ties": 0
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 101,
+        "J": 12748800,
+        "test_accuracy": 0.8825,
+        "samples_seen": 710652,
+        "epoch": 14,
+        "elapsed_seconds": 23.074302673339844,
+        "test_ties": 0
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 101,
+        "J": 12748800,
+        "test_accuracy": 0.8965,
+        "samples_seen": 709756,
+        "epoch": 14,
+        "elapsed_seconds": 21.263047695159912,
+        "test_ties": 0
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 101,
+        "J": 12748800,
+        "test_accuracy": 0.7788,
+        "samples_seen": 660624,
+        "epoch": 13,
+        "elapsed_seconds": 19.180851221084595,
+        "test_ties": 0
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 101,
+        "J": 12748800,
+        "test_accuracy": 0.7986,
+        "samples_seen": 693372,
+        "epoch": 14,
+        "elapsed_seconds": 20.66239094734192,
+        "test_ties": 0
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 101,
+        "J": 12748800,
+        "test_accuracy": 0.7849,
+        "samples_seen": 694780,
+        "epoch": 14,
+        "elapsed_seconds": 20.71307396888733,
+        "test_ties": 0
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 211,
+        "J": 12748800,
+        "test_accuracy": 0.8789,
+        "samples_seen": 710396,
+        "epoch": 14,
+        "elapsed_seconds": 20.6787211894989,
+        "test_ties": 0
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 211,
+        "J": 12748800,
+        "test_accuracy": 0.8875,
+        "samples_seen": 706940,
+        "epoch": 14,
+        "elapsed_seconds": 21.69680428504944,
+        "test_ties": 0
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 211,
+        "J": 12748800,
+        "test_accuracy": 0.876,
+        "samples_seen": 683536,
+        "epoch": 13,
+        "elapsed_seconds": 18.667598247528076,
+        "test_ties": 0
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 211,
+        "J": 12748800,
+        "test_accuracy": 0.7937,
+        "samples_seen": 692732,
+        "epoch": 14,
+        "elapsed_seconds": 21.719818830490112,
+        "test_ties": 0
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 211,
+        "J": 12748800,
+        "test_accuracy": 0.7811,
+        "samples_seen": 693372,
+        "epoch": 14,
+        "elapsed_seconds": 21.802885055541992,
+        "test_ties": 0
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 211,
+        "J": 12748800,
+        "test_accuracy": 0.7695,
+        "samples_seen": 658960,
+        "epoch": 13,
+        "elapsed_seconds": 19.063047885894775,
+        "test_ties": 0
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 307,
+        "J": 12748800,
+        "test_accuracy": 0.8917,
+        "samples_seen": 709116,
+        "epoch": 14,
+        "elapsed_seconds": 21.769021034240723,
+        "test_ties": 0
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 307,
+        "J": 12748800,
+        "test_accuracy": 0.8804,
+        "samples_seen": 686096,
+        "epoch": 13,
+        "elapsed_seconds": 19.16195249557495,
+        "test_ties": 0
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 307,
+        "J": 12748800,
+        "test_accuracy": 0.8882,
+        "samples_seen": 709756,
+        "epoch": 14,
+        "elapsed_seconds": 21.2911159992218,
+        "test_ties": 0
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 307,
+        "J": 12748800,
+        "test_accuracy": 0.7935,
+        "samples_seen": 691580,
+        "epoch": 14,
+        "elapsed_seconds": 21.341670274734497,
+        "test_ties": 0
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 307,
+        "J": 12748800,
+        "test_accuracy": 0.7375,
+        "samples_seen": 659600,
+        "epoch": 13,
+        "elapsed_seconds": 19.56884479522705,
+        "test_ties": 0
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 307,
+        "J": 12748800,
+        "test_accuracy": 0.7908,
+        "samples_seen": 693500,
+        "epoch": 14,
+        "elapsed_seconds": 20.54074501991272,
+        "test_ties": 0
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 401,
+        "J": 12748800,
+        "test_accuracy": 0.886,
+        "samples_seen": 687632,
+        "epoch": 13,
+        "elapsed_seconds": 18.722530126571655,
+        "test_ties": 0
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 401,
+        "J": 12748800,
+        "test_accuracy": 0.8868,
+        "samples_seen": 708604,
+        "epoch": 14,
+        "elapsed_seconds": 21.63621759414673,
+        "test_ties": 0
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 401,
+        "J": 12748800,
+        "test_accuracy": 0.8825,
+        "samples_seen": 708476,
+        "epoch": 14,
+        "elapsed_seconds": 21.580087423324585,
+        "test_ties": 0
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 401,
+        "J": 12748800,
+        "test_accuracy": 0.7569,
+        "samples_seen": 660112,
+        "epoch": 13,
+        "elapsed_seconds": 19.134809255599976,
+        "test_ties": 0
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 401,
+        "J": 12748800,
+        "test_accuracy": 0.7949,
+        "samples_seen": 692604,
+        "epoch": 14,
+        "elapsed_seconds": 21.072580575942993,
+        "test_ties": 0
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 401,
+        "J": 12748800,
+        "test_accuracy": 0.7782,
+        "samples_seen": 692092,
+        "epoch": 14,
+        "elapsed_seconds": 22.320804119110107,
+        "test_ties": 0
+      },
+      {
+        "method": "CUM",
+        "dataset": "mnist",
+        "seed": 503,
+        "J": 12748800,
+        "test_accuracy": 0.8863,
+        "samples_seen": 709628,
+        "epoch": 14,
+        "elapsed_seconds": 21.22853994369507,
+        "test_ties": 0
+      },
+      {
+        "method": "H2",
+        "dataset": "mnist",
+        "seed": 503,
+        "J": 12748800,
+        "test_accuracy": 0.8856,
+        "samples_seen": 709116,
+        "epoch": 14,
+        "elapsed_seconds": 21.61752223968506,
+        "test_ties": 0
+      },
+      {
+        "method": "A",
+        "dataset": "mnist",
+        "seed": 503,
+        "J": 12748800,
+        "test_accuracy": 0.886,
+        "samples_seen": 684304,
+        "epoch": 13,
+        "elapsed_seconds": 19.938568592071533,
+        "test_ties": 0
+      },
+      {
+        "method": "CUM",
+        "dataset": "fmnist",
+        "seed": 503,
+        "J": 12748800,
+        "test_accuracy": 0.7869,
+        "samples_seen": 690428,
+        "epoch": 14,
+        "elapsed_seconds": 21.26774024963379,
+        "test_ties": 0
+      },
+      {
+        "method": "H2",
+        "dataset": "fmnist",
+        "seed": 503,
+        "J": 12748800,
+        "test_accuracy": 0.7674,
+        "samples_seen": 693244,
+        "epoch": 14,
+        "elapsed_seconds": 21.51414966583252,
+        "test_ties": 0
+      },
+      {
+        "method": "A",
+        "dataset": "fmnist",
+        "seed": 503,
+        "J": 12748800,
+        "test_accuracy": 0.7689,
+        "samples_seen": 659216,
+        "epoch": 13,
+        "elapsed_seconds": 19.162776470184326,
+        "test_ties": 0
+      }
+    ]
+  },
+  "events": {
+    "artifact_audit_path": "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/artifact_audit.json",
+    "artifact_audit_sha256": "500bf79240203082762e19167f415889d029dc5b626ba6a695c04a4e0aa76ebf",
+    "endpoint_count": 9,
+    "endpoints": [
+      {
+        "method": "A",
+        "dataset": "dvs128_gesture",
+        "seed": 101,
+        "J": 168960,
+        "path": "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/A/seed_101/budget_168960.pt",
+        "exists": true,
+        "sha256": "83df6452dc722403916cb04079e6c5f2b5b8f6dfa89a5ebfcfddde16b693ba79",
+        "bytes": 142040
+      },
+      {
+        "method": "A",
+        "dataset": "dvs128_gesture",
+        "seed": 211,
+        "J": 168960,
+        "path": "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/A/seed_211/budget_168960.pt",
+        "exists": true,
+        "sha256": "0516c3398bcdf13668f6260d962b08c631858605192ae26da23d530c9f4b06cc",
+        "bytes": 138456
+      },
+      {
+        "method": "A",
+        "dataset": "dvs128_gesture",
+        "seed": 307,
+        "J": 168960,
+        "path": "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/A/seed_307/budget_168960.pt",
+        "exists": true,
+        "sha256": "b6e74631f5824a400ae4ab3b4fa41a69f44cbdd949b2f44d4d2a13b8fa783f2d",
+        "bytes": 141528
+      },
+      {
+        "method": "CUM",
+        "dataset": "dvs128_gesture",
+        "seed": 101,
+        "J": 168960,
+        "path": "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/CUM/seed_101/budget_168960.pt",
+        "exists": true,
+        "sha256": "523d04287cbae5976b6f1d222b63d646b938eca2a237fe1915cf05d594790d52",
+        "bytes": 490722
+      },
+      {
+        "method": "CUM",
+        "dataset": "dvs128_gesture",
+        "seed": 211,
+        "J": 168960,
+        "path": "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/CUM/seed_211/budget_168960.pt",
+        "exists": true,
+        "sha256": "2ff7b757286f36cc706be6769d5b42c0963e125fd14eb0ce7f07ce43374133dd",
+        "bytes": 499362
+      },
+      {
+        "method": "CUM",
+        "dataset": "dvs128_gesture",
+        "seed": 307,
+        "J": 168960,
+        "path": "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/CUM/seed_307/budget_168960.pt",
+        "exists": true,
+        "sha256": "b5f382ebb1c210b1fbaf7829d49e7a0ada06ff336c75f49c439f804c848c18a6",
+        "bytes": 499362
+      },
+      {
+        "method": "H2",
+        "dataset": "dvs128_gesture",
+        "seed": 101,
+        "J": 168960,
+        "path": "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/H2/seed_101/budget_168960.pt",
+        "exists": true,
+        "sha256": "238c6bcbb11da24a6425bc48cf4c66b015fa468d76f58a7efa97914aba19ade2",
+        "bytes": 499362
+      },
+      {
+        "method": "H2",
+        "dataset": "dvs128_gesture",
+        "seed": 211,
+        "J": 168960,
+        "path": "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/H2/seed_211/budget_168960.pt",
+        "exists": true,
+        "sha256": "ece702534eb47ff1ad569c205226440f7f962fe33472bda579b25304792ab4b7",
+        "bytes": 502434
+      },
+      {
+        "method": "H2",
+        "dataset": "dvs128_gesture",
+        "seed": 307,
+        "J": 168960,
+        "path": "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/H2/seed_307/budget_168960.pt",
+        "exists": true,
+        "sha256": "35b8bbfd875fc78602fc1b9ac1bd41a69f50ffcaadb89a095c2b08e506d87c9d",
+        "bytes": 499362
+      }
+    ]
+  },
+  "cache_records": [
+    {
+      "dataset": "mnist",
+      "path": "snn_cuda/runs/publication_v22/features/mnist_n60000_2cdf8b19703dd4b8.pt",
+      "bytes": 216939072,
+      "sha256": "05bfdc66173e693bda71eb71c4af58b616376dc9e8da5bf0004057d9c680f27c",
+      "metadata": {
+        "identity": {
+          "dataset": "mnist",
+          "max_train": 60000,
+          "max_test": 10000,
+          "loader_seed": 1701,
+          "val_peel": 1000,
+          "dim": 784,
+          "encoding": {
+            "name": "quantized_latency_first",
+            "t_max": 1024,
+            "n_levels": 256,
+            "bright_first": true,
+            "silent_sentinel": 1024,
+            "encoding_py_sha256": "feffd9c184a67c18f908276381aab55a62012f727c6b272ab2bcfae18267d2fa"
+          }
+        },
+        "feat_sha": "c28eadd8e5a963e2bb082eb8389ebe641fd7a99e720bbea4e2eb296dfb3c82e7",
+        "label_sha": "43cf50a8847545de5a1a79728194fc1d77eb5c615bba4312e9300c8b88955f43",
+        "test_feat_sha": "4de31a5b79b24646ec8eaf88cea9240bc77e6511eea16d922a06d5eed1e32843",
+        "test_label_sha": "2fd8de6bdb8d11780b4b96dc57847bcfe6953f7c32aa48bfcd8237c3b7847243",
+        "n_train_pool": 59000,
+        "n_test": 10000,
+        "dim": 784
+      }
+    },
+    {
+      "dataset": "fmnist",
+      "path": "snn_cuda/runs/publication_v22/features/fmnist_n60000_a4e295e95a7bb8af.pt",
+      "bytes": 216939080,
+      "sha256": "8863f7647450da52b5b841cf15529526ad99211c6baa66a30ddb7f00448f136c",
+      "metadata": {
+        "identity": {
+          "dataset": "fmnist",
+          "max_train": 60000,
+          "max_test": 10000,
+          "loader_seed": 1701,
+          "val_peel": 1000,
+          "dim": 784,
+          "encoding": {
+            "name": "quantized_latency_first",
+            "t_max": 1024,
+            "n_levels": 256,
+            "bright_first": true,
+            "silent_sentinel": 1024,
+            "encoding_py_sha256": "feffd9c184a67c18f908276381aab55a62012f727c6b272ab2bcfae18267d2fa"
+          }
+        },
+        "feat_sha": "7b447d6e7cb0b5bcc055f9cdeed46f28305807b689c237dd075788719df796b6",
+        "label_sha": "fe0f214b89beca483414dc01f2ea780f818af8ea68c425add37b9acc5a442477",
+        "test_feat_sha": "0c8f241d15f792a9f2d678c49a7387ff3fcbba3ad9bfb1dd6e46685e88b90e53",
+        "test_label_sha": "d51d859896c55775b9e9e219b77ff03bcec1b6ac322f313544dc3f9e7bc94fae",
+        "n_train_pool": 59000,
+        "n_test": 10000,
+        "dim": 784
+      }
+    }
+  ]
+}

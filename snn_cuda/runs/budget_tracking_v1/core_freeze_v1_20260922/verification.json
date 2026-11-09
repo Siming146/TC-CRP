@@ -1,0 +1,46 @@
+{
+  "scope": "Synthetic CPU correctness only; no dataset loading, training runner, CUDA, validation or test-set evaluation",
+  "environment": {
+    "python": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
+    "executable": "C:\\Users\\25390\\anaconda3\\python.exe",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch": "2.12.0+cu126",
+    "pytest": "7.4.4",
+    "device": "cpu"
+  },
+  "pytest": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "44",
+    "time": "3.900",
+    "timestamp": "2026-09-22T01:24:12.905487",
+    "hostname": "伍生"
+  },
+  "command": "$env:PYTHONPATH = 'D:\\works\\tc_crp\\snn_cuda'; python -m pytest snn_cuda/tests/test_tc_crp_core.py snn_cuda/tests/test_pairing.py -q --junitxml=snn_cuda/runs/budget_tracking_v1/core_freeze_v1_20260922/pytest.xml",
+  "legacy_sources_unchanged": true,
+  "legacy_sha256": {
+    "snn_cuda/snn_cuda/pairing.py": "5c8ea1e3d5dd4380831bcdca2b6e299d84bb307e830287def5ed3c9c3571aa59",
+    "snn_cuda/snn_cuda/experiments/run_publication_v22.py": "42515cbf6ab9657cfb976c29183b9c6227d48e9ea920e3e0ca6415469e9f677e",
+    "snn_cuda/snn_cuda/experiments/run_publication_v23.py": "eaf643fa32149bd4a083791b53b6b0fe770f31c47caec2b44550c6735931c5de",
+    "snn_cuda/snn_cuda/experiments/run_accuracy_efficiency.py": "bf7fa9d762188ab348d036829d3e21f32bee5a3e829262b8aa7d266ea5ebae17"
+  },
+  "artifact_sha256": {
+    "snn_cuda/snn_cuda/tc_crp_core.py": "4e044bae85d7b8c111fe42d4520909373faedea41efd846f257203f6ee1ecf6a",
+    "snn_cuda/tests/test_tc_crp_core.py": "925996f1aa0787c4dd534f44e93c28d1a98285863b73fd6df44c30af1dfcbd34",
+    "docs/budget_tracking_v1/core_freeze_v1_20260922.md": "cc5a6bad72df10d4ca6f5fdde20f08ebbeaaca72270de9d432188a53b52b78c4",
+    "docs/budget_tracking_v1/core_method_v1_20260922.tex": "84af0f9f8366b393d0c7a57084baff9523de9ed292a2d5e7f302a9fa7104b9cb"
+  },
+  "test_report_sha256": "c3a6a14a8b5d5ae725847a18032426a36148fd1f3a1d8db7ff7b00c983ad7a8d",
+  "coverage_counts": {
+    "legacy_batch_comparisons": 225,
+    "oracle_signal_quota_combinations": 2349
+  },
+  "limitations": [
+    "Independent CPU core, not integrated into historical or GPU training runners",
+    "Resume verification covers model and pending pairs; a future training wrapper must additionally save data cursor and RNG",
+    "Compact LaTeX fragment has not been compiled in the final paper layout"
+  ],
+  "execution_note": "Initial 42 assertions passed but XML output failed from nested cwd; root-cwd rerun passed and wrote XML. Two explicit inactive-memory cases then added; final 44 cases passed."
+}

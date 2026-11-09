@@ -1,0 +1,713 @@
+{
+  "kind": "fixed shared scale demand prototype; not training",
+  "device": "cpu",
+  "gpu_used": false,
+  "new_training_runs": 0,
+  "new_vote_batches": 0,
+  "validation_evaluations": 0,
+  "test_evaluations": 0,
+  "environment": {
+    "python": "<HOME>/anaconda3/bin/python",
+    "conda": "base",
+    "torch": "2.4.1+cu121",
+    "cuda_available": false
+  },
+  "source_generator": "A_from_zero_on_first_32_train_batches",
+  "prefix_batches": 8,
+  "suffix_batches": 24,
+  "D_reference": 5395259280,
+  "clipped_suffix_batches": 0,
+  "comparisons": {
+    "row_normalized": {
+      "class_centered_net_cosine_vs_raw": 0.513590319792952,
+      "mean_demand_capacity_fraction": 0.9287379051248232,
+      "zero_demand_rows": 0,
+      "classes": [
+        {
+          "class_id": 0,
+          "class_centered_net_cosine_vs_raw": 0.7987460415129944,
+          "all_pairs_net_cosine_vs_raw": 0.6581573553470407,
+          "net_over_path_l2": 0.2204881742533766
+        },
+        {
+          "class_id": 1,
+          "class_centered_net_cosine_vs_raw": 0.8203160079807261,
+          "all_pairs_net_cosine_vs_raw": 0.5591096667673661,
+          "net_over_path_l2": 0.21392297312036682
+        },
+        {
+          "class_id": 2,
+          "class_centered_net_cosine_vs_raw": 0.9511044131197298,
+          "all_pairs_net_cosine_vs_raw": 0.6790916418720199,
+          "net_over_path_l2": 0.24867004011042623
+        },
+        {
+          "class_id": 3,
+          "class_centered_net_cosine_vs_raw": 0.8370121302063303,
+          "all_pairs_net_cosine_vs_raw": 0.576991988505226,
+          "net_over_path_l2": 0.17136764627816234
+        },
+        {
+          "class_id": 4,
+          "class_centered_net_cosine_vs_raw": 0.982242512524537,
+          "all_pairs_net_cosine_vs_raw": 0.7374779002942037,
+          "net_over_path_l2": 0.25462963849452797
+        },
+        {
+          "class_id": 5,
+          "class_centered_net_cosine_vs_raw": 0.773666001672489,
+          "all_pairs_net_cosine_vs_raw": 0.6341117648983985,
+          "net_over_path_l2": 0.12822483275410043
+        },
+        {
+          "class_id": 6,
+          "class_centered_net_cosine_vs_raw": 0.019878317508296713,
+          "all_pairs_net_cosine_vs_raw": 0.19597006724303762,
+          "net_over_path_l2": 0.14623393122211015
+        },
+        {
+          "class_id": 7,
+          "class_centered_net_cosine_vs_raw": 0.6732014323704105,
+          "all_pairs_net_cosine_vs_raw": 0.5432148773733801,
+          "net_over_path_l2": 0.172182797344581
+        },
+        {
+          "class_id": 8,
+          "class_centered_net_cosine_vs_raw": 0.933174459318452,
+          "all_pairs_net_cosine_vs_raw": 0.5370948726177108,
+          "net_over_path_l2": 0.21649575216505518
+        },
+        {
+          "class_id": 9,
+          "class_centered_net_cosine_vs_raw": 0.46068967206713624,
+          "all_pairs_net_cosine_vs_raw": 0.48514876356093944,
+          "net_over_path_l2": 0.14908049633972126
+        }
+      ]
+    },
+    "batch_shared": {
+      "class_centered_net_cosine_vs_raw": 0.7786199649239312,
+      "mean_demand_capacity_fraction": 0.4127245570222537,
+      "zero_demand_rows": 0,
+      "classes": [
+        {
+          "class_id": 0,
+          "class_centered_net_cosine_vs_raw": 0.992341721945064,
+          "all_pairs_net_cosine_vs_raw": 0.8932985531893762,
+          "net_over_path_l2": 0.25194992303877367
+        },
+        {
+          "class_id": 1,
+          "class_centered_net_cosine_vs_raw": 0.9623216313627011,
+          "all_pairs_net_cosine_vs_raw": 0.810193781393606,
+          "net_over_path_l2": 0.2165010895697694
+        },
+        {
+          "class_id": 2,
+          "class_centered_net_cosine_vs_raw": 0.367136698639844,
+          "all_pairs_net_cosine_vs_raw": 0.6670077055043321,
+          "net_over_path_l2": 0.06782934632936005
+        },
+        {
+          "class_id": 3,
+          "class_centered_net_cosine_vs_raw": 0.6218749254312845,
+          "all_pairs_net_cosine_vs_raw": 0.7257348878921981,
+          "net_over_path_l2": 0.14345440825948227
+        },
+        {
+          "class_id": 4,
+          "class_centered_net_cosine_vs_raw": 0.9866658670551333,
+          "all_pairs_net_cosine_vs_raw": 0.8755305554682405,
+          "net_over_path_l2": 0.12427060350296307
+        },
+        {
+          "class_id": 5,
+          "class_centered_net_cosine_vs_raw": 0.9928452074011507,
+          "all_pairs_net_cosine_vs_raw": 0.8521666250379415,
+          "net_over_path_l2": 0.4047323227350626
+        },
+        {
+          "class_id": 6,
+          "class_centered_net_cosine_vs_raw": 0.839690008875362,
+          "all_pairs_net_cosine_vs_raw": 0.7504225670679213,
+          "net_over_path_l2": 0.10173952748591066
+        },
+        {
+          "class_id": 7,
+          "class_centered_net_cosine_vs_raw": 0.8379781488188957,
+          "all_pairs_net_cosine_vs_raw": 0.7796134952884147,
+          "net_over_path_l2": 0.1888146925730364
+        },
+        {
+          "class_id": 8,
+          "class_centered_net_cosine_vs_raw": 0.9502776342450111,
+          "all_pairs_net_cosine_vs_raw": 0.7886329654338793,
+          "net_over_path_l2": 0.19961581294721906
+        },
+        {
+          "class_id": 9,
+          "class_centered_net_cosine_vs_raw": 0.9975396916693069,
+          "all_pairs_net_cosine_vs_raw": 0.9045581152563567,
+          "net_over_path_l2": 0.35478398747398215
+        }
+      ]
+    },
+    "fixed_shared": {
+      "class_centered_net_cosine_vs_raw": 0.9999999965272636,
+      "mean_demand_capacity_fraction": 0.11510278185208639,
+      "zero_demand_rows": 0,
+      "classes": [
+        {
+          "class_id": 0,
+          "class_centered_net_cosine_vs_raw": 0.9999999973033801,
+          "all_pairs_net_cosine_vs_raw": 0.9999999969533429,
+          "net_over_path_l2": 0.3198303056905942
+        },
+        {
+          "class_id": 1,
+          "class_centered_net_cosine_vs_raw": 0.9999999809261325,
+          "all_pairs_net_cosine_vs_raw": 0.9999999940530557,
+          "net_over_path_l2": 0.2564535567208689
+        },
+        {
+          "class_id": 2,
+          "class_centered_net_cosine_vs_raw": 0.9999999933705636,
+          "all_pairs_net_cosine_vs_raw": 0.9999999955121066,
+          "net_over_path_l2": 0.1280128357889417
+        },
+        {
+          "class_id": 3,
+          "class_centered_net_cosine_vs_raw": 0.9999999842335962,
+          "all_pairs_net_cosine_vs_raw": 0.9999999945285685,
+          "net_over_path_l2": 0.12304790691427511
+        },
+        {
+          "class_id": 4,
+          "class_centered_net_cosine_vs_raw": 0.9999999964308842,
+          "all_pairs_net_cosine_vs_raw": 0.9999999964822399,
+          "net_over_path_l2": 0.14288570780208174
+        },
+        {
+          "class_id": 5,
+          "class_centered_net_cosine_vs_raw": 0.9999999943867233,
+          "all_pairs_net_cosine_vs_raw": 0.9999999956343021,
+          "net_over_path_l2": 0.3029676011832493
+        },
+        {
+          "class_id": 6,
+          "class_centered_net_cosine_vs_raw": 0.9999999993474206,
+          "all_pairs_net_cosine_vs_raw": 0.9999999988617413,
+          "net_over_path_l2": 0.2873706194848709
+        },
+        {
+          "class_id": 7,
+          "class_centered_net_cosine_vs_raw": 0.9999999848328487,
+          "all_pairs_net_cosine_vs_raw": 0.9999999936917164,
+          "net_over_path_l2": 0.16518174566469646
+        },
+        {
+          "class_id": 8,
+          "class_centered_net_cosine_vs_raw": 0.9999999644095818,
+          "all_pairs_net_cosine_vs_raw": 0.9999999936217215,
+          "net_over_path_l2": 0.1703103789186985
+        },
+        {
+          "class_id": 9,
+          "class_centered_net_cosine_vs_raw": 0.9999999972590473,
+          "all_pairs_net_cosine_vs_raw": 0.9999999969260902,
+          "net_over_path_l2": 0.39833057901018415
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "batch_index_zero_based": 8,
+      "D_batch": 2596647912,
+      "D_reference": 5395259280,
+      "D_used": 5395259280,
+      "clipped": false,
+      "capacity_fraction_per_class": [
+        0.15021061897277832,
+        0.02436387538909912,
+        0.13170552253723145,
+        0.042182207107543945,
+        0.18145370483398438,
+        0.06159663200378418,
+        0.48128318786621094,
+        0.2085707187652588,
+        0.034400224685668945,
+        0.234505295753479
+      ]
+    },
+    {
+      "batch_index_zero_based": 9,
+      "D_batch": 1166461040,
+      "D_reference": 5395259280,
+      "D_used": 5395259280,
+      "clipped": false,
+      "capacity_fraction_per_class": [
+        0.04203450679779053,
+        0.010991811752319336,
+        0.20743560791015625,
+        0.15718317031860352,
+        0.2162010669708252,
+        0.14592409133911133,
+        0.2118467092514038,
+        0.17034447193145752,
+        0.13166797161102295,
+        0.015887022018432617
+      ]
+    },
+    {
+      "batch_index_zero_based": 10,
+      "D_batch": 1757293073,
+      "D_reference": 5395259280,
+      "D_used": 5395259280,
+      "clipped": false,
+      "capacity_fraction_per_class": [
+        0.21441614627838135,
+        0.07435047626495361,
+        0.08752119541168213,
+        0.1701056957244873,
+        0.3257105350494385,
+        0.060572266578674316,
+        0.18349385261535645,
+        0.08487403392791748,
+        0.12161290645599365,
+        0.030277729034423828
+      ]
+    },
+    {
+      "batch_index_zero_based": 11,
+      "D_batch": 2934594768,
+      "D_reference": 5395259280,
+      "D_used": 5395259280,
+      "clipped": false,
+      "capacity_fraction_per_class": [
+        0.15374541282653809,
+        0.11100327968597412,
+        0.09804797172546387,
+        0.1502087116241455,
+        0.2874640226364136,
+        0.06473052501678467,
+        0.5439208745956421,
+        0.08157265186309814,
+        0.031246304512023926,
+        0.021694302558898926
+      ]
+    },
+    {
+      "batch_index_zero_based": 12,
+      "D_batch": 1597600478,
+      "D_reference": 5395259280,
+      "D_used": 5395259280,
+      "clipped": false,
+      "capacity_fraction_per_class": [
+        0.019365668296813965,
+        0.22595953941345215,
+        0.27570974826812744,
+        0.2961118221282959,
+        0.15642476081848145,
+        0.07618367671966553,
+        0.18483436107635498,
+        0.08211421966552734,
+        0.021694302558898926,
+        0.025504589080810547
+      ]
+    },
+    {
+      "batch_index_zero_based": 13,
+      "D_batch": 2168795834,
+      "D_reference": 5395259280,
+      "D_used": 5395259280,
+      "clipped": false,
+      "capacity_fraction_per_class": [
+        0.0744171142578125,
+        0.025048255920410156,
+        0.11392521858215332,
+        0.16532933712005615,
+        0.4019817113876343,
+        0.1517045497894287,
+        0.15956294536590576,
+        0.1383894681930542,
+        0.041963934898376465,
+        0.017734646797180176
+      ]
+    },
+    {
+      "batch_index_zero_based": 14,
+      "D_batch": 2763133979,
+      "D_reference": 5395259280,
+      "D_used": 5395259280,
+      "clipped": false,
+      "capacity_fraction_per_class": [
+        0.09021902084350586,
+        0.07203388214111328,
+        0.23749184608459473,
+        0.03719055652618408,
+        0.27916014194488525,
+        0.08929598331451416,
+        0.5121409893035889,
+        0.07393479347229004,
+        0.08776235580444336,
+        0.07406628131866455
+      ]
+    },
+    {
+      "batch_index_zero_based": 15,
+      "D_batch": 1818089336,
+      "D_reference": 5395259280,
+      "D_used": 5395259280,
+      "clipped": false,
+      "capacity_fraction_per_class": [
+        0.1699293851852417,
+        0.03514730930328369,
+        0.3369790315628052,
+        0.055442094802856445,
+        0.062171101570129395,
+        0.0936884880065918,
+        0.12943172454833984,
+        0.07830238342285156,
+        0.044368863105773926,
+        0.0955352783203125
+      ]
+    },
+    {
+      "batch_index_zero_based": 16,
+      "D_batch": 1096663685,
+      "D_reference": 5395259280,
+      "D_used": 5395259280,
+      "clipped": false,
+      "capacity_fraction_per_class": [
+        0.030873656272888184,
+        0.04898977279663086,
+        0.20181679725646973,
+        0.014227986335754395,
+        0.05994439125061035,
+        0.06637740135192871,
+        0.2032642364501953,
+        0.09799253940582275,
+        0.020650386810302734,
+        0.159551739692688
+      ]
+    },
+    {
+      "batch_index_zero_based": 17,
+      "D_batch": 1190851224,
+      "D_reference": 5395259280,
+      "D_used": 5395259280,
+      "clipped": false,
+      "capacity_fraction_per_class": [
+        0.06969881057739258,
+        0.022763729095458984,
+        0.21282649040222168,
+        0.04923582077026367,
+        0.036695122718811035,
+        0.02395939826965332,
+        0.17257916927337646,
+        0.22072172164916992,
+        0.046776771545410156,
+        0.1867161989212036
+      ]
+    },
+    {
+      "batch_index_zero_based": 18,
+      "D_batch": 856006735,
+      "D_reference": 5395259280,
+      "D_used": 5395259280,
+      "clipped": false,
+      "capacity_fraction_per_class": [
+        0.10666155815124512,
+        0.09562361240386963,
+        0.1586589813232422,
+        0.02843344211578369,
+        0.06365799903869629,
+        0.13247108459472656,
+        0.12165629863739014,
+        0.10603678226470947,
+        0.061399221420288086,
+        0.04079413414001465
+      ]
+    },
+    {
+      "batch_index_zero_based": 19,
+      "D_batch": 1256960600,
+      "D_reference": 5395259280,
+      "D_used": 5395259280,
+      "clipped": false,
+      "capacity_fraction_per_class": [
+        0.049667954444885254,
+        0.020460009574890137,
+        0.08198261260986328,
+        0.23297500610351562,
+        0.19187748432159424,
+        0.05577123165130615,
+        0.18308234214782715,
+        0.20344865322113037,
+        0.1678907871246338,
+        0.2046675682067871
+      ]
+    },
+    {
+      "batch_index_zero_based": 20,
+      "D_batch": 1692998932,
+      "D_reference": 5395259280,
+      "D_used": 5395259280,
+      "clipped": false,
+      "capacity_fraction_per_class": [
+        0.1145014762878418,
+        0.033466339111328125,
+        0.22490179538726807,
+        0.08813786506652832,
+        0.31379377841949463,
+        0.0613783597946167,
+        0.12969303131103516,
+        0.11314678192138672,
+        0.012259960174560547,
+        0.05842268466949463
+      ]
+    },
+    {
+      "batch_index_zero_based": 21,
+      "D_batch": 2781772145,
+      "D_reference": 5395259280,
+      "D_used": 5395259280,
+      "clipped": false,
+      "capacity_fraction_per_class": [
+        0.16438770294189453,
+        0.0374608039855957,
+        0.17825472354888916,
+        0.025466322898864746,
+        0.1532888412475586,
+        0.049640774726867676,
+        0.515595555305481,
+        0.1630856990814209,
+        0.022135376930236816,
+        0.1805347204208374
+      ]
+    },
+    {
+      "batch_index_zero_based": 22,
+      "D_batch": 1558258490,
+      "D_reference": 5395259280,
+      "D_used": 5395259280,
+      "clipped": false,
+      "capacity_fraction_per_class": [
+        0.1401526927947998,
+        0.028885841369628906,
+        0.28881990909576416,
+        0.03407931327819824,
+        0.13092434406280518,
+        0.01808750629425049,
+        0.08328533172607422,
+        0.029834985733032227,
+        0.019472837448120117,
+        0.024023056030273438
+      ]
+    },
+    {
+      "batch_index_zero_based": 23,
+      "D_batch": 1557609102,
+      "D_reference": 5395259280,
+      "D_used": 5395259280,
+      "clipped": false,
+      "capacity_fraction_per_class": [
+        0.18580377101898193,
+        0.04149031639099121,
+        0.12054812908172607,
+        0.28869950771331787,
+        0.2658573389053345,
+        0.04084420204162598,
+        0.04186117649078369,
+        0.09733951091766357,
+        0.02742922306060791,
+        0.06196260452270508
+      ]
+    },
+    {
+      "batch_index_zero_based": 24,
+      "D_batch": 822027410,
+      "D_reference": 5395259280,
+      "D_used": 5395259280,
+      "clipped": false,
+      "capacity_fraction_per_class": [
+        0.03893864154815674,
+        0.03363490104675293,
+        0.13142120838165283,
+        0.0404132604598999,
+        0.15236103534698486,
+        0.12161469459533691,
+        0.10427403450012207,
+        0.1060185432434082,
+        0.03625798225402832,
+        0.02088940143585205
+      ]
+    },
+    {
+      "batch_index_zero_based": 25,
+      "D_batch": 1197447997,
+      "D_reference": 5395259280,
+      "D_used": 5395259280,
+      "clipped": false,
+      "capacity_fraction_per_class": [
+        0.0939016342163086,
+        0.04123222827911377,
+        0.22194445133209229,
+        0.14170002937316895,
+        0.17033147811889648,
+        0.04000675678253174,
+        0.1374211311340332,
+        0.018993258476257324,
+        0.02389347553253174,
+        0.024626970291137695
+      ]
+    },
+    {
+      "batch_index_zero_based": 26,
+      "D_batch": 938858688,
+      "D_reference": 5395259280,
+      "D_used": 5395259280,
+      "clipped": false,
+      "capacity_fraction_per_class": [
+        0.11295890808105469,
+        0.019321084022521973,
+        0.038456082344055176,
+        0.011296391487121582,
+        0.17401540279388428,
+        0.1530665159225464,
+        0.1734323501586914,
+        0.02336859703063965,
+        0.07158923149108887,
+        0.16000032424926758
+      ]
+    },
+    {
+      "batch_index_zero_based": 27,
+      "D_batch": 1217761064,
+      "D_reference": 5395259280,
+      "D_used": 5395259280,
+      "clipped": false,
+      "capacity_fraction_per_class": [
+        0.03365683555603027,
+        0.07937192916870117,
+        0.08776378631591797,
+        0.15616440773010254,
+        0.2257094383239746,
+        0.030337095260620117,
+        0.12555301189422607,
+        0.057407259941101074,
+        0.03287029266357422,
+        0.08578574657440186
+      ]
+    },
+    {
+      "batch_index_zero_based": 28,
+      "D_batch": 919004919,
+      "D_reference": 5395259280,
+      "D_used": 5395259280,
+      "clipped": false,
+      "capacity_fraction_per_class": [
+        0.025346875190734863,
+        0.012679219245910645,
+        0.1703355312347412,
+        0.07802295684814453,
+        0.11313760280609131,
+        0.14495360851287842,
+        0.1330205202102661,
+        0.02144765853881836,
+        0.02498328685760498,
+        0.12638354301452637
+      ]
+    },
+    {
+      "batch_index_zero_based": 29,
+      "D_batch": 3817623777,
+      "D_reference": 5395259280,
+      "D_used": 5395259280,
+      "clipped": false,
+      "capacity_fraction_per_class": [
+        0.31147122383117676,
+        0.022411704063415527,
+        0.21873843669891357,
+        0.03924453258514404,
+        0.18103373050689697,
+        0.037830352783203125,
+        0.7075885534286499,
+        0.019507646560668945,
+        0.04825866222381592,
+        0.025771498680114746
+      ]
+    },
+    {
+      "batch_index_zero_based": 30,
+      "D_batch": 955499088,
+      "D_reference": 5395259280,
+      "D_used": 5395259280,
+      "clipped": false,
+      "capacity_fraction_per_class": [
+        0.03657329082489014,
+        0.021105647087097168,
+        0.03895270824432373,
+        0.05481922626495361,
+        0.17709970474243164,
+        0.03877568244934082,
+        0.12711679935455322,
+        0.030846357345581055,
+        0.04488217830657959,
+        0.011585593223571777
+      ]
+    },
+    {
+      "batch_index_zero_based": 31,
+      "D_batch": 1162984725,
+      "D_reference": 5395259280,
+      "D_used": 5395259280,
+      "clipped": false,
+      "capacity_fraction_per_class": [
+        0.07425343990325928,
+        0.04572165012359619,
+        0.0455327033996582,
+        0.21555674076080322,
+        0.1999375820159912,
+        0.1256016492843628,
+        0.17041277885437012,
+        0.11627888679504395,
+        0.07047891616821289,
+        0.03852736949920654
+      ]
+    }
+  ],
+  "decomposition": {
+    "clipping_distortion_frobenius": 3.116210442307311e-15,
+    "quantization_error_frobenius": 0.0020407390840379903,
+    "quantization_max_abs": 9.328991815030219e-05,
+    "coordinate_error_bound": 0.0003662109375
+  },
+  "checks": {
+    "source_hash_match": true,
+    "inputs_unchanged": true,
+    "all_demand_domains_and_vote_alignment_pass": true,
+    "quantization_and_decomposition_pass": true
+  },
+  "source_manifest": {
+    "snn_cuda/runs/publication_v23/frozen_sequence/fmnist_seed2026_V.pt": "9a0dd83e0b46a31fbcc2feb2fb1f1d8e333b814c0e8f555f21cc9106e548bfdc",
+    "snn_cuda/runs/publication_v23/frozen_sequence/fmnist_seed2026.json": "59dd74052e257ac654008baaeac97331b0d930730eb7b1ac286c097bb4ffa6c2",
+    "docs/budget_tracking_v1/fixed_shared_scale_protocol_20260920.md": "a853520aeb0036ce7dd6e9dc418963dce353dbab6daa4d34bdbab8e829634303",
+    "snn_cuda/tools/analyze_fixed_shared_scale.py": "70661e540d15a1f756792717ac6821637e90306f80c4e0b0632aaf7beea8f158",
+    "snn_cuda/tools/shared_scale_core.py": "aef3c3bee797edfd89d510e50a9c186cb45b8f4dd5e30633d08559730f9e3070",
+    "snn_cuda/tools/analyze_calibration_geometry.py": "26ab4198ec195bf0293b00b603a7e795085641ae0b8dabdaacf94301381d19e5",
+    "snn_cuda/tools/analyze_demand_execution.py": "ee78e9f1bca8afea0ca841286d8bd23000a595ca2b1847392780082562b728fa",
+    "snn_cuda/snn_cuda/budget_tracking.py": "c70663080482ce3c5e8e3e9bc6e3fa099d4aa7b10952a3edbcb03b16f81532c8"
+  },
+  "evidence_sha256": "c5441cbf67e4a25ea8e6fe4e2c9ee71ac526846c2b5d60ed3972e3cbc8b1b542",
+  "elapsed_seconds": 0.13689255714416504,
+  "limits": [
+    "Prefix 8 is an engineering choice, not a validated optimal setting.",
+    "No prefix warmup policy or matched training cost is defined.",
+    "Raw net similarity is a fidelity diagnostic, not accuracy or superiority.",
+    "All inputs are historical A votes, not candidate feedback trajectories.",
+    "Fixed-k execution may still act on very small demand; no executor was run.",
+    "Clipped batches lose cross-time constant scaling; quantization can perturb pair directions."
+  ]
+}

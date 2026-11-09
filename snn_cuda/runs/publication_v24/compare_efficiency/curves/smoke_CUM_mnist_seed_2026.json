@@ -1,0 +1,25 @@
+{
+  "method": "CUM",
+  "dataset": "mnist",
+  "seed": 2026,
+  "protocol": "smoke",
+  "metric_kind": "unique_max_argmax",
+  "not_matched": false,
+  "architecture": "single_layer_integer_linear",
+  "n_params": 7840,
+  "time_steps": 1,
+  "points": [
+    {
+      "epoch": 1,
+      "seconds": 8.386157463073731,
+      "val_acc": 0.5,
+      "metric_kind": "unique_max_argmax"
+    },
+    {
+      "epoch": 2,
+      "seconds": 8.586757463073731,
+      "val_acc": 0.550000011920929,
+      "metric_kind": "unique_max_argmax"
+    }
+  ]
+}

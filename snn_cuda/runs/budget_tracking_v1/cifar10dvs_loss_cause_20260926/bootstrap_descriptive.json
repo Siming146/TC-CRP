@@ -1,0 +1,71 @@
+{
+  "schema": "cifar10dvs-loss-cause-bootstrap-descriptive-v1",
+  "draws": 10000,
+  "resample": "paired within each of ten classes; head seeds averaged per sample",
+  "front_seed_count": 1,
+  "intervals": {
+    "learned_minus_random_A": {
+      "estimate_pp": 12.4,
+      "percentile95_pp": [
+        9.933333333333334,
+        14.800833333333324
+      ]
+    },
+    "natural_minus_scrambled_A": {
+      "estimate_pp": 5.8999999999999995,
+      "percentile95_pp": [
+        3.266666666666666,
+        8.5
+      ]
+    },
+    "learned_minus_raw_A": {
+      "estimate_pp": 12.066666666666666,
+      "percentile95_pp": [
+        9.6,
+        14.533333333333331
+      ]
+    },
+    "learned_minus_raw_float": {
+      "estimate_pp": 10.299999999999999,
+      "percentile95_pp": [
+        7.000000000000001,
+        13.5
+      ]
+    },
+    "learned_minus_random_float": {
+      "estimate_pp": 7.9,
+      "percentile95_pp": [
+        4.6,
+        11.200000000000001
+      ]
+    },
+    "natural_minus_scrambled_float": {
+      "estimate_pp": 5.0,
+      "percentile95_pp": [
+        1.5,
+        8.5
+      ]
+    },
+    "raw_float_minus_raw_A": {
+      "estimate_pp": 7.100000000000003,
+      "percentile95_pp": [
+        4.666666666666668,
+        9.6
+      ]
+    },
+    "learned_float_minus_learned_A": {
+      "estimate_pp": 5.333333333333334,
+      "percentile95_pp": [
+        3.233333333333335,
+        7.466666666666668
+      ]
+    },
+    "learned_gain_minus_raw_head_gain": {
+      "estimate_pp": 5.299999999999999,
+      "percentile95_pp": [
+        1.8333333333333324,
+        8.566666666666665
+      ]
+    }
+  }
+}

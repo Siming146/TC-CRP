@@ -1,0 +1,66 @@
+{
+  "method": "tet",
+  "dataset": "mnist",
+  "seed": 2026,
+  "protocol": "smoke",
+  "metric_kind": "rate",
+  "not_matched": true,
+  "architecture": "VGGSNN_static",
+  "n_params": 4549258,
+  "time_steps": 6,
+  "feat_sha": "not_applicable",
+  "split_hash": "not_applicable",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "vram_bytes": 6438780928,
+    "torch": "2.4.1+cu121",
+    "cuda_runtime": "12.1",
+    "python": "3.8.5",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.10",
+    "batch_size": 128,
+    "precision": "fp32",
+    "note": "wall-clock fields in this JSON were measured on this device"
+  },
+  "feature_seconds": 3.2096316814422607,
+  "train_seconds": 49.833266496658325,
+  "seconds_per_epoch": 24.916633248329163,
+  "epochs_to_best_val": 1,
+  "seconds_to_best_val": 30.3908,
+  "validation_seconds": 0.27258896827697754,
+  "test_seconds": 0.0,
+  "end_to_end_seconds": 54.00013446807861,
+  "peak_memory_bytes": 5631967744,
+  "selected_val_acc": 0.25,
+  "selected_test_acc": null,
+  "call_counts": {
+    "val_acc_calls": 2,
+    "test_eval_calls": 0
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_acc": 0.15,
+      "val_acc": 0.25,
+      "loss": 4.72151255607605,
+      "train_seconds": 30.3905,
+      "seconds_train_cum": 29.7572,
+      "seconds_val_cum": 0.2024,
+      "wall_seconds_cum": 30.3908
+    },
+    {
+      "epoch": 2,
+      "train_acc": 0.4222222222222222,
+      "val_acc": 0.25,
+      "loss": 3.3867733478546143,
+      "train_seconds": 20.1462,
+      "seconds_train_cum": 49.8333,
+      "seconds_val_cum": 0.2726,
+      "wall_seconds_cum": 50.5379
+    }
+  ],
+  "stats": {
+    "stopped_by_wallclock": false,
+    "paper": "Deng et al., ICLR 2022"
+  },
+  "note": "rate-coded VGG-SNN; cross-metric vs TC-CRP; mark not_matched"
+}

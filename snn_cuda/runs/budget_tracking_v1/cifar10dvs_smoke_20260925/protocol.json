@@ -1,0 +1,45 @@
+{
+  "schema": "tc-crp-cifar10dvs-smoke-v1",
+  "kind": "pipeline smoke check on a reduced CIFAR10-DVS subset; not a scientific comparison",
+  "authorization": "User: 我当前论文里的模型跑一下CIFAR10DVS; two-class smoke scope chosen by the user",
+  "methods": [
+    "A"
+  ],
+  "seeds": [
+    101,
+    211,
+    307
+  ],
+  "classes": 2,
+  "dim": 2048,
+  "k": 128,
+  "bound": 1000000000,
+  "batch": 128,
+  "margin": 1,
+  "epochs_max": 20,
+  "points": [
+    23040,
+    46080,
+    92160
+  ],
+  "capacity_rule": "2 * k * classes * ceil(n_train / batch): one full epoch of maximal action supply",
+  "primary": "largest fixed J test accuracy for A at three training-order seeds",
+  "epochs_note": "J is an absolute even cap on cumulative coordinate writes, not a per-epoch quota",
+  "test_evaluations": 3,
+  "validation_evaluations": 0,
+  "max_wall_seconds": 1800,
+  "data_manifest_sha256": "94d5918e0907ae23350e2594e42fe36a939d22a9921ea6ca0b9189b9be7c4e3e",
+  "data_sha256": {
+    "train": "19b2422e1516cb45bea7ff595dacff5b35cf96f04068b7dd6076476b8dc61d70",
+    "test": "e5ee05b692840895923ea358635a8adbed34a56123fdc2d712a89baddea9536a"
+  },
+  "source_sha256": {
+    "snn_cuda/snn_cuda/tc_crp_core.py": "4e044bae85d7b8c111fe42d4520909373faedea41efd846f257203f6ee1ecf6a",
+    "snn_cuda/snn_cuda/pairing.py": "5c8ea1e3d5dd4380831bcdca2b6e299d84bb307e830287def5ed3c9c3571aa59",
+    "snn_cuda/snn_cuda/experiments/run_publication_v22.py": "42515cbf6ab9657cfb976c29183b9c6227d48e9ea920e3e0ca6415469e9f677e",
+    "snn_cuda/snn_cuda/cifar10dvs_first_spike.py": "2a16349d16eed230b371a9f275d9407644c7f88bb08d36e3c6442462778ff306",
+    "snn_cuda/snn_cuda/experiments/run_cifar10dvs_smoke.py": "de0202815ba6e39654db28de2f5699ad25648c4dd94b2b7a3f4013505f95d858",
+    "snn_cuda/tools/download_cifar10dvs.py": "326ea4e322a8d6df661e97cb3bf04ea10e3a0a3994789a0d8beec2312004014b",
+    "snn_cuda/tools/prepare_cifar10dvs.py": "d43cc9c654871a322e6fa0ff5a21d632555dccfa852dc314d0eaaa74c95fb503"
+  }
+}

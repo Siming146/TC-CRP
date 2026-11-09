@@ -1,0 +1,111 @@
+21:15:36 13/9/2026
+Random seed: 0
+
+Run start at 21:15:36 13/9/2026
+Input data [28, 28, 1]
+Train:
+#1: MNIST(snn_cuda/runs/compare/_pcn_data/fmnist/with-val//X_train.bin, snn_cuda/runs/compare/_pcn_data/fmnist/with-val//y_train.bin)
+Test:
+
+DefaultOnOffFilter 1:  [28, 28, 2]
+Process.DefaultOnOffFilter {
+	center_dev: 1.000000
+	filter_size: 7
+	surround_dev: 2.000000
+}
+
+FeatureScaling 2:  [28, 28, 2]
+Process.FeatureScaling {
+}
+
+LatencyCoding 3:  [28, 28, 2]
+InputConverter.LatencyCoding {
+}
+
+Convolution 4: conv1 [24, 24, 128]
+Layer.Convolution (conv1) {
+	annealing: 0.950000
+	epoch: 100
+	filter_height: 5
+	filter_number: 128
+	filter_width: 5
+	lr_th: 1.000000
+	min_th: 2.000000
+	padding_x: 0
+	padding_y: 0
+	stdp: STDP.Multiplicative {
+		am: 0.100000
+		ap: 0.100000
+		beta: 1.000000
+	}
+	stride_x: 1
+	stride_y: 1
+	t_obj: 0.800000
+	th: 5.000000 [128]
+	w: Gaussian(mean: 0.500000, dev: 0.010000) [5, 5, 2, 128]
+	wta_infer: 0
+}
+
+Pooling 5: pool1 [6, 6, 128]
+Layer.Pooling (pool1) {
+	filter_height: 4
+	filter_number: 128
+	filter_width: 4
+	padding_x: 0
+	padding_y: 0
+	stride_x: 4
+	stride_y: 4
+}
+
+
+Output 1 of conv1 [24, 24, 128]: train-conv1
+OutputConverter.DefaultOutput {
+	max: 1.000000
+	min: 0.000000
+}
+
+Output 1, Analysis: 1
+Analysis.Coherence {
+}
+
+Output 2 of pool1 [6, 6, 128]: train-pool1
+OutputConverter.DefaultOutput {
+	max: 1.000000
+	min: 0.000000
+}
+
+Output 2, Analysis: 1
+Analysis.Activity {
+}
+
+Output 3 of pool1 [6, 6, 128]: train-pool1
+OutputConverter.SpikeTiming {
+}
+
+Output 3, Analysis: 1
+Analysis.SaveFeatureNumpy {
+}
+
+Load 54000 train samples from MNIST(snn_cuda/runs/compare/_pcn_data/fmnist/with-val//X_train.bin, snn_cuda/runs/compare/_pcn_data/fmnist/with-val//y_train.bin)
+Save trained parameters at snn_cuda/runs/compare/_pcn_logs/csnn_fmnist_csnn-128_s0//model//Process.FeatureScaling/
+train-conv1, analysis Coherence:
+===Coherence===
+Mean weights: 0.188705
+------
+N: 8128
+Min: 0
+Q1: 0.000197486
+Q2: 0.14535
+Q3: 0.323872
+Max: 1
+
+Save trained parameters at snn_cuda/runs/compare/_pcn_logs/csnn_fmnist_csnn-128_s0//model//Layer.Convolution.conv1/
+train-pool1, analysis Activity:
+===Activity===
+* train set:
+Sparsity: 0.515113
+Active unit: 43.5859%
+Quiet: 0%
+train-pool1, analysis SaveFeatureNumpy:
+Run end at 21:21:47 13/9/2026
+Duration: 0h 6m 10s

@@ -1,0 +1,28 @@
+{
+  "approved": true,
+  "approval_source": "structured user choices in this session's questionnaire (question ids experiment_set, resource_approval, timeline)",
+  "user_selection": {
+    "experiment_set": "推荐组合：E1+E2+E3+E4+E5+E6（全面补强，约 2 小时 GPU）",
+    "resource_approval": "批准：单卡 RTX 4050，总墙钟 14,400 秒，最多 164 个训练单元",
+    "timeline": "两阶段：9/25 先交写作补强版，11 月用新实验做讨论期修订（推荐）"
+  },
+  "free_text_quotation": null,
+  "user_selection_note": "The values above are the option texts the user selected; they are not free-form quotations.",
+  "device": "single RTX 4050",
+  "total_wall_seconds": 14400,
+  "total_cells": 164,
+  "experiments": {
+    "e1": {"name": "e1_temperature_spectrum", "max_cells": 30, "max_wall_seconds": 1800},
+    "e2": {"name": "e2_cifar10", "max_cells": 12, "max_wall_seconds": 2700},
+    "e3": {"name": "e3_tight_bound", "max_cells": 54, "max_wall_seconds": 1800},
+    "e4": {"name": "e4_new_seeds", "max_cells": 30, "max_wall_seconds": 1800},
+    "e5": {"name": "e5_longer_budget", "max_cells": 18, "max_wall_seconds": 3600}
+  },
+  "planned_cells": 144,
+  "approved_experiments": ["e1", "e2", "e3", "e4", "e5", "e6"],
+  "notes": [
+    "E6 reuses the historical H1 artifacts read-only and trains nothing.",
+    "Per-experiment windows sum to 11700 seconds, below the 14400-second total budget.",
+    "The CIFAR-10 cache preparation is a CPU step and is not charged to the GPU window."
+  ]
+}

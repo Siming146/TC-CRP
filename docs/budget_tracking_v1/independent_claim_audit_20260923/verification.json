@@ -1,0 +1,964 @@
+{
+  "scope": "CPU synthetic checks; read saved states and predictions only; no training or new dataset predictions",
+  "python": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
+  "torch": "2.12.0+cu126",
+  "e1_source_identity": {
+    "current": "ee810b32c7251b229ee268ffb7d0e3bf3ef77c7ef88c8468a06e7fb28a27d2d6",
+    "frozen_snapshot": "ee810b32c7251b229ee268ffb7d0e3bf3ef77c7ef88c8468a06e7fb28a27d2d6",
+    "protocol": "ee810b32c7251b229ee268ffb7d0e3bf3ef77c7ef88c8468a06e7fb28a27d2d6"
+  },
+  "tau_has_cum_memory_counterexample": {
+    "A": {
+      "second_pairs": [
+        [
+          0,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          3
+        ]
+      ],
+      "memory": null,
+      "final_W": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "CUM": {
+      "second_pairs": [
+        [
+          0,
+          0,
+          3
+        ],
+        [
+          1,
+          3,
+          0
+        ]
+      ],
+      "memory": [
+        [
+          36,
+          0,
+          0,
+          -36
+        ],
+        [
+          -36,
+          0,
+          0,
+          36
+        ]
+      ],
+      "final_W": [
+        [
+          2,
+          0,
+          0,
+          -2
+        ],
+        [
+          -2,
+          0,
+          0,
+          2
+        ]
+      ]
+    },
+    "TAU": {
+      "second_pairs": [
+        [
+          0,
+          0,
+          3
+        ],
+        [
+          1,
+          3,
+          0
+        ]
+      ],
+      "memory": [
+        [
+          36,
+          0,
+          0,
+          -36
+        ],
+        [
+          -36,
+          0,
+          0,
+          36
+        ]
+      ],
+      "final_W": [
+        [
+          2,
+          0,
+          0,
+          -2
+        ],
+        [
+          -2,
+          0,
+          0,
+          2
+        ]
+      ]
+    }
+  },
+  "saved_tau_checkpoint": {
+    "path": "snn_cuda\\runs\\budget_tracking_v1\\route_b_experiments_20260923\\e1_temperature_spectrum\\TAU\\tau_0.01\\mnist\\seed_101\\budget_12748800.pt",
+    "keys": [
+      "identity",
+      "protocol_sha256",
+      "epoch",
+      "cursor",
+      "perm",
+      "samples_seen",
+      "order_hashes",
+      "metrics",
+      "vote_calls",
+      "elapsed_seconds",
+      "core",
+      "order_rng",
+      "predictions"
+    ],
+    "config": {
+      "method": "TAU",
+      "selector": "temperature",
+      "classes": 10,
+      "dim": 784,
+      "k": 128,
+      "bound": 1000000000,
+      "tau": 0.01,
+      "pair_seed": 1000104
+    },
+    "J": 12748800,
+    "memory_is_none": false,
+    "memory_max_abs": 121900405,
+    "memory_dtype": "torch.int64"
+  },
+  "local_alignment_not_loss_descent": {
+    "x": [
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "labels": [
+      0,
+      0
+    ],
+    "votes": [
+      [
+        2,
+        1
+      ],
+      [
+        -2,
+        -1
+      ]
+    ],
+    "before": {
+      "sum_hinge_margin_1": 2.0,
+      "sum_hinge_margin_0": 0.0,
+      "margins": [
+        0.0,
+        0.0
+      ]
+    },
+    "after": {
+      "sum_hinge_margin_1": 3.0,
+      "sum_hinge_margin_0": 2.0,
+      "margins": [
+        4.0,
+        -2.0
+      ]
+    },
+    "W_after": [
+      [
+        1,
+        -1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "vote_alignment": 2
+  },
+  "prefix_counterexample": {
+    "first_pair": [
+      0,
+      0,
+      4
+    ],
+    "gain": 8,
+    "feasible_better_pair": [
+      0,
+      0,
+      5
+    ],
+    "better_gain": 9
+  },
+  "correct_e5_ceiling": {
+    "batches_per_epoch": 415,
+    "pairs_per_batch_max": 1280,
+    "unit_writes_per_batch_max": 2560,
+    "epochs_max": 20,
+    "J_upper_bound": 21248000,
+    "claimed_in_manuscript_approx": 21200000
+  },
+  "recomputed_summary_groups": {
+    "e1_temperature_spectrum": {
+      "mnist/TAU/tau=0.01/B=1000000000": {
+        "n": 3,
+        "mean_test_percent": 88.03333333333333,
+        "sd_test_pp": 0.6268439465555518,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 5443
+      },
+      "fmnist/TAU/tau=0.01/B=1000000000": {
+        "n": 3,
+        "mean_test_percent": 79.20666666666666,
+        "sd_test_pp": 0.5688878038184121,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 4724
+      },
+      "mnist/TAU/tau=0.1/B=1000000000": {
+        "n": 3,
+        "mean_test_percent": 88.33666666666666,
+        "sd_test_pp": 1.2038410747824388,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 5433
+      },
+      "fmnist/TAU/tau=0.1/B=1000000000": {
+        "n": 3,
+        "mean_test_percent": 78.69666666666667,
+        "sd_test_pp": 0.39627431576287436,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 4791
+      },
+      "mnist/TAU/tau=1.0/B=1000000000": {
+        "n": 3,
+        "mean_test_percent": 88.03,
+        "sd_test_pp": 0.45923850012820205,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 1297
+      },
+      "fmnist/TAU/tau=1.0/B=1000000000": {
+        "n": 3,
+        "mean_test_percent": 77.96333333333332,
+        "sd_test_pp": 1.7910983594803913,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 1411
+      },
+      "mnist/TAU/tau=10.0/B=1000000000": {
+        "n": 3,
+        "mean_test_percent": 86.52666666666666,
+        "sd_test_pp": 0.3061590000854675,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 231
+      },
+      "fmnist/TAU/tau=10.0/B=1000000000": {
+        "n": 3,
+        "mean_test_percent": 77.67999999999999,
+        "sd_test_pp": 0.9568698971124526,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 213
+      },
+      "mnist/TAU/tau=100.0/B=1000000000": {
+        "n": 3,
+        "mean_test_percent": 38.31,
+        "sd_test_pp": 5.050980102910721,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 161
+      },
+      "fmnist/TAU/tau=100.0/B=1000000000": {
+        "n": 3,
+        "mean_test_percent": 44.73,
+        "sd_test_pp": 3.9317680501270664,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 168
+      }
+    },
+    "e2_cifar10": {
+      "cifar10/A/tau=None/B=1000000000": {
+        "n": 3,
+        "mean_test_percent": 17.37666666666667,
+        "sd_test_pp": 0.9676948554856183,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 283
+      },
+      "cifar10/CUM/tau=None/B=1000000000": {
+        "n": 3,
+        "mean_test_percent": 16.153333333333332,
+        "sd_test_pp": 1.1306782625191532,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 1408
+      },
+      "cifar10/H2/tau=None/B=1000000000": {
+        "n": 3,
+        "mean_test_percent": 16.526666666666667,
+        "sd_test_pp": 1.7625644196265093,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 1440
+      },
+      "cifar10/RAND/tau=None/B=1000000000": {
+        "n": 3,
+        "mean_test_percent": 10.803333333333333,
+        "sd_test_pp": 1.5701061535238103,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 149
+      }
+    },
+    "e3_tight_bound": {
+      "mnist/A/tau=None/B=16": {
+        "n": 3,
+        "mean_test_percent": 85.56,
+        "sd_test_pp": 0.5115662224971449,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.45127526043137983,
+        "max_abs_W": 16
+      },
+      "fmnist/A/tau=None/B=16": {
+        "n": 3,
+        "mean_test_percent": 70.72,
+        "sd_test_pp": 4.085437553065771,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.1439555271431474,
+        "max_abs_W": 16
+      },
+      "mnist/A/tau=None/B=64": {
+        "n": 3,
+        "mean_test_percent": 84.42333333333335,
+        "sd_test_pp": 1.5307623373121437,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.0028137341129666283,
+        "max_abs_W": 64
+      },
+      "fmnist/A/tau=None/B=64": {
+        "n": 3,
+        "mean_test_percent": 70.97666666666666,
+        "sd_test_pp": 1.0335053620244727,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 57
+      },
+      "mnist/A/tau=None/B=256": {
+        "n": 3,
+        "mean_test_percent": 82.67333333333333,
+        "sd_test_pp": 1.288810821390529,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 81
+      },
+      "fmnist/A/tau=None/B=256": {
+        "n": 3,
+        "mean_test_percent": 70.97666666666666,
+        "sd_test_pp": 1.0335053620244727,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 57
+      },
+      "mnist/CUM/tau=None/B=16": {
+        "n": 3,
+        "mean_test_percent": 86.44,
+        "sd_test_pp": 0.13228756555323176,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.905420474958902,
+        "max_abs_W": 16
+      },
+      "fmnist/CUM/tau=None/B=16": {
+        "n": 3,
+        "mean_test_percent": 78.02666666666667,
+        "sd_test_pp": 2.0016576463854507,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.8814076256482389,
+        "max_abs_W": 16
+      },
+      "mnist/CUM/tau=None/B=64": {
+        "n": 3,
+        "mean_test_percent": 86.50999999999999,
+        "sd_test_pp": 0.6993568473962362,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.39740174782766446,
+        "max_abs_W": 64
+      },
+      "fmnist/CUM/tau=None/B=64": {
+        "n": 3,
+        "mean_test_percent": 77.13,
+        "sd_test_pp": 0.4513313638558689,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.25058373622815744,
+        "max_abs_W": 64
+      },
+      "mnist/CUM/tau=None/B=256": {
+        "n": 3,
+        "mean_test_percent": 86.11666666666666,
+        "sd_test_pp": 1.180014124209254,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 131
+      },
+      "fmnist/CUM/tau=None/B=256": {
+        "n": 3,
+        "mean_test_percent": 78.32333333333334,
+        "sd_test_pp": 0.41476901202155125,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 129
+      },
+      "mnist/H2/tau=None/B=16": {
+        "n": 3,
+        "mean_test_percent": 86.39333333333333,
+        "sd_test_pp": 0.20207259421636875,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.9065502750144198,
+        "max_abs_W": 16
+      },
+      "fmnist/H2/tau=None/B=16": {
+        "n": 3,
+        "mean_test_percent": 76.89333333333333,
+        "sd_test_pp": 0.3292921701670678,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.8798192060120825,
+        "max_abs_W": 16
+      },
+      "mnist/H2/tau=None/B=64": {
+        "n": 3,
+        "mean_test_percent": 85.54666666666667,
+        "sd_test_pp": 0.6591914238924343,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.4029988730520933,
+        "max_abs_W": 64
+      },
+      "fmnist/H2/tau=None/B=64": {
+        "n": 3,
+        "mean_test_percent": 77.59666666666666,
+        "sd_test_pp": 0.6857356147476494,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.2457077286333476,
+        "max_abs_W": 64
+      },
+      "mnist/H2/tau=None/B=256": {
+        "n": 3,
+        "mean_test_percent": 86.87666666666667,
+        "sd_test_pp": 1.22451350884069,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 130
+      },
+      "fmnist/H2/tau=None/B=256": {
+        "n": 3,
+        "mean_test_percent": 78.36666666666666,
+        "sd_test_pp": 0.868581218616504,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 129
+      }
+    },
+    "e4_new_seeds": {
+      "mnist/A/tau=None/B=1000000000": {
+        "n": 5,
+        "mean_test_percent": 87.846,
+        "sd_test_pp": 0.6665058139281299,
+        "seeds": [
+          607,
+          709,
+          811,
+          907,
+          1009
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 3268
+      },
+      "fmnist/A/tau=None/B=1000000000": {
+        "n": 5,
+        "mean_test_percent": 76.594,
+        "sd_test_pp": 0.8840418542128,
+        "seeds": [
+          607,
+          709,
+          811,
+          907,
+          1009
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 2065
+      },
+      "mnist/CUM/tau=None/B=1000000000": {
+        "n": 5,
+        "mean_test_percent": 88.378,
+        "sd_test_pp": 0.6552251521423744,
+        "seeds": [
+          607,
+          709,
+          811,
+          907,
+          1009
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 5434
+      },
+      "fmnist/CUM/tau=None/B=1000000000": {
+        "n": 5,
+        "mean_test_percent": 78.936,
+        "sd_test_pp": 0.7947515334996226,
+        "seeds": [
+          607,
+          709,
+          811,
+          907,
+          1009
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 4741
+      },
+      "mnist/H2/tau=None/B=1000000000": {
+        "n": 5,
+        "mean_test_percent": 88.288,
+        "sd_test_pp": 0.48484017985311495,
+        "seeds": [
+          607,
+          709,
+          811,
+          907,
+          1009
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 5416
+      },
+      "fmnist/H2/tau=None/B=1000000000": {
+        "n": 5,
+        "mean_test_percent": 78.818,
+        "sd_test_pp": 1.1932392886592378,
+        "seeds": [
+          607,
+          709,
+          811,
+          907,
+          1009
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 4745
+      }
+    },
+    "e5_longer_budget": {
+      "mnist/A/tau=None/B=1000000000": {
+        "n": 3,
+        "mean_test_percent": 87.23333333333333,
+        "sd_test_pp": 0.8458329228242039,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 4091
+      },
+      "fmnist/A/tau=None/B=1000000000": {
+        "n": 3,
+        "mean_test_percent": 76.77000000000001,
+        "sd_test_pp": 1.2199999999999993,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 2598
+      },
+      "mnist/CUM/tau=None/B=1000000000": {
+        "n": 3,
+        "mean_test_percent": 88.22666666666666,
+        "sd_test_pp": 0.4833563212924096,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 6840
+      },
+      "fmnist/CUM/tau=None/B=1000000000": {
+        "n": 3,
+        "mean_test_percent": 78.30666666666667,
+        "sd_test_pp": 1.1417676354378479,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 5934
+      },
+      "mnist/H2/tau=None/B=1000000000": {
+        "n": 3,
+        "mean_test_percent": 88.42333333333333,
+        "sd_test_pp": 0.6143560314128408,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 6882
+      },
+      "fmnist/H2/tau=None/B=1000000000": {
+        "n": 3,
+        "mean_test_percent": 77.86,
+        "sd_test_pp": 1.0769865365917999,
+        "seeds": [
+          101,
+          211,
+          307
+        ],
+        "mean_drop": 0.0,
+        "max_abs_W": 5939
+      }
+    }
+  },
+  "saved_prediction_checks": {
+    "n": 144,
+    "all_match": true,
+    "mismatches": []
+  },
+  "e5_attempt_records": {
+    "e5_budget_ceiling.json": {
+      "event": "budget ceiling discovered: the largest E5 point is unreachable within 20 epochs",
+      "ledger_status": "not_reached",
+      "cells": {
+        "A/mnist/seed_101": {
+          "status": "not_reached",
+          "J": 19675904
+        }
+      },
+      "elapsed_window_seconds": 31.178990364074707,
+      "analysis": "with 53100 training samples per epoch, 415 batches per epoch and at most 1280 committed pairs per batch, the per-epoch action ceiling is about 1.06e6, so 20 epochs cap J near 2.12e7; the first cell stopped at J=19675904 against the requested 25497600",
+      "action": "the E5 point list was reduced to four points ending at 19123200, which lies inside the epoch-reachable range; the stale protocol and ledger were removed and the queue restarted",
+      "recorded_at_unix": 1790126749.388291
+    },
+    "e5_budget_ceiling_attempt2.json": {
+      "event": "second E5 budget adjustment: cumulative memory also hits the epoch ceiling",
+      "cells_from_attempt_2": {
+        "A/mnist/seed_101": {
+          "status": "complete",
+          "J": 19123200
+        },
+        "A/mnist/seed_211": {
+          "status": "complete",
+          "J": 19123200
+        },
+        "A/mnist/seed_307": {
+          "status": "complete",
+          "J": 19123200
+        },
+        "A/fmnist/seed_101": {
+          "status": "complete",
+          "J": 19123200
+        },
+        "A/fmnist/seed_211": {
+          "status": "complete",
+          "J": 19123200
+        },
+        "A/fmnist/seed_307": {
+          "status": "complete",
+          "J": 19123200
+        },
+        "CUM/mnist/seed_101": {
+          "status": "not_reached",
+          "J": 18964736
+        }
+      },
+      "analysis": "A reached J=19123200 in all six cells, but CUM stopped at J=18964736 after 20 epochs, so the cumulative-memory arm reaches the per-epoch ceiling earlier than A",
+      "action": "the E5 point list was shortened to four points ending at 16000000, which lies inside the reachable range for all three arms",
+      "recorded_at_unix": 1790127297.741568
+    }
+  },
+  "known_attempt_count_lower_bound": 152,
+  "e5_final_ledger": {
+    "started_at_unix": 1790127348.6074634,
+    "status": "complete",
+    "cells": {
+      "A/mnist/seed_101": {
+        "status": "complete",
+        "J": 16000000
+      },
+      "A/mnist/seed_211": {
+        "status": "complete",
+        "J": 16000000
+      },
+      "A/mnist/seed_307": {
+        "status": "complete",
+        "J": 16000000
+      },
+      "A/fmnist/seed_101": {
+        "status": "complete",
+        "J": 16000000
+      },
+      "A/fmnist/seed_211": {
+        "status": "complete",
+        "J": 16000000
+      },
+      "A/fmnist/seed_307": {
+        "status": "complete",
+        "J": 16000000
+      },
+      "CUM/mnist/seed_101": {
+        "status": "complete",
+        "J": 16000000
+      },
+      "CUM/mnist/seed_211": {
+        "status": "complete",
+        "J": 16000000
+      },
+      "CUM/mnist/seed_307": {
+        "status": "complete",
+        "J": 16000000
+      },
+      "CUM/fmnist/seed_101": {
+        "status": "complete",
+        "J": 16000000
+      },
+      "CUM/fmnist/seed_211": {
+        "status": "complete",
+        "J": 16000000
+      },
+      "CUM/fmnist/seed_307": {
+        "status": "complete",
+        "J": 16000000
+      },
+      "H2/mnist/seed_101": {
+        "status": "complete",
+        "J": 16000000
+      },
+      "H2/mnist/seed_211": {
+        "status": "complete",
+        "J": 16000000
+      },
+      "H2/mnist/seed_307": {
+        "status": "complete",
+        "J": 16000000
+      },
+      "H2/fmnist/seed_101": {
+        "status": "complete",
+        "J": 16000000
+      },
+      "H2/fmnist/seed_211": {
+        "status": "complete",
+        "J": 16000000
+      },
+      "H2/fmnist/seed_307": {
+        "status": "complete",
+        "J": 16000000
+      }
+    },
+    "test_receipts": {
+      "A/mnist/seed_101": "complete",
+      "A/mnist/seed_211": "complete",
+      "A/mnist/seed_307": "complete",
+      "A/fmnist/seed_101": "complete",
+      "A/fmnist/seed_211": "complete",
+      "A/fmnist/seed_307": "complete",
+      "CUM/mnist/seed_101": "complete",
+      "CUM/mnist/seed_211": "complete",
+      "CUM/mnist/seed_307": "complete",
+      "CUM/fmnist/seed_101": "complete",
+      "CUM/fmnist/seed_211": "complete",
+      "CUM/fmnist/seed_307": "complete",
+      "H2/mnist/seed_101": "complete",
+      "H2/mnist/seed_211": "complete",
+      "H2/mnist/seed_307": "complete",
+      "H2/fmnist/seed_101": "complete",
+      "H2/fmnist/seed_211": "complete",
+      "H2/fmnist/seed_307": "complete"
+    },
+    "elapsed_window_seconds": 627.0417606830597
+  },
+  "manuscript_sha256": "91dace5416803097032ac3d01e0b58d5f8ba3a52c23278421894a891211ba587",
+  "full_vocabulary_scan": [
+    {
+      "line": 19,
+      "term": "yet",
+      "text": "Motivated by limited synaptic capacity and discrete plasticity, we study a neuron model whose weights are integers, whose per-row algebraic sum is conserved, and whose total number of unit modifications is bounded; the constraint we study is a write budget with a conserved signed row sum, not integer representation or quantisation error. We propose TC-CRP, which turns the task learning signal into budget-constrained zero-sum transfers: class-discriminative votes propose priority pairs and each pair is committed as a $+1/-1$ unit modification. We prove feasibility, a conditional per-row optimality property and a memory identity, and we compare two cross-batch memories, cumulative demand (CUM) and residual tracking (H2), against the memoryless rule A. Randomising the coordinate choice while keeping votes, gating, unit actions, bound and budget fixed collapses accuracy to 10.8--11.6\\%; interpolating from ranked to uniform selection with a temperature parameter shows that a tenfold increase in selection randomness costs almost nothing (86.5\\% against 88.1\\% on MNIST), while selection that approaches uniform collapses to 38.3\\%. On five fresh seeds the CUM advantage over A excludes zero on both image tasks (+0.53 and +2.34 pp, descriptive 95\\% intervals), yet the extra benefit of H2 over CUM remains unresolved in three independent data sets, including a tight-bound regime in which 45--91\\% of proposed pairs are dropped. The memory advantage is task dependent: on CIFAR-10 the ranked rule is ahead of both memory rules. Removing the unit and budget constraints raises MNIST test accuracy from 88.1\\% to 91.0\\%, which bounds the cost of the constraints we study."
+    },
+    {
+      "line": 22,
+      "term": "yet",
+      "text": "A learning rule usually expresses how parameters should change as a real-valued vector. When parameter writes can only occur in fixed units, that direction is not yet an executable action. If an increase of one weight must be compensated by a decrease of another weight in the same row, and the whole training run allows only a limited number of modifications, then per-coordinate rounding, independent truncation, or bounding the final weight magnitude alone cannot satisfy these requirements together. Learning must answer two connected questions: where the current batch signal asks for a change, and which modifications can actually be committed as legal unit actions within the remaining budget."
+    },
+    {
+      "line": 214,
+      "term": "yet",
+      "text": "Saved state includes $W$, memory, $J$, the pending pairs and cursor, the data permutation and the random number state. If a budget point falls inside a batch, \\texttt{samples\\_seen} already counts every sample that formed the votes of that batch even when part of the actions are not yet committed. Resumption first consumes the pending actions and does not reread that batch. Source snapshots, protocols and checkpoint hashes make the algorithm identity of each reported number traceable."
+    },
+    {
+      "line": 518,
+      "term": "yet",
+      "text": "The ridge reference uses the same input representation; features are centred first and every weight row is centred after the fit, so it is a real-valued row-zero-sum reference in the floating-point sense. It has no integer unit modifications and no matched historical write cost, and it uses a single fixed $\\lambda=1$ fit without tuning, so its 92/288 result does not represent the best linear model for this representation. The overall accuracy also indicates that this first-event linear system does not yet demonstrate an advantage on complex gesture temporal modelling."
+    }
+  ]
+}

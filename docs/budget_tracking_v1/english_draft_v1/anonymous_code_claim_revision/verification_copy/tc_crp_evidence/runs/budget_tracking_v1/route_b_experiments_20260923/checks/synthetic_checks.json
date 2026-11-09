@@ -1,0 +1,67 @@
+{
+  "script": "snn_cuda/tools/run_route_b_synthetic_checks.py",
+  "pytest_available": false,
+  "shim": "minimal pytest.raises, provided by this runner",
+  "test_file": "snn_cuda/tests/test_route_b_core.py",
+  "test_file_sha256": "c7737f890a053dc69ebacaf65e7c0fae1f8f66837f4de380aca23f250b66dfb2",
+  "core_file": "snn_cuda/snn_cuda/route_b_core.py",
+  "core_file_sha256": "ee810b32c7251b229ee268ffb7d0e3bf3ef77c7ef88c8468a06e7fb28a27d2d6",
+  "checks_total": 10,
+  "checks_passed": 10,
+  "checks": [
+    {
+      "name": "test_accounting_matches_a_hand_computed_bound_case",
+      "passed": true,
+      "seconds": 0.0246
+    },
+    {
+      "name": "test_h2_memory_identity_on_a_synthetic_stream",
+      "passed": true,
+      "seconds": 0.0187
+    },
+    {
+      "name": "test_invalid_configurations_are_rejected",
+      "passed": true,
+      "seconds": 0.0003
+    },
+    {
+      "name": "test_invariants_hold_on_a_synthetic_stream",
+      "passed": true,
+      "seconds": 0.0197
+    },
+    {
+      "name": "test_large_temperature_spreads_across_the_signal_range",
+      "passed": true,
+      "seconds": 0.0024
+    },
+    {
+      "name": "test_random_selector_matches_the_frozen_random_core",
+      "passed": true,
+      "seconds": 0.0002
+    },
+    {
+      "name": "test_rank_selector_matches_the_frozen_pairing",
+      "passed": true,
+      "seconds": 0.0006
+    },
+    {
+      "name": "test_serialisation_round_trip_preserves_everything",
+      "passed": true,
+      "seconds": 0.0011
+    },
+    {
+      "name": "test_small_temperature_approaches_the_ranked_selector",
+      "passed": true,
+      "seconds": 0.0064
+    },
+    {
+      "name": "test_tight_bound_reports_not_reached_without_breaking_the_bound",
+      "passed": true,
+      "seconds": 0.0155
+    }
+  ],
+  "involves_dataset": false,
+  "involves_training": false,
+  "involves_gpu": false,
+  "involves_model_evaluation": false
+}

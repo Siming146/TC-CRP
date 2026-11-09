@@ -1,0 +1,67 @@
+{
+  "copied_code": [
+    "snn_cuda/__init__.py",
+    "snn_cuda/data.py",
+    "snn_cuda/encoding.py",
+    "snn_cuda/experiments/__init__.py",
+    "snn_cuda/experiments/conserved_ttfs.py",
+    "snn_cuda/experiments/run_publication_v22.py",
+    "snn_cuda/experiments/run_route_b_confirmation.py",
+    "snn_cuda/ext.py",
+    "snn_cuda/features.py",
+    "snn_cuda/pairing.py",
+    "snn_cuda/pairing2.py",
+    "snn_cuda/random_pair_control_core.py",
+    "snn_cuda/route_b_core.py",
+    "snn_cuda/tc_crp_core.py",
+    "snn_cuda/tccrp.py",
+    "tests/test_route_b_core.py",
+    "tools/analyze_route_b.py",
+    "tools/prepare_route_b_caches.py",
+    "tools/run_route_b_synthetic_checks.py"
+  ],
+  "records": [
+    "protocols/protocol.md",
+    "protocols/results.md",
+    "records/e1_temperature_spectrum/protocol.json",
+    "records/e1_temperature_spectrum/preflight.json",
+    "records/e1_temperature_spectrum/summary.json",
+    "records/e1_temperature_spectrum/ledger.json",
+    "records/e2_cifar10/protocol.json",
+    "records/e2_cifar10/preflight.json",
+    "records/e2_cifar10/summary.json",
+    "records/e2_cifar10/ledger.json",
+    "records/e3_tight_bound/protocol.json",
+    "records/e3_tight_bound/preflight.json",
+    "records/e3_tight_bound/summary.json",
+    "records/e3_tight_bound/ledger.json",
+    "records/e4_new_seeds/protocol.json",
+    "records/e4_new_seeds/preflight.json",
+    "records/e4_new_seeds/summary.json",
+    "records/e4_new_seeds/ledger.json",
+    "records/e5_longer_budget/protocol.json",
+    "records/e5_longer_budget/preflight.json",
+    "records/e5_longer_budget/summary.json",
+    "records/e5_longer_budget/ledger.json",
+    "records/route_b_analysis.json",
+    "records/synthetic_checks.json",
+    "snn_cuda/runs/budget_tracking_v1/v24_release.json"
+  ],
+  "sanitized": [
+    {
+      "path": "snn_cuda/data.py",
+      "reason": "local dataset roots removed; the release uses the repo-local data/ directory or the DATA_ROOT environment variable",
+      "original_sha256": "9441521eaefba56289bd69495bdaa11a76805a85c1f050a52975916258db3a94",
+      "released_sha256": "e5190083f66e5e888d8ddc2f911e5d73845fbb235cfa2c083e8bbc85d9a1cc5e",
+      "removed_lines": [
+        "Path(\"/mnt/f/Datasets\"),",
+        "Path(\"/mnt/e/Datasets\"),"
+      ]
+    }
+  ],
+  "skipped": [],
+  "identity_findings": [],
+  "files_in_package": 47,
+  "zip_bytes": 149884,
+  "zip_sha256": "13a4e0a9781415fe858a0ffe6a4b37be1afbec073e871fcc087db15a0a3495f8"
+}

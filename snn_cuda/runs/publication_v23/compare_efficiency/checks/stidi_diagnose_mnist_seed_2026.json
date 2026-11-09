@@ -1,0 +1,53 @@
+{
+  "method": "stidi_bp",
+  "dataset": "mnist",
+  "seed": 2026,
+  "protocol": "reimpl",
+  "metric_kind": "ttfs",
+  "acc": 0.1065,
+  "silent_rate": 0.0002,
+  "tie_rate": 0.0,
+  "epochs": 2,
+  "t_max": 100,
+  "architecture": "40C5-P2-1000-10",
+  "cifar_note": "",
+  "history": [
+    {
+      "epoch": 1,
+      "train_acc": 0.08035714285714286,
+      "val": {
+        "acc": 0.101,
+        "silent_rate": 0.0,
+        "tie_rate": 0.0,
+        "n": 1000
+      },
+      "mean_t": 43.65094266619001,
+      "seconds": 4.154890537261963
+    },
+    {
+      "epoch": 2,
+      "train_acc": 0.08035714285714286,
+      "val": {
+        "acc": 0.101,
+        "silent_rate": 0.0,
+        "tie_rate": 0.0,
+        "n": 1000
+      },
+      "mean_t": 43.52685764857701,
+      "seconds": 1.7233188152313232
+    }
+  ],
+  "test": {
+    "acc": 0.1065,
+    "silent_rate": 0.0002,
+    "tie_rate": 0.0,
+    "n": 10000
+  },
+  "elapsed_seconds": 19.328816652297974,
+  "best_val_acc": 0.101,
+  "selection": "best_val",
+  "early_stop_patience": 8,
+  "paper": "Mirsadeghi et al. 2021 / 2023 CSNN extension",
+  "hidden_kwta": 150,
+  "forward_note": "分段线性 PSP 亚时间步首达插值；隐层 k-WTA（MNIST k=150，其余 k=300）；只更新输出层并保持行 L1；测试取验证集最佳轮"
+}

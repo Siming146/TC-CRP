@@ -1,0 +1,83 @@
+{
+  "passed": false,
+  "rule": "at least one task, both dev seeds same sign, |mean val H2-CUM|>=0.005",
+  "per_task": {
+    "mnist": {
+      "mean_H2_minus_CUM": -8.475780487060547e-05,
+      "abs_mean": 8.475780487060547e-05,
+      "same_sign": false,
+      "seeds": [
+        0.0003389716148376465,
+        -0.0005084872245788574
+      ],
+      "passes_local": false
+    },
+    "fmnist": {
+      "mean_H2_minus_CUM": 0.000254213809967041,
+      "abs_mean": 0.000254213809967041,
+      "same_sign": false,
+      "seeds": [
+        -0.0016949176788330078,
+        0.00220334529876709
+      ],
+      "passes_local": false
+    }
+  },
+  "rows": [
+    {
+      "dataset": "mnist",
+      "seed": 2026,
+      "CUM_val": 0.8871186375617981,
+      "H2_val": 0.8874576091766357,
+      "A_val": 0.8777965903282166,
+      "H2_minus_CUM": 0.0003389716148376465,
+      "CUM_n_pairs": 9479040,
+      "H2_n_pairs": 9482880,
+      "A_n_pairs": 9858432,
+      "CUM_test_eval_calls": 0,
+      "H2_reused": true
+    },
+    {
+      "dataset": "mnist",
+      "seed": 1,
+      "CUM_val": 0.8850847482681274,
+      "H2_val": 0.8845762610435486,
+      "A_val": 0.8784745931625366,
+      "H2_minus_CUM": -0.0005084872245788574,
+      "CUM_n_pairs": 9493632,
+      "H2_n_pairs": 9488512,
+      "A_n_pairs": 9875072,
+      "CUM_test_eval_calls": 0,
+      "H2_reused": true
+    },
+    {
+      "dataset": "fmnist",
+      "seed": 2026,
+      "CUM_val": 0.8074576258659363,
+      "H2_val": 0.8057627081871033,
+      "A_val": 0.7847457528114319,
+      "H2_minus_CUM": -0.0016949176788330078,
+      "CUM_n_pairs": 9726208,
+      "H2_n_pairs": 9760640,
+      "A_n_pairs": 10236288,
+      "CUM_test_eval_calls": 0,
+      "H2_reused": true
+    },
+    {
+      "dataset": "fmnist",
+      "seed": 1,
+      "CUM_val": 0.8093220591545105,
+      "H2_val": 0.8115254044532776,
+      "A_val": 0.7822033762931824,
+      "H2_minus_CUM": 0.00220334529876709,
+      "CUM_n_pairs": 9744640,
+      "H2_n_pairs": 9731712,
+      "A_n_pairs": 10241792,
+      "CUM_test_eval_calls": 0,
+      "H2_reused": true
+    }
+  ],
+  "H2_reused": true,
+  "EF_REF": "merged_with_H2",
+  "new_train_runs": 4
+}

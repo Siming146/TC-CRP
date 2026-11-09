@@ -1,0 +1,13 @@
+{
+  "approved": true,
+  "date": "2026-09-20",
+  "user_reply": "先批更小范围试探",
+  "scope_context": "Adaptive-quota probe: 2 attempts (seed 17 x {mnist,fmnist}), S-H2-ada only, RTX4050 single GPU, 900 seconds, no concurrent GPU jobs",
+  "max_attempts": 2,
+  "max_wall_seconds": 900,
+  "seeds": [17],
+  "methods": ["S-H2-ada"],
+  "datasets": ["mnist", "fmnist"],
+  "main_method": "A",
+  "approval_record": "docs/budget_tracking_v1/adaptive_quota_v1/approval_20260920.md"
+}

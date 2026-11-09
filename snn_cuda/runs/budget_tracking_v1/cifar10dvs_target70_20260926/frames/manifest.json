@@ -1,0 +1,22 @@
+{
+  "schema": "cifar10dvs-event-volume-v1",
+  "rows": 9000,
+  "shape": [
+    9000,
+    10,
+    2,
+    64,
+    64
+  ],
+  "dtype": "uint16",
+  "encoding": "10 equal-event slices; separate ON/OFF polarity; 2x2 spatial pooling; full clip",
+  "source": "historical 9000-row train pool only; no test data read",
+  "train_pool_sha256": "cbc5eacc8ea3f2418b627512a3cf4998eadfd25f137cf5bcfe1add0e542e2014",
+  "internal_split_sha256": "0cefa27b80efa427843aef8c056dfbe2664da725a2c399e2a6caab2e53a564ea",
+  "source_code_sha256": "34b4c31582aa38e994f9a63943bdf5c5cf8542e98138abf105159051ba6dc9c1",
+  "frame_sha256": "194dec6f3754a41a5daa5e41318eaf9f911330f16107ae39c88da1a0859db119",
+  "events_encoded": 1852707499,
+  "clipped_voxels": 0,
+  "maximum_voxel_count": 61,
+  "elapsed_seconds": 141.52866864204407
+}

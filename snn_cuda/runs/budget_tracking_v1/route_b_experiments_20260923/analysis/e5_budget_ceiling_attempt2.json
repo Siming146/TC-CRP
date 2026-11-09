@@ -1,0 +1,36 @@
+{
+  "event": "second E5 budget adjustment: cumulative memory also hits the epoch ceiling",
+  "cells_from_attempt_2": {
+    "A/mnist/seed_101": {
+      "status": "complete",
+      "J": 19123200
+    },
+    "A/mnist/seed_211": {
+      "status": "complete",
+      "J": 19123200
+    },
+    "A/mnist/seed_307": {
+      "status": "complete",
+      "J": 19123200
+    },
+    "A/fmnist/seed_101": {
+      "status": "complete",
+      "J": 19123200
+    },
+    "A/fmnist/seed_211": {
+      "status": "complete",
+      "J": 19123200
+    },
+    "A/fmnist/seed_307": {
+      "status": "complete",
+      "J": 19123200
+    },
+    "CUM/mnist/seed_101": {
+      "status": "not_reached",
+      "J": 18964736
+    }
+  },
+  "analysis": "A reached J=19123200 in all six cells, but CUM stopped at J=18964736 after 20 epochs, so the cumulative-memory arm reaches the per-epoch ceiling earlier than A",
+  "action": "the E5 point list was shortened to four points ending at 16000000, which lies inside the reachable range for all three arms",
+  "recorded_at_unix": 1790127297.741568
+}

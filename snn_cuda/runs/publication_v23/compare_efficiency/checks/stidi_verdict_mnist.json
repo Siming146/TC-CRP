@@ -1,0 +1,35 @@
+{
+  "method": "stidi_bp",
+  "dataset": "mnist",
+  "seed": 2026,
+  "metric_kind": "strict_ttfs",
+  "epochs": 2,
+  "max_train": 200,
+  "best_val_acc": 0.101,
+  "paper_acc_background": 0.992,
+  "paper_acc_role": "literature_background_not_efficiency",
+  "silent_rate_per_epoch": [
+    0.0,
+    0.0
+  ],
+  "tie_rate_per_epoch": [
+    0.0,
+    0.0
+  ],
+  "mean_output_spike_time_per_epoch": [
+    43.65094266619001,
+    43.52685764857701
+  ],
+  "val_acc_per_epoch": [
+    0.101,
+    0.101
+  ],
+  "gate_val_acc": 0.9,
+  "verdict": "exclude_from_main_table_reproduction_missed_paper_working_point",
+  "do_not_use_old_0.3982_as_opponent": true,
+  "hardware_note": "local device only; paper training time unused",
+        "raw_path": "snn_cuda/runs/publication_v23/compare_efficiency/checks/stidi_diagnose_mnist_seed_2026.json",
+  "elapsed_seconds": 19.328816652297974,
+  "test_acc_in_raw_json": 0.1065,
+  "note": "test_acc in the raw dump is diagnostic only and must not enter the ranking table"
+}

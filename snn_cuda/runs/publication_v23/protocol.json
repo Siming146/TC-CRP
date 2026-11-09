@@ -1,0 +1,56 @@
+{
+  "plan_version": "gpt_plan.md-2026-09-17-V2.3",
+  "stage": "Q1-frozen",
+  "gate": "diagnostic-only",
+  "main_method": "A",
+  "candidate": "H2",
+  "new_method": "CUM",
+  "ef_ref": "merged_with_H2",
+  "identity": {
+    "feature_source": "raw_ttfs",
+    "hidden": false,
+    "center_mode": "none",
+    "decision": "unique_max_argmax"
+  },
+  "CUM": {
+    "formula": "C += U; pair on C for rows with V!=0; W += ±1; do not subtract ΔW from C",
+    "U": "d*V - sum(V)",
+    "dtype_W": "int32",
+    "dtype_C": "int64",
+    "pairs": 128,
+    "no_clip_no_lr": true
+  },
+  "H2": {
+    "formula": "R += U; pair on R for rows with V!=0; W += ±1; R -= ΔW",
+    "reuse": "publication_v22 pilot and confirm"
+  },
+  "primary_comparison": "H2_minus_CUM",
+  "min_meaningful_diff": 0.005,
+  "pilot_gate": {
+    "mean_abs_val_diff": 0.005,
+    "both_dev_seeds_same_sign_on_at_least_one_task": true,
+    "pilot_epochs": 20
+  },
+  "confirm_stats": {
+    "seeds": [
+      2026,
+      1,
+      2,
+      3,
+      4
+    ],
+    "bonferroni_two_tasks": true,
+    "each_interval": "two-sided 97.5%",
+    "t_crit_df4_0.9875": 3.495405932516977,
+    "practical_margin": 0.005
+  },
+  "pair_ratio_window": [
+    0.8,
+    1.2
+  ],
+  "output_root": "snn_cuda/runs/publication_v23",
+  "do_not_overwrite": [
+    "snn_cuda/runs/novelty_v2",
+    "snn_cuda/runs/publication_v22"
+  ]
+}

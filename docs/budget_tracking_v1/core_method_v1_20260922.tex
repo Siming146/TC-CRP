@@ -1,0 +1,45 @@
+% Compact methods fragment; requires amsmath, amssymb. No new package or model.
+% Target: approximately half a page; final ICLR layout has not been compiled here.
+% Full proofs and limitations: core_freeze_v1_20260922.md.
+\paragraph{TC-CRP.}
+Let $x_i\in\mathbb Z^d$, $W_0=0\in\mathbb Z^{C\times d}$,
+$|W_{cj}|\le B_w$, $C\ge2$, and $1\le k\le\lfloor d/2\rfloor$.
+Scores are $s_{ic}=W_c^\top x_i$; only a unique maximum is a correct
+prediction. Freeze $W$ within each batch $\mathcal B_t$ and define
+\begin{equation}
+\begin{aligned}
+r_i&=\arg\max_{c\ne y_i}s_{ic},\quad a_i=\mathbf1\{s_{iy_i}\le s_{ir_i}\},\\
+V_{t,c}&=\sum_{i\in\mathcal B_t}a_i(\mathbf1\{y_i=c\}-\mathbf1\{r_i=c\})x_i,
+\quad U_{t,c}=dV_{t,c}-(\mathbf1^\top V_{t,c})\mathbf1.
+\end{aligned}
+\end{equation}
+Rival ties use the smallest class index. To define $P_{k,B_w}(g;w)$,
+sort coordinates by decreasing $g$, breaking ties by increasing index,
+to obtain $\pi$. Propose $(\pi_\ell,\pi_{d-k+\ell})$ for $\ell=1,\ldots,k$.
+Accept $e_{\pi_\ell}-e_{\pi_{d-k+\ell}}$ iff both endpoints remain within
+$[-B_w,B_w]$; otherwise discard the whole pair without replacement.
+With zero initial memory, the three variants are
+\begin{equation}
+\begin{aligned}
+g_t&=U_t\quad(\mathrm A),\qquad
+g_t=M_{t-1}+U_t\quad(\mathrm{CUM,H2}),\\
+\Delta W_{t,c}&=\mathbf1\{V_{t,c}\ne0\}P_{k,B_w}(g_{t,c};W_{t-1,c}),
+\quad W_t=W_{t-1}+\Delta W_t,\\
+M_t&=M_{t-1}+U_t-\mathbf1\{\text{method}=\mathrm{H2}\}\Delta W_t
+\quad(\mathrm{CUM,H2}).
+\end{aligned}
+\end{equation}
+A stores no memory. Each accepted pair costs two coordinate modifications.
+For an even global cap $\mathcal B$, commit only complete pairs, in class
+index then proposal order, while $J+2\le\mathcal B$. Preserve pending pairs
+across checkpoints; incorporate each batch's $U_t$ once and subtract only
+committed updates in H2. A truncated batch uses the corresponding action
+prefix. Consequently, $W$ remains integer and bounded, every row sum remains
+zero, and $J\le\mathcal B$.
+
+% Place the following proposition and its proof in the theory/appendix section,
+% outside the compact definition above:
+% On an active row, with no bound blocking and no budget truncation, P maximizes
+% g^T delta over delta in {-1,0,1}^d, 1^T delta=0, ||delta||_1 <= 2k.
+% This is a per-row oracle for its ranking signal, not global budget allocation,
+% current-vote alignment for memory methods, or classification convergence.

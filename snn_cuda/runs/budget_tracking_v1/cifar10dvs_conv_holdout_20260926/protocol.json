@@ -1,0 +1,39 @@
+{
+  "schema": "cifar10dvs-conv-holdout-v1",
+  "test_rows_expected": 1000,
+  "seeds": [
+    101,
+    211,
+    307
+  ],
+  "J": 1966080,
+  "quantization_scale": 8.960559844970703,
+  "evaluations": [
+    "frontend_float",
+    "conv_A_101",
+    "conv_A_211",
+    "conv_A_307",
+    "raw_A_101",
+    "raw_A_211",
+    "raw_A_307"
+  ],
+  "test_cache_sha256": "98a7261de4ae7940ae45d123ec5154121a96e4467382e2c39c9f0f77515fd629",
+  "source_sha256": {
+    "snn_cuda/snn_cuda/experiments/run_cifar10dvs_conv_holdout.py": "93d5ddb62038428cd39286713e3b71cfc568fd48038052090b0fd0d7e93c99f8",
+    "docs/budget_tracking_v1/cifar10dvs_conv_holdout_protocol_20260926.md": "9104583ad48231612869e2404d196a18b2f7dc6a5545b88769ec8678fc1f460d"
+  },
+  "frozen_artifact_sha256": {
+    "frontend": "bc6d176746676eb85933c0ce557854ed14b7cad91467e6e0548f7550b86189e5",
+    "dev_summary": "20f4dc2f945bb05c129da0954655789e26a05cc401fa04e37a4c3072fa771643",
+    "dev_ledger": "78b3b81df04486622d5379b8e0b8eabaa66451543625bb66d8567a7c7da87c82",
+    "conv_A_101": "64253b3a0bb12b00b059359d11dc9aabac9f42af8fde09563220c915e8ab24b3",
+    "raw_A_101": "9e64a4cee927308a35afecc1ff92e372d10d5484efc5f36fd7a25734e3fd9361",
+    "conv_A_211": "fe5c2fe1704ab7e6d7f9d41affcbae1bdf4fd8ba6ba0fcac3434439c152e7923",
+    "raw_A_211": "8414702533f680c3973017cd39b063f445987e7d163872d2347243522f29d43d",
+    "conv_A_307": "6b8bf6dfa758483a288bdb3d239c75e0b769868b68e63394244dd0dcfd18c1f2",
+    "raw_A_307": "9fc31758abd748685500183cf78f7d4e81aba7a068ebb469f7bf20e153909113"
+  },
+  "no_retraining": true,
+  "no_test_based_selection": true,
+  "claim_boundary": "hybrid model; only A head has constrained unit updates"
+}

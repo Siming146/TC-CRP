@@ -1,0 +1,69 @@
+{
+  "method": "perceptron_multiclass",
+  "dataset": "mnist",
+  "seed": 2026,
+  "protocol": "smoke",
+  "metric_kind": "unique_max_argmax",
+  "not_matched": false,
+  "architecture": "single_layer_float_linear",
+  "n_params": 7840,
+  "time_steps": 1,
+  "role": "same_feature_ceiling",
+  "feat_sha": "48e85d151adccc2a842dd763011a1a085b64f9a2b9707374be107c8da5fc9f15",
+  "split_hash": "793bece1448ca9735ca30d5242d9b6ad382eb8f1c0554084e38faf5c1d4b443d",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "vram_bytes": 6438780928,
+    "torch": "2.4.1+cu121",
+    "cuda_runtime": "12.1",
+    "python": "3.8.5",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.10",
+    "batch_size": 128,
+    "precision": "float64",
+    "note": "wall-clock fields in this JSON were measured on this device"
+  },
+  "feature_seconds": 8.16315746307373,
+  "feature_load_seconds": 0.022415876388549805,
+  "train_seconds": 0.0797,
+  "seconds_per_epoch": 0.03985,
+  "epochs_to_best_val": 2,
+  "seconds_to_best_val": 0.0866,
+  "validation_seconds": 0.0045,
+  "test_seconds": 0.0,
+  "process_seconds": 0.13695907592773438,
+  "end_to_end_seconds": 8.247357463073731,
+  "peak_memory_bytes": 19829760,
+  "selected_val_acc": 0.30000001192092896,
+  "selected_test_acc": null,
+  "call_counts": {
+    "val_acc_calls": 2,
+    "test_eval_calls": 0,
+    "unlabeled_score_calls": 0
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "val_acc": 0.0,
+      "train_seconds": 0.0408,
+      "seconds_train_cum": 0.0381,
+      "seconds_val_cum": 0.0025,
+      "wall_seconds_cum": 0.0417
+    },
+    {
+      "epoch": 2,
+      "val_acc": 0.30000001192092896,
+      "train_seconds": 0.0437,
+      "seconds_train_cum": 0.0797,
+      "seconds_val_cum": 0.0045,
+      "wall_seconds_cum": 0.0866
+    }
+  ],
+  "stats": {
+    "best_epoch": 2,
+    "best_val": 0.30000001192092896,
+    "seconds_train": 0.0797,
+    "seconds_validation": 0.0045,
+    "stopped_by_wallclock": false,
+    "lr": null
+  }
+}

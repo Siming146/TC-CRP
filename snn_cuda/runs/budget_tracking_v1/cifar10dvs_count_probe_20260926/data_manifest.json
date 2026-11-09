@@ -1,0 +1,28 @@
+{
+  "schema": "cifar10dvs-count-probe-data-v1",
+  "source_train_sha256": "cbc5eacc8ea3f2418b627512a3cf4998eadfd25f137cf5bcfe1add0e542e2014",
+  "count_sha256": "216dd457a2531c3cfac724e392c240f71148e09d9353e9c534ef00910aac139a",
+  "indices_sha256": "0cefa27b80efa427843aef8c056dfbe2664da725a2c399e2a6caab2e53a564ea",
+  "original_train_rows": 9000,
+  "fit_rows": 8100,
+  "validation_rows": 900,
+  "classes": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "per_class_fit": 810,
+  "per_class_validation": 90,
+  "count_rule": "all events per full clip in each 4x4x2 cell, clipped to 1024",
+  "count_raw_max": 917,
+  "count_clipped_cell_fraction": 0.0,
+  "median_events_per_full_clip": 204083.5,
+  "prepare_seconds": 96.37569069862366
+}

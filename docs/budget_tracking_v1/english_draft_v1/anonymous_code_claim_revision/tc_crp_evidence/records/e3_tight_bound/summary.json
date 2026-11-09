@@ -1,0 +1,2007 @@
+{
+  "experiment": "e3",
+  "complete": true,
+  "missing": [],
+  "cells": [
+    {
+      "cell": "A/bound_16/mnist/seed_101",
+      "method": "A",
+      "tau": null,
+      "bound": 16,
+      "dataset": "mnist",
+      "seed": 101,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.8497,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.834406779661017,
+          "samples_seen": 29440,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 29440,
+      "vote_calls": 230,
+      "weight_summary": {
+        "max_abs_W": 16,
+        "bound": 16,
+        "coordinates_at_bound": 2459,
+        "W_l1": 62388,
+        "row_L1_max": 6614,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 288768,
+          "kept_pairs": 160511,
+          "dropped_pairs": 128257,
+          "active_row_steps": 2256,
+          "zero_vote_row_steps": 44
+        }
+      },
+      "elapsed_seconds": 1.5728950500488281
+    },
+    {
+      "cell": "A/bound_16/mnist/seed_211",
+      "method": "A",
+      "tau": null,
+      "bound": 16,
+      "dataset": "mnist",
+      "seed": 211,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.8588,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.8538983050847457,
+          "samples_seen": 29952,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 29952,
+      "vote_calls": 234,
+      "weight_summary": {
+        "max_abs_W": 16,
+        "bound": 16,
+        "coordinates_at_bound": 2488,
+        "W_l1": 61974,
+        "row_L1_max": 6442,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 292352,
+          "kept_pairs": 160637,
+          "dropped_pairs": 131715,
+          "active_row_steps": 2284,
+          "zero_vote_row_steps": 56
+        }
+      },
+      "elapsed_seconds": 1.0305638313293457
+    },
+    {
+      "cell": "A/bound_16/mnist/seed_307",
+      "method": "A",
+      "tau": null,
+      "bound": 16,
+      "dataset": "mnist",
+      "seed": 307,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.8583,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.8506779661016949,
+          "samples_seen": 30336,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 30336,
+      "vote_calls": 237,
+      "weight_summary": {
+        "max_abs_W": 16,
+        "bound": 16,
+        "coordinates_at_bound": 2482,
+        "W_l1": 62768,
+        "row_L1_max": 6814,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 296704,
+          "kept_pairs": 160476,
+          "dropped_pairs": 136228,
+          "active_row_steps": 2318,
+          "zero_vote_row_steps": 52
+        }
+      },
+      "elapsed_seconds": 1.1346046924591064
+    },
+    {
+      "cell": "A/bound_16/fmnist/seed_101",
+      "method": "A",
+      "tau": null,
+      "bound": 16,
+      "dataset": "fmnist",
+      "seed": 101,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.7446,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.7459322033898305,
+          "samples_seen": 18944,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 18944,
+      "vote_calls": 148,
+      "weight_summary": {
+        "max_abs_W": 16,
+        "bound": 16,
+        "coordinates_at_bound": 1248,
+        "W_l1": 57862,
+        "row_L1_max": 6578,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 186880,
+          "kept_pairs": 160671,
+          "dropped_pairs": 26209,
+          "active_row_steps": 1460,
+          "zero_vote_row_steps": 20
+        }
+      },
+      "elapsed_seconds": 0.7772555351257324
+    },
+    {
+      "cell": "A/bound_16/fmnist/seed_211",
+      "method": "A",
+      "tau": null,
+      "bound": 16,
+      "dataset": "fmnist",
+      "seed": 211,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.6636,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.676271186440678,
+          "samples_seen": 18816,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 18816,
+      "vote_calls": 147,
+      "weight_summary": {
+        "max_abs_W": 16,
+        "bound": 16,
+        "coordinates_at_bound": 1243,
+        "W_l1": 55296,
+        "row_L1_max": 6522,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 184832,
+          "kept_pairs": 160004,
+          "dropped_pairs": 24828,
+          "active_row_steps": 1444,
+          "zero_vote_row_steps": 26
+        }
+      },
+      "elapsed_seconds": 0.759727954864502
+    },
+    {
+      "cell": "A/bound_16/fmnist/seed_307",
+      "method": "A",
+      "tau": null,
+      "bound": 16,
+      "dataset": "fmnist",
+      "seed": 307,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.7134,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.7181355932203389,
+          "samples_seen": 19456,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 19456,
+      "vote_calls": 152,
+      "weight_summary": {
+        "max_abs_W": 16,
+        "bound": 16,
+        "coordinates_at_bound": 1337,
+        "W_l1": 58510,
+        "row_L1_max": 6814,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 190592,
+          "kept_pairs": 160613,
+          "dropped_pairs": 29979,
+          "active_row_steps": 1489,
+          "zero_vote_row_steps": 31
+        }
+      },
+      "elapsed_seconds": 0.7876176834106445
+    },
+    {
+      "cell": "A/bound_64/mnist/seed_101",
+      "method": "A",
+      "tau": null,
+      "bound": 64,
+      "dataset": "mnist",
+      "seed": 101,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.8616,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.8515254237288136,
+          "samples_seen": 16640,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 16640,
+      "vote_calls": 130,
+      "weight_summary": {
+        "max_abs_W": 64,
+        "bound": 64,
+        "coordinates_at_bound": 131,
+        "W_l1": 133250,
+        "row_L1_max": 14316,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 161280,
+          "kept_pairs": 160659,
+          "dropped_pairs": 621,
+          "active_row_steps": 1260,
+          "zero_vote_row_steps": 40
+        }
+      },
+      "elapsed_seconds": 0.6056077480316162
+    },
+    {
+      "cell": "A/bound_64/mnist/seed_211",
+      "method": "A",
+      "tau": null,
+      "bound": 64,
+      "dataset": "mnist",
+      "seed": 211,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.8327,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.8244067796610169,
+          "samples_seen": 16640,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 16640,
+      "vote_calls": 130,
+      "weight_summary": {
+        "max_abs_W": 64,
+        "bound": 64,
+        "coordinates_at_bound": 137,
+        "W_l1": 134944,
+        "row_L1_max": 14728,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 160896,
+          "kept_pairs": 160556,
+          "dropped_pairs": 340,
+          "active_row_steps": 1257,
+          "zero_vote_row_steps": 43
+        }
+      },
+      "elapsed_seconds": 0.6321003437042236
+    },
+    {
+      "cell": "A/bound_64/mnist/seed_307",
+      "method": "A",
+      "tau": null,
+      "bound": 64,
+      "dataset": "mnist",
+      "seed": 307,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.8384,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.829322033898305,
+          "samples_seen": 16384,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 16384,
+      "vote_calls": 128,
+      "weight_summary": {
+        "max_abs_W": 64,
+        "bound": 64,
+        "coordinates_at_bound": 188,
+        "W_l1": 138262,
+        "row_L1_max": 14906,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 160640,
+          "kept_pairs": 160242,
+          "dropped_pairs": 398,
+          "active_row_steps": 1255,
+          "zero_vote_row_steps": 25
+        }
+      },
+      "elapsed_seconds": 0.6169371604919434
+    },
+    {
+      "cell": "A/bound_64/fmnist/seed_101",
+      "method": "A",
+      "tau": null,
+      "bound": 64,
+      "dataset": "fmnist",
+      "seed": 101,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.7037,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.72,
+          "samples_seen": 16256,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 16256,
+      "vote_calls": 127,
+      "weight_summary": {
+        "max_abs_W": 56,
+        "bound": 64,
+        "coordinates_at_bound": 0,
+        "W_l1": 82428,
+        "row_L1_max": 10314,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 160768,
+          "kept_pairs": 160768,
+          "dropped_pairs": 0,
+          "active_row_steps": 1256,
+          "zero_vote_row_steps": 14
+        }
+      },
+      "elapsed_seconds": 0.6427223682403564
+    },
+    {
+      "cell": "A/bound_64/fmnist/seed_211",
+      "method": "A",
+      "tau": null,
+      "bound": 64,
+      "dataset": "fmnist",
+      "seed": 211,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.7217,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.731864406779661,
+          "samples_seen": 16256,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 16256,
+      "vote_calls": 127,
+      "weight_summary": {
+        "max_abs_W": 55,
+        "bound": 64,
+        "coordinates_at_bound": 0,
+        "W_l1": 80846,
+        "row_L1_max": 9982,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 160512,
+          "kept_pairs": 160512,
+          "dropped_pairs": 0,
+          "active_row_steps": 1254,
+          "zero_vote_row_steps": 16
+        }
+      },
+      "elapsed_seconds": 0.6470687389373779
+    },
+    {
+      "cell": "A/bound_64/fmnist/seed_307",
+      "method": "A",
+      "tau": null,
+      "bound": 64,
+      "dataset": "fmnist",
+      "seed": 307,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.7039,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.7116949152542373,
+          "samples_seen": 16256,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 16256,
+      "vote_calls": 127,
+      "weight_summary": {
+        "max_abs_W": 57,
+        "bound": 64,
+        "coordinates_at_bound": 0,
+        "W_l1": 84150,
+        "row_L1_max": 10430,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 160128,
+          "kept_pairs": 160128,
+          "dropped_pairs": 0,
+          "active_row_steps": 1251,
+          "zero_vote_row_steps": 19
+        }
+      },
+      "elapsed_seconds": 0.6270201206207275
+    },
+    {
+      "cell": "A/bound_256/mnist/seed_101",
+      "method": "A",
+      "tau": null,
+      "bound": 256,
+      "dataset": "mnist",
+      "seed": 101,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.8407,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.8311864406779661,
+          "samples_seen": 16512,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 16512,
+      "vote_calls": 129,
+      "weight_summary": {
+        "max_abs_W": 81,
+        "bound": 256,
+        "coordinates_at_bound": 0,
+        "W_l1": 134064,
+        "row_L1_max": 14954,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 160384,
+          "kept_pairs": 160384,
+          "dropped_pairs": 0,
+          "active_row_steps": 1253,
+          "zero_vote_row_steps": 37
+        }
+      },
+      "elapsed_seconds": 0.6158289909362793
+    },
+    {
+      "cell": "A/bound_256/mnist/seed_211",
+      "method": "A",
+      "tau": null,
+      "bound": 256,
+      "dataset": "mnist",
+      "seed": 211,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.8242,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.8235593220338983,
+          "samples_seen": 16640,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 16640,
+      "vote_calls": 130,
+      "weight_summary": {
+        "max_abs_W": 74,
+        "bound": 256,
+        "coordinates_at_bound": 0,
+        "W_l1": 134896,
+        "row_L1_max": 15204,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 161024,
+          "kept_pairs": 161024,
+          "dropped_pairs": 0,
+          "active_row_steps": 1258,
+          "zero_vote_row_steps": 42
+        }
+      },
+      "elapsed_seconds": 0.6319160461425781
+    },
+    {
+      "cell": "A/bound_256/mnist/seed_307",
+      "method": "A",
+      "tau": null,
+      "bound": 256,
+      "dataset": "mnist",
+      "seed": 307,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.8153,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.8055932203389831,
+          "samples_seen": 16384,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 16384,
+      "vote_calls": 128,
+      "weight_summary": {
+        "max_abs_W": 75,
+        "bound": 256,
+        "coordinates_at_bound": 0,
+        "W_l1": 138710,
+        "row_L1_max": 15348,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 160768,
+          "kept_pairs": 160768,
+          "dropped_pairs": 0,
+          "active_row_steps": 1256,
+          "zero_vote_row_steps": 24
+        }
+      },
+      "elapsed_seconds": 0.6191184520721436
+    },
+    {
+      "cell": "A/bound_256/fmnist/seed_101",
+      "method": "A",
+      "tau": null,
+      "bound": 256,
+      "dataset": "fmnist",
+      "seed": 101,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.7037,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.72,
+          "samples_seen": 16256,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 16256,
+      "vote_calls": 127,
+      "weight_summary": {
+        "max_abs_W": 56,
+        "bound": 256,
+        "coordinates_at_bound": 0,
+        "W_l1": 82428,
+        "row_L1_max": 10314,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 160768,
+          "kept_pairs": 160768,
+          "dropped_pairs": 0,
+          "active_row_steps": 1256,
+          "zero_vote_row_steps": 14
+        }
+      },
+      "elapsed_seconds": 0.6958630084991455
+    },
+    {
+      "cell": "A/bound_256/fmnist/seed_211",
+      "method": "A",
+      "tau": null,
+      "bound": 256,
+      "dataset": "fmnist",
+      "seed": 211,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.7217,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.731864406779661,
+          "samples_seen": 16256,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 16256,
+      "vote_calls": 127,
+      "weight_summary": {
+        "max_abs_W": 55,
+        "bound": 256,
+        "coordinates_at_bound": 0,
+        "W_l1": 80846,
+        "row_L1_max": 9982,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 160512,
+          "kept_pairs": 160512,
+          "dropped_pairs": 0,
+          "active_row_steps": 1254,
+          "zero_vote_row_steps": 16
+        }
+      },
+      "elapsed_seconds": 0.6547281742095947
+    },
+    {
+      "cell": "A/bound_256/fmnist/seed_307",
+      "method": "A",
+      "tau": null,
+      "bound": 256,
+      "dataset": "fmnist",
+      "seed": 307,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.7039,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.7116949152542373,
+          "samples_seen": 16256,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 16256,
+      "vote_calls": 127,
+      "weight_summary": {
+        "max_abs_W": 57,
+        "bound": 256,
+        "coordinates_at_bound": 0,
+        "W_l1": 84150,
+        "row_L1_max": 10430,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 160128,
+          "kept_pairs": 160128,
+          "dropped_pairs": 0,
+          "active_row_steps": 1251,
+          "zero_vote_row_steps": 19
+        }
+      },
+      "elapsed_seconds": 0.6222836971282959
+    },
+    {
+      "cell": "CUM/bound_16/mnist/seed_101",
+      "method": "CUM",
+      "tau": null,
+      "bound": 16,
+      "dataset": "mnist",
+      "seed": 101,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.8639,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.851864406779661,
+          "samples_seen": 191044,
+          "epoch": 4
+        }
+      ],
+      "samples_seen": 191044,
+      "vote_calls": 1493,
+      "weight_summary": {
+        "max_abs_W": 16,
+        "bound": 16,
+        "coordinates_at_bound": 3482,
+        "W_l1": 72578,
+        "row_L1_max": 7558,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 1800448,
+          "kept_pairs": 160018,
+          "dropped_pairs": 1640430,
+          "active_row_steps": 14066,
+          "zero_vote_row_steps": 864
+        }
+      },
+      "elapsed_seconds": 6.245084524154663
+    },
+    {
+      "cell": "CUM/bound_16/mnist/seed_211",
+      "method": "CUM",
+      "tau": null,
+      "bound": 16,
+      "dataset": "mnist",
+      "seed": 211,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.8634,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.8710169491525424,
+          "samples_seen": 168132,
+          "epoch": 4
+        }
+      ],
+      "samples_seen": 168132,
+      "vote_calls": 1314,
+      "weight_summary": {
+        "max_abs_W": 16,
+        "bound": 16,
+        "coordinates_at_bound": 3370,
+        "W_l1": 71092,
+        "row_L1_max": 7484,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 1580160,
+          "kept_pairs": 160015,
+          "dropped_pairs": 1420145,
+          "active_row_steps": 12345,
+          "zero_vote_row_steps": 795
+        }
+      },
+      "elapsed_seconds": 5.630569934844971
+    },
+    {
+      "cell": "CUM/bound_16/mnist/seed_307",
+      "method": "CUM",
+      "tau": null,
+      "bound": 16,
+      "dataset": "mnist",
+      "seed": 307,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.8659,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.8596610169491525,
+          "samples_seen": 181188,
+          "epoch": 4
+        }
+      ],
+      "samples_seen": 181188,
+      "vote_calls": 1416,
+      "weight_summary": {
+        "max_abs_W": 16,
+        "bound": 16,
+        "coordinates_at_bound": 3384,
+        "W_l1": 71276,
+        "row_L1_max": 7530,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 1709568,
+          "kept_pairs": 160010,
+          "dropped_pairs": 1549558,
+          "active_row_steps": 13356,
+          "zero_vote_row_steps": 804
+        }
+      },
+      "elapsed_seconds": 5.9765565395355225
+    },
+    {
+      "cell": "CUM/bound_16/fmnist/seed_101",
+      "method": "CUM",
+      "tau": null,
+      "bound": 16,
+      "dataset": "fmnist",
+      "seed": 101,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.7895,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.79,
+          "samples_seen": 141144,
+          "epoch": 3
+        }
+      ],
+      "samples_seen": 141144,
+      "vote_calls": 1103,
+      "weight_summary": {
+        "max_abs_W": 16,
+        "bound": 16,
+        "coordinates_at_bound": 4793,
+        "W_l1": 98714,
+        "row_L1_max": 10380,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 1351552,
+          "kept_pairs": 160012,
+          "dropped_pairs": 1191540,
+          "active_row_steps": 10559,
+          "zero_vote_row_steps": 471
+        }
+      },
+      "elapsed_seconds": 4.7421205043792725
+    },
+    {
+      "cell": "CUM/bound_16/fmnist/seed_211",
+      "method": "CUM",
+      "tau": null,
+      "bound": 16,
+      "dataset": "fmnist",
+      "seed": 211,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.794,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.8055932203389831,
+          "samples_seen": 141912,
+          "epoch": 3
+        }
+      ],
+      "samples_seen": 141912,
+      "vote_calls": 1109,
+      "weight_summary": {
+        "max_abs_W": 16,
+        "bound": 16,
+        "coordinates_at_bound": 4731,
+        "W_l1": 99188,
+        "row_L1_max": 10466,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 1346432,
+          "kept_pairs": 160039,
+          "dropped_pairs": 1186393,
+          "active_row_steps": 10519,
+          "zero_vote_row_steps": 571
+        }
+      },
+      "elapsed_seconds": 6.30182957649231
+    },
+    {
+      "cell": "CUM/bound_16/fmnist/seed_307",
+      "method": "CUM",
+      "tau": null,
+      "bound": 16,
+      "dataset": "fmnist",
+      "seed": 307,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.7573,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.7640677966101694,
+          "samples_seen": 141912,
+          "epoch": 3
+        }
+      ],
+      "samples_seen": 141912,
+      "vote_calls": 1109,
+      "weight_summary": {
+        "max_abs_W": 16,
+        "bound": 16,
+        "coordinates_at_bound": 4741,
+        "W_l1": 99040,
+        "row_L1_max": 10488,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 1350272,
+          "kept_pairs": 160040,
+          "dropped_pairs": 1190232,
+          "active_row_steps": 10549,
+          "zero_vote_row_steps": 541
+        }
+      },
+      "elapsed_seconds": 4.910222053527832
+    },
+    {
+      "cell": "CUM/bound_64/mnist/seed_101",
+      "method": "CUM",
+      "tau": null,
+      "bound": 64,
+      "dataset": "mnist",
+      "seed": 101,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.8725,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.8620338983050847,
+          "samples_seen": 27776,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 27776,
+      "vote_calls": 217,
+      "weight_summary": {
+        "max_abs_W": 64,
+        "bound": 64,
+        "coordinates_at_bound": 1561,
+        "W_l1": 202888,
+        "row_L1_max": 21208,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 267008,
+          "kept_pairs": 160259,
+          "dropped_pairs": 106749,
+          "active_row_steps": 2086,
+          "zero_vote_row_steps": 84
+        }
+      },
+      "elapsed_seconds": 0.9809284210205078
+    },
+    {
+      "cell": "CUM/bound_64/mnist/seed_211",
+      "method": "CUM",
+      "tau": null,
+      "bound": 64,
+      "dataset": "mnist",
+      "seed": 211,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.8642,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.8645762711864406,
+          "samples_seen": 27648,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 27648,
+      "vote_calls": 216,
+      "weight_summary": {
+        "max_abs_W": 64,
+        "bound": 64,
+        "coordinates_at_bound": 1568,
+        "W_l1": 199494,
+        "row_L1_max": 21900,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 263936,
+          "kept_pairs": 160153,
+          "dropped_pairs": 103783,
+          "active_row_steps": 2062,
+          "zero_vote_row_steps": 98
+        }
+      },
+      "elapsed_seconds": 1.1125667095184326
+    },
+    {
+      "cell": "CUM/bound_64/mnist/seed_307",
+      "method": "CUM",
+      "tau": null,
+      "bound": 64,
+      "dataset": "mnist",
+      "seed": 307,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.8586,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.8486440677966102,
+          "samples_seen": 28032,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 28032,
+      "vote_calls": 219,
+      "weight_summary": {
+        "max_abs_W": 64,
+        "bound": 64,
+        "coordinates_at_bound": 1573,
+        "W_l1": 198812,
+        "row_L1_max": 21216,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 266496,
+          "kept_pairs": 160112,
+          "dropped_pairs": 106384,
+          "active_row_steps": 2082,
+          "zero_vote_row_steps": 108
+        }
+      },
+      "elapsed_seconds": 1.0524179935455322
+    },
+    {
+      "cell": "CUM/bound_64/fmnist/seed_101",
+      "method": "CUM",
+      "tau": null,
+      "bound": 64,
+      "dataset": "fmnist",
+      "seed": 101,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.769,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.778135593220339,
+          "samples_seen": 21504,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 21504,
+      "vote_calls": 168,
+      "weight_summary": {
+        "max_abs_W": 64,
+        "bound": 64,
+        "coordinates_at_bound": 1362,
+        "W_l1": 239310,
+        "row_L1_max": 26902,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 210432,
+          "kept_pairs": 160229,
+          "dropped_pairs": 50203,
+          "active_row_steps": 1644,
+          "zero_vote_row_steps": 36
+        }
+      },
+      "elapsed_seconds": 0.77358078956604
+    },
+    {
+      "cell": "CUM/bound_64/fmnist/seed_211",
+      "method": "CUM",
+      "tau": null,
+      "bound": 64,
+      "dataset": "fmnist",
+      "seed": 211,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.7684,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.7850847457627118,
+          "samples_seen": 22272,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 22272,
+      "vote_calls": 174,
+      "weight_summary": {
+        "max_abs_W": 64,
+        "bound": 64,
+        "coordinates_at_bound": 1417,
+        "W_l1": 243890,
+        "row_L1_max": 27996,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 216832,
+          "kept_pairs": 160450,
+          "dropped_pairs": 56382,
+          "active_row_steps": 1694,
+          "zero_vote_row_steps": 46
+        }
+      },
+      "elapsed_seconds": 0.8374321460723877
+    },
+    {
+      "cell": "CUM/bound_64/fmnist/seed_307",
+      "method": "CUM",
+      "tau": null,
+      "bound": 64,
+      "dataset": "fmnist",
+      "seed": 307,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.7765,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.7791525423728813,
+          "samples_seen": 22272,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 22272,
+      "vote_calls": 174,
+      "weight_summary": {
+        "max_abs_W": 64,
+        "bound": 64,
+        "coordinates_at_bound": 1431,
+        "W_l1": 238372,
+        "row_L1_max": 26074,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 214656,
+          "kept_pairs": 160315,
+          "dropped_pairs": 54341,
+          "active_row_steps": 1677,
+          "zero_vote_row_steps": 63
+        }
+      },
+      "elapsed_seconds": 0.8328163623809814
+    },
+    {
+      "cell": "CUM/bound_256/mnist/seed_101",
+      "method": "CUM",
+      "tau": null,
+      "bound": 256,
+      "dataset": "mnist",
+      "seed": 101,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.859,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.8638983050847457,
+          "samples_seen": 16768,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 16768,
+      "vote_calls": 131,
+      "weight_summary": {
+        "max_abs_W": 131,
+        "bound": 256,
+        "coordinates_at_bound": 0,
+        "W_l1": 252248,
+        "row_L1_max": 27932,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 160640,
+          "kept_pairs": 160640,
+          "dropped_pairs": 0,
+          "active_row_steps": 1255,
+          "zero_vote_row_steps": 55
+        }
+      },
+      "elapsed_seconds": 0.6352443695068359
+    },
+    {
+      "cell": "CUM/bound_256/mnist/seed_211",
+      "method": "CUM",
+      "tau": null,
+      "bound": 256,
+      "dataset": "mnist",
+      "seed": 211,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.8739,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.8757627118644068,
+          "samples_seen": 16768,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 16768,
+      "vote_calls": 131,
+      "weight_summary": {
+        "max_abs_W": 130,
+        "bound": 256,
+        "coordinates_at_bound": 0,
+        "W_l1": 252530,
+        "row_L1_max": 27870,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 160640,
+          "kept_pairs": 160640,
+          "dropped_pairs": 0,
+          "active_row_steps": 1255,
+          "zero_vote_row_steps": 55
+        }
+      },
+      "elapsed_seconds": 0.6343560218811035
+    },
+    {
+      "cell": "CUM/bound_256/mnist/seed_307",
+      "method": "CUM",
+      "tau": null,
+      "bound": 256,
+      "dataset": "mnist",
+      "seed": 307,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.8506,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.8447457627118644,
+          "samples_seen": 16768,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 16768,
+      "vote_calls": 131,
+      "weight_summary": {
+        "max_abs_W": 130,
+        "bound": 256,
+        "coordinates_at_bound": 0,
+        "W_l1": 249444,
+        "row_L1_max": 26480,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 160000,
+          "kept_pairs": 160000,
+          "dropped_pairs": 0,
+          "active_row_steps": 1250,
+          "zero_vote_row_steps": 60
+        }
+      },
+      "elapsed_seconds": 0.6496241092681885
+    },
+    {
+      "cell": "CUM/bound_256/fmnist/seed_101",
+      "method": "CUM",
+      "tau": null,
+      "bound": 256,
+      "dataset": "fmnist",
+      "seed": 101,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.7866,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.7933898305084746,
+          "samples_seen": 16384,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 16384,
+      "vote_calls": 128,
+      "weight_summary": {
+        "max_abs_W": 128,
+        "bound": 256,
+        "coordinates_at_bound": 0,
+        "W_l1": 263594,
+        "row_L1_max": 30450,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 160256,
+          "kept_pairs": 160256,
+          "dropped_pairs": 0,
+          "active_row_steps": 1252,
+          "zero_vote_row_steps": 28
+        }
+      },
+      "elapsed_seconds": 0.6328868865966797
+    },
+    {
+      "cell": "CUM/bound_256/fmnist/seed_211",
+      "method": "CUM",
+      "tau": null,
+      "bound": 256,
+      "dataset": "fmnist",
+      "seed": 211,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.7786,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.7874576271186441,
+          "samples_seen": 16384,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 16384,
+      "vote_calls": 128,
+      "weight_summary": {
+        "max_abs_W": 128,
+        "bound": 256,
+        "coordinates_at_bound": 0,
+        "W_l1": 266632,
+        "row_L1_max": 30482,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 160000,
+          "kept_pairs": 160000,
+          "dropped_pairs": 0,
+          "active_row_steps": 1250,
+          "zero_vote_row_steps": 30
+        }
+      },
+      "elapsed_seconds": 0.6339647769927979
+    },
+    {
+      "cell": "CUM/bound_256/fmnist/seed_307",
+      "method": "CUM",
+      "tau": null,
+      "bound": 256,
+      "dataset": "fmnist",
+      "seed": 307,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.7845,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.7861016949152543,
+          "samples_seen": 16512,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 16512,
+      "vote_calls": 129,
+      "weight_summary": {
+        "max_abs_W": 129,
+        "bound": 256,
+        "coordinates_at_bound": 0,
+        "W_l1": 263848,
+        "row_L1_max": 30800,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 160384,
+          "kept_pairs": 160384,
+          "dropped_pairs": 0,
+          "active_row_steps": 1253,
+          "zero_vote_row_steps": 37
+        }
+      },
+      "elapsed_seconds": 0.656174898147583
+    },
+    {
+      "cell": "H2/bound_16/mnist/seed_101",
+      "method": "H2",
+      "tau": null,
+      "bound": 16,
+      "dataset": "mnist",
+      "seed": 101,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.8661,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.8615254237288136,
+          "samples_seen": 193092,
+          "epoch": 4
+        }
+      ],
+      "samples_seen": 193092,
+      "vote_calls": 1509,
+      "weight_summary": {
+        "max_abs_W": 16,
+        "bound": 16,
+        "coordinates_at_bound": 3360,
+        "W_l1": 71426,
+        "row_L1_max": 7384,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 1814528,
+          "kept_pairs": 160009,
+          "dropped_pairs": 1654519,
+          "active_row_steps": 14176,
+          "zero_vote_row_steps": 914
+        }
+      },
+      "elapsed_seconds": 6.145206689834595
+    },
+    {
+      "cell": "H2/bound_16/mnist/seed_211",
+      "method": "H2",
+      "tau": null,
+      "bound": 16,
+      "dataset": "mnist",
+      "seed": 211,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.8621,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.8593220338983051,
+          "samples_seen": 172612,
+          "epoch": 4
+        }
+      ],
+      "samples_seen": 172612,
+      "vote_calls": 1349,
+      "weight_summary": {
+        "max_abs_W": 16,
+        "bound": 16,
+        "coordinates_at_bound": 3459,
+        "W_l1": 71628,
+        "row_L1_max": 7648,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 1630208,
+          "kept_pairs": 160015,
+          "dropped_pairs": 1470193,
+          "active_row_steps": 12736,
+          "zero_vote_row_steps": 754
+        }
+      },
+      "elapsed_seconds": 5.4279398918151855
+    },
+    {
+      "cell": "H2/bound_16/mnist/seed_307",
+      "method": "H2",
+      "tau": null,
+      "bound": 16,
+      "dataset": "mnist",
+      "seed": 307,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.8636,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.8649152542372881,
+          "samples_seen": 181188,
+          "epoch": 4
+        }
+      ],
+      "samples_seen": 181188,
+      "vote_calls": 1416,
+      "weight_summary": {
+        "max_abs_W": 16,
+        "bound": 16,
+        "coordinates_at_bound": 3345,
+        "W_l1": 69774,
+        "row_L1_max": 7508,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 1702272,
+          "kept_pairs": 160032,
+          "dropped_pairs": 1542240,
+          "active_row_steps": 13299,
+          "zero_vote_row_steps": 861
+        }
+      },
+      "elapsed_seconds": 5.563935995101929
+    },
+    {
+      "cell": "H2/bound_16/fmnist/seed_101",
+      "method": "H2",
+      "tau": null,
+      "bound": 16,
+      "dataset": "fmnist",
+      "seed": 101,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.7666,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.7696610169491526,
+          "samples_seen": 135640,
+          "epoch": 3
+        }
+      ],
+      "samples_seen": 135640,
+      "vote_calls": 1060,
+      "weight_summary": {
+        "max_abs_W": 16,
+        "bound": 16,
+        "coordinates_at_bound": 4707,
+        "W_l1": 98310,
+        "row_L1_max": 10378,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 1289728,
+          "kept_pairs": 160019,
+          "dropped_pairs": 1129709,
+          "active_row_steps": 10076,
+          "zero_vote_row_steps": 524
+        }
+      },
+      "elapsed_seconds": 4.261009216308594
+    },
+    {
+      "cell": "H2/bound_16/fmnist/seed_211",
+      "method": "H2",
+      "tau": null,
+      "bound": 16,
+      "dataset": "fmnist",
+      "seed": 211,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.7675,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.775593220338983,
+          "samples_seen": 141144,
+          "epoch": 3
+        }
+      ],
+      "samples_seen": 141144,
+      "vote_calls": 1103,
+      "weight_summary": {
+        "max_abs_W": 16,
+        "bound": 16,
+        "coordinates_at_bound": 4778,
+        "W_l1": 99022,
+        "row_L1_max": 10354,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 1342080,
+          "kept_pairs": 160047,
+          "dropped_pairs": 1182033,
+          "active_row_steps": 10485,
+          "zero_vote_row_steps": 545
+        }
+      },
+      "elapsed_seconds": 4.461646795272827
+    },
+    {
+      "cell": "H2/bound_16/fmnist/seed_307",
+      "method": "H2",
+      "tau": null,
+      "bound": 16,
+      "dataset": "fmnist",
+      "seed": 307,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.7727,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.7786440677966102,
+          "samples_seen": 142808,
+          "epoch": 3
+        }
+      ],
+      "samples_seen": 142808,
+      "vote_calls": 1116,
+      "weight_summary": {
+        "max_abs_W": 16,
+        "bound": 16,
+        "coordinates_at_bound": 4670,
+        "W_l1": 97824,
+        "row_L1_max": 10328,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 1365120,
+          "kept_pairs": 160016,
+          "dropped_pairs": 1205104,
+          "active_row_steps": 10665,
+          "zero_vote_row_steps": 495
+        }
+      },
+      "elapsed_seconds": 4.60291314125061
+    },
+    {
+      "cell": "H2/bound_64/mnist/seed_101",
+      "method": "H2",
+      "tau": null,
+      "bound": 64,
+      "dataset": "mnist",
+      "seed": 101,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.8626,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.854406779661017,
+          "samples_seen": 28160,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 28160,
+      "vote_calls": 220,
+      "weight_summary": {
+        "max_abs_W": 64,
+        "bound": 64,
+        "coordinates_at_bound": 1515,
+        "W_l1": 198084,
+        "row_L1_max": 21196,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 271616,
+          "kept_pairs": 160156,
+          "dropped_pairs": 111460,
+          "active_row_steps": 2122,
+          "zero_vote_row_steps": 78
+        }
+      },
+      "elapsed_seconds": 0.9943192005157471
+    },
+    {
+      "cell": "H2/bound_64/mnist/seed_211",
+      "method": "H2",
+      "tau": null,
+      "bound": 64,
+      "dataset": "mnist",
+      "seed": 211,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.8542,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.86,
+          "samples_seen": 27648,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 27648,
+      "vote_calls": 216,
+      "weight_summary": {
+        "max_abs_W": 64,
+        "bound": 64,
+        "coordinates_at_bound": 1550,
+        "W_l1": 198028,
+        "row_L1_max": 21862,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 264832,
+          "kept_pairs": 160130,
+          "dropped_pairs": 104702,
+          "active_row_steps": 2069,
+          "zero_vote_row_steps": 91
+        }
+      },
+      "elapsed_seconds": 0.9973142147064209
+    },
+    {
+      "cell": "H2/bound_64/mnist/seed_307",
+      "method": "H2",
+      "tau": null,
+      "bound": 64,
+      "dataset": "mnist",
+      "seed": 307,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.8496,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.8432203389830508,
+          "samples_seen": 27904,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 27904,
+      "vote_calls": 218,
+      "weight_summary": {
+        "max_abs_W": 64,
+        "bound": 64,
+        "coordinates_at_bound": 1524,
+        "W_l1": 194204,
+        "row_L1_max": 21128,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 268160,
+          "kept_pairs": 160015,
+          "dropped_pairs": 108145,
+          "active_row_steps": 2095,
+          "zero_vote_row_steps": 85
+        }
+      },
+      "elapsed_seconds": 0.9700746536254883
+    },
+    {
+      "cell": "H2/bound_64/fmnist/seed_101",
+      "method": "H2",
+      "tau": null,
+      "bound": 64,
+      "dataset": "fmnist",
+      "seed": 101,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.7756,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.7845762711864407,
+          "samples_seen": 21632,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 21632,
+      "vote_calls": 169,
+      "weight_summary": {
+        "max_abs_W": 64,
+        "bound": 64,
+        "coordinates_at_bound": 1397,
+        "W_l1": 240964,
+        "row_L1_max": 25576,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 209280,
+          "kept_pairs": 160434,
+          "dropped_pairs": 48846,
+          "active_row_steps": 1635,
+          "zero_vote_row_steps": 55
+        }
+      },
+      "elapsed_seconds": 0.9006392955780029
+    },
+    {
+      "cell": "H2/bound_64/fmnist/seed_211",
+      "method": "H2",
+      "tau": null,
+      "bound": 64,
+      "dataset": "fmnist",
+      "seed": 211,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.7693,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.7788135593220339,
+          "samples_seen": 22272,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 22272,
+      "vote_calls": 174,
+      "weight_summary": {
+        "max_abs_W": 64,
+        "bound": 64,
+        "coordinates_at_bound": 1436,
+        "W_l1": 240982,
+        "row_L1_max": 26286,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 217088,
+          "kept_pairs": 160401,
+          "dropped_pairs": 56687,
+          "active_row_steps": 1696,
+          "zero_vote_row_steps": 44
+        }
+      },
+      "elapsed_seconds": 0.9612560272216797
+    },
+    {
+      "cell": "H2/bound_64/fmnist/seed_307",
+      "method": "H2",
+      "tau": null,
+      "bound": 64,
+      "dataset": "fmnist",
+      "seed": 307,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.783,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.7854237288135594,
+          "samples_seen": 21888,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 21888,
+      "vote_calls": 171,
+      "weight_summary": {
+        "max_abs_W": 64,
+        "bound": 64,
+        "coordinates_at_bound": 1411,
+        "W_l1": 239092,
+        "row_L1_max": 25690,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 211712,
+          "kept_pairs": 160351,
+          "dropped_pairs": 51361,
+          "active_row_steps": 1654,
+          "zero_vote_row_steps": 56
+        }
+      },
+      "elapsed_seconds": 0.9243490695953369
+    },
+    {
+      "cell": "H2/bound_256/mnist/seed_101",
+      "method": "H2",
+      "tau": null,
+      "bound": 256,
+      "dataset": "mnist",
+      "seed": 101,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.8552,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.8532203389830508,
+          "samples_seen": 16640,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 16640,
+      "vote_calls": 130,
+      "weight_summary": {
+        "max_abs_W": 129,
+        "bound": 256,
+        "coordinates_at_bound": 0,
+        "W_l1": 252398,
+        "row_L1_max": 26796,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 160640,
+          "kept_pairs": 160640,
+          "dropped_pairs": 0,
+          "active_row_steps": 1255,
+          "zero_vote_row_steps": 45
+        }
+      },
+      "elapsed_seconds": 0.6332838535308838
+    },
+    {
+      "cell": "H2/bound_256/mnist/seed_211",
+      "method": "H2",
+      "tau": null,
+      "bound": 256,
+      "dataset": "mnist",
+      "seed": 211,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.879,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.8784745762711864,
+          "samples_seen": 16640,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 16640,
+      "vote_calls": 130,
+      "weight_summary": {
+        "max_abs_W": 130,
+        "bound": 256,
+        "coordinates_at_bound": 0,
+        "W_l1": 250220,
+        "row_L1_max": 28236,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 160000,
+          "kept_pairs": 160000,
+          "dropped_pairs": 0,
+          "active_row_steps": 1250,
+          "zero_vote_row_steps": 50
+        }
+      },
+      "elapsed_seconds": 0.6376779079437256
+    },
+    {
+      "cell": "H2/bound_256/mnist/seed_307",
+      "method": "H2",
+      "tau": null,
+      "bound": 256,
+      "dataset": "mnist",
+      "seed": 307,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.8721,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.8567796610169491,
+          "samples_seen": 16768,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 16768,
+      "vote_calls": 131,
+      "weight_summary": {
+        "max_abs_W": 130,
+        "bound": 256,
+        "coordinates_at_bound": 0,
+        "W_l1": 246554,
+        "row_L1_max": 27010,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 160640,
+          "kept_pairs": 160640,
+          "dropped_pairs": 0,
+          "active_row_steps": 1255,
+          "zero_vote_row_steps": 55
+        }
+      },
+      "elapsed_seconds": 0.6686902046203613
+    },
+    {
+      "cell": "H2/bound_256/fmnist/seed_101",
+      "method": "H2",
+      "tau": null,
+      "bound": 256,
+      "dataset": "fmnist",
+      "seed": 101,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.7799,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.7847457627118644,
+          "samples_seen": 16640,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 16640,
+      "vote_calls": 130,
+      "weight_summary": {
+        "max_abs_W": 129,
+        "bound": 256,
+        "coordinates_at_bound": 0,
+        "W_l1": 263092,
+        "row_L1_max": 30968,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 161024,
+          "kept_pairs": 161024,
+          "dropped_pairs": 0,
+          "active_row_steps": 1258,
+          "zero_vote_row_steps": 42
+        }
+      },
+      "elapsed_seconds": 0.6468484401702881
+    },
+    {
+      "cell": "H2/bound_256/fmnist/seed_211",
+      "method": "H2",
+      "tau": null,
+      "bound": 256,
+      "dataset": "fmnist",
+      "seed": 211,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.7775,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.7928813559322034,
+          "samples_seen": 16384,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 16384,
+      "vote_calls": 128,
+      "weight_summary": {
+        "max_abs_W": 128,
+        "bound": 256,
+        "coordinates_at_bound": 0,
+        "W_l1": 267088,
+        "row_L1_max": 30978,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 160000,
+          "kept_pairs": 160000,
+          "dropped_pairs": 0,
+          "active_row_steps": 1250,
+          "zero_vote_row_steps": 30
+        }
+      },
+      "elapsed_seconds": 0.6355247497558594
+    },
+    {
+      "cell": "H2/bound_256/fmnist/seed_307",
+      "method": "H2",
+      "tau": null,
+      "bound": 256,
+      "dataset": "fmnist",
+      "seed": 307,
+      "status": "complete",
+      "J": 320000,
+      "test_accuracy": 0.7936,
+      "validation": [
+        {
+          "J": 320000,
+          "accuracy": 0.7977966101694915,
+          "samples_seen": 16384,
+          "epoch": 1
+        }
+      ],
+      "samples_seen": 16384,
+      "vote_calls": 128,
+      "weight_summary": {
+        "max_abs_W": 128,
+        "bound": 256,
+        "coordinates_at_bound": 0,
+        "W_l1": 262324,
+        "row_L1_max": 30746,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 160640,
+          "kept_pairs": 160640,
+          "dropped_pairs": 0,
+          "active_row_steps": 1255,
+          "zero_vote_row_steps": 25
+        }
+      },
+      "elapsed_seconds": 0.6454634666442871
+    }
+  ],
+  "protocol_sha256": "0c1057dd5c3ad2cdb314210b6767d836b59900677945d4b535f678f1b065b962",
+  "no_automatic_expansion": true
+}

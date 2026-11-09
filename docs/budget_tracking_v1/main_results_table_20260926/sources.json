@@ -1,0 +1,322 @@
+{
+  "scope": "existing test receipts only; no training or model evaluation",
+  "rows": [
+    {
+      "dataset": "MNIST",
+      "seeds": 5,
+      "J": 12748800,
+      "arms": {
+        "A": {
+          "mean": 0.88112,
+          "sample_sd": 0.004736243236997029,
+          "n": 5,
+          "accuracies": [
+            0.8772,
+            0.876,
+            0.8804,
+            0.886,
+            0.886
+          ]
+        },
+        "CUM": {
+          "mean": 0.88454,
+          "sample_sd": 0.003793810749101753,
+          "n": 5,
+          "accuracies": [
+            0.8825,
+            0.8789,
+            0.8882,
+            0.8868,
+            0.8863
+          ]
+        },
+        "H2": {
+          "mean": 0.88876,
+          "sample_sd": 0.005461501625011204,
+          "n": 5,
+          "accuracies": [
+            0.8965,
+            0.8875,
+            0.8917,
+            0.8825,
+            0.8856
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "Fashion-MNIST",
+      "seeds": 5,
+      "J": 12748800,
+      "arms": {
+        "A": {
+          "mean": 0.76232,
+          "sample_sd": 0.015904779155964402,
+          "n": 5,
+          "accuracies": [
+            0.7788,
+            0.7695,
+            0.7375,
+            0.7569,
+            0.7689
+          ]
+        },
+        "CUM": {
+          "mean": 0.79298,
+          "sample_sd": 0.00440193139428591,
+          "n": 5,
+          "accuracies": [
+            0.7986,
+            0.7937,
+            0.7908,
+            0.7949,
+            0.7869
+          ]
+        },
+        "H2": {
+          "mean": 0.78102,
+          "sample_sd": 0.009542903122216015,
+          "n": 5,
+          "accuracies": [
+            0.7849,
+            0.7811,
+            0.7935,
+            0.7782,
+            0.7674
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "CIFAR-10",
+      "seeds": 3,
+      "J": 12748800,
+      "arms": {
+        "A": {
+          "mean": 0.17376666666666668,
+          "sample_sd": 0.009676948554856183,
+          "n": 3,
+          "accuracies": [
+            0.183,
+            0.1637,
+            0.1746
+          ]
+        },
+        "CUM": {
+          "mean": 0.16153333333333333,
+          "sample_sd": 0.011306782625191532,
+          "n": 3,
+          "accuracies": [
+            0.1712,
+            0.1491,
+            0.1643
+          ]
+        },
+        "H2": {
+          "mean": 0.16526666666666667,
+          "sample_sd": 0.017625644196265094,
+          "n": 3,
+          "accuracies": [
+            0.1799,
+            0.1457,
+            0.1702
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "DVS128 Gesture",
+      "seeds": 3,
+      "J": 168960,
+      "arms": {
+        "A": {
+          "mean": 0.3645833333333333,
+          "sample_sd": 0.02842136379122377,
+          "n": 3,
+          "accuracies": [
+            0.3958333333333333,
+            0.3402777777777778,
+            0.3576388888888889
+          ]
+        },
+        "CUM": {
+          "mean": 0.4039351851851852,
+          "sample_sd": 0.014456013885181479,
+          "n": 3,
+          "accuracies": [
+            0.3923611111111111,
+            0.3993055555555556,
+            0.4201388888888889
+          ]
+        },
+        "H2": {
+          "mean": 0.41435185185185186,
+          "sample_sd": 0.019123508844743425,
+          "n": 3,
+          "accuracies": [
+            0.3958333333333333,
+            0.4131944444444444,
+            0.4340277777777778
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "N-MNIST",
+      "seeds": 5,
+      "J": 14407680,
+      "arms": {
+        "A": {
+          "mean": 0.76902,
+          "sample_sd": 0.011041376725753003,
+          "n": 5,
+          "accuracies": [
+            0.7501,
+            0.7785,
+            0.7741,
+            0.7727,
+            0.7697
+          ]
+        },
+        "CUM": {
+          "mean": 0.87068,
+          "sample_sd": 0.005542743003243079,
+          "n": 5,
+          "accuracies": [
+            0.8747,
+            0.863,
+            0.8761,
+            0.8669,
+            0.8727
+          ]
+        },
+        "H2": {
+          "mean": 0.87822,
+          "sample_sd": 0.002954149623834252,
+          "n": 5,
+          "accuracies": [
+            0.8777,
+            0.8741,
+            0.8772,
+            0.8816,
+            0.8805
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "CIFAR10-DVS",
+      "seeds": 5,
+      "J": 2181120,
+      "arms": {
+        "A": {
+          "mean": 0.1802,
+          "sample_sd": 0.005718391382198324,
+          "n": 5,
+          "accuracies": [
+            0.177,
+            0.179,
+            0.189,
+            0.174,
+            0.182
+          ]
+        },
+        "CUM": {
+          "mean": 0.185,
+          "sample_sd": 0.011467344941179713,
+          "n": 5,
+          "accuracies": [
+            0.166,
+            0.189,
+            0.193,
+            0.183,
+            0.194
+          ]
+        },
+        "H2": {
+          "mean": 0.186,
+          "sample_sd": 0.008831760866327854,
+          "n": 5,
+          "accuracies": [
+            0.179,
+            0.201,
+            0.185,
+            0.18,
+            0.185
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "CIFAR10-DVS (extension)",
+      "seeds": 3,
+      "J": null,
+      "head_epochs": 20,
+      "shared_frontend_seeds": 1,
+      "actual_J": [
+        890624,
+        787968,
+        740608
+      ],
+      "arms": {
+        "A": {
+          "mean": 0.7013333333333333,
+          "sample_sd": 0.008144527815247085,
+          "n": 3,
+          "accuracies": [
+            0.707,
+            0.705,
+            0.692
+          ]
+        },
+        "CUM": null,
+        "H2": null
+      }
+    }
+  ],
+  "source_sha256": {
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_101/test.json": "ccf0b497fe3560a22b1719af2ffad2149e6b531c8b7ad9f93870a9b16f3b7dd2",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_211/test.json": "cf26e4b166ecf241f7ab0e8be66212afcb304db26edbdc14dc251e28dd823c51",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_307/test.json": "66ec0d77098a3b3b4ab25eb38a40ea7bd10f97d64e38c79f8bb9490044e90e44",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_401/test.json": "a54a5f0c1b7aeb8e3701f26759e4fc84e6fc74d05d8bb5077921646efb8904ff",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/mnist/seed_503/test.json": "c3d9980fe26acd8074d2586a93aba9b1fd61dc7553a905a20522d6a41f7bae0e",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_101/test.json": "476b07b45d898bd59c3d51f4128bb22e2d952f49da1a65317c7bd7ac9dc69d0a",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_211/test.json": "ba736cd288a93805b45fba1038d8a83609137802955ffffc4bda58f670636ef8",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_307/test.json": "a6589330bfdb4eb539dbd1f15db0d7eca251e39c5120e4ad18e80c731fb64482",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_401/test.json": "9afba85e890c09b41b057851d3ab63ee416dae2eb44bb2e80dcf8a2173f1c734",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/mnist/seed_503/test.json": "5c0765247aa04b27b15198f098d25aa327fe48d322bfc8d0ab7f1fb766643ba3",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_101/test.json": "40baefca0a2845dd7af5c5ddef8586c3db3779487e44e74a3f55da4dec891149",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_211/test.json": "f5d92e28417b5c04913b1cc35bd1876f833dae33f1efa1a156bea75c2b2f50b4",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_307/test.json": "6bd4c6c01c17e7993dc86eb14d635899ed09ea216bd59b24806dfe0acee98475",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_401/test.json": "8208a34ff57df8fbb5dc3810293d12ab10183463f033546db1bd465562d43983",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/mnist/seed_503/test.json": "9732f8da0517a61d9e466ecc405d2353a0fa401ef0d42e006ddbd1a775a18118",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_101/test.json": "b689ef122bba8be78deecfb47a079c0781c1660cc23e56ec914d4898198084ed",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_211/test.json": "9b677910a9e5c5b0459a49db7c16d317ec0e3c31eb8407c314a1da4eb0f56d14",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_307/test.json": "f65ead9c7af2509ac2f94efa56aa5fa1a132e13eb6874bcb28606c225f0c2f64",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_401/test.json": "81dbb39d11f518036dc8bc8efb38c237a40bb6ab4f166880d59cd6871ac18de0",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/A/fmnist/seed_503/test.json": "553ef9977f32669832ac5a0ca5fbf73aab9fea7397f570c0a2a8b1ceb47b2230",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_101/test.json": "c6cd04e7120d71ec3a72555eae578a3e9a144174f37701bd52eaa7f1ffa1dd38",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_211/test.json": "487755d2c7521cdcead70e34e14bc217018ee391be1817fff43e373d0786e9ec",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_307/test.json": "1be4452290c6bddfc18f145de4296ac504755f8604be614b1a383094b91bbc3c",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_401/test.json": "105354d750c6a0a2171a4d17a6d8f4a6690aa78cf549ddd3b0cf6b2ae11585cf",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/CUM/fmnist/seed_503/test.json": "c3e4a1e1cb180687d8107c3b6a701e29c1e5d98a247ef5364a497e0441e323ff",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_101/test.json": "a726563c0672566756c3987b417ebd2462bbd4a55550c1c45dea62b0e3d0353a",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_211/test.json": "964c22d3179861647802cf83d8caab71bde9b8b8fa03b8b61170850fa24951c4",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_307/test.json": "b08446b47ba9a35111d5c6a1b5a316d9a17cf7068adc67e9063abf92af751a0d",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_401/test.json": "ec8c18d0a307812b2868e9e0b0b6ddf42f210b96a1889c29b25a134933bf7be9",
+    "snn_cuda/runs/budget_tracking_v1/equal_j_v1_20260922/H2/fmnist/seed_503/test.json": "677277f4f90a81592f688671ebb2cbbe6f96c487e21b7e18dd21ace31116ff8b",
+    "snn_cuda/runs/budget_tracking_v1/route_b_experiments_20260923/e2_cifar10/A/cifar10/seed_101/test.json": "dc0301d69c683422bf361ac492c77dfb1a726e2cfebca86ea2dfc69bdcc810c4",
+    "snn_cuda/runs/budget_tracking_v1/route_b_experiments_20260923/e2_cifar10/A/cifar10/seed_211/test.json": "80e695ecf99d1d20fd8a9b566a3b8c5fedcc26ca6d1de0cb31f97171cb36835e",
+    "snn_cuda/runs/budget_tracking_v1/route_b_experiments_20260923/e2_cifar10/A/cifar10/seed_307/test.json": "fb5faa57e2f2f416eb5b47da42ba5022144dd269fc97c4e36ee5080059d1e686",
+    "snn_cuda/runs/budget_tracking_v1/route_b_experiments_20260923/e2_cifar10/CUM/cifar10/seed_101/test.json": "52640a53b6b8d6882708ddac024a29878a09691877d3e615d3494b1d549c562d",
+    "snn_cuda/runs/budget_tracking_v1/route_b_experiments_20260923/e2_cifar10/CUM/cifar10/seed_211/test.json": "8a392d49e8640f771ec58a3e6a860621603ec3bf1edc967e9a6d17884d50c51a",
+    "snn_cuda/runs/budget_tracking_v1/route_b_experiments_20260923/e2_cifar10/CUM/cifar10/seed_307/test.json": "8bad53793bafe8b85676300559b4cb7e20ead4613d27227c6570c1232f71429d",
+    "snn_cuda/runs/budget_tracking_v1/route_b_experiments_20260923/e2_cifar10/H2/cifar10/seed_101/test.json": "cad8eac6d4ac4563dc31aefb0613029bd75c48818ff994431ca9f3a42c8ce61c",
+    "snn_cuda/runs/budget_tracking_v1/route_b_experiments_20260923/e2_cifar10/H2/cifar10/seed_211/test.json": "02d24517505264bbbddc942ebe7b0888dcb380bac8a9ef2c41b01ab433cef9b8",
+    "snn_cuda/runs/budget_tracking_v1/route_b_experiments_20260923/e2_cifar10/H2/cifar10/seed_307/test.json": "1a0dad044fa42e895e64d32ae02846dcbee4cb92ad6863139ab3242ef244b690",
+    "snn_cuda/runs/budget_tracking_v1/events_minimal_v2_20260922/summary.json": "2f1fdd2f300319734e6aed9cf86f6f9b34029c9000076f6148e4cbb09bfca54a",
+    "snn_cuda/runs/budget_tracking_v1/nmnist_full_20260926/summary.json": "d68c8d0fed45755961f2588b1c0329e1b090b7023786cb9415d5ad09ea383383",
+    "snn_cuda/runs/budget_tracking_v1/cifar10dvs_full_20260925/summary.json": "160151f0ef97e3c788008e6c99aa24cfb8c2a9a13b6321011c846e5331d6e0cf",
+    "snn_cuda/runs/budget_tracking_v1/cifar10dvs_target70_test_cpu_20260926/summary.json": "6815903e331c338793bbef1f45be5b3c6f44d87adb4baa01d628a1854c62b684"
+  }
+}

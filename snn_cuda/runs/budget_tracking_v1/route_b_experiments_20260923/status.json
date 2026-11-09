@@ -1,0 +1,131 @@
+{
+  "stage": "route_b_experiments_20260923",
+  "date": "2026-09-23",
+  "purpose": "Answer the reviewer-facing questions raised by the first-round venue review without changing the frozen executor, and without expanding any conclusion beyond what the pre-registered decision rules support.",
+  "frozen_protocol": "docs/budget_tracking_v1/route_b_experiments_20260923/protocol.md",
+  "results_record": "docs/budget_tracking_v1/route_b_experiments_20260923/results.md",
+  "approval": "approval.json",
+  "approval_basis": "The user selected the full experiment set (E1-E6), the budget (single RTX 4050, 14400 s total wall clock, at most 164 training cells) and the two-stage submission timeline in a structured questionnaire.",
+  "limits": {
+    "training_cells_budget": 164,
+    "training_cells_used": 144,
+    "gpu_wall_clock_budget_seconds": 14400,
+    "gpu_wall_clock_used_seconds": 2882,
+    "gpu": "single RTX 4050"
+  },
+  "experiments": [
+    {
+      "id": "e1",
+      "name": "temperature interpolation of the coordinate rule",
+      "dir": "e1_temperature_spectrum",
+      "cells": 30,
+      "cells_planned": 30,
+      "wall_clock_seconds": 901,
+      "outcome": "The smallest temperature reproduces the ranked endpoint (88.03 against 88.11 on MNIST). Accuracy falls by about 1.5 pp from tau=0.01 to tau=10 and collapses by about 48 pp from tau=10 to tau=100 (38.31 MNIST, 44.73 Fashion-MNIST). Directional information has a wide sufficient regime rather than a narrow optimum."
+    },
+    {
+      "id": "e2",
+      "name": "harder task reverses the memory ranking (CIFAR-10 first-spike)",
+      "dir": "e2_cifar10",
+      "cells": 12,
+      "cells_planned": 12,
+      "wall_clock_seconds": 280,
+      "outcome": "A 17.38 +/- 0.97, CUM 16.15 +/- 1.13, H2 16.53 +/- 1.76, RAND 10.80 +/- 1.57 (three-seed mean +/- sample SD). The memory advantage is task dependent; directional selection remains necessary."
+    },
+    {
+      "id": "e3",
+      "name": "weight bound made to bind",
+      "dir": "e3_tight_bound",
+      "cells": 54,
+      "cells_planned": 54,
+      "wall_clock_seconds": 299,
+      "outcome": "At B_w=16 drop rates reach 45-91 percent, max |W| is exactly 16 and all 54 cells still reach the budget with zero row sums. H2-CUM is +0.05, -0.96 and +0.76 pp at B_w=16, 64 and 256, so the pre-registered expectation that subtraction helps more under saturation is not supported."
+    },
+    {
+      "id": "e4",
+      "name": "five fresh seeds",
+      "dir": "e4_new_seeds",
+      "cells": 30,
+      "cells_planned": 30,
+      "wall_clock_seconds": 775,
+      "outcome": "CUM-A excludes zero on both image tasks (+0.532 pp [+0.061, +1.003] on MNIST; +2.342 pp [+1.114, +3.570] on Fashion-MNIST). H2-CUM crosses zero again (-0.090 [-1.010, +0.830]; -0.118 [-2.229, +1.993])."
+    },
+    {
+      "id": "e5",
+      "name": "longer budget axis",
+      "dir": "e5_longer_budget",
+      "cells": 18,
+      "cells_planned": 18,
+      "wall_clock_seconds": 627,
+      "outcome": "All 18 cells complete at the final point J=16,000,000. Over J in {3.19, 6.37, 12.75, 16.00} million the memory advantage stays positive with no new crossing; the two largest readings sit slightly below the 12.75 million peak, reported as descriptive rather than as saturation."
+    },
+    {
+      "id": "e6",
+      "name": "relaxed-constraint reference (H1)",
+      "dir": null,
+      "cells": 0,
+      "cells_planned": 0,
+      "wall_clock_seconds": 0,
+      "read_only": true,
+      "outcome": "Reuses the historical H1 artifacts read-only: 91.04 +/- 0.25 on MNIST and 82.82 +/- 0.16 on Fashion-MNIST against A at 88.11 +/- 0.47 and 76.23 +/- 1.59. Different seeds and protocols, so the gap of about 2.9 and 6.6 pp is a direction, not a paired test."
+    }
+  ],
+  "totals": {
+    "cells": 144,
+    "wall_clock_seconds": 2882,
+    "experiments_with_training": 5,
+    "read_only_experiments": 1
+  },
+  "protocol_adjustments": [
+    {
+      "item": "E4 pre-flight gate false positive",
+      "detail": "The process gate matched its own wrapping command line and aborted before any cell started. The gate now skips its own and its parent PID; the stale empty ledger was removed. 0 cells had started.",
+      "record": "analysis/e4_preflight_failure.json"
+    },
+    {
+      "item": "E4 protocol re-freeze after a source change",
+      "detail": "After the runner source changed, the frozen protocol no longer matched, so the stale protocol and source snapshot were removed and re-frozen before training. No cell ran under the stale record.",
+      "record": "analysis/protocol_refreeze.json"
+    },
+    {
+      "item": "E5 requested budget above the epoch ceiling",
+      "detail": "J=25,497,600 is above the 20-epoch ceiling of about 2.12e7 unit actions; the first cell stopped at 19,675,904. A second attempt with J=19,123,200 completed the ranked arm but stopped the cumulative arm at 18,964,736. The final point list ends at J=16,000,000, where all 18 cells complete. Both stops are retained in the record.",
+      "record": "analysis/e5_budget_ceiling.json, analysis/e5_budget_ceiling_attempt2.json"
+    },
+    {
+      "item": "E2 prepare key error",
+      "detail": "The CIFAR-10 cache identity file stores the dataset name under metadata; the prepare step now reads it from there. No training was affected.",
+      "record": "e2_cifar10/protocol.json"
+    }
+  ],
+  "discipline": {
+    "protocol_frozen_before_training": true,
+    "source_and_cache_hashes_recorded": true,
+    "approval_required_before_run": true,
+    "single_instance_lock": true,
+    "gpu_preflight_gate": true,
+    "failure_policy": "stop, record, do not rerun or expand",
+    "new_outputs_isolated": true,
+    "historical_records_modified": false
+  },
+  "writable_claims": [
+    "Directional selection is necessary in the tested setting (ranked versus random).",
+    "The temperature parameter has a wide sufficient regime; only near-uniform selection collapses accuracy.",
+    "Feasibility (budget reachability and exact zero row sums) survives a bound that genuinely binds.",
+    "The memory advantage over A excludes zero on five fresh seeds on both image tasks, while H2 minus CUM remains unresolved for the third time.",
+    "The memory advantage is task dependent: on CIFAR-10 the ranked rule is ahead of both memory rules."
+  ],
+  "blocked_claims": [
+    "No significance claim for the pre-registered simultaneous image intervals.",
+    "No claim that residual subtraction (H2 versus CUM) helps or is ineffective.",
+    "No claim of superiority over strong baselines or over the relaxed-constraint reference.",
+    "No energy, latency or hardware claim: J counts write events only.",
+    "No saturation claim from the extended budget axis."
+  ],
+  "submission_plan": {
+    "stage_1": "Submit the writing-strengthened English draft by 2026-09-25 (AOE); route-B results appear in an appendix plus one summary paragraph.",
+    "stage_2": "From 2026-11-05, use the route-B results in a public-discussion revision (pdfdiff against the initial submission); the discussion-phase main-text limit is 10 pages, so the real-event supplement and the tight-bound table can return to the main text without any new experiment. The plan and a ready-to-paste pdfdiff note are in docs/budget_tracking_v1/english_draft_v1/discussion_revision_plan.md.",
+    "anonymous_code": "docs/budget_tracking_v1/english_draft_v1/anonymous_code/tc_crp_route_b_code.zip, 47 entries, sha256 13a4e0a9781415fe858a0ffe6a4b37be1afbec073e871fcc087db15a0a3495f8; manifest verified and the ten synthetic checks rerun from the extracted copy (10/10); contains one disclosed portability edit to snn_cuda/data.py"
+  },
+  "updated_at": "2026-09-23"
+}

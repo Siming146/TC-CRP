@@ -1,0 +1,72 @@
+{
+  "schema": "tc-crp-cifar10dvs-smoke-v1",
+  "complete": true,
+  "protocol_sha256": "fc25c4f327b256bc47f7a9448ef87093b55ce3845989d02bb86b0bfd5c06bffd",
+  "J": 92160,
+  "classes": 2,
+  "accuracies": [
+    0.675,
+    0.69,
+    0.675
+  ],
+  "mean": 0.68,
+  "sample_sd": 0.00866025403784433,
+  "descriptive_ci95": [
+    0.6584867363515194,
+    0.7015132636484807
+  ],
+  "cells": {
+    "A/seed_101": {
+      "accuracy": 0.675,
+      "n": 200,
+      "correct": 135,
+      "ties": 0,
+      "prediction_sha256": "8f34843731e181d403fb25fcb9d15eec91f465bc13253db9712602853e953436",
+      "per_class": {
+        "airplane": {
+          "n": 100,
+          "correct": 77
+        },
+        "automobile": {
+          "n": 100,
+          "correct": 58
+        }
+      }
+    },
+    "A/seed_211": {
+      "accuracy": 0.69,
+      "n": 200,
+      "correct": 138,
+      "ties": 0,
+      "prediction_sha256": "81c894d2f962d13f727fbe2a2022d8a763bf4d18ade08a0e828a9a811389768e",
+      "per_class": {
+        "airplane": {
+          "n": 100,
+          "correct": 65
+        },
+        "automobile": {
+          "n": 100,
+          "correct": 73
+        }
+      }
+    },
+    "A/seed_307": {
+      "accuracy": 0.675,
+      "n": 200,
+      "correct": 135,
+      "ties": 0,
+      "prediction_sha256": "a5c01ba3d0c851dc4001f89c3d03716b7df79f9b4762a1f67e23e8217a66320e",
+      "per_class": {
+        "airplane": {
+          "n": 100,
+          "correct": 83
+        },
+        "automobile": {
+          "n": 100,
+          "correct": 52
+        }
+      }
+    }
+  },
+  "inference": "Three training-order seeds on a two-class reduced subset; the interval is descriptive only and this run is not a scientific comparison"
+}

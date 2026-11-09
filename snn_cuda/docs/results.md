@@ -1,5 +1,9 @@
 # TC-CRP 外部对比实验报告
 
+> **[2026-09-17 更正导航]** 本报告的主表在**方法身份**与**判决口径**两个方面已不能作为当前对比证据，另有至少一个基线复现未达原文工作点。具体核实见 [`../../docs/publication_v23/compare_efficiency/diagnosis_existing.md`](../../docs/publication_v23/compare_efficiency/diagnosis_existing.md)：表内 `tccrp` 用的是隐藏层 + 严格 TTFS + 受体池的**旧身份**（MNIST 0.6368），现行方法 A/H2 为 0.8878/0.8948；`tccrp` 产物无有效 `elapsed_seconds`；STiDi-BP 复现 0.3982 对照原文 99.2%（本文件 §8.4 亦已自承）。
+>
+> **本文件全部原有数字保持原样，不作修改**，仅在此处加更正导航。后续准确率 × 训练时间的对比改由 [`../../docs/publication_v23/compare_efficiency/PLAN.md`](../../docs/publication_v23/compare_efficiency/PLAN.md) 重做，新产物写入 `snn_cuda/runs/publication_v23/compare_efficiency/`。
+
 > 更新日期：2026-09-15。这份报告重写自同一路径下的机制诊断稿，把已经跑完的外部对比写进主表，并把仍然有效的消融与敏感性结果一并收录。数字均可在 `runs/compare/<方法>/<数据集>/seed_*.json` 复核。机制方案见仓库根目录的 `tc_crp.md`，对比清单见 `baseline.md`。
 >
 > **姊妹文档**：`results_mechanism.md` —— TC-CRP 机制本身的实验（输出层聚合迭代、表示层上界、宽输入尝试、底线天花板、工程清理、K=2 多种子验证）。本报告只管**外部对比**；两份报告于 2026-09-13 由两条工作线拆分，请勿互相覆盖。

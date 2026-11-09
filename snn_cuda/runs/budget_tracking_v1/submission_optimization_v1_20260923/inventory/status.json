@@ -1,0 +1,256 @@
+{
+  "stage": "submission_optimization_v1_20260923",
+  "stages": {
+    "P0": {
+      "status": "complete",
+      "wallclock_limit_seconds": 1800.0,
+      "elapsed_seconds": 1.388059377670288,
+      "inputs_checked": 198,
+      "inputs_missing": 0,
+      "inputs_mismatch": 0,
+      "image_checkpoints": 90,
+      "event_endpoints": 9,
+      "new_training": 0,
+      "new_votes": 0,
+      "new_model_evaluations": 0,
+      "gpu_calls": 0,
+      "outputs": {
+        "input_audit": "created",
+        "artifact_inventory": "created",
+        "reuse_manifest": "created"
+      },
+      "completed_at_unix": 1790099890.9899535
+    },
+    "P1": {
+      "status": "complete",
+      "wallclock_limit_seconds": 1800.0,
+      "elapsed_seconds": 2.335782766342163,
+      "validation_points_recomputed": 90,
+      "new_model_evaluations": 0,
+      "new_votes": 0,
+      "outputs": {
+        "validation_budget_points": "unchanged",
+        "validation_budget_summary": "unchanged",
+        "paired_budget_differences": "unchanged",
+        "adjacent_segment_slopes": "unchanged",
+        "figure_budget_curve": "created",
+        "figure_slopes": "created"
+      },
+      "completed_at_unix": 1790100092.3451068
+    },
+    "P2": {
+      "status": "complete",
+      "wallclock_limit_seconds": 1800.0,
+      "elapsed_seconds": 2.889620780944824,
+      "states_audited": 99,
+      "outputs": {
+        "weight_capacity": "created",
+        "cost_fields": "created",
+        "figure_weight_capacity": "created"
+      },
+      "completed_at_unix": 1790100098.2063117
+    },
+    "P3": {
+      "status": "complete",
+      "protocol_sha256": "d3eb3253a15d72ea980cff939204cd5d619e24715bf75857b5d39d5c12ac0328",
+      "approval_recorded": true,
+      "approval_user_instruction": "批准，按协议执行（推荐）",
+      "training_cells_completed": 10,
+      "validation_evaluations": 30,
+      "test_evaluations": 10,
+      "wallclock_seconds": 198.94861841201782,
+      "wallclock_limit_seconds": 3600,
+      "audit_passed": true,
+      "primary_contrasts": {
+        "mnist/A-RAND": {
+          "mean_pp": 76.554,
+          "sample_sd_pp": 2.4949007996311217,
+          "simultaneous_ci_pp": [
+            72.65398839756973,
+            80.45401160243027
+          ],
+          "positive_lower_bound": true,
+          "lower_bound_above_0_5pp": true
+        },
+        "fmnist/A-RAND": {
+          "mean_pp": 66.62,
+          "sample_sd_pp": 5.914270876447914,
+          "simultaneous_ci_pp": [
+            57.37485284165501,
+            75.865147158345
+          ],
+          "positive_lower_bound": true,
+          "lower_bound_above_0_5pp": true
+        }
+      },
+      "output_hashes": {
+        "snn_cuda/runs/budget_tracking_v1/submission_optimization_v1_20260923/random_control/protocol.json": {
+          "sha256": "d3eb3253a15d72ea980cff939204cd5d619e24715bf75857b5d39d5c12ac0328",
+          "bytes": 11089
+        },
+        "snn_cuda/runs/budget_tracking_v1/submission_optimization_v1_20260923/random_control/approval.json": {
+          "sha256": "f70ff4b606169e94cb2df1927c8eeaa4d067e5b7808480057534a7c0bfbc087b",
+          "bytes": 1303
+        },
+        "snn_cuda/runs/budget_tracking_v1/submission_optimization_v1_20260923/random_control/ledger.json": {
+          "sha256": "3d3683e32219c9e395fa088bbe3af5a845672b27c1d906b9bb611e16662b28cd",
+          "bytes": 1298
+        },
+        "snn_cuda/runs/budget_tracking_v1/submission_optimization_v1_20260923/random_control/preflight.json": {
+          "sha256": "2d5be3496cc8c5130c8452290f0eab7d9568e9f4b8b66cc8bbc24f7124c3868a",
+          "bytes": 447
+        },
+        "snn_cuda/runs/budget_tracking_v1/submission_optimization_v1_20260923/random_control/summary.json": {
+          "sha256": "10e47584bcc971cd364fb6f6b2975fb99e989a30354d19d4fdbf7a3a2384011e",
+          "bytes": 1348
+        },
+        "snn_cuda/runs/budget_tracking_v1/submission_optimization_v1_20260923/random_control/artifact_audit.json": {
+          "sha256": "35f7479c91fdfa4190371dc306cf4e23d1271c247d356b4bbd04f3da645e7a86",
+          "bytes": 20942
+        },
+        "docs/budget_tracking_v1/submission_optimization_v1_20260923/random_control_results.md": {
+          "sha256": "f6541eb475e759e39b545b05590711da602b331a53216a85f216ad294e3c8c96",
+          "bytes": 7526
+        },
+        "snn_cuda/runs/budget_tracking_v1/submission_optimization_v1_20260923/random_control/approval_correction.json": {
+          "sha256": "7dd0d063b480bd3ef32748e8691c2b7271e68d96b86cb4cf0278bbd3711aaaaa",
+          "bytes": 1315
+        }
+      },
+      "completed_at_unix": 1790101027.9603004,
+      "checks": {
+        "rand_synthetic": {
+          "path": "checks/pytest_random_control.xml",
+          "tests": 12,
+          "failures": 0,
+          "seconds": 3.402
+        },
+        "frozen_core_regression": {
+          "path": "checks/pytest_frozen_core_regression.xml",
+          "tests": 44,
+          "failures": 0,
+          "seconds": 6.772
+        }
+      },
+      "resource_request": {
+        "device": "single RTX 4050",
+        "max_training_cells": 10,
+        "max_validation_points": 30,
+        "max_test_evaluations": 10,
+        "max_wall_seconds": 3600
+      }
+    },
+    "P4": {
+      "status": "complete",
+      "deliverables": [
+        "handoff.md",
+        "claim_updates.md",
+        "paper_edit_notes.md"
+      ],
+      "closing_input_recheck": {
+        "checked": 198,
+        "passed": 198,
+        "missing": 0,
+        "mismatch": 0,
+        "path": "checks/final_input_audit.json"
+      },
+      "new_training": 0,
+      "new_votes": 0,
+      "new_model_evaluations": 0,
+      "gpu_calls": 0,
+      "completed_at_unix": 1790101068.8179853,
+      "closing_input_rechecks": {
+        "before_p3": {
+          "path": "checks/final_input_audit.json",
+          "checked": 198,
+          "passed": 198
+        },
+        "after_p3": {
+          "path": "checks/final_input_audit_after_p3.json",
+          "checked": 198,
+          "passed": 198,
+          "sha256": "394018072fe5ab7f896a062b263ee7f9ea107172d3a1f02d43d4faf7b7865568"
+        }
+      },
+      "p3_executed": true,
+      "stage_totals": {
+        "new_training_attempts": 10,
+        "new_validation_evaluations": 30,
+        "new_test_evaluations": 10,
+        "gpu_windows": 1,
+        "gpu_wallclock_seconds": 198.94861841201782,
+        "note": "the earlier zeros in this entry counted only the P4 writing work; they were misleading once P3 had executed, so they are replaced by explicit stage totals"
+      }
+    }
+  },
+  "updated_at_unix": 1790121608.68655,
+  "input_rechecks": [
+    {
+      "order": 1,
+      "when": "P0",
+      "path": "checks/../inventory/input_audit.json",
+      "checked": 198,
+      "passed": 198
+    },
+    {
+      "order": 2,
+      "when": "P4 handoff",
+      "path": "checks/final_input_audit.json",
+      "checked": 198,
+      "passed": 198
+    },
+    {
+      "order": 3,
+      "when": "after the P3 run",
+      "path": "checks/final_input_audit_after_p3.json",
+      "checked": 198,
+      "passed": 198
+    }
+  ],
+  "rewrite_log": [
+    {
+      "item": "P1 and P2 CSV files deleted and regenerated during development",
+      "files": [
+        "existing_analysis/validation_budget_points.csv",
+        "existing_analysis/validation_budget_summary.csv",
+        "existing_analysis/paired_budget_differences.csv",
+        "existing_analysis/adjacent_segment_slopes.csv",
+        "existing_analysis/weight_capacity.csv",
+        "existing_analysis/cost_fields.csv"
+      ],
+      "reason": "the writer opened CSV text in Python text mode, which turned the CSV line terminator CRLF into CRCRLF on Windows; the byte-wise overwrite guard then compared unequal representations and refused the rerun",
+      "action": "the six CSVs of this same in-progress stage were removed, the writer was changed to binary write with LF terminators, and P1/P2 were rerun from the same read-only inputs",
+      "evidence_values_unchanged": "the P1 JSON payload was reported 'unchanged' on the rerun, i.e. the recomputed values were identical; the CSVs carry the same numbers",
+      "time_note": "not separately timestamped; the event lies between P0 completion (unix 1790099890.99) and the final P1 status update (unix 1790100092.35)",
+      "requires_review": true
+    }
+  ],
+  "record_corrections": [
+    {
+      "at_unix": 1790121608.68655,
+      "item": "approval.json field semantics",
+      "change": "added approval_source / user_selection / free_text_quotation / note so the record no longer reads as a free-text user quotation; approved value, protocol hash, counts and timestamps are unchanged",
+      "reference": "random_control/approval_correction.json"
+    },
+    {
+      "at_unix": 1790121608.68655,
+      "item": "status.json P3 entry",
+      "change": "restored the check counts (12 synthetic, 44 frozen-core regression) and the resource request that the P3 completion update had dropped"
+    },
+    {
+      "at_unix": 1790121608.68655,
+      "item": "status.json P4 entry",
+      "change": "removed the stale p3_pending_user_approval flag and replaced the misleading zero counters with explicit stage totals (10 training attempts, 30 validation, 10 test evaluations, one 198.95 s GPU window)"
+    },
+    {
+      "at_unix": 1790121608.68655,
+      "item": "documentation wording",
+      "change": "handoff.md, claim_updates.md, paper_edit_notes.md, random_control_results.md, AGENTS.md and NEXT.md now state three input rechecks, describe the approval as a selected option, and use the corrected field semantics"
+    },
+    {
+      "at_unix": 1790121608.68655,
+      "item": "result.json pair_rng_sha256 semantics",
+      "change": "documented that this field is the hash of the dedicated pairing RNG state at the saved endpoint, not the initial seed; the seed rule (1000003 + run seed) is in protocol.json and the stream is reproducible from it"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "cifar10dvs-conv-front-a-v1",
+  "authorization": "User: 解决无隐藏层线性分类器的局部形状学习问题; clarified: conventionally trained conv plus constrained A head",
+  "input": "frozen original CIFAR10-DVS first-event train cache; activity=(1024-latency)/1024",
+  "train_rows": 8100,
+  "validation_rows": 900,
+  "test_rows_loaded": 0,
+  "front_seed": 101,
+  "front_epochs": 40,
+  "front_batch": 128,
+  "front_optimizer": "AdamW",
+  "front_lr": 0.001,
+  "front_weight_decay": 0.0001,
+  "front_architecture": "Conv2d 2-32 3x3 BN ReLU; Conv2d 32-8 3x3 BN ReLU; AvgPool2d 2; flatten 2048; temporary Linear 2048-10",
+  "front_training": "cross entropy on fit rows only, fixed epochs, no validation selection",
+  "quantization": "train-embedding 99.9 percentile scale; clamp/round to int32 [0,1024]",
+  "head_method": "frozen A",
+  "head_seeds": [
+    101,
+    211,
+    307
+  ],
+  "head_k": 128,
+  "head_batch": 128,
+  "head_bound": 1000000000,
+  "head_margin": 1,
+  "head_epochs_max": 20,
+  "head_points": [
+    491520,
+    983040,
+    1966080
+  ],
+  "primary": "conv-embedded A minus raw-first A validation accuracy at largest fixed J, paired by head seed",
+  "validation_rule": "front float head once after fixed training; constrained head only after all 3 fits",
+  "execution": "CPU only",
+  "max_wall_seconds": 600,
+  "source_train_sha256": "cbc5eacc8ea3f2418b627512a3cf4998eadfd25f137cf5bcfe1add0e542e2014",
+  "split_sha256": "0cefa27b80efa427843aef8c056dfbe2664da725a2c399e2a6caab2e53a564ea",
+  "prior_protocol_sha256": "971f3ea3148480e7b50cdde2ed72e519cc9d9c7a15fbe68cdc0684c14c26787d",
+  "prior_refs": {
+    "101": {
+      "checkpoint_sha256": "9e64a4cee927308a35afecc1ff92e372d10d5484efc5f36fd7a25734e3fd9361",
+      "validation_sha256": "516ab4cdeeeab0eb4b45ae703438ec781fad247d5e0f0f3689fd5d4a45c634e1",
+      "predictions_sha256": "05f30475a3440f08c20ff1bdcfe4bb26f34e79c8c5e2d41b4cf2439d8cac005b"
+    },
+    "211": {
+      "checkpoint_sha256": "8414702533f680c3973017cd39b063f445987e7d163872d2347243522f29d43d",
+      "validation_sha256": "017aeaea6b2e5ee56ed87e166580965ecb4fb3ca7a7ee84ad1e0c9055cfa6c71",
+      "predictions_sha256": "859c3e62d5a6c10348e778548a94853b491af1a4e0fb9a70e3976712e7e45a3f"
+    },
+    "307": {
+      "checkpoint_sha256": "9fc31758abd748685500183cf78f7d4e81aba7a068ebb469f7bf20e153909113",
+      "validation_sha256": "8f00d03e31fd9cfd482bf8dfb5a1b1d1310e5c4f827e6559822a55c823ce7393",
+      "predictions_sha256": "9e98e54d5e8247b0e0f7c86afece25601aa78cf9b1aca12e8a835e0b9ba3f0e8"
+    }
+  },
+  "source_sha256": {
+    "snn_cuda/snn_cuda/experiments/run_cifar10dvs_conv_frontend.py": "66beef28a96e04e6cf0090dae61b74d6ea9e2e9290e353f6fc66de535e328b6b",
+    "docs/budget_tracking_v1/cifar10dvs_conv_frontend_protocol_20260926.md": "762285c3f3c3b976a8c8e57516bc82b9a5c3d397f6487c8fa14153e83c246c1a",
+    "snn_cuda/snn_cuda/tc_crp_core.py": "4e044bae85d7b8c111fe42d4520909373faedea41efd846f257203f6ee1ecf6a",
+    "snn_cuda/snn_cuda/pairing.py": "5c8ea1e3d5dd4380831bcdca2b6e299d84bb307e830287def5ed3c9c3571aa59",
+    "snn_cuda/snn_cuda/experiments/run_publication_v22.py": "42515cbf6ab9657cfb976c29183b9c6227d48e9ea920e3e0ca6415469e9f677e",
+    "snn_cuda/snn_cuda/experiments/run_cifar10dvs_full.py": "887c8fcefa3b1915b2bf3d33bce211f69420e0b8fc87dd8f15858b3aeeed1f2d"
+  },
+  "claim_boundary": "only A head satisfies paired integer unit action; trainable conv does not"
+}

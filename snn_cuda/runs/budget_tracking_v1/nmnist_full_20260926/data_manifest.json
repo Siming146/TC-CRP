@@ -1,0 +1,66 @@
+{
+  "schema": "tc-crp-nmnist-features-v1",
+  "classes": [
+    "zero",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine"
+  ],
+  "sensor": 34,
+  "encoding": {
+    "window_us": 1000000,
+    "levels": 1024,
+    "dim": 2312,
+    "polarity": "both",
+    "pooling": "none",
+    "rule": "earliest event per 2x34x34 coordinate; 1024 = never fired"
+  },
+  "split": {
+    "rule": "published N-MNIST Train/Test trees, used as-is; class counts unequal by design"
+  },
+  "source": "data/NMNIST/raw",
+  "splits": {
+    "train": {
+      "n": 60000,
+      "sha256": "9dda5dd9360537b852c324eda34a38b43008cc6f09d0eede1649ffad9ad5464d",
+      "per_class": {
+        "zero": 5923,
+        "one": 6742,
+        "two": 5958,
+        "three": 6131,
+        "four": 5842,
+        "five": 5421,
+        "six": 5918,
+        "seven": 6265,
+        "eight": 5851,
+        "nine": 5949
+      },
+      "never_fired": 0.647290419550173,
+      "mean_latency": 106.15211897725455
+    },
+    "test": {
+      "n": 10000,
+      "sha256": "ce886509a9dbf7b6f313dfae4ad1de4430973ab70fa0a4b0ead6fde00f13c26e",
+      "per_class": {
+        "zero": 980,
+        "one": 1135,
+        "two": 1032,
+        "three": 1010,
+        "four": 982,
+        "five": 892,
+        "six": 958,
+        "seven": 1028,
+        "eight": 974,
+        "nine": 1009
+      },
+      "never_fired": 0.6546706747404845,
+      "mean_latency": 106.8158882236429
+    }
+  }
+}

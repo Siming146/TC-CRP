@@ -1,0 +1,79 @@
+{
+  "status": "complete",
+  "cell": {
+    "method": "H2",
+    "tau": null,
+    "bound": 64,
+    "dataset": "mnist",
+    "seed": 101
+  },
+  "J": 320000,
+  "protocol_sha256": "0c1057dd5c3ad2cdb314210b6767d836b59900677945d4b535f678f1b065b962",
+  "identity": {
+    "dataset": "mnist",
+    "seed": 101,
+    "cache_sha256": "05bfdc66173e693bda71eb71c4af58b616376dc9e8da5bf0004057d9c680f27c",
+    "split_sha256": "0336dd5bca04f4460e26dd3d69475ee958c7c4edcae785dff5a1ab01c16327a7",
+    "train_ids_sha256": "f4472e810024b528e577cb345751878892e4cd439f6ced2647375ab14b70978c",
+    "val_ids_sha256": "d794ea795f17903850dac43b88154804af160bc0cc91b67f246c60092893cccc",
+    "N_train": 53100,
+    "N_val": 5900,
+    "method": "H2",
+    "tau": null,
+    "bound": 64
+  },
+  "metrics": [
+    {
+      "J": 320000,
+      "validation": {
+        "accuracy": 0.854406779661017,
+        "n": 5900,
+        "correct": 5041,
+        "ties": 0,
+        "prediction_sha256": "dced9dc44ebf8a6556a230c592e551188c92e95cd932197835927810f3397446"
+      },
+      "samples_seen": 28160,
+      "epoch": 1,
+      "weight_sha256": "8e0edc659e009f78de5af593c5ef4dbe06f41200e86b74d993dcdc593db53efe",
+      "partial_batch": true,
+      "weight_summary": {
+        "max_abs_W": 64,
+        "bound": 64,
+        "coordinates_at_bound": 1515,
+        "W_l1": 198084,
+        "row_L1_max": 21196,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 271616,
+          "kept_pairs": 160156,
+          "dropped_pairs": 111460,
+          "active_row_steps": 2122,
+          "zero_vote_row_steps": 78
+        }
+      }
+    }
+  ],
+  "samples_seen": 28160,
+  "vote_calls": 220,
+  "order_hashes": [
+    "9888f2fb22a37f910271a558b106078922d43be1daba54022f76f283d1874bc4"
+  ],
+  "elapsed_seconds": 0.9943192005157471,
+  "test_calls_in_training": 0,
+  "weight_summary": {
+    "max_abs_W": 64,
+    "bound": 64,
+    "coordinates_at_bound": 1515,
+    "W_l1": 198084,
+    "row_L1_max": 21196,
+    "row_sums_zero": true,
+    "stats": {
+      "proposed_pairs": 271616,
+      "kept_pairs": 160156,
+      "dropped_pairs": 111460,
+      "active_row_steps": 2122,
+      "zero_vote_row_steps": 78
+    }
+  },
+  "integer_rowsum_bound_budget_checks_passed": true
+}

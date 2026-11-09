@@ -16,16 +16,51 @@ from pathlib import Path
 
 import torch
 import torch.nn as nn
-from torch.utils.data import DataLoader
+from torch.utils.data import DataLoader, Subset
 from torchvision import datasets, transforms
 
 REPO = Path(__file__).resolve().parents[3]
 TET_ROOT = REPO / "third_party" / "temporal_efficient_training"
-if str(TET_ROOT) not in sys.path:
-    sys.path.insert(0, str(TET_ROOT))
 
-from functions import TET_loss, seed_all  # type: ignore
-from models.layers import Layer, SeqToANNContainer, add_dimention  # type: ignore
+TET_loss = None
+seed_all = None
+Layer = None
+SeqToANNContainer = None
+add_dimention = None
+
+
+def _ensure_official():
+    """Load official TET modules after dropping a same-process ETTFS ``models`` cache."""
+    global TET_loss, seed_all, Layer, SeqToANNContainer, add_dimention
+    drop = [p for p in sys.path if "ETTFS" in p.replace("\\", "/")]
+    for p in drop:
+        sys.path.remove(p)
+    if str(TET_ROOT) in sys.path:
+        sys.path.remove(str(TET_ROOT))
+    sys.path.insert(0, str(TET_ROOT))
+    for key in list(sys.modules):
+        mod = sys.modules.get(key)
+        path = (getattr(mod, "__file__", "") or "").replace("\\", "/")
+        if "ETTFS" in path:
+            del sys.modules[key]
+            continue
+        if key == "models" or key.startswith("models.") or key in (
+            "neurons", "utils", "my_functional", "trainer", "functions",
+        ):
+            if "temporal_efficient_training" not in path:
+                del sys.modules[key]
+    from functions import TET_loss as _tet_loss, seed_all as _seed_all  # type: ignore
+    from models.layers import (  # type: ignore
+        Layer as _Layer,
+        SeqToANNContainer as _Seq,
+        add_dimention as _add_dim,
+    )
+    TET_loss, seed_all = _tet_loss, _seed_all
+    Layer, SeqToANNContainer, add_dimention = _Layer, _Seq, _add_dim
+    return TET_loss, seed_all, Layer, SeqToANNContainer, add_dimention
+
+
+_ensure_official()
 
 
 class StaticVGGSNN(nn.Module):
@@ -57,7 +92,7 @@ class StaticVGGSNN(nn.Module):
         return self.classifier(x)
 
 
-def _loaders(dataset: str, batch: int, data_root: Path):
+def _prepare_datasets(dataset: str, data_root: Path, max_train: int | None = None):
     if dataset == "cifar10":
         mean, std = (0.4914, 0.4822, 0.4465), (0.2023, 0.1994, 0.2010)
         train_tf = transforms.Compose([
@@ -78,6 +113,15 @@ def _loaders(dataset: str, batch: int, data_root: Path):
         train = cls(str(data_root), True, transform=train_tf, download=True)
         test = cls(str(data_root), False, transform=test_tf, download=True)
         in_ch, size = 1, 28
+    if max_train is not None and int(max_train) < len(train):
+        g = torch.Generator().manual_seed(2026)
+        idx = torch.randperm(len(train), generator=g)[: int(max_train)].tolist()
+        train = Subset(train, idx)
+    return train, test, in_ch, size
+
+
+def _loaders(dataset: str, batch: int, data_root: Path, max_train: int | None = None):
+    train, test, in_ch, size = _prepare_datasets(dataset, data_root, max_train)
     return (
         DataLoader(train, batch_size=batch, shuffle=True, num_workers=2, pin_memory=True),
         DataLoader(test, batch_size=batch, shuffle=False, num_workers=2, pin_memory=True),
@@ -100,9 +144,10 @@ def _eval(model, loader, device) -> float:
 
 def run_tet(dataset: str, epochs: int, batch: int, seed: int, time_steps: int,
             lr: float, means: float, lamb: float, out_path: Path, device: str,
-            data_root: Path) -> dict:
+            data_root: Path, max_train: int | None = None,
+            max_wall_seconds: float | None = None, eval_test: bool = True) -> dict:
     seed_all(seed)
-    train_loader, test_loader, in_ch, size = _loaders(dataset, batch, data_root)
+    train_loader, test_loader, in_ch, size = _loaders(dataset, batch, data_root, max_train)
     model = StaticVGGSNN(in_ch, size, time_steps).to(device)
     criterion = nn.CrossEntropyLoss()
     optimizer = torch.optim.Adam(model.parameters(), lr=lr)
@@ -131,24 +176,33 @@ def run_tet(dataset: str, epochs: int, batch: int, seed: int, time_steps: int,
         # 验证从训练集切一小段不合适；按原文在每个 epoch 看 test 仅用于日志，
         # 最终报告仍只取训练结束后的一次完整测试。
         rec = {"epoch": epoch, "train_acc": train_acc, "loss": running,
-               "seconds": time.time() - e0}
+               "seconds": time.time() - e0,
+               "wall_seconds_cum": time.time() - t0}
         history.append(rec)
         print(f"[TET {dataset} {epoch}/{epochs}] train={train_acc:.4f} "
               f"loss={running:.3f} {rec['seconds']:.1f}s", flush=True)
         best = max(best, train_acc)
-    test_acc = _eval(model, test_loader, device)
+        if max_wall_seconds is not None and (time.time() - t0) >= float(max_wall_seconds):
+            rec["stopped_by_wallclock"] = True
+            break
+    test_acc = _eval(model, test_loader, device) if eval_test else None
+    n_params = int(sum(p.numel() for p in model.parameters()))
     result = {
         "method": "tet", "dataset": dataset, "seed": seed, "protocol": "official_loss",
         "metric_kind": "rate", "acc": test_acc,
         "silent_rate": None, "tie_rate": None,
         "epochs": epochs, "time_steps": time_steps, "lr": lr,
         "history": history, "elapsed_seconds": time.time() - t0,
+        "n_params": n_params,
+        "stopped_by_wallclock": bool(
+            max_wall_seconds is not None and (time.time() - t0) >= float(max_wall_seconds)),
+        "eval_test": bool(eval_test),
         "paper": "Deng et al., ICLR 2022",
         "note": "率编码 + 官方 TET 损失；不得与严格 TTFS 混为一谈",
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"TET test acc={test_acc:.4f} -> {out_path}", flush=True)
+    print(f"TET test acc={test_acc} -> {out_path}", flush=True)
     return result
 
 

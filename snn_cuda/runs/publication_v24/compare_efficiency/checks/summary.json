@@ -1,0 +1,60 @@
+{
+  "all_ok": true,
+  "checks": [
+    {
+      "name": "tccrp_identity",
+      "ok": true,
+      "no_old_tccrp_call": true,
+      "train_vote_from_v23": true,
+      "apply_A_is_v23": true,
+      "one_step_A_match": true,
+      "train_vote_A_matches_apply_A": true,
+      "methods": [
+        "A",
+        "H2",
+        "CUM"
+      ]
+    },
+    {
+      "name": "operator_timeit",
+      "ok": true,
+      "median_ms_vote_plus_apply_A": 0.23497600108385086,
+      "note": "CUDA-event median; not a substitute for end_to_end_seconds",
+      "identity": "current A (no hidden layer)"
+    },
+    {
+      "name": "same_features",
+      "ok": true,
+      "groups_compared": 0,
+      "mismatches": [],
+      "scope": "A/H2/CUM/float_linear_free/perceptron_multiclass share feat_sha+split_hash"
+    },
+    {
+      "name": "timing_complete",
+      "ok": true,
+      "missing": []
+    },
+    {
+      "name": "no_reported_time",
+      "ok": true,
+      "hits": []
+    },
+    {
+      "name": "metric_kind",
+      "ok": true,
+      "bad": [],
+      "allowed": [
+        "unique_max_argmax",
+        "strict_ttfs",
+        "rate",
+        "official_latency_csnn"
+      ]
+    },
+    {
+      "name": "test_isolation",
+      "ok": true,
+      "train_vote_no_test_args": true,
+      "leaks": []
+    }
+  ]
+}

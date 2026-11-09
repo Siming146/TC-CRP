@@ -1,0 +1,96 @@
+{
+  "protocol_sha256": "334af53132e42ef636cb5881e58588d51543070b306a0ad018aa5991c7f5b012",
+  "test_evaluations": 3,
+  "test_rows": 1000,
+  "events_encoded": 198011569,
+  "clipped_voxels": 0,
+  "scale": 3.672619581222534,
+  "rows": {
+    "101": {
+      "accuracy": 0.707,
+      "correct": 707,
+      "ties": 0,
+      "prediction_sha256": "4704087e7eea666465308106fe1826de5ffc50cfa950115cd77568cf4b4b3e22",
+      "J": 890624,
+      "per_class_correct": {
+        "airplane": 65,
+        "automobile": 82,
+        "bird": 67,
+        "cat": 44,
+        "deer": 75,
+        "dog": 54,
+        "frog": 68,
+        "horse": 79,
+        "ship": 86,
+        "truck": 87
+      }
+    },
+    "211": {
+      "accuracy": 0.705,
+      "correct": 705,
+      "ties": 0,
+      "prediction_sha256": "325df27ad70c4f41cf33ad82ad5e2b36579cfaa4f52c645d77dafb28eb9522e3",
+      "J": 787968,
+      "per_class_correct": {
+        "airplane": 62,
+        "automobile": 83,
+        "bird": 62,
+        "cat": 43,
+        "deer": 78,
+        "dog": 67,
+        "frog": 68,
+        "horse": 77,
+        "ship": 82,
+        "truck": 83
+      }
+    },
+    "307": {
+      "accuracy": 0.692,
+      "correct": 692,
+      "ties": 0,
+      "prediction_sha256": "7a407585ed7b61213051e9442d3ab8dd81691c259c2c72620e8008ac0ab6e74f",
+      "J": 740608,
+      "per_class_correct": {
+        "airplane": 62,
+        "automobile": 87,
+        "bird": 65,
+        "cat": 44,
+        "deer": 71,
+        "dog": 56,
+        "frog": 65,
+        "horse": 76,
+        "ship": 80,
+        "truck": 86
+      }
+    }
+  },
+  "mean_accuracy": 0.7013333333333333,
+  "sample_sd_accuracy": 0.008144527815247085,
+  "validation_cpu": {
+    "101": {
+      "cpu_accuracy": 0.7333333333333333,
+      "cpu_correct": 660,
+      "gpu_accuracy": 0.7333333333333333,
+      "delta_pp": 0.0,
+      "J": 890624,
+      "prediction_sha256": "0b6d0f896bc9bd9ec1048fecd1b75800cfc97ca495c10a35207e15b225455b6b"
+    },
+    "211": {
+      "cpu_accuracy": 0.7133333333333334,
+      "cpu_correct": 642,
+      "gpu_accuracy": 0.7133333333333334,
+      "delta_pp": 0.0,
+      "J": 787968,
+      "prediction_sha256": "9943d4bae9c647f3265b58b2391b8923a46990ae979712715d7782482353c021"
+    },
+    "307": {
+      "cpu_accuracy": 0.7322222222222222,
+      "cpu_correct": 659,
+      "gpu_accuracy": 0.7322222222222222,
+      "delta_pp": 0.0,
+      "J": 740608,
+      "prediction_sha256": "2954ee73c75196e07c75c504584be2360747a1d22ab103a2d9648dbf3e2c3045"
+    }
+  },
+  "elapsed_seconds": 44.11656665802002
+}

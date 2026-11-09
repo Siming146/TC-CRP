@@ -1,0 +1,13 @@
+{
+  "approved": true,
+  "date": "2026-09-20",
+  "user_reply": "批准扩到 6 次 / 3600 秒（含等批数点）",
+  "scope_context": "Adaptive-quota stage 1: 6 attempts (2 datasets x seeds 17/29/43), S-H2-ada only, RTX4050 single GPU, 3600 seconds, no concurrent GPU jobs, equal-batch diagnostic checkpoint",
+  "max_attempts": 6,
+  "max_wall_seconds": 3600,
+  "seeds": [17, 29, 43],
+  "methods": ["S-H2-ada"],
+  "datasets": ["mnist", "fmnist"],
+  "main_method": "A",
+  "approval_record": "docs/budget_tracking_v1/adaptive_quota_v1/stage1_approval_20260920.md"
+}

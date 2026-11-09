@@ -1,0 +1,832 @@
+{
+  "schema": "tc-crp-cifar10dvs-full-v1",
+  "complete": true,
+  "protocol_sha256": "4e3758e5e9914b7b8c6ffbbaa05f001cfafe3858e6f7453ffdfc1b746e55626b",
+  "J": 2181120,
+  "capacity_multiples": [
+    3,
+    6,
+    12
+  ],
+  "classes": 10,
+  "methods": {
+    "A": {
+      "accuracies": [
+        0.177,
+        0.179,
+        0.189,
+        0.174,
+        0.182
+      ],
+      "mean": 0.1802,
+      "sample_sd": 0.005718391382198324
+    },
+    "CUM": {
+      "accuracies": [
+        0.166,
+        0.189,
+        0.193,
+        0.183,
+        0.194
+      ],
+      "mean": 0.185,
+      "sample_sd": 0.011467344941179713
+    },
+    "H2": {
+      "accuracies": [
+        0.179,
+        0.201,
+        0.185,
+        0.18,
+        0.185
+      ],
+      "mean": 0.186,
+      "sample_sd": 0.008831760866327856
+    }
+  },
+  "contrasts": {
+    "CUM-A": {
+      "differences": [
+        -0.010999999999999982,
+        0.010000000000000009,
+        0.0040000000000000036,
+        0.009000000000000008,
+        0.01200000000000001
+      ],
+      "mean": 0.00480000000000001,
+      "sample_sd": 0.00931128347758782,
+      "descriptive_ci95": [
+        -0.006761485471190353,
+        0.016361485471190373
+      ]
+    },
+    "H2-A": {
+      "differences": [
+        0.0020000000000000018,
+        0.02200000000000002,
+        -0.0040000000000000036,
+        0.006000000000000005,
+        0.0030000000000000027
+      ],
+      "mean": 0.005800000000000005,
+      "sample_sd": 0.009757048734120382,
+      "descriptive_ci95": [
+        -0.006314976141876908,
+        0.01791497614187692
+      ]
+    },
+    "H2-CUM": {
+      "differences": [
+        0.012999999999999984,
+        0.01200000000000001,
+        -0.008000000000000007,
+        -0.0030000000000000027,
+        -0.009000000000000008
+      ],
+      "mean": 0.0009999999999999953,
+      "sample_sd": 0.01074709263010234,
+      "descriptive_ci95": [
+        -0.012344278004159107,
+        0.014344278004159099
+      ]
+    }
+  },
+  "cells": {
+    "A/seed_101": {
+      "accuracy": 0.177,
+      "n": 1000,
+      "correct": 177,
+      "ties": 0,
+      "prediction_sha256": "07ebbc4129294cafa5fa4b7573f6c43778fcba6442cb105166f9a9b71c6f32e6",
+      "per_class": {
+        "airplane": {
+          "n": 100,
+          "correct": 44
+        },
+        "automobile": {
+          "n": 100,
+          "correct": 12
+        },
+        "bird": {
+          "n": 100,
+          "correct": 7
+        },
+        "cat": {
+          "n": 100,
+          "correct": 21
+        },
+        "deer": {
+          "n": 100,
+          "correct": 16
+        },
+        "dog": {
+          "n": 100,
+          "correct": 14
+        },
+        "frog": {
+          "n": 100,
+          "correct": 20
+        },
+        "horse": {
+          "n": 100,
+          "correct": 9
+        },
+        "ship": {
+          "n": 100,
+          "correct": 6
+        },
+        "truck": {
+          "n": 100,
+          "correct": 28
+        }
+      }
+    },
+    "CUM/seed_101": {
+      "accuracy": 0.166,
+      "n": 1000,
+      "correct": 166,
+      "ties": 0,
+      "prediction_sha256": "a2f760f1b16575da1aa893d380876bdf3e8f81d72dad5034b582d638e2e9f3d4",
+      "per_class": {
+        "airplane": {
+          "n": 100,
+          "correct": 18
+        },
+        "automobile": {
+          "n": 100,
+          "correct": 15
+        },
+        "bird": {
+          "n": 100,
+          "correct": 12
+        },
+        "cat": {
+          "n": 100,
+          "correct": 11
+        },
+        "deer": {
+          "n": 100,
+          "correct": 15
+        },
+        "dog": {
+          "n": 100,
+          "correct": 17
+        },
+        "frog": {
+          "n": 100,
+          "correct": 15
+        },
+        "horse": {
+          "n": 100,
+          "correct": 20
+        },
+        "ship": {
+          "n": 100,
+          "correct": 16
+        },
+        "truck": {
+          "n": 100,
+          "correct": 27
+        }
+      }
+    },
+    "H2/seed_101": {
+      "accuracy": 0.179,
+      "n": 1000,
+      "correct": 179,
+      "ties": 0,
+      "prediction_sha256": "dd6fd4ffc2efda3349afdd4abaf34233713fecf4e9fda073620153197952d893",
+      "per_class": {
+        "airplane": {
+          "n": 100,
+          "correct": 12
+        },
+        "automobile": {
+          "n": 100,
+          "correct": 29
+        },
+        "bird": {
+          "n": 100,
+          "correct": 16
+        },
+        "cat": {
+          "n": 100,
+          "correct": 11
+        },
+        "deer": {
+          "n": 100,
+          "correct": 15
+        },
+        "dog": {
+          "n": 100,
+          "correct": 25
+        },
+        "frog": {
+          "n": 100,
+          "correct": 15
+        },
+        "horse": {
+          "n": 100,
+          "correct": 10
+        },
+        "ship": {
+          "n": 100,
+          "correct": 26
+        },
+        "truck": {
+          "n": 100,
+          "correct": 20
+        }
+      }
+    },
+    "CUM/seed_211": {
+      "accuracy": 0.189,
+      "n": 1000,
+      "correct": 189,
+      "ties": 0,
+      "prediction_sha256": "5b246923f3947f49ebb59bf1d466fab4142a08123efe64140f92af5fa5307849",
+      "per_class": {
+        "airplane": {
+          "n": 100,
+          "correct": 19
+        },
+        "automobile": {
+          "n": 100,
+          "correct": 22
+        },
+        "bird": {
+          "n": 100,
+          "correct": 15
+        },
+        "cat": {
+          "n": 100,
+          "correct": 12
+        },
+        "deer": {
+          "n": 100,
+          "correct": 16
+        },
+        "dog": {
+          "n": 100,
+          "correct": 29
+        },
+        "frog": {
+          "n": 100,
+          "correct": 21
+        },
+        "horse": {
+          "n": 100,
+          "correct": 10
+        },
+        "ship": {
+          "n": 100,
+          "correct": 14
+        },
+        "truck": {
+          "n": 100,
+          "correct": 31
+        }
+      }
+    },
+    "H2/seed_211": {
+      "accuracy": 0.201,
+      "n": 1000,
+      "correct": 201,
+      "ties": 0,
+      "prediction_sha256": "80cb59115de46010dc299323ee2d9b1dc210e55dccb65e5321a699d12132e8ff",
+      "per_class": {
+        "airplane": {
+          "n": 100,
+          "correct": 18
+        },
+        "automobile": {
+          "n": 100,
+          "correct": 11
+        },
+        "bird": {
+          "n": 100,
+          "correct": 18
+        },
+        "cat": {
+          "n": 100,
+          "correct": 14
+        },
+        "deer": {
+          "n": 100,
+          "correct": 18
+        },
+        "dog": {
+          "n": 100,
+          "correct": 24
+        },
+        "frog": {
+          "n": 100,
+          "correct": 27
+        },
+        "horse": {
+          "n": 100,
+          "correct": 9
+        },
+        "ship": {
+          "n": 100,
+          "correct": 28
+        },
+        "truck": {
+          "n": 100,
+          "correct": 34
+        }
+      }
+    },
+    "A/seed_211": {
+      "accuracy": 0.179,
+      "n": 1000,
+      "correct": 179,
+      "ties": 0,
+      "prediction_sha256": "b5557de88059a1a78a25bd85dfbd72cb041c57cdb9db35a42fd403c6fd8bd4da",
+      "per_class": {
+        "airplane": {
+          "n": 100,
+          "correct": 12
+        },
+        "automobile": {
+          "n": 100,
+          "correct": 39
+        },
+        "bird": {
+          "n": 100,
+          "correct": 30
+        },
+        "cat": {
+          "n": 100,
+          "correct": 8
+        },
+        "deer": {
+          "n": 100,
+          "correct": 12
+        },
+        "dog": {
+          "n": 100,
+          "correct": 23
+        },
+        "frog": {
+          "n": 100,
+          "correct": 6
+        },
+        "horse": {
+          "n": 100,
+          "correct": 14
+        },
+        "ship": {
+          "n": 100,
+          "correct": 11
+        },
+        "truck": {
+          "n": 100,
+          "correct": 24
+        }
+      }
+    },
+    "H2/seed_307": {
+      "accuracy": 0.185,
+      "n": 1000,
+      "correct": 185,
+      "ties": 0,
+      "prediction_sha256": "d85ffed7e9d2abd880a17c84b9424cbf54319a5ec5ab4fba86e8ab225d4b4224",
+      "per_class": {
+        "airplane": {
+          "n": 100,
+          "correct": 29
+        },
+        "automobile": {
+          "n": 100,
+          "correct": 18
+        },
+        "bird": {
+          "n": 100,
+          "correct": 18
+        },
+        "cat": {
+          "n": 100,
+          "correct": 8
+        },
+        "deer": {
+          "n": 100,
+          "correct": 17
+        },
+        "dog": {
+          "n": 100,
+          "correct": 15
+        },
+        "frog": {
+          "n": 100,
+          "correct": 25
+        },
+        "horse": {
+          "n": 100,
+          "correct": 12
+        },
+        "ship": {
+          "n": 100,
+          "correct": 15
+        },
+        "truck": {
+          "n": 100,
+          "correct": 28
+        }
+      }
+    },
+    "A/seed_307": {
+      "accuracy": 0.189,
+      "n": 1000,
+      "correct": 189,
+      "ties": 0,
+      "prediction_sha256": "d7c32e6229f6b70985783fb3717c047dde10c531153a09a8a8d0cab59aeccb07",
+      "per_class": {
+        "airplane": {
+          "n": 100,
+          "correct": 32
+        },
+        "automobile": {
+          "n": 100,
+          "correct": 9
+        },
+        "bird": {
+          "n": 100,
+          "correct": 26
+        },
+        "cat": {
+          "n": 100,
+          "correct": 8
+        },
+        "deer": {
+          "n": 100,
+          "correct": 18
+        },
+        "dog": {
+          "n": 100,
+          "correct": 22
+        },
+        "frog": {
+          "n": 100,
+          "correct": 11
+        },
+        "horse": {
+          "n": 100,
+          "correct": 13
+        },
+        "ship": {
+          "n": 100,
+          "correct": 10
+        },
+        "truck": {
+          "n": 100,
+          "correct": 40
+        }
+      }
+    },
+    "CUM/seed_307": {
+      "accuracy": 0.193,
+      "n": 1000,
+      "correct": 193,
+      "ties": 0,
+      "prediction_sha256": "dc06cb19062cdc0784695cccf1224f8fe94c2b883d0039cccf7f87c2a0fbcb0b",
+      "per_class": {
+        "airplane": {
+          "n": 100,
+          "correct": 30
+        },
+        "automobile": {
+          "n": 100,
+          "correct": 30
+        },
+        "bird": {
+          "n": 100,
+          "correct": 9
+        },
+        "cat": {
+          "n": 100,
+          "correct": 12
+        },
+        "deer": {
+          "n": 100,
+          "correct": 14
+        },
+        "dog": {
+          "n": 100,
+          "correct": 21
+        },
+        "frog": {
+          "n": 100,
+          "correct": 20
+        },
+        "horse": {
+          "n": 100,
+          "correct": 13
+        },
+        "ship": {
+          "n": 100,
+          "correct": 20
+        },
+        "truck": {
+          "n": 100,
+          "correct": 24
+        }
+      }
+    },
+    "A/seed_401": {
+      "accuracy": 0.174,
+      "n": 1000,
+      "correct": 174,
+      "ties": 0,
+      "prediction_sha256": "276351f4d8f41b705ffc6301a4a962f3ab9e9583bb3ea59175aa325df037d5c7",
+      "per_class": {
+        "airplane": {
+          "n": 100,
+          "correct": 15
+        },
+        "automobile": {
+          "n": 100,
+          "correct": 29
+        },
+        "bird": {
+          "n": 100,
+          "correct": 26
+        },
+        "cat": {
+          "n": 100,
+          "correct": 12
+        },
+        "deer": {
+          "n": 100,
+          "correct": 16
+        },
+        "dog": {
+          "n": 100,
+          "correct": 23
+        },
+        "frog": {
+          "n": 100,
+          "correct": 14
+        },
+        "horse": {
+          "n": 100,
+          "correct": 9
+        },
+        "ship": {
+          "n": 100,
+          "correct": 17
+        },
+        "truck": {
+          "n": 100,
+          "correct": 13
+        }
+      }
+    },
+    "CUM/seed_401": {
+      "accuracy": 0.183,
+      "n": 1000,
+      "correct": 183,
+      "ties": 0,
+      "prediction_sha256": "17de850510796e03ce562e6ca79145504387636943f001ec45e98c0f245ce4e8",
+      "per_class": {
+        "airplane": {
+          "n": 100,
+          "correct": 34
+        },
+        "automobile": {
+          "n": 100,
+          "correct": 27
+        },
+        "bird": {
+          "n": 100,
+          "correct": 10
+        },
+        "cat": {
+          "n": 100,
+          "correct": 6
+        },
+        "deer": {
+          "n": 100,
+          "correct": 21
+        },
+        "dog": {
+          "n": 100,
+          "correct": 19
+        },
+        "frog": {
+          "n": 100,
+          "correct": 11
+        },
+        "horse": {
+          "n": 100,
+          "correct": 15
+        },
+        "ship": {
+          "n": 100,
+          "correct": 14
+        },
+        "truck": {
+          "n": 100,
+          "correct": 26
+        }
+      }
+    },
+    "H2/seed_401": {
+      "accuracy": 0.18,
+      "n": 1000,
+      "correct": 180,
+      "ties": 0,
+      "prediction_sha256": "ca7146327cf3284cdc1807e58ac5a20009f2c387be24009d2db7a6ac0a41bb7d",
+      "per_class": {
+        "airplane": {
+          "n": 100,
+          "correct": 22
+        },
+        "automobile": {
+          "n": 100,
+          "correct": 12
+        },
+        "bird": {
+          "n": 100,
+          "correct": 14
+        },
+        "cat": {
+          "n": 100,
+          "correct": 9
+        },
+        "deer": {
+          "n": 100,
+          "correct": 17
+        },
+        "dog": {
+          "n": 100,
+          "correct": 22
+        },
+        "frog": {
+          "n": 100,
+          "correct": 19
+        },
+        "horse": {
+          "n": 100,
+          "correct": 15
+        },
+        "ship": {
+          "n": 100,
+          "correct": 23
+        },
+        "truck": {
+          "n": 100,
+          "correct": 27
+        }
+      }
+    },
+    "CUM/seed_503": {
+      "accuracy": 0.194,
+      "n": 1000,
+      "correct": 194,
+      "ties": 0,
+      "prediction_sha256": "48a277cf35ca11e134c40fcbb2239ac77351a711c4a9208e2dc3c6144497f558",
+      "per_class": {
+        "airplane": {
+          "n": 100,
+          "correct": 29
+        },
+        "automobile": {
+          "n": 100,
+          "correct": 27
+        },
+        "bird": {
+          "n": 100,
+          "correct": 16
+        },
+        "cat": {
+          "n": 100,
+          "correct": 6
+        },
+        "deer": {
+          "n": 100,
+          "correct": 15
+        },
+        "dog": {
+          "n": 100,
+          "correct": 18
+        },
+        "frog": {
+          "n": 100,
+          "correct": 23
+        },
+        "horse": {
+          "n": 100,
+          "correct": 10
+        },
+        "ship": {
+          "n": 100,
+          "correct": 13
+        },
+        "truck": {
+          "n": 100,
+          "correct": 37
+        }
+      }
+    },
+    "H2/seed_503": {
+      "accuracy": 0.185,
+      "n": 1000,
+      "correct": 185,
+      "ties": 0,
+      "prediction_sha256": "d73101b0ec5b7d292f5900ebab1a2decba27b3f36bbb8ef52462f3db7ea8774f",
+      "per_class": {
+        "airplane": {
+          "n": 100,
+          "correct": 24
+        },
+        "automobile": {
+          "n": 100,
+          "correct": 28
+        },
+        "bird": {
+          "n": 100,
+          "correct": 12
+        },
+        "cat": {
+          "n": 100,
+          "correct": 15
+        },
+        "deer": {
+          "n": 100,
+          "correct": 19
+        },
+        "dog": {
+          "n": 100,
+          "correct": 25
+        },
+        "frog": {
+          "n": 100,
+          "correct": 20
+        },
+        "horse": {
+          "n": 100,
+          "correct": 9
+        },
+        "ship": {
+          "n": 100,
+          "correct": 23
+        },
+        "truck": {
+          "n": 100,
+          "correct": 10
+        }
+      }
+    },
+    "A/seed_503": {
+      "accuracy": 0.182,
+      "n": 1000,
+      "correct": 182,
+      "ties": 0,
+      "prediction_sha256": "04af1654d875c9043029dcf55c981082a69e80c4caa62c0f1bf38fb4e6192028",
+      "per_class": {
+        "airplane": {
+          "n": 100,
+          "correct": 12
+        },
+        "automobile": {
+          "n": 100,
+          "correct": 19
+        },
+        "bird": {
+          "n": 100,
+          "correct": 27
+        },
+        "cat": {
+          "n": 100,
+          "correct": 9
+        },
+        "deer": {
+          "n": 100,
+          "correct": 10
+        },
+        "dog": {
+          "n": 100,
+          "correct": 25
+        },
+        "frog": {
+          "n": 100,
+          "correct": 26
+        },
+        "horse": {
+          "n": 100,
+          "correct": 16
+        },
+        "ship": {
+          "n": 100,
+          "correct": 18
+        },
+        "truck": {
+          "n": 100,
+          "correct": 20
+        }
+      }
+    }
+  },
+  "inference": "Five training-order seeds on the standard ten-class split; intervals are descriptive and are not corrected for multiplicity"
+}

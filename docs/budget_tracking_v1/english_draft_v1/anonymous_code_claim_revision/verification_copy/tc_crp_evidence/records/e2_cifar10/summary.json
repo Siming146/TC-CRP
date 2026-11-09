@@ -1,0 +1,597 @@
+{
+  "experiment": "e2",
+  "complete": true,
+  "missing": [],
+  "cells": [
+    {
+      "cell": "A/cifar10/seed_101",
+      "method": "A",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "cifar10",
+      "seed": 101,
+      "status": "complete",
+      "J": 12748800,
+      "test_accuracy": 0.183,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.2008,
+          "samples_seen": 159192,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.1532,
+          "samples_seen": 318328,
+          "epoch": 8
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.1878,
+          "samples_seen": 636656,
+          "epoch": 15
+        }
+      ],
+      "samples_seen": 636656,
+      "vote_calls": 4980,
+      "weight_summary": {
+        "max_abs_W": 274,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 940042,
+        "row_L1_max": 94314,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 6374400,
+          "kept_pairs": 6374400,
+          "dropped_pairs": 0,
+          "active_row_steps": 49800,
+          "zero_vote_row_steps": 0
+        }
+      },
+      "elapsed_seconds": 20.525060892105103
+    },
+    {
+      "cell": "A/cifar10/seed_211",
+      "method": "A",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "cifar10",
+      "seed": 211,
+      "status": "complete",
+      "J": 12748800,
+      "test_accuracy": 0.1637,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.172,
+          "samples_seen": 159192,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.1688,
+          "samples_seen": 318328,
+          "epoch": 8
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.1748,
+          "samples_seen": 636656,
+          "epoch": 15
+        }
+      ],
+      "samples_seen": 636656,
+      "vote_calls": 4980,
+      "weight_summary": {
+        "max_abs_W": 283,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 978722,
+        "row_L1_max": 98060,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 6374400,
+          "kept_pairs": 6374400,
+          "dropped_pairs": 0,
+          "active_row_steps": 49800,
+          "zero_vote_row_steps": 0
+        }
+      },
+      "elapsed_seconds": 20.378004789352417
+    },
+    {
+      "cell": "A/cifar10/seed_307",
+      "method": "A",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "cifar10",
+      "seed": 307,
+      "status": "complete",
+      "J": 12748800,
+      "test_accuracy": 0.1746,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.1644,
+          "samples_seen": 159192,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.173,
+          "samples_seen": 318328,
+          "epoch": 8
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.1818,
+          "samples_seen": 636656,
+          "epoch": 15
+        }
+      ],
+      "samples_seen": 636656,
+      "vote_calls": 4980,
+      "weight_summary": {
+        "max_abs_W": 281,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 958986,
+        "row_L1_max": 96110,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 6374400,
+          "kept_pairs": 6374400,
+          "dropped_pairs": 0,
+          "active_row_steps": 49800,
+          "zero_vote_row_steps": 0
+        }
+      },
+      "elapsed_seconds": 20.004767894744873
+    },
+    {
+      "cell": "CUM/cifar10/seed_101",
+      "method": "CUM",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "cifar10",
+      "seed": 101,
+      "status": "complete",
+      "J": 12748800,
+      "test_accuracy": 0.1712,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.148,
+          "samples_seen": 159192,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.1676,
+          "samples_seen": 318328,
+          "epoch": 8
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.1814,
+          "samples_seen": 636656,
+          "epoch": 15
+        }
+      ],
+      "samples_seen": 636656,
+      "vote_calls": 4980,
+      "weight_summary": {
+        "max_abs_W": 1266,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 2496930,
+        "row_L1_max": 289690,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 6374400,
+          "kept_pairs": 6374400,
+          "dropped_pairs": 0,
+          "active_row_steps": 49800,
+          "zero_vote_row_steps": 0
+        }
+      },
+      "elapsed_seconds": 20.43391728401184
+    },
+    {
+      "cell": "CUM/cifar10/seed_211",
+      "method": "CUM",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "cifar10",
+      "seed": 211,
+      "status": "complete",
+      "J": 12748800,
+      "test_accuracy": 0.1491,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.1494,
+          "samples_seen": 159192,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.1686,
+          "samples_seen": 318328,
+          "epoch": 8
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.1542,
+          "samples_seen": 636656,
+          "epoch": 15
+        }
+      ],
+      "samples_seen": 636656,
+      "vote_calls": 4980,
+      "weight_summary": {
+        "max_abs_W": 1318,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 2519584,
+        "row_L1_max": 294678,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 6374400,
+          "kept_pairs": 6374400,
+          "dropped_pairs": 0,
+          "active_row_steps": 49800,
+          "zero_vote_row_steps": 0
+        }
+      },
+      "elapsed_seconds": 20.483240365982056
+    },
+    {
+      "cell": "CUM/cifar10/seed_307",
+      "method": "CUM",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "cifar10",
+      "seed": 307,
+      "status": "complete",
+      "J": 12748800,
+      "test_accuracy": 0.1643,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.1796,
+          "samples_seen": 159192,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.1564,
+          "samples_seen": 318328,
+          "epoch": 8
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.1674,
+          "samples_seen": 636656,
+          "epoch": 15
+        }
+      ],
+      "samples_seen": 636656,
+      "vote_calls": 4980,
+      "weight_summary": {
+        "max_abs_W": 1408,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 2485752,
+        "row_L1_max": 310768,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 6374400,
+          "kept_pairs": 6374400,
+          "dropped_pairs": 0,
+          "active_row_steps": 49800,
+          "zero_vote_row_steps": 0
+        }
+      },
+      "elapsed_seconds": 20.462329864501953
+    },
+    {
+      "cell": "H2/cifar10/seed_101",
+      "method": "H2",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "cifar10",
+      "seed": 101,
+      "status": "complete",
+      "J": 12748800,
+      "test_accuracy": 0.1799,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.1444,
+          "samples_seen": 159192,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.1812,
+          "samples_seen": 318328,
+          "epoch": 8
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.182,
+          "samples_seen": 636656,
+          "epoch": 15
+        }
+      ],
+      "samples_seen": 636656,
+      "vote_calls": 4980,
+      "weight_summary": {
+        "max_abs_W": 1335,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 2489794,
+        "row_L1_max": 291612,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 6374400,
+          "kept_pairs": 6374400,
+          "dropped_pairs": 0,
+          "active_row_steps": 49800,
+          "zero_vote_row_steps": 0
+        }
+      },
+      "elapsed_seconds": 20.422308683395386
+    },
+    {
+      "cell": "H2/cifar10/seed_211",
+      "method": "H2",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "cifar10",
+      "seed": 211,
+      "status": "complete",
+      "J": 12748800,
+      "test_accuracy": 0.1457,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.159,
+          "samples_seen": 159192,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.1822,
+          "samples_seen": 318328,
+          "epoch": 8
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.1584,
+          "samples_seen": 636656,
+          "epoch": 15
+        }
+      ],
+      "samples_seen": 636656,
+      "vote_calls": 4980,
+      "weight_summary": {
+        "max_abs_W": 1440,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 2490606,
+        "row_L1_max": 316102,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 6374400,
+          "kept_pairs": 6374400,
+          "dropped_pairs": 0,
+          "active_row_steps": 49800,
+          "zero_vote_row_steps": 0
+        }
+      },
+      "elapsed_seconds": 20.790775060653687
+    },
+    {
+      "cell": "H2/cifar10/seed_307",
+      "method": "H2",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "cifar10",
+      "seed": 307,
+      "status": "complete",
+      "J": 12748800,
+      "test_accuracy": 0.1702,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.174,
+          "samples_seen": 159192,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.149,
+          "samples_seen": 318328,
+          "epoch": 8
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.1812,
+          "samples_seen": 636656,
+          "epoch": 15
+        }
+      ],
+      "samples_seen": 636656,
+      "vote_calls": 4980,
+      "weight_summary": {
+        "max_abs_W": 1274,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 2460692,
+        "row_L1_max": 272376,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 6374400,
+          "kept_pairs": 6374400,
+          "dropped_pairs": 0,
+          "active_row_steps": 49800,
+          "zero_vote_row_steps": 0
+        }
+      },
+      "elapsed_seconds": 20.87703514099121
+    },
+    {
+      "cell": "RAND/cifar10/seed_101",
+      "method": "RAND",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "cifar10",
+      "seed": 101,
+      "status": "complete",
+      "J": 12748800,
+      "test_accuracy": 0.1252,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.105,
+          "samples_seen": 159192,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.0956,
+          "samples_seen": 318328,
+          "epoch": 8
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.1274,
+          "samples_seen": 636656,
+          "epoch": 15
+        }
+      ],
+      "samples_seen": 636656,
+      "vote_calls": 4980,
+      "weight_summary": {
+        "max_abs_W": 129,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 288942,
+        "row_L1_max": 29806,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 6374400,
+          "kept_pairs": 6374400,
+          "dropped_pairs": 0,
+          "active_row_steps": 49800,
+          "zero_vote_row_steps": 0
+        }
+      },
+      "elapsed_seconds": 16.19581699371338
+    },
+    {
+      "cell": "RAND/cifar10/seed_211",
+      "method": "RAND",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "cifar10",
+      "seed": 211,
+      "status": "complete",
+      "J": 12748800,
+      "test_accuracy": 0.0944,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.1056,
+          "samples_seen": 159192,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.1064,
+          "samples_seen": 318328,
+          "epoch": 8
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.098,
+          "samples_seen": 636656,
+          "epoch": 15
+        }
+      ],
+      "samples_seen": 636656,
+      "vote_calls": 4980,
+      "weight_summary": {
+        "max_abs_W": 132,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 288216,
+        "row_L1_max": 29826,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 6374400,
+          "kept_pairs": 6374400,
+          "dropped_pairs": 0,
+          "active_row_steps": 49800,
+          "zero_vote_row_steps": 0
+        }
+      },
+      "elapsed_seconds": 16.261171340942383
+    },
+    {
+      "cell": "RAND/cifar10/seed_307",
+      "method": "RAND",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "cifar10",
+      "seed": 307,
+      "status": "complete",
+      "J": 12748800,
+      "test_accuracy": 0.1045,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.0942,
+          "samples_seen": 159192,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.096,
+          "samples_seen": 318328,
+          "epoch": 8
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.104,
+          "samples_seen": 636656,
+          "epoch": 15
+        }
+      ],
+      "samples_seen": 636656,
+      "vote_calls": 4980,
+      "weight_summary": {
+        "max_abs_W": 149,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 286522,
+        "row_L1_max": 29936,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 6374400,
+          "kept_pairs": 6374400,
+          "dropped_pairs": 0,
+          "active_row_steps": 49800,
+          "zero_vote_row_steps": 0
+        }
+      },
+      "elapsed_seconds": 16.337387323379517
+    }
+  ],
+  "protocol_sha256": "1a0395c600d15d24ed1f5b80a7193f23c1c8436ac9a475d25d5aaf985e442772",
+  "no_automatic_expansion": true
+}

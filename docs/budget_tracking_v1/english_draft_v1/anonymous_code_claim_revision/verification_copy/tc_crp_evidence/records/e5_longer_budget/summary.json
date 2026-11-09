@@ -1,0 +1,999 @@
+{
+  "experiment": "e5",
+  "complete": true,
+  "missing": [],
+  "cells": [
+    {
+      "cell": "A/mnist/seed_101",
+      "method": "A",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "mnist",
+      "seed": 101,
+      "status": "complete",
+      "J": 16000000,
+      "test_accuracy": 0.881,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.8508474576271187,
+          "samples_seen": 169156,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.8554237288135593,
+          "samples_seen": 341000,
+          "epoch": 7
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.8686440677966102,
+          "samples_seen": 685968,
+          "epoch": 13
+        },
+        {
+          "J": 16000000,
+          "accuracy": 0.8793220338983051,
+          "samples_seen": 862400,
+          "epoch": 17
+        }
+      ],
+      "samples_seen": 862400,
+      "vote_calls": 6740,
+      "weight_summary": {
+        "max_abs_W": 4049,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 5605322,
+        "row_L1_max": 648328,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 8001024,
+          "kept_pairs": 8001024,
+          "dropped_pairs": 0,
+          "active_row_steps": 62508,
+          "zero_vote_row_steps": 4892
+        }
+      },
+      "elapsed_seconds": 23.854458808898926
+    },
+    {
+      "cell": "A/mnist/seed_211",
+      "method": "A",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "mnist",
+      "seed": 211,
+      "status": "complete",
+      "J": 16000000,
+      "test_accuracy": 0.8641,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.8693220338983051,
+          "samples_seen": 169028,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.8661016949152542,
+          "samples_seen": 339976,
+          "epoch": 7
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.8725423728813559,
+          "samples_seen": 683536,
+          "epoch": 13
+        },
+        {
+          "J": 16000000,
+          "accuracy": 0.8632203389830508,
+          "samples_seen": 859328,
+          "epoch": 17
+        }
+      ],
+      "samples_seen": 859328,
+      "vote_calls": 6716,
+      "weight_summary": {
+        "max_abs_W": 4091,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 5614736,
+        "row_L1_max": 652630,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 8001024,
+          "kept_pairs": 8001024,
+          "dropped_pairs": 0,
+          "active_row_steps": 62508,
+          "zero_vote_row_steps": 4652
+        }
+      },
+      "elapsed_seconds": 23.239287614822388
+    },
+    {
+      "cell": "A/mnist/seed_307",
+      "method": "A",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "mnist",
+      "seed": 307,
+      "status": "complete",
+      "J": 16000000,
+      "test_accuracy": 0.8719,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.8747457627118644,
+          "samples_seen": 168772,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.8691525423728813,
+          "samples_seen": 340232,
+          "epoch": 7
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.867457627118644,
+          "samples_seen": 686096,
+          "epoch": 13
+        },
+        {
+          "J": 16000000,
+          "accuracy": 0.8630508474576272,
+          "samples_seen": 861248,
+          "epoch": 17
+        }
+      ],
+      "samples_seen": 861248,
+      "vote_calls": 6731,
+      "weight_summary": {
+        "max_abs_W": 4087,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 5634440,
+        "row_L1_max": 651110,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 8000384,
+          "kept_pairs": 8000384,
+          "dropped_pairs": 0,
+          "active_row_steps": 62503,
+          "zero_vote_row_steps": 4807
+        }
+      },
+      "elapsed_seconds": 23.301307439804077
+    },
+    {
+      "cell": "A/fmnist/seed_101",
+      "method": "A",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "fmnist",
+      "seed": 101,
+      "status": "complete",
+      "J": 16000000,
+      "test_accuracy": 0.7547,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.765593220338983,
+          "samples_seen": 163652,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.775593220338983,
+          "samples_seen": 329096,
+          "epoch": 7
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.7877966101694915,
+          "samples_seen": 660624,
+          "epoch": 13
+        },
+        {
+          "J": 16000000,
+          "accuracy": 0.7630508474576271,
+          "samples_seen": 829780,
+          "epoch": 16
+        }
+      ],
+      "samples_seen": 829780,
+      "vote_calls": 6485,
+      "weight_summary": {
+        "max_abs_W": 2598,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 2870826,
+        "row_L1_max": 375588,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 8001024,
+          "kept_pairs": 8001024,
+          "dropped_pairs": 0,
+          "active_row_steps": 62508,
+          "zero_vote_row_steps": 2342
+        }
+      },
+      "elapsed_seconds": 29.19421911239624
+    },
+    {
+      "cell": "A/fmnist/seed_211",
+      "method": "A",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "fmnist",
+      "seed": 211,
+      "status": "complete",
+      "J": 16000000,
+      "test_accuracy": 0.7695,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.7576271186440678,
+          "samples_seen": 163780,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.7735593220338983,
+          "samples_seen": 328072,
+          "epoch": 7
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.7847457627118644,
+          "samples_seen": 658960,
+          "epoch": 13
+        },
+        {
+          "J": 16000000,
+          "accuracy": 0.7906779661016949,
+          "samples_seen": 828628,
+          "epoch": 16
+        }
+      ],
+      "samples_seen": 828628,
+      "vote_calls": 6476,
+      "weight_summary": {
+        "max_abs_W": 2565,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 2906068,
+        "row_L1_max": 379312,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 8000256,
+          "kept_pairs": 8000256,
+          "dropped_pairs": 0,
+          "active_row_steps": 62502,
+          "zero_vote_row_steps": 2258
+        }
+      },
+      "elapsed_seconds": 27.877968311309814
+    },
+    {
+      "cell": "A/fmnist/seed_307",
+      "method": "A",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "fmnist",
+      "seed": 307,
+      "status": "complete",
+      "J": 16000000,
+      "test_accuracy": 0.7789,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.7298305084745763,
+          "samples_seen": 163780,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.7720338983050847,
+          "samples_seen": 328712,
+          "epoch": 7
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.7493220338983051,
+          "samples_seen": 659600,
+          "epoch": 13
+        },
+        {
+          "J": 16000000,
+          "accuracy": 0.7813559322033898,
+          "samples_seen": 828116,
+          "epoch": 16
+        }
+      ],
+      "samples_seen": 828116,
+      "vote_calls": 6472,
+      "weight_summary": {
+        "max_abs_W": 2579,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 2885904,
+        "row_L1_max": 374858,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 8000896,
+          "kept_pairs": 8000896,
+          "dropped_pairs": 0,
+          "active_row_steps": 62507,
+          "zero_vote_row_steps": 2213
+        }
+      },
+      "elapsed_seconds": 28.656484127044678
+    },
+    {
+      "cell": "CUM/mnist/seed_101",
+      "method": "CUM",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "mnist",
+      "seed": 101,
+      "status": "complete",
+      "J": 16000000,
+      "test_accuracy": 0.877,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.8705084745762712,
+          "samples_seen": 173892,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.8866101694915254,
+          "samples_seen": 350984,
+          "epoch": 7
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.8777966101694915,
+          "samples_seen": 710652,
+          "epoch": 14
+        },
+        {
+          "J": 16000000,
+          "accuracy": 0.8684745762711864,
+          "samples_seen": 894144,
+          "epoch": 17
+        }
+      ],
+      "samples_seen": 894144,
+      "vote_calls": 6988,
+      "weight_summary": {
+        "max_abs_W": 6755,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 7115460,
+        "row_L1_max": 809216,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 8000896,
+          "kept_pairs": 8000896,
+          "dropped_pairs": 0,
+          "active_row_steps": 62507,
+          "zero_vote_row_steps": 7373
+        }
+      },
+      "elapsed_seconds": 37.674662351608276
+    },
+    {
+      "cell": "CUM/mnist/seed_211",
+      "method": "CUM",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "mnist",
+      "seed": 211,
+      "status": "complete",
+      "J": 16000000,
+      "test_accuracy": 0.8833,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.8796610169491526,
+          "samples_seen": 172996,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.8883050847457628,
+          "samples_seen": 351112,
+          "epoch": 7
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.8757627118644068,
+          "samples_seen": 710396,
+          "epoch": 14
+        },
+        {
+          "J": 16000000,
+          "accuracy": 0.8820338983050847,
+          "samples_seen": 892608,
+          "epoch": 17
+        }
+      ],
+      "samples_seen": 892608,
+      "vote_calls": 6976,
+      "weight_summary": {
+        "max_abs_W": 6833,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 6826418,
+        "row_L1_max": 765252,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 8000512,
+          "kept_pairs": 8000512,
+          "dropped_pairs": 0,
+          "active_row_steps": 62504,
+          "zero_vote_row_steps": 7256
+        }
+      },
+      "elapsed_seconds": 33.428109645843506
+    },
+    {
+      "cell": "CUM/mnist/seed_307",
+      "method": "CUM",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "mnist",
+      "seed": 307,
+      "status": "complete",
+      "J": 16000000,
+      "test_accuracy": 0.8865,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.8803389830508475,
+          "samples_seen": 173892,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.8649152542372881,
+          "samples_seen": 352136,
+          "epoch": 7
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.8805084745762712,
+          "samples_seen": 709756,
+          "epoch": 14
+        },
+        {
+          "J": 16000000,
+          "accuracy": 0.8761016949152542,
+          "samples_seen": 892864,
+          "epoch": 17
+        }
+      ],
+      "samples_seen": 892864,
+      "vote_calls": 6978,
+      "weight_summary": {
+        "max_abs_W": 6840,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 6887004,
+        "row_L1_max": 799984,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 8000768,
+          "kept_pairs": 8000768,
+          "dropped_pairs": 0,
+          "active_row_steps": 62506,
+          "zero_vote_row_steps": 7274
+        }
+      },
+      "elapsed_seconds": 32.35419678688049
+    },
+    {
+      "cell": "CUM/fmnist/seed_101",
+      "method": "CUM",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "fmnist",
+      "seed": 101,
+      "status": "complete",
+      "J": 16000000,
+      "test_accuracy": 0.7866,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.7928813559322034,
+          "samples_seen": 170052,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.800677966101695,
+          "samples_seen": 343048,
+          "epoch": 7
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.801864406779661,
+          "samples_seen": 693372,
+          "epoch": 14
+        },
+        {
+          "J": 16000000,
+          "accuracy": 0.796271186440678,
+          "samples_seen": 874432,
+          "epoch": 17
+        }
+      ],
+      "samples_seen": 874432,
+      "vote_calls": 6834,
+      "weight_summary": {
+        "max_abs_W": 5843,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 7890048,
+        "row_L1_max": 1060902,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 8000768,
+          "kept_pairs": 8000768,
+          "dropped_pairs": 0,
+          "active_row_steps": 62506,
+          "zero_vote_row_steps": 5834
+        }
+      },
+      "elapsed_seconds": 31.861483097076416
+    },
+    {
+      "cell": "CUM/fmnist/seed_211",
+      "method": "CUM",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "fmnist",
+      "seed": 211,
+      "status": "complete",
+      "J": 16000000,
+      "test_accuracy": 0.7703,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.7901694915254237,
+          "samples_seen": 170308,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.7864406779661017,
+          "samples_seen": 342664,
+          "epoch": 7
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.8020338983050848,
+          "samples_seen": 692732,
+          "epoch": 14
+        },
+        {
+          "J": 16000000,
+          "accuracy": 0.7815254237288135,
+          "samples_seen": 871872,
+          "epoch": 17
+        }
+      ],
+      "samples_seen": 871872,
+      "vote_calls": 6814,
+      "weight_summary": {
+        "max_abs_W": 5912,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 8061574,
+        "row_L1_max": 1041916,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 8000384,
+          "kept_pairs": 8000384,
+          "dropped_pairs": 0,
+          "active_row_steps": 62503,
+          "zero_vote_row_steps": 5637
+        }
+      },
+      "elapsed_seconds": 31.22025156021118
+    },
+    {
+      "cell": "CUM/fmnist/seed_307",
+      "method": "CUM",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "fmnist",
+      "seed": 307,
+      "status": "complete",
+      "J": 16000000,
+      "test_accuracy": 0.7923,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.7822033898305085,
+          "samples_seen": 170308,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.7822033898305085,
+          "samples_seen": 345352,
+          "epoch": 7
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.7966101694915254,
+          "samples_seen": 693500,
+          "epoch": 14
+        },
+        {
+          "J": 16000000,
+          "accuracy": 0.7967796610169492,
+          "samples_seen": 871744,
+          "epoch": 17
+        }
+      ],
+      "samples_seen": 871744,
+      "vote_calls": 6813,
+      "weight_summary": {
+        "max_abs_W": 5934,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 7698830,
+        "row_L1_max": 1003478,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 8000000,
+          "kept_pairs": 8000000,
+          "dropped_pairs": 0,
+          "active_row_steps": 62500,
+          "zero_vote_row_steps": 5630
+        }
+      },
+      "elapsed_seconds": 31.627820014953613
+    },
+    {
+      "cell": "H2/mnist/seed_101",
+      "method": "H2",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "mnist",
+      "seed": 101,
+      "status": "complete",
+      "J": 16000000,
+      "test_accuracy": 0.886,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.86,
+          "samples_seen": 173252,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.8766101694915254,
+          "samples_seen": 350344,
+          "epoch": 7
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.8835593220338983,
+          "samples_seen": 709756,
+          "epoch": 14
+        },
+        {
+          "J": 16000000,
+          "accuracy": 0.8733898305084746,
+          "samples_seen": 893632,
+          "epoch": 17
+        }
+      ],
+      "samples_seen": 893632,
+      "vote_calls": 6984,
+      "weight_summary": {
+        "max_abs_W": 6681,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 7013724,
+        "row_L1_max": 814750,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 8000768,
+          "kept_pairs": 8000768,
+          "dropped_pairs": 0,
+          "active_row_steps": 62506,
+          "zero_vote_row_steps": 7334
+        }
+      },
+      "elapsed_seconds": 32.803524017333984
+    },
+    {
+      "cell": "H2/mnist/seed_211",
+      "method": "H2",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "mnist",
+      "seed": 211,
+      "status": "complete",
+      "J": 16000000,
+      "test_accuracy": 0.8893,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.8857627118644068,
+          "samples_seen": 173124,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.8891525423728813,
+          "samples_seen": 351112,
+          "epoch": 7
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.8872881355932203,
+          "samples_seen": 706940,
+          "epoch": 14
+        },
+        {
+          "J": 16000000,
+          "accuracy": 0.8886440677966102,
+          "samples_seen": 890304,
+          "epoch": 17
+        }
+      ],
+      "samples_seen": 890304,
+      "vote_calls": 6958,
+      "weight_summary": {
+        "max_abs_W": 6712,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 6940698,
+        "row_L1_max": 803580,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 8000256,
+          "kept_pairs": 8000256,
+          "dropped_pairs": 0,
+          "active_row_steps": 62502,
+          "zero_vote_row_steps": 7078
+        }
+      },
+      "elapsed_seconds": 36.17958641052246
+    },
+    {
+      "cell": "H2/mnist/seed_307",
+      "method": "H2",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "mnist",
+      "seed": 307,
+      "status": "complete",
+      "J": 16000000,
+      "test_accuracy": 0.8774,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.8716949152542373,
+          "samples_seen": 173764,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.8779661016949153,
+          "samples_seen": 351240,
+          "epoch": 7
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.8811864406779661,
+          "samples_seen": 709116,
+          "epoch": 14
+        },
+        {
+          "J": 16000000,
+          "accuracy": 0.8661016949152542,
+          "samples_seen": 892736,
+          "epoch": 17
+        }
+      ],
+      "samples_seen": 892736,
+      "vote_calls": 6977,
+      "weight_summary": {
+        "max_abs_W": 6882,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 6845400,
+        "row_L1_max": 765568,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 8000000,
+          "kept_pairs": 8000000,
+          "dropped_pairs": 0,
+          "active_row_steps": 62500,
+          "zero_vote_row_steps": 7270
+        }
+      },
+      "elapsed_seconds": 37.327478885650635
+    },
+    {
+      "cell": "H2/fmnist/seed_101",
+      "method": "H2",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "fmnist",
+      "seed": 101,
+      "status": "complete",
+      "J": 16000000,
+      "test_accuracy": 0.7764,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.7971186440677966,
+          "samples_seen": 169668,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.8049152542372882,
+          "samples_seen": 343048,
+          "epoch": 7
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.7833898305084745,
+          "samples_seen": 694780,
+          "epoch": 14
+        },
+        {
+          "J": 16000000,
+          "accuracy": 0.7779661016949152,
+          "samples_seen": 874816,
+          "epoch": 17
+        }
+      ],
+      "samples_seen": 874816,
+      "vote_calls": 6837,
+      "weight_summary": {
+        "max_abs_W": 5894,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 7850636,
+        "row_L1_max": 1065850,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 8000000,
+          "kept_pairs": 8000000,
+          "dropped_pairs": 0,
+          "active_row_steps": 62500,
+          "zero_vote_row_steps": 5870
+        }
+      },
+      "elapsed_seconds": 33.63769602775574
+    },
+    {
+      "cell": "H2/fmnist/seed_211",
+      "method": "H2",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "fmnist",
+      "seed": 211,
+      "status": "complete",
+      "J": 16000000,
+      "test_accuracy": 0.7903,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.798135593220339,
+          "samples_seen": 169796,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.7961016949152543,
+          "samples_seen": 342920,
+          "epoch": 7
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.793728813559322,
+          "samples_seen": 693372,
+          "epoch": 14
+        },
+        {
+          "J": 16000000,
+          "accuracy": 0.8049152542372882,
+          "samples_seen": 872512,
+          "epoch": 17
+        }
+      ],
+      "samples_seen": 872512,
+      "vote_calls": 6819,
+      "weight_summary": {
+        "max_abs_W": 5788,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 7873966,
+        "row_L1_max": 1031312,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 8000512,
+          "kept_pairs": 8000512,
+          "dropped_pairs": 0,
+          "active_row_steps": 62504,
+          "zero_vote_row_steps": 5686
+        }
+      },
+      "elapsed_seconds": 36.566478967666626
+    },
+    {
+      "cell": "H2/fmnist/seed_307",
+      "method": "H2",
+      "tau": null,
+      "bound": 1000000000,
+      "dataset": "fmnist",
+      "seed": 307,
+      "status": "complete",
+      "J": 16000000,
+      "test_accuracy": 0.7691,
+      "validation": [
+        {
+          "J": 3187200,
+          "accuracy": 0.788135593220339,
+          "samples_seen": 169540,
+          "epoch": 4
+        },
+        {
+          "J": 6374400,
+          "accuracy": 0.8047457627118644,
+          "samples_seen": 342664,
+          "epoch": 7
+        },
+        {
+          "J": 12748800,
+          "accuracy": 0.7974576271186441,
+          "samples_seen": 691580,
+          "epoch": 14
+        },
+        {
+          "J": 16000000,
+          "accuracy": 0.7742372881355932,
+          "samples_seen": 870848,
+          "epoch": 17
+        }
+      ],
+      "samples_seen": 870848,
+      "vote_calls": 6806,
+      "weight_summary": {
+        "max_abs_W": 5939,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 7732868,
+        "row_L1_max": 1024820,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 8000128,
+          "kept_pairs": 8000128,
+          "dropped_pairs": 0,
+          "active_row_steps": 62501,
+          "zero_vote_row_steps": 5559
+        }
+      },
+      "elapsed_seconds": 35.35626792907715
+    }
+  ],
+  "protocol_sha256": "a8c926026a99ca47399c4ad2df5e2f8a0fdf5481b07d8c841f9a2c363992d634",
+  "no_automatic_expansion": true
+}

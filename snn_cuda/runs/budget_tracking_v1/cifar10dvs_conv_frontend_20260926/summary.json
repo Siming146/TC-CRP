@@ -1,0 +1,33 @@
+{
+  "schema": "cifar10dvs-conv-front-a-v1",
+  "complete": true,
+  "validation_only": true,
+  "protocol_sha256": "8a418703933ef9a0e5e511998759ca234587a057ee8d448a82be92142a75cf04",
+  "frontend_accuracy": 0.32,
+  "rows": {
+    "101": {
+      "491520": 0.29333333333333333,
+      "983040": 0.3111111111111111,
+      "1966080": 0.31555555555555553,
+      "baseline_final_accuracy": 0.18444444444444444,
+      "conv_minus_baseline_final": 0.1311111111111111
+    },
+    "211": {
+      "491520": 0.3111111111111111,
+      "983040": 0.3233333333333333,
+      "1966080": 0.3011111111111111,
+      "baseline_final_accuracy": 0.20333333333333334,
+      "conv_minus_baseline_final": 0.09777777777777777
+    },
+    "307": {
+      "491520": 0.3088888888888889,
+      "983040": 0.3244444444444444,
+      "1966080": 0.3322222222222222,
+      "baseline_final_accuracy": 0.20777777777777778,
+      "conv_minus_baseline_final": 0.12444444444444441
+    }
+  },
+  "mean_conv_head": 0.3162962962962963,
+  "mean_baseline": 0.19851851851851854,
+  "note": "Only the A head has integer zero-sum unit modifications; conv weights use AdamW"
+}

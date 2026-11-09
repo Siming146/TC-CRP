@@ -1,0 +1,96 @@
+<mxfile host="app.diagrams.net" agent="dsh" type="device">
+  <diagram id="tc-crp-compare-v1" name="Figure 1 compare">
+    <mxGraphModel dx="1400" dy="700" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="480" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="Lt" value="Conventional discrete updates" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=30;fontStyle=1;fontColor=#9E3A2F;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="565" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="Lm1" value="Float g" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#FBE5D0;strokeColor=#C0504D;strokeWidth=2.5;fontFamily=Times New Roman;fontSize=26;fontColor=#5A241C;" vertex="1" parent="1">
+          <mxGeometry x="30" y="62" width="124" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="Lm2" value="Round" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#FBE5D0;strokeColor=#C0504D;strokeWidth=2.5;fontFamily=Times New Roman;fontSize=26;fontColor=#5A241C;" vertex="1" parent="1">
+          <mxGeometry x="168" y="62" width="124" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="Lm3" value="Clip" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#FBE5D0;strokeColor=#C0504D;strokeWidth=2.5;fontFamily=Times New Roman;fontSize=26;fontColor=#5A241C;" vertex="1" parent="1">
+          <mxGeometry x="306" y="62" width="124" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="Lm4" value="Write" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#FBE5D0;strokeColor=#C0504D;strokeWidth=2.5;fontFamily=Times New Roman;fontSize=26;fontColor=#5A241C;" vertex="1" parent="1">
+          <mxGeometry x="444" y="62" width="124" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="La1" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#C0504D;strokeWidth=2.5;" edge="1" parent="1" source="Lm1" target="Lm2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="La2" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#C0504D;strokeWidth=2.5;" edge="1" parent="1" source="Lm2" target="Lm3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="La3" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#C0504D;strokeWidth=2.5;" edge="1" parent="1" source="Lm3" target="Lm4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Lbox" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#C0504D;strokeWidth=2;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="140" width="538" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="Lc1" value="Rounding keeps&#10;no row balance" style="rounded=1;arcSize=25;whiteSpace=wrap;html=1;fillColor=#F2DCD8;strokeColor=#C0504D;strokeWidth=1.5;fontFamily=Times New Roman;fontSize=22;fontColor=#5A241C;" vertex="1" parent="1">
+          <mxGeometry x="45" y="155" width="200" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="Lf1" value="1&lt;sup&gt;T&lt;/sup&gt;W &#8800; 0" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=28;fontColor=#B03A2E;" vertex="1" parent="1">
+          <mxGeometry x="260" y="155" width="295" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="Lc2" value="A correction costs&#10;another write" style="rounded=1;arcSize=25;whiteSpace=wrap;html=1;fillColor=#F2DCD8;strokeColor=#C0504D;strokeWidth=1.5;fontFamily=Times New Roman;fontSize=22;fontColor=#5A241C;" vertex="1" parent="1">
+          <mxGeometry x="45" y="228" width="200" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="Lf2" value="J has no commit check" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=26;fontColor=#B03A2E;" vertex="1" parent="1">
+          <mxGeometry x="260" y="228" width="295" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="Lres" value="Row sum drifts; corrections consume the allowance" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#F6E2DE;strokeColor=#9E3A2F;strokeWidth=2.5;fontFamily=Times New Roman;fontSize=24;fontStyle=1;fontColor=#7B2A20;" vertex="1" parent="1">
+          <mxGeometry x="30" y="330" width="538" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="Rt" value="TC-CRP" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=30;fontStyle=1;fontColor=#2E6B3E;" vertex="1" parent="1">
+          <mxGeometry x="615" y="10" width="565" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="Rm1" value="Votes V" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#E2EFDA;strokeColor=#4F8A4F;strokeWidth=2.5;fontFamily=Times New Roman;fontSize=26;fontColor=#24512C;" vertex="1" parent="1">
+          <mxGeometry x="625" y="62" width="124" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="Rm2" value="Centre U" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#E2EFDA;strokeColor=#4F8A4F;strokeWidth=2.5;fontFamily=Times New Roman;fontSize=26;fontColor=#24512C;" vertex="1" parent="1">
+          <mxGeometry x="763" y="62" width="124" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="Rm3" value="Rank g" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#E2EFDA;strokeColor=#4F8A4F;strokeWidth=2.5;fontFamily=Times New Roman;fontSize=26;fontColor=#24512C;" vertex="1" parent="1">
+          <mxGeometry x="901" y="62" width="124" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="Rm4" value="Pair" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#E2EFDA;strokeColor=#4F8A4F;strokeWidth=2.5;fontFamily=Times New Roman;fontSize=26;fontColor=#24512C;" vertex="1" parent="1">
+          <mxGeometry x="1039" y="62" width="124" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="Ra1" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#4F8A4F;strokeWidth=2.5;" edge="1" parent="1" source="Rm1" target="Rm2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ra2" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#4F8A4F;strokeWidth=2.5;" edge="1" parent="1" source="Rm2" target="Rm3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ra3" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#4F8A4F;strokeWidth=2.5;" edge="1" parent="1" source="Rm3" target="Rm4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Rbox" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#4F8A4F;strokeWidth=2;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="625" y="140" width="538" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="Rc1" value="One legal action&#10;e&lt;sub&gt;p&lt;/sub&gt; &#8722; e&lt;sub&gt;n&lt;/sub&gt;" style="rounded=1;arcSize=25;whiteSpace=wrap;html=1;fillColor=#EAF3E4;strokeColor=#4F8A4F;strokeWidth=1.5;fontFamily=Times New Roman;fontSize=22;fontColor=#24512C;" vertex="1" parent="1">
+          <mxGeometry x="640" y="155" width="200" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="Rf1" value="1&lt;sup&gt;T&lt;/sup&gt;&#916;W = 0" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=28;fontColor=#2E7D46;" vertex="1" parent="1">
+          <mxGeometry x="855" y="155" width="295" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="Rc2" value="Checked before&#10;every commit" style="rounded=1;arcSize=25;whiteSpace=wrap;html=1;fillColor=#EAF3E4;strokeColor=#4F8A4F;strokeWidth=1.5;fontFamily=Times New Roman;fontSize=22;fontColor=#24512C;" vertex="1" parent="1">
+          <mxGeometry x="640" y="228" width="200" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="Rf2" value="|W| &#8804; B&lt;sub&gt;w&lt;/sub&gt;,   J + 2 &#8804; B" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=26;fontColor=#2E7D46;" vertex="1" parent="1">
+          <mxGeometry x="855" y="228" width="295" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="Rres" value="Row sum stays zero; every write is counted in J" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#E4F0DC;strokeColor=#2E6B3E;strokeWidth=2.5;fontFamily=Times New Roman;fontSize=24;fontStyle=1;fontColor=#1F4E2A;" vertex="1" parent="1">
+          <mxGeometry x="625" y="330" width="538" height="56" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

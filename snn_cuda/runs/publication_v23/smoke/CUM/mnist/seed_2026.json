@@ -1,0 +1,142 @@
+{
+  "plan_version": "gpt_plan.md-2026-09-17-V2.3",
+  "tag": "smoke",
+  "method": "CUM",
+  "dataset": "mnist",
+  "seed": 2026,
+  "runtime_config": {
+    "epochs": 2,
+    "batch": 128,
+    "pairs": 128,
+    "margin": 1,
+    "bound": 1000000000,
+    "max_train": 2048,
+    "max_test": 10000,
+    "val_frac": 0.1,
+    "python": "3.8.5",
+    "torch": "2.4.1+cu121",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.10",
+    "cuda": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "device": "cuda",
+    "git_commit": "c2b5a01",
+    "git_dirty": "dirty",
+    "source_manifest": {
+      "run_publication_v23.py": {
+        "path": "snn_cuda/snn_cuda/experiments/run_publication_v23.py",
+        "sha256": "0a7b4be0b33ed59d595effa67044039a10b4f05b6cc8591b76d3db46f5ac23e8"
+      },
+      "pairing.py": {
+        "path": "snn_cuda/snn_cuda/pairing.py",
+        "sha256": "5c8ea1e3d5dd4380831bcdca2b6e299d84bb307e830287def5ed3c9c3571aa59"
+      },
+      "encoding.py": {
+        "path": "snn_cuda/snn_cuda/encoding.py",
+        "sha256": "feffd9c184a67c18f908276381aab55a62012f727c6b272ab2bcfae18267d2fa"
+      },
+      "data.py": {
+        "path": "snn_cuda/snn_cuda/data.py",
+        "sha256": "9441521eaefba56289bd69495bdaa11a76805a85c1f050a52975916258db3a94"
+      },
+      "conserved_ttfs.py": {
+        "path": "snn_cuda/snn_cuda/experiments/conserved_ttfs.py",
+        "sha256": "cd3ac57233e2e35cfab9c3a64d2df787bf4e79157900bff30658abce955ad70f"
+      },
+      "run_publication_v22.py": {
+        "path": "snn_cuda/snn_cuda/experiments/run_publication_v22.py",
+        "sha256": "42515cbf6ab9657cfb976c29183b9c6227d48e9ea920e3e0ca6415469e9f677e"
+      }
+    },
+    "protocol_path": "snn_cuda/runs/publication_v23/protocol.json",
+    "protocol_sha256": "67c661714d02bd4511e21d276b595277e28642adf96c2466530e0ab6cd3c67d2",
+    "plan_version": "gpt_plan.md-2026-09-17-V2.3",
+    "note": "runtime_config captured at process time",
+    "n_train": 1844,
+    "n_val": 204,
+    "n_test": 10000,
+    "method": "CUM",
+    "weight_dtype": "torch.int32",
+    "compute_test": false
+  },
+  "split_hash": "16628258ea0c9a20792f78f4a6eacf6770b8b0713200bf57d086407eaf98255b",
+  "feat_sha": "149b5d587c86daffd510d3357192354c9c3a9cdd92a9838781bd274bac7aff8f",
+  "label_sha": "86c79be5ecd769af9d7a2d291aea1bb4fefd2d7765cbaf3fdc3db99dd228206a",
+  "center_mode": "none",
+  "call_counts": {
+    "val_acc_calls": 2,
+    "test_eval_calls": 0,
+    "unlabeled_score_calls": 0
+  },
+  "selected_epoch": 1,
+  "selected_val_acc": 0.8333333730697632,
+  "selected_test_acc": null,
+  "rowsum_max_abs": 0.0,
+  "common_mode": {
+    "1.0": 0.0,
+    "10.0": 0.0,
+    "100.0": 0.0,
+    "rowsum_max_abs": 0.0
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "val_acc": 0.8333333730697632,
+      "no_signal_batches": 0,
+      "violations": 694,
+      "rowsum_max_abs": 0.0,
+      "max_abs_w": 15,
+      "signed_bits": 5,
+      "score_ulp_estimate": 2.673914423212409e-09,
+      "train_seconds": 0.6814,
+      "memory_l1": 22897650546,
+      "memory_rowsum_max_abs": 0,
+      "memory_max_abs": 52668742,
+      "n_rows_rank_diff_V": 138,
+      "raw_proposal_l1": 37888,
+      "final_update_l1": 37888,
+      "n_pairs_ok": 18944,
+      "nnz_coords": 37888
+    },
+    {
+      "epoch": 2,
+      "val_acc": 0.8235294222831726,
+      "no_signal_batches": 0,
+      "violations": 291,
+      "rowsum_max_abs": 0.0,
+      "max_abs_w": 30,
+      "signed_bits": 6,
+      "score_ulp_estimate": 5.347828846424818e-09,
+      "train_seconds": 0.3401,
+      "memory_l1": 20694507174,
+      "memory_rowsum_max_abs": 0,
+      "memory_max_abs": 60193919,
+      "n_rows_rank_diff_V": 143,
+      "raw_proposal_l1": 36608,
+      "final_update_l1": 36608,
+      "n_pairs_ok": 18304,
+      "nnz_coords": 36608
+    }
+  ],
+  "stats": {
+    "best_epoch": 1,
+    "best_val": 0.8333333730697632,
+    "raw_proposal_l1": 74496,
+    "final_update_l1": 74496,
+    "n_pairs_ok": 37248,
+    "nnz_coords": 74496,
+    "seconds_train": 0.9833,
+    "seconds_validation": 0.0371,
+    "memory_elems": 7840,
+    "weight_elems": 7840,
+    "memory_dtype": "int64",
+    "weight_dtype": "int32"
+  },
+  "timing": {
+    "feature": 1.512,
+    "train": 0.9833,
+    "validation": 0.0371,
+    "test": 0.0,
+    "end_to_end": 2.8039
+  },
+  "best_weight_sha256": "1406396bb7b245233c4cb639b79b40b6804a5828636cd50391834908ab25061e",
+  "test_pred_sha256": null
+}

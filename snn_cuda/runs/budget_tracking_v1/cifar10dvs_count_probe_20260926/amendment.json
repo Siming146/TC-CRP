@@ -1,0 +1,28 @@
+{
+  "schema": "cifar10dvs-count-probe-amendment-v1",
+  "cause": "audit compared full epoch-order lists although endpoints use different epochs",
+  "correction": "compare only common epoch-order prefix",
+  "protocol_sha256": "971f3ea3148480e7b50cdde2ed72e519cc9d9c7a15fbe68cdc0684c14c26787d",
+  "failed_ledger_sha256": "2cae73a89b447d4d3a572d5e2729b95e74726fc66bf9600d9ce9f29d8e65f855",
+  "reused": {
+    "first/seed_101": {
+      "final.pt": "1d79560f3189deb45d98f9f5b6b558cf04ae5bcd7dee1df7ee3ed78eb777e5f4",
+      "result.json": "76a19e8ebe327e2aba6e65c1e76c93a31f5be46ff9d985a0a3ed303a4342f308",
+      "budget_491520.pt": "f6d0cdef172d3c913fbecffbc4067654f914524bc46a71c232e937914c564cb2",
+      "budget_983040.pt": "dc84f86966da76a83b1d6bfc6f6d828fdbb8ec9c8bc5a2a308c055d4bc77b65d",
+      "budget_1966080.pt": "9e64a4cee927308a35afecc1ff92e372d10d5484efc5f36fd7a25734e3fd9361"
+    },
+    "count/seed_101": {
+      "final.pt": "7c262e048278fccae4cacc24a09b8e6588f7b724c43c695b2b7f2d5fe8524ef3",
+      "result.json": "661e889d96e26588ddf8d73e93bbcfd4a426c34443ae1adc305050f6f7fc3298",
+      "budget_491520.pt": "c94aa9c8ff9a9a2e1ec71757766b77f2301feb3f3960e74e7c80d348c78f6fa2",
+      "budget_983040.pt": "5152a2af1591769bfd89c73228570844f58f8e8277cb9fb875f6e2e56b793b71",
+      "budget_1966080.pt": "e38e3d74ead78d3464cdd0e74cd19faff535f986373f35929e22c4fabfb9874a"
+    }
+  },
+  "source_sha256": {
+    "snn_cuda/snn_cuda/experiments/resume_cifar10dvs_count_probe.py": "d75aa1b75b160c7d8b2bc3f1aace1237c5e20cfd55ea52bc23d3e0bf06a62f73",
+    "docs/budget_tracking_v1/cifar10dvs_count_probe_amendment_20260926.md": "132192f157466f79ac933fc6e8cbe56f065c41b56258769500db311cf3f84b8e"
+  },
+  "no_validation_or_test_before_amendment": true
+}

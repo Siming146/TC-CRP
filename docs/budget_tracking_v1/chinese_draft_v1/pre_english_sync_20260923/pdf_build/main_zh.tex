@@ -1,0 +1,477 @@
+\documentclass[10pt]{article}
+\usepackage{iclr2027_conference}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{TeX Gyre Cursor}
+\usepackage{xeCJK}
+\setCJKmainfont{simsun.ttc}[Path=/mnt/c/Windows/Fonts/,FontIndex=0,AutoFakeBold=2,SmallCapsFont=simsun.ttc]
+\setCJKsansfont{simhei.ttf}[Path=/mnt/c/Windows/Fonts/,AutoFakeBold=2]
+\setCJKmonofont{simsun.ttc}[Path=/mnt/c/Windows/Fonts/,FontIndex=0]
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,tabularx,array,seqsplit}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{xurl}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\hypersetup{pdftitle={TC-CRP：零和整数单位修改预算下的更新选择与跨批记忆},pdfauthor={},pdfsubject={中文排版稿，ICLR 2027 官方匿名审稿样式}}
+\title{TC-CRP：零和整数单位修改预算下的更新选择与跨批记忆}
+\author{Anonymous authors}
+\begin{document}
+\maketitle
+\begin{abstract}
+受生物突触有限容量与离散可塑性的启发，本文研究权重受限于整数单位、行和守恒及有限修改预算的仿生神经元模型。常规训练的原生更新通常不能直接同时满足这些约束。为此，我们提出 TC-CRP 学习框架，将任务学习信号转化为预算约束下的零和权重转移：通过类别判别投票形成优先配对，再以成对的 ±1 单位更新执行，从构造上保持整数行和守恒，并显式限制累计权重修改次数。在权重边界不阻塞且预算不截断的活跃行上，该规则在可行单位动作集合中最大化与排序信号的对齐，为单位修改选择提供数学依据。我们进一步比较历史信号累积与残差需求跟踪两种跨批记忆机制。在采用首脉冲时间（TTFS）编码的图像数据以及真实事件数据的首事件表示上，记忆规则的平均准确率均高于无记忆基线，但预定的图像同时置信区间未确认显著改善。受控消融显示，残差扣除明显改变了更新轨迹，但在所测预算下，相比纯累积尚未建立跨任务一致的额外精度收益，也不能据此排除收益或认定等效。这些结果澄清了受限参数修改下可行更新选择与历史记忆的作用及其证据边界。
+
+\end{abstract}
+\section{引言}\label{ux5f15ux8a00}
+
+学习规则通常用一个实值向量表达参数应如何改变。当参数写入只能按固定单位发生时，这个方向还不是可以直接执行的动作。如果一个权重增加必须由同一神经元另一权重的减少抵偿，而且整个训练期间只能进行有限次修改，那么逐坐标舍入、独立截断或仅限制最终权重大小都不足以同时满足这些要求。学习过程需要回答两个相连的问题：本批信号优先要求修改哪里，以及在合法单位动作和剩余额度内实际提交哪些修改。
+
+生物突触的活动依赖调节为研究受限可塑性提供了动机。例如，突触缩放实验表明，神经元输入强度会随活动条件系统性变化 \citep{BIO98}。但这一现象并不直接推出等距整数权重或带符号权重的代数和守恒。本文把这些条件明确作为数学模型：以整数表示参数，以同一行内的单位转移保持代数和，以历史写入次数表示修改成本。这样可以单独研究执行限制如何影响更新选择，而不把该模型等同于完整的非负突触容量或受体动力学。
+
+这里的成本与通常的参数范数不同。若某坐标先加一再减一，最终参数可以不变，两次写入却都已经发生。因此，一个在参数空间中较短的位移并不意味着较少的修改。本文采用累计单位修改数 J 约束学习过程，避免用终态权重差替代执行成本。这也使得``相同预算''有明确含义：比较方法消耗相同数量的权重单位修改，但未必读过相同数量的训练样本，或耗费相同计算时间。
+
+TC-CRP 将类别判别信号与执行器分开。对真实类别未胜过最强竞争类别的样本，前者向真实类别增加特征向量、从竞争类别减去特征向量；后者在每个活跃行选取高、低优先级坐标，成对提交 +1/−1 修改。排序提供了一个局部而精确的依据：若所有候选均可执行且没有预算前缀截断，所选端点最大化规定单位动作集上的线性对齐目标。该性质说明一次动作如何遵循排序信号，并不把训练过程变成分类损失的全局优化算法。
+
+我们进一步区分两类跨批记忆。CUM 累加历史中心化投票；H2 在同样的累加形式上扣除已经实际写入的动作。前者保留历史优先级，后者额外追踪累计信号与累计执行之间的差。这样的扣除与误差反馈有思想联系，但是否改变参数轨迹、是否改善精度，是两个需要分别检验的问题。尤其在投票随权重变化的闭环训练中，不能仅凭一个代数恒等式断言两种算法等价或其中一种更好。
+
+本文的工作集中在三个层面。首先，给出包含边界过滤、预算截断和恢复规则的紧凑定义，并证明可行性、条件性逐行最优及记忆恒等式。其次，在固定实际修改量下完整比较 A/CUM/H2，同时用共享投票分离扣除的机械作用。最后，以真实事件数据和同特征近邻参照界定结果的适用范围。现有结果支持记忆方法均值较高、扣除能够改变轨迹；它们尚未确认统一的精度优势，也没有支持当前方法优于已实现的浮点线性或多类感知机参照。
+
+\section{相关工作}\label{ux76f8ux5173ux5de5ux4f5c}
+
+\textbf{类别判别更新。} 多类在线学习早已使用真实类别与竞争类别之间的参数调整。Crammer 与 Singer 讨论的 max-score 更新向真实类别加入 x，并从最高分错误类别减去 x \citep{CS03}。本文的监督投票与这一方向相关；区别在于一批内冻结权重并合并投票，随后经过行内零和整数单位执行器。投票方向同源不意味着整算法等价，在线逐例更新的理论结论也不能直接移植到批次聚合、固定配额及历史预算截断后的过程。
+
+\textbf{离散更新与误差反馈。} signSGD 以梯度符号压缩通信 \citep{SIGN18}，但符号表示本身不要求同一行的加减数量相等，也不等于只修改少量坐标。NITRO-D 已在整数 CNN 中结合局部误差信号与 IntegerSGD \citep{NITRO25}，说明整数训练并非空白领域。本文关注的是整数单位步长、代数行和、有限历史写入量同时存在时的动作选择，因此不主张既有学习规则普遍无法处理整数或约束。
+
+误差反馈通过保存并回传压缩误差修正后续更新 \citep{EF19}。近期 Safe-EF 面向非光滑约束优化 \citep{SAFE25}，对偶平均与 EControl 的结合也已用于复合优化 \citep{DA26}。这些工作使``记住未执行量''或``在约束下使用反馈''不足以单独构成新颖性。本文 H2 的具体对象是整数中心化投票与单位动作之间的账本差，其执行器还包含 V 非零门控、边界删对及全程预算前缀；本文不据 EF 名称继承已有收敛保证，而直接陈述该执行器成立的性质，并用 CUM 对照检验实际扣除是否带来额外效果。
+
+\textbf{时间编码和事件学习。} 事件驱动神经网络可以通过多种监督方式训练。例如 EventProp 利用伴随法和跳跃条件计算精确梯度，而非替代梯度 \citep{EP21}。本文没有训练连续时间输出神经元动力学，而是以首脉冲或首事件延迟形成整数输入，再用单层线性得分判决。这使输入时间表示和受限权重学习能够分开研究，同时限制了本文对复杂时序任务的解释。真实事件实验采用 DVS Gesture \citep{DVS17}，但仅保留每个池化通道首秒内的首事件时间；这不是对完整事件流的时序处理能力评测。
+
+\section{问题设定与 TC-CRP}\label{ux95eeux9898ux8bbeux5b9aux4e0e-tc-crp}
+
+\subsection{参数、判决与成本}\label{ux53c2ux6570ux5224ux51b3ux4e0eux6210ux672c}
+
+设样本为 \((x_i,y_i)\)，其中 \(x_i\in\mathbb Z^d\)、\(y_i\in\{1,\ldots,C\}\)。模型无隐藏层，\(W\in\mathbb Z^{C\times d}\)，从 \(W_0=0\) 开始，要求每行 \(\mathbf1^\top W_c=0\) 且 \(|W_{cj}|\le B_w\)。预测采用 \(W_c^\top x_i\) 的唯一最大值，最高分并列一律计错。这里的 TTFS 指输入编码，不是输出发放竞速。
+
+每个动作在同一行两个不同坐标分别加一、减一。训练成本定义为 \(J=2N_{\rm pair}\)，其中 \(N_{\rm pair}\) 是历史上已提交的完整配对数；偶数总预算记为 \(\mathcal B\)。它记录每次权重单位修改，包含后来被反向修改抵消的写入。行零和也不保持权重 L1 范数，例如 \((0,0)\to(1,-1)\) 的行和不变而 L1 增加。因此，代数行和、最终权重大小和累计修改预算是三个不同约束。
+
+
+\newpage
+\newsavebox{\coredefinition}
+\begin{lrbox}{\coredefinition}
+\begin{minipage}{\linewidth}
+\subsection{紧凑核心定义}\label{ux7d27ux51d1ux6838ux5fc3ux5b9aux4e49}
+
+固定 \(1\le k\le\lfloor d/2\rfloor\)、\(B_w\ge1\)，所有记忆初值为零。第 t 批 \(\mathcal I_t\) 内冻结批前权重：
+
+\[
+s_{ic}=W_c^\top x_i,\quad
+r_i=\arg\max_{c\ne y_i}s_{ic},\quad
+a_i=\mathbf1[s_{iy_i}\le s_{ir_i}],\tag{1}
+\] \[
+V_{t,c}=\sum_{i\in\mathcal I_t}a_i
+ (\mathbf1[y_i=c]-\mathbf1[r_i=c])x_i,\quad
+U_{t,c}=dV_{t,c}-(\mathbf1^\top V_{t,c})\mathbf1.\tag{2}
+\]
+
+对手并列选最小类下标。A 令 \(g_t=V_t\)，不保存记忆；CUM/H2 令 \(\widetilde M_t=M_{t-1}+U_t\)、\(g_t=\widetilde M_t\)。仅对 \(V_{t,c}\ne0\) 的行行动：把坐标按 g 降序、同值按下标升序排列为 \(\pi_c\)，依次提出
+
+\[
+ (p_{c\ell},n_{c\ell})=(\pi_{c,\ell},\pi_{c,d-k+\ell}),\quad
+ \delta_{c\ell}=e_{p_{c\ell}}-e_{n_{c\ell}},\quad \ell=1,\ldots,k.\tag{3}
+\]
+
+任一端加减一后越界，整对删除且不补选。剩余配对按类下标、再按 \(\ell\) 排序；只提交满足 \(J+2\le\mathcal B\) 的完整配对前缀。令实际提交动作之和为 \(\Delta W_t\)，实际对数为 \(n_t\)，则
+
+\[
+W_t=W_{t-1}+\Delta W_t,\quad J_t=J_{t-1}+2n_t,\qquad
+M_t=\widetilde M_t-\mathbf1[\mathrm{H2}]\Delta W_t
+\quad(\mathrm{CUM,H2}).\tag{4}
+\]
+
+一批的 U 只纳入一次。若在批内保存或达到中间预算点，保留该批原配对列表及提交游标；恢复继续提交，不重算 V 或再次加 U，H2 仅随实际提交扣除。式（4）描述完整批次；部分提交状态使用同一批的 \(\widetilde M_t\) 和截至当时的实际提交量。
+
+\end{minipage}
+\end{lrbox}
+\typeout{COREHEIGHT=\the\dimexpr\ht\coredefinition+\dp\coredefinition\relax}
+\par\noindent\usebox{\coredefinition}\par
+\subsection{三种规则与执行语义}\label{ux4e09ux79cdux89c4ux5219ux4e0eux6267ux884cux8bedux4e49}
+
+A 是框架的无记忆默认规则。其排序可使用 V 或 U，因为式（2）只对一行作正比例缩放和常数平移，坐标顺序完全一致。CUM 和 H2 则按各自的历史记忆排序；H2 的扣除可能改变下一批的相对优先级，进而通过 W 改变未来投票。因此，两者不仅可能执行不同动作，还可能在自由训练中接收到不同的后续信号。
+
+这里的``需求''特指式（2）的整数中心化信号，并未被标定为可在一批内完成的物理写入量。系数 d 对 A 的排序无影响，却决定 H2 中信号累积与单位扣除的相对尺度；改变该系数将改变记忆规则。本文保持这一原始定义，不从``残差''一词推导需求已得到正确标定，也不把累计需求幅度解释为还需要训练多少批。
+
+门控和配对次序也是算法的一部分。V=0 的行即使留有非零记忆仍不行动；非零常数 V 可以产生 U=0，却仍按照并列次序选对。式（3）的负端来自同一降序列表末 k 项的原顺序，并非从最低值反向排列。完整执行时端点集合决定线性目标，但在删对或取前缀时，配对顺序会改变实际动作。固定的类顺序也意味着有限剩余预算并未在所有类别间重新做全局分配。保留这些规则才能使公式、实验和可恢复实现一致。
+
+\section{理论性质}\label{ux7406ux8bbaux6027ux8d28}
+
+以下性质以安全算术和完整配对作为状态提交边界；证明见附录 A。
+
+\textbf{命题 1（可行性）。} 从零初值出发，任何完整配对提交后的 W 均为整数，保持每行和为零并满足权重界。每行每批每坐标至多修改一次、每行至多执行 k 对；全程 \(J\le\mathcal B\)。该结论允许批内预算截断，但不保证在有限训练轮数内达到预算。
+
+其原因是每对只有一个 +1 和一个 −1，排序两端互不重叠，边界检查先于提交，预算按整对递增。机器实现仍需保护有限整数范围。当前权重用 int32，记忆及中心化需求用 int64；评分采用 float64，并在整数点积可精确表示的范围内运行。因而本文证明的是更新状态的整数性与守恒，不是整个执行栈均采用整数硬件。
+
+\textbf{命题 2（条件性逐行线性最优）。} 对一条满足 V 非零门控的行，若候选不受边界阻塞且未被全程预算截断，其动作 \(P_k(g)\) 满足
+
+\[
+P_k(g)\in\arg\max_{\delta\in\{-1,0,1\}^d,
+\ \mathbf1^\top\delta=0,\ \|\delta\|_1\le2k}g^\top\delta.\tag{5}
+\]
+
+将正端移到更大的 g、负端移到更小的 g 不降低目标；由于 \(k\le d/2\)，补到 k 对也不降低目标。这一结论对 A 的当批信号和 CUM/H2 各自的记忆信号成立。在恰好 k 对的动作集合上，所有动作平方范数均为 2k，最大化内积也等价于最小化与 g 的欧氏距离；允许少于 k 对时，范数不再恒定，不能作相同推论。
+
+边界删除和预算前缀仍保持命题 1，却不保持式（5）对剩余可行集的最优性。附录 A 给出增益 8 与可行替代增益 9 的反例。该逐行性质也不包含跨类别全局预算分配，或预测损失下降、收敛和泛化保证。它为未受阻的单位选择提供依据，而不把排序启发式包装成整个训练问题的解。
+
+\textbf{命题 3（记忆恒等式）。} 令 D 为已开始批次的 U 之和，包括已纳入信号但尚未提交完的当前批次。在各自运行轨迹上，
+
+\[
+M_{\rm CUM}=D,\qquad M_{\rm H2}=D-(W-W_0).\tag{6}
+\]
+
+该式由每批加入一次 U、每次实际写入从 H2 扣除同一动作直接归纳得到。自由训练时两种方法的 D 通常不同，不能跨轨迹写出 \(M_{\rm CUM}-M_{\rm H2}=W\)。恒等式说明扣除的账本含义，不能单独判定其精度作用。
+
+\section{实验}\label{ux5b9eux9a8c}
+
+\subsection{比较问题与共同设置}\label{ux6bd4ux8f83ux95eeux9898ux4e0eux5171ux540cux8bbeux7f6e}
+
+实验分别回答四个问题：等历史修改量下记忆是否改善表现；固定投票输入时扣除是否改变执行；这些现象能否在真实事件表示中观察到；同特征的已实现近邻处于什么位置。它们分别对应固定终点测试、共享投票重放、事件描述性测试和最佳验证参照，不能混作一个排行榜。
+
+A/CUM/H2 均从零权重开始，记忆规则从零记忆开始；batch=128、k=128、分类间隔阈值为 1、\(B_w=10^9\)，并列预测计错。图像任务用 d=784、C=10；事件任务用 d=2048、C=11。我们冻结编码、执行器和判决，比较原始三种记忆规则。准确率以百分比报告，差值用百分点（pp），± 表示跨种子的样本标准差。原始文件及代码入口见附录 D，全部主终点逐种子值见附录 C。
+
+\subsection{图像：等实际修改量的主对照}\label{ux56feux50cfux7b49ux5b9eux9645ux4feeux6539ux91cfux7684ux4e3bux5bf9ux7167}
+
+MNIST \citep{MN98} 和 Fashion-MNIST \citep{FM17} 均使用整数 TTFS 输入。沿用的缓存训练池为 59000 个样本；每个种子再划分 53100 个训练、5900 个验证，测试集各 10000。五个种子为 101、211、307、401、503，同时改变划分和训练顺序，初始化始终为零。每个种子内三种方法共享划分及顺序生成规则。
+
+预定验证点为 J=3187200、6374400、12748800；主结果只用最大 J 的固定测试终点，不按验证值选检查点。30 个训练单元均达到该终点；完成所有训练后，每格测试一次。测试集在项目历史研究中已使用，因此这些结果具有固定协议下的比较意义，但不是完全未接触测试集上的首次盲测。
+
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{表 1：图像固定 J=12,748,800 的测试准确率，五种子均值±样本 SD（\%）。}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X@{}}
+\toprule
+方法 & MNIST & Fashion-\allowbreak MNIST \\
+\midrule
+A & 88.112 \(\pm\) 0.474 & 76.232 \(\pm\) 1.590 \\
+CUM & 88.454 \(\pm\) 0.379 & 79.298 \(\pm\) 0.440 \\
+H2 & 88.876 \(\pm\) 0.546 & 78.102 \(\pm\) 0.954 \\
+\bottomrule
+\end{tabularx}
+}
+\end{minipage}\par
+
+
+记忆规则在两个任务中的均值均高于 A。CUM−A 在十个任务---种子配对中均为正，其中 Fashion-MNIST 的平均差较大。但种子方向一致或均值较高并不代替预定的联合不确定性分析。
+
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{表 2：全部六项预定配对差；同时区间单位均为 pp。} 每项采用 99.1667\% 配对 t 区间，对六项作 Bonferroni 校正；在配对 t 模型条件下，家庭覆盖至少 95\%。
+
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X@{}}
+\toprule
+任务 & 配对差 & 均值（pp） & Bonferroni 同时区间（pp） \\
+\midrule
+MNIST & CUM\(-\)A & +0.342 & [-0.340, +1.024] \\
+MNIST & H2\(-\)A & +0.764 & [-1.274, +2.802] \\
+MNIST & H2\(-\)CUM & +0.422 & [-1.158, +2.002] \\
+Fashion-\allowbreak MNIST & CUM\(-\)A & +3.066 & [-0.163, +6.295] \\
+Fashion-\allowbreak MNIST & H2\(-\)A & +1.870 & [-2.999, +6.739] \\
+Fashion-\allowbreak MNIST & H2\(-\)CUM & -1.196 & [-3.067, +0.675] \\
+\bottomrule
+\end{tabularx}
+}
+\end{minipage}\par
+
+
+\begin{center}
+\includegraphics[width=\linewidth]{primary_contrasts.png}
+\end{center}
+
+\textbf{图 1：} 两个图像任务固定终点的三个配对差。灰点为逐种子差值，蓝点及误差棒为均值和表 2 的 Bonferroni 同时区间；实线为 0，虚线为预设的 +0.5 pp 反馈收益参照。虚线不是显著性边界；所有六项均完整展示。
+
+四项记忆对 A 的同时区间都包含零，本次主判定因而没有确认显著改善。H2−CUM 在 MNIST 为 +0.422 pp，在 Fashion-MNIST 为 −1.196 pp，方向也不一致。两个区间的上端均高于 +0.5 pp，且均未落入 {[}−0.5,+0.5{]} pp 内；因此既不能排除达到该幅度的额外收益，也不能证明等效。本文据此把执行扣除的独立精度作用保留为未决问题。
+
+同 J 只配平权重单位修改数。不同规则每批的活跃行及合法配对不同，达到同一终点时样本遍历量也不同。附录 C 给出样本数、投票批数及计时；这些数据用于呈现比较边界，不把等修改量称为等数据暴露或等计算。
+
+\subsection{共享投票：扣除的机械作用}\label{ux5171ux4eabux6295ux7968ux6263ux9664ux7684ux673aux68b0ux4f5cux7528}
+
+为排除不同权重导致输入投票不同的混杂，我们复用由 A、seed2026 生成的早期 32 批投票序列，并向 CUM/H2 提供完全相同的外生 V。两个任务各使用一个序列，每批 128 个样本；此处只比较动作与参数，不评估新模型精度。
+
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{表 3：共享外生 V 的机械对照。} ``不同步数''表示该步权重或配对列表不同，不意味着这 31 步的每一项状态都不同。
+
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X@{}}
+\toprule
+任务 & 批数 & 首步动作 & W 或配对不同的步数 & 终态 W 的 L1 差 & 每方法配对数 / J \\
+\midrule
+MNIST & 32 & 相同 & 31/32 & 4008 & 40832 / 81664 \\
+Fashion-\allowbreak MNIST & 32 & 相同 & 31/32 & 604 & 40832 / 81664 \\
+\bottomrule
+\end{tabularx}
+}
+\end{minipage}\par
+
+
+相同输入与相同总配对数仍产生不同终态，说明扣除在这些序列中并非没有机械作用。这支持将 CUM/H2 作为不同执行策略比较，却没有识别自由训练时准确率差异的因果来源。特别是，该对照不能证明扣除在消噪、补偿偏差或改善长期分类方面有效。
+
+\subsection{真实事件：DVS128 Gesture 的最小补证}\label{ux771fux5b9eux4e8bux4ef6dvs128-gesture-ux7684ux6700ux5c0fux8865ux8bc1}
+
+DVS128 Gesture \citep{DVS17} 使用官方受试者互斥划分：23 个训练受试者的 1176 个标注片段，6 个测试受试者的 288 个片段。每段仅取开始后一秒内、且不超出标注终点的事件；128×128 空间按 4×4 池化为 32×32，保留两种极性，以每个通道首事件的整数延迟形成 2048 维输入。该表示来自真实事件，但不保留同一通道后续脉冲。
+
+预算有一次透明修订。原终点 J=337920 下，A seed101 达到终点，CUM seed101 在 20 轮时仅达到 J=302080，按门槛停止；当时没有任何事件验证或测试准确率评估。随后依据训练可达性，把终点改为 J=168960，精确复用两格对应保存点，完成其余七格训练。三个种子 101、211、307 仅改变训练顺序，无验证选模。另拟合一次固定 λ=1 的 ridge，待全部模型冻结后作十次测试。修订和复用意味着这组结果应作为描述性补证，而非原预算协议的成功确认。
+
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{表 4：事件固定 J=168,960 的测试准确率（\%）。} A/CUM/H2 为三种子均值±样本 SD；ridge 是一次实值行零和拟合，没有等 J 限制，也没有跨种子 SD。
+
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X@{}}
+\toprule
+方法 & 测试准确率（\%） & 拟合/运行身份 \\
+\midrule
+A & 36.458 \(\pm\) 2.842 & 三个顺序种子；同 J \\
+CUM & 40.394 \(\pm\) 1.446 & 三个顺序种子；同 J \\
+H2 & 41.435 \(\pm\) 1.912 & 三个顺序种子；同 J \\
+实值行零和 ridge & 31.944 & 单次 λ=1；非等 J \\
+\bottomrule
+\end{tabularx}
+}
+\end{minipage}\par
+
+
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{表 5：事件三项配对差与描述性 95\% 配对 t 区间（pp）。} 区间未作多重校正，反映三个顺序种子间的差异，不是受试者总体不确定性。
+
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X@{}}
+\toprule
+配对差 & 均值（pp） & 描述性 95\% 区间（pp） \\
+\midrule
+CUM\(-\)A & +3.935 & [-5.288, +13.158] \\
+H2\(-\)A & +4.977 & [-5.739, +15.692] \\
+H2\(-\)CUM & +1.042 & [-0.452, +2.536] \\
+\bottomrule
+\end{tabularx}
+}
+\end{minipage}\par
+
+
+\begin{center}
+\includegraphics[width=\linewidth]{fixed_endpoint.png}
+\end{center}
+
+\textbf{图 2：} 三种整数规则的逐种子测试准确率与均值横线；虚线为单次 ridge 的 31.944\%。图中没有区间误差棒，统计区间另见表 5。
+
+两个记忆规则均值高于 A，H2−CUM 的三个种子差均为正，平均 +1.042 pp。但三项区间均跨零，小样本不能支持显著改善或等效判断。这一观察补充了真实事件输入下的可运行性与机制比较，未改变图像任务上额外收益尚不确定的结论。
+
+ridge 使用同一输入表示，特征先中心化、拟合后权重再逐行减均值，因而是浮点误差意义下的实值行零和参照。它没有整数单位修改或相同历史写入成本，且只用固定 λ=1，一次拟合未调参；其 92/288 的结果不能代表该表示下最佳线性模型。整体精度也表明，这一首事件线性系统尚不足以展示复杂手势时序建模优势。
+
+\subsection{同特征近邻：单独的最佳验证面板}\label{ux540cux7279ux5f81ux8fd1ux90bbux5355ux72ecux7684ux6700ux4f73ux9a8cux8bc1ux9762ux677f}
+
+为避免只在框架内部比较，我们报告已有的同特征五方法面板。两任务、三种子 2026/1/2，所有方法使用相同特征、同种子相同划分、唯一最大得分判决及单层 7840 个参数。指标为 20 轮内最佳验证准确率，每格验证 20 次、测试 0 次；它与前述固定 J 测试协议不同，历史修改量未配平。
+
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{表 6：同特征近邻，20 轮内最佳验证准确率的三种子均值（\%），非测试结果。}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X@{}}
+\toprule
+方法 & MNIST & Fashion-\allowbreak MNIST \\
+\midrule
+A & 87.9774 & 78.6893 \\
+CUM & 88.6102 & 81.1638 \\
+H2 & 88.6554 & 81.3503 \\
+零和浮点线性 & 90.2203 & 82.7966 \\
+多类感知机 & 90.4520 & 84.2599 \\
+\bottomrule
+\end{tabularx}
+}
+\end{minipage}\par
+
+
+零和浮点线性参照与多类感知机在两个任务中均高于三种单位配对规则，应作为现有方法定位的一部分保留。前者虽有历史代码名 \path{float_linear_free}，实际对权重作行中心化；后者也不能仅因浮点 dtype 就被认定为数值非整数。它们没有相同的单位配对执行及历史修改上限，因而差值混合了更新幅度、执行选择和成本差异，不能单独归因于某一个约束。该面板不支持 TC-CRP 的普遍精度优势，也不是对其可达精度的理论上界。
+
+\section{讨论与结论}\label{ux8ba8ux8bbaux4e0eux7ed3ux8bba}
+
+本文将受限学习分为信号形成、单位执行及历史记忆三个部分，使每种结论都有明确对象。完整配对保证约束在每次已提交状态上成立，条件性排序定理解释未受阻行的一次选择，记忆恒等式解释信号与执行如何进入账本。这些性质使算法可定义、可核对，但并未证明记忆信号是分类任务的最佳方向，更没有保证耗尽预算或达到某个准确率。
+
+实验揭示了机械作用与任务收益的分离。共享投票时，扣除足以改变动作和权重轨迹；自由训练时，H2 对 CUM 的精度差随任务改变方向，当前区间不足以确立稳定收益或无收益。记忆方法相对 A 的均值改善也尚未通过图像预定同时区间的确认。因此，``历史信号值得保留''目前是受到均值结果支持的经验观察，``实际执行扣除带来额外精度收益''仍是开放的机制问题。后者若得到不同证据，会改变论文的机制结论，不能归为只影响性能的收尾细节。
+
+本研究还有三项适用范围限制。第一，零行和是带符号参数的代数约束，不能直接解释为非负生物资源总量守恒；当前 B\_w 也较宽，实验没有检验强饱和区间的学习优势。第二，J 是写入事件数，不包含生成投票、排序、保存记忆和读取样本的全部成本；现有时间记录不是硬件能耗证据。第三，模型只有线性读出，图像和事件任务都使用固定首时间表示；特别是事件实验只含三个顺序种子和六个固定测试受试者，不能据此推广到完整事件动力学或受试者总体。
+
+TC-CRP 的现有结果由此形成一个有限而完整的论证：受约束单位更新能够被明确定义并获得可行性及条件性局部选择保证；跨批记忆具有可观测的均值表现，执行扣除具有可识别的轨迹作用；二者都不能自动升级为统计确认的精度优势。把这些层次分开，有助于在有限参数修改的学习系统中准确解释``动作合法''``轨迹改变''和``任务收益''之间的关系。
+
+\label{main-text-end}
+\clearpage
+\section*{AI 使用说明}
+本研究使用生成式 AI 工具辅助方法与实验脚本实现、实验方案比较、数学定义和证明整理、文献检索、已有实验记录核对与结果解释，以及论文撰写、翻译和排版。本文结果来自保存的实验运行记录；论文编写和本次 PDF 构建未新增训练或模型评价。公式、主张、引用和数值已与对应代码、原始记录和文献来源作交叉核对。作者对最终提交内容承担责任。
+
+\section*{可复现性说明}
+第 3 节给出确定的更新规则，第 4 节及附录 A 陈述保证、证明和反例；附录 B 说明编码、划分、基线与安全算术条件，附录 C 给出逐种子结果、统计口径与执行成本，附录 D 给出实现与冻结协议入口。事件预算修订和检查点复用在第 5.4 节明确披露。
+
+\bibliographystyle{iclr2027_conference}
+\bibliography{references}
+\appendix
+\section{证明与反例}\label{ux8bc1ux660eux4e0eux53cdux4f8b}
+
+\subsection{可行性证明}\label{ux53efux884cux6027ux8bc1ux660e}
+
+初值满足整数、零行和与边界。对任意合法配对 \((p,n)\)，\(p\ne n\)，动作 \(e_p-e_n\) 为整数且分量和为零。执行前检查两个新值均在界内，故提交后界仍成立；对历史提交次数归纳即得参数不变量。由于前 k 与末 k 在 \(2k\le d\) 时不相交，且每端在列表中只出现一次，同一行一批内每坐标最多参与一对。删对或仅提交前缀不会破坏这一性质。每对令 J 加 2，且只在 \(J+2\le\mathcal B\) 时提交，故预算不变量成立。恢复沿同一列表游标继续，不能重复执行已提交对，也不能再次纳入 U。
+
+这里的状态是完整配对提交后的 API 状态。证明没有涉及两次物理写入之间的瞬时硬件状态，也没有假设它们在任意存储设备上原子发生。若活跃行少、无合法动作或达到训练轮数上限，J 可以严格小于预算；这不违反上限保证。
+
+\subsection{排序最优性与欧氏解释}\label{ux6392ux5e8fux6700ux4f18ux6027ux4e0eux6b27ux6c0fux89e3ux91ca}
+
+任意可行 \(\delta\) 含相同数量 m 的 +1/−1，\(m\le k\)。给定 m，通过交换端点可使正端取最大 m 项、负端取最小 m 项，得到最大值
+
+\[
+F(m)=\sum_{\ell=1}^{m}g_{\pi_\ell}
+ -\sum_{\ell=d-m+1}^{d}g_{\pi_\ell}.
+\]
+
+当 \(m<k\le d/2\) 时， \(F(m+1)-F(m)=g_{\pi_{m+1}}-g_{\pi_{d-m}}\ge0\)。因此最大值可在 m=k 达到，式（3）的完整端点集合实现该值。稳定并列规则只选取其中一个解。若恰好执行 k 对，\(\|\delta\|_2^2=2k\)，最小化 \(\|g-\delta\|_2^2\) 与最大内积等价。至多 k 对时该范数不是常数；例如非零常数 V 导致 g=U=0 时，零动作是最近点，固定 k 对却仍是线性目标的一个最优解，二者不能混同。
+
+\subsection{两个使最优性失效的执行条件}\label{ux4e24ux4e2aux4f7fux6700ux4f18ux6027ux5931ux6548ux7684ux6267ux884cux6761ux4ef6}
+
+用从 1 开始的下标，令 \(g=(10,9,8,3,2,1)\)、d=6、k=2。冻结配对为 \((1,5)\) 和 \((2,6)\)，每对线性增益均为 8。
+
+\textbf{边界删对。} 令 \(B_w=1\)、\(W=(0,0,1,0,-1,0)\)，其行和为零。配对 \((1,5)\) 的负端将越界，故被删除，只留下增益 8 的 \((2,6)\)。但 \((1,6)\) 合法，增益为 9。在允许最多两对且考虑该权重边界的动作集中，冻结删对结果不是最优。
+
+\textbf{预算前缀。} 若权重界完全不阻塞，但全程只剩一对额度，执行器保留首对 \((1,5)\)，增益 8；改用 \((1,6)\) 可得 9。因而原列表前缀不等于在缩小配额上重新求解。这两个反例不削弱整数、行和和预算保证，只限定线性最优命题。
+
+\subsection{记忆恒等式}\label{ux8bb0ux5fc6ux6052ux7b49ux5f0f}
+
+开始一批时，D 和 CUM/H2 的记忆都加入同一个该轨迹 U，W 不变。每提交一个动作 δ，W 加 δ，只有 H2 的记忆减 δ。由初始 \(D=M=W=W_0=0\) 归纳，任意完整提交状态满足式（6）。暂停保存不改变这些量，恢复不重复加入 U，故部分提交状态也成立。两次自由运行的 D 由不同 W 所产生的 V 决定，因此恒等式只能逐轨迹使用。
+
+\section{编码、数据与实现细节}\label{ux7f16ux7801ux6570ux636eux4e0eux5b9eux73b0ux7ec6ux8282}
+
+\subsection{图像特征和划分}\label{ux56feux50cfux7279ux5f81ux548cux5212ux5206}
+
+图像灰度为整数 v\(\in\)\{0,\ldots,255\}，T=1024、量化级数 256，亮像素更早。对 v\textgreater0，令段号 h=255−v，首时刻取整数区间 {[}4h,4h+3{]} 的中点向下取整，即 x=4(255−v)+1；v=0 不发脉冲，输入用静默哨兵 1024。每图展平为 784 维 int32，不使用隐藏层、数据集均值或逐线中心化。这是 \path{quantized_latency_first} 的固定编码，不是每像素发放次数或事件计数。
+
+继承的缓存从原训练集排除历史 loader seed1701 留出的 1000 个样本，形成 59000 样本池。新种子用 CPU \path{randperm} 的前 5900 个索引作验证、其余 53100 个作训练；另一个同种子的独立生成器每轮生成训练排列。三方法同种子共享划分和顺序规则，但停止在各自达到 J 的位置，因此实际读取前缀长度不同。20 轮是训练上限，不是所有方法都固定完成 20 轮。90 个验证检查点只记录预算曲线，未用于选择测试终点。
+
+\subsection{事件特征和 ridge}\label{ux4e8bux4ef6ux7279ux5f81ux548c-ridge}
+
+训练包含 98 段原始记录、测试包含 24 段原始记录，合计 122 段记录中的全部标注行转换为 1176/288 个片段。受试者编号 1--23 用于训练、24--29 用于测试；保留类别 11 other，也保留类别 8 的重复标注片段。测试集中类别 8 有 48 个片段，其余十类各 24 个，不作删段或重平衡。
+
+对标注起点 \(t_0\)，只考虑 \([t_0,\min(t_{\rm end},t_0+10^6))\) 微秒窗口中的事件。坐标 \((u,v,p)\) 映射到 \((\lfloor u/4\rfloor,\lfloor v/4\rfloor,p)\)。对每个通道取最小实际时间戳 \(t_{\min}\)，并编码为 \(\lfloor1024(t_{\min}-t_0)/10^6\rfloor\)；无事件通道设为 1024。按最小时间戳取值而非依赖文件中出现顺序，避免局部时间戳逆序影响首事件定义。此处极性作为独立通道，不把事件计数或后续事件时间并入特征。
+
+ridge 令训练特征 \(\Phi_i=(x_i-\bar x_i\mathbf1)/1024\)，目标 Y 为 one-hot 类别，计算 \(\alpha=(\Phi\Phi^\top+I)^{-1}Y\)、\(W=(\Phi^\top\alpha)^\top\)，随后每行减均值。λ=1 固定，零偏置，无验证调参；预测用原始输入时，全局正比例与行零和不改变得分 argmax。其行和检查为浮点误差阈值，不是精确整数守恒检查。
+
+\subsection{算术、检查点与资源口径}\label{ux7b97ux672fux68c0ux67e5ux70b9ux4e0eux8d44ux6e90ux53e3ux5f84}
+
+参考核心在无法认证 int64 需求或记忆累加安全时拒绝执行，避免静默溢出。float64 点积精确的充分条件是输入和权重本身为可精确表示整数，且 \(d\max|x|\max|W|\le2^{53}\)。取 \(\max|x|=1024\)、\(B_w=10^9\)，图像和事件上界分别为 \(8.02816\times10^{14}\) 与 \(2.097152\times10^{15}\)，均小于 \(2^{53}\)。这是当前算术配置的条件性认证，不能推广到任意 d、B\_w 或训练长度。
+
+保存内容包括 W、记忆、J、待提交配对及游标、数据排列和随机数状态。若预算点位于一批中间，\path{samples_seen} 已计入形成该批投票的全部样本，即使部分动作尚未提交。继续运行时先消费待提交动作，不重新读取该批。源文件快照、协议和检查点哈希使报告中的算法身份可追溯。
+
+运行记录来自单张 NVIDIA GeForce RTX 4050 Laptop GPU，配合 CPU 配对核心；环境记录为 WSL、Python 3.8.5、PyTorch 2.4.1+cu121。图像完整训练/验证/测试窗口为 729.155 秒；事件 v1 停止窗口为 2.892 秒，v2 窗口为 5.989 秒。窗口包含不同准备及存盘边界，事件还包含精确复用，不能用这些总数直接构造跨任务或跨入口速度倍数。本文未测硬件能耗。
+
+\subsection{同特征近邻的更新规则}\label{ux540cux7279ux5f81ux8fd1ux90bbux7684ux66f4ux65b0ux89c4ux5219}
+
+浮点线性参照以 \(W_c=P_c-\operatorname{mean}(P_c)\mathbf1\) 参数化行零和，P 从零开始，使用 SGD、学习率 0.001，最小化批均值多类 hinge \(\max(0,1+\max_{c\ne y}s_c-s_y)\)。多类感知机参照从零 W 开始，生成同类判别投票后对活跃行直接执行 \(W_c\leftarrow W_c+V_c\)，不经过单位配对或行内中心化执行器。两者都使用 batch=128、20 轮内最佳验证；没有为本稿追加调参。它们保留了可比较的输入、结构和判决，同时放松了不同的执行限制，故本文将其用于方法定位而非单因素消融。
+
+\section{原值、统计与成本}\label{ux539fux503cux7edfux8ba1ux4e0eux6210ux672c}
+
+\subsection{图像逐种子固定终点}\label{ux56feux50cfux9010ux79cdux5b50ux56faux5b9aux7ec8ux70b9}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X@{}}
+\toprule
+任务 & 种子 & A（\%） & CUM（\%） & H2（\%） \\
+\midrule
+MNIST & 101 & 87.72 & 88.25 & 89.65 \\
+MNIST & 211 & 87.60 & 87.89 & 88.75 \\
+MNIST & 307 & 88.04 & 88.82 & 89.17 \\
+MNIST & 401 & 88.60 & 88.68 & 88.25 \\
+MNIST & 503 & 88.60 & 88.63 & 88.56 \\
+Fashion-\allowbreak MNIST & 101 & 77.88 & 79.86 & 78.49 \\
+Fashion-\allowbreak MNIST & 211 & 76.95 & 79.37 & 78.11 \\
+Fashion-\allowbreak MNIST & 307 & 73.75 & 79.08 & 79.35 \\
+Fashion-\allowbreak MNIST & 401 & 75.69 & 79.49 & 77.82 \\
+Fashion-\allowbreak MNIST & 503 & 76.89 & 78.69 & 76.74 \\
+\bottomrule
+\end{tabularx}
+}
+
+所有单元分母 10000，测试最高分并列计数均为 0。对同任务同种子准确率作配对差 \(d_s\)，六项主区间为
+
+\[
+\bar d\ \pm\ t_{4,\,1-0.05/(2\times6)}\frac{s_d}{\sqrt5}.
+\]
+
+这是预定的配对 t 模型区间；小种子数、历史测试使用和跨种子划分变化限制其解释，不是分布无关保证。主文完整报告全部六项，没有用未校正区间替换主判定。
+
+\subsection{图像成本字段}\label{ux56feux50cfux6210ux672cux5b57ux6bb5}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X@{}}
+\toprule
+任务 & 方法 & 样本遍历数均值 & 投票批数均值 & 记录耗时均值（秒） \\
+\midrule
+MNIST & A & 685507.2 & 5357.4 & 19.070 \\
+MNIST & CUM & 709807.2 & 5547.4 & 21.582 \\
+MNIST & H2 & 708680.8 & 5538.6 & 21.585 \\
+Fashion-\allowbreak MNIST & A & 659702.4 & 5155.8 & 19.222 \\
+Fashion-\allowbreak MNIST & CUM & 692527.2 & 5412.4 & 21.053 \\
+Fashion-\allowbreak MNIST & H2 & 693013.6 & 5416.2 & 21.539 \\
+\bottomrule
+\end{tabularx}
+}
+
+表中为五种子均值。样本遍历量允许重复样本，投票批数是 \path{vote_calls}，不是权重写入数。\path{elapsed_seconds} 在单元状态初始化或恢复后开始，累计到保存前，包含训练、已发生的验证、先前检查及存盘开销，排除特征准备和后续集中测试；不表示纯训练内核耗时。图像三种方法最终 J 均为 12748800，原始逐种子成本留在各格 \path{result.json}。
+
+\subsection{事件逐种子原值与执行量}\label{ux4e8bux4ef6ux9010ux79cdux5b50ux539fux503cux4e0eux6267ux884cux91cf}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X@{}}
+\toprule
+方法 & 顺序种子 & 正确数/总数 & 准确率（\%） & 样本遍历数 & 投票批数 & 已开始轮数 & v2 来源 \\
+\midrule
+A & 101 & 114/288 & 39.583333 & 7312 & 62 & 7 & 精确复用 \\
+A & 211 & 98/288 & 34.027778 & 7312 & 62 & 7 & 新拟合 \\
+A & 307 & 103/288 & 35.763889 & 7312 & 62 & 7 & 新拟合 \\
+CUM & 101 & 113/288 & 39.236111 & 7568 & 64 & 7 & 精确复用 \\
+CUM & 211 & 115/288 & 39.930556 & 7568 & 64 & 7 & 新拟合 \\
+CUM & 307 & 121/288 & 42.013889 & 7440 & 63 & 7 & 新拟合 \\
+H2 & 101 & 114/288 & 39.583333 & 7440 & 63 & 7 & 新拟合 \\
+H2 & 211 & 119/288 & 41.319444 & 7824 & 66 & 7 & 新拟合 \\
+H2 & 307 & 125/288 & 43.402778 & 7440 & 63 & 7 & 新拟合 \\
+\bottomrule
+\end{tabularx}
+}
+
+各行测试分母为 288；单次 ridge 为 92/288。三项区间使用 \(\bar d\pm t_{2,0.975}s_d/\sqrt3\)，仅描述顺序种子差异，不作六受试者总体推断。所有三臂终点 J=168960；\path{reused=true} 两格的 v2 \path{elapsed_seconds=0} 表示本次未重新训练，不代表原训练没有成本，故不把该字段跨九格平均当作方法耗时。
+
+\subsection{同特征参照的逐种子最佳验证值}\label{ux540cux7279ux5f81ux53c2ux7167ux7684ux9010ux79cdux5b50ux6700ux4f73ux9a8cux8bc1ux503c}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X@{}}
+\toprule
+任务 & 种子 & A（\%） & CUM（\%） & H2（\%） & 零和浮点线性（\%） & 多类感知机（\%） \\
+\midrule
+MNIST & 2026 & 87.779659 & 88.711864 & 88.745761 & 90.372884 & 91.203392 \\
+MNIST & 1 & 87.847459 & 88.508475 & 88.457626 & 89.779663 & 89.508474 \\
+MNIST & 2 & 88.305086 & 88.610172 & 88.762712 & 90.508473 & 90.644068 \\
+Fashion-\allowbreak MNIST & 2026 & 78.474575 & 80.745763 & 80.576271 & 82.711864 & 84.288138 \\
+Fashion-\allowbreak MNIST & 1 & 78.220338 & 80.932206 & 81.152540 & 82.474577 & 83.559322 \\
+Fashion-\allowbreak MNIST & 2 & 79.372883 & 81.813562 & 82.322037 & 83.203393 & 84.932202 \\
+\bottomrule
+\end{tabularx}
+}
+
+所有条目为最佳验证百分比，均无测试值；不将这三种子集合与 C.1 的五种子集合合并计算差值或置信区间。参照比较保留其既有 20 轮协议，未作新的参数搜索。
+
+\section{复现入口}\label{ux590dux73b0ux5165ux53e3}
+
+核心代码位于仓库 \path{snn_cuda/snn_cuda/tc_crp_core.py} 与 \path{pairing.py}；图像和事件入口分别为 \path{run_equal_j_confirmation.py} 和 \path{run_events_minimal_v2.py}。固定协议、代码快照、逐种子记录与检查点哈希位于对应的 \path{equal_j_v1_20260922} 和 \path{events_minimal_v2_20260922} 运行目录。共享投票与同特征参照分别对应 \path{publication_v23/frozen_sequence} 和 \path{publication_v24/compare_efficiency/P1}。
+
+图像协议 SHA256：\texttt{\seqsplit{5d79f95f42936cd68f89767221dccca399a136d7e8df05fdfa9042920585ec37}}。 事件协议 SHA256：\texttt{\seqsplit{305189c62d1dc711c6262aad032689644ae908dfe58daa6feea934a3f1570c02}}。 数据处理见附录 B，全部种子结果及成本口径见附录 C；理论证明和失效反例见附录 A。仓库中的来源索引记录逐表字段和文献核查范围。
+
+\end{document}

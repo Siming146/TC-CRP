@@ -1,0 +1,92 @@
+{
+  "status": "complete",
+  "cell": {
+    "method": "TAU",
+    "tau": 1.0,
+    "bound": 1000000000,
+    "dataset": "mnist",
+    "seed": 307
+  },
+  "J": 12748800,
+  "protocol_sha256": "595337ea0bd987baa413a2922596198cec827994488d2013d84029a2c9913dd2",
+  "identity": {
+    "dataset": "mnist",
+    "seed": 307,
+    "cache_sha256": "05bfdc66173e693bda71eb71c4af58b616376dc9e8da5bf0004057d9c680f27c",
+    "split_sha256": "af1e0973c5f74614205fbd1138e23cab7aa3bb562562a0784d5b8a452faa3d15",
+    "train_ids_sha256": "f59399ff1be7a1b0c21863c53c06b0c108d2f078575c8e00df8f0d4184d9823e",
+    "val_ids_sha256": "621b4f9e5023b269f5447cf972ff6cb6ca1d8d69ba52f5586e0ef499fb6fcd91",
+    "N_train": 53100,
+    "N_val": 5900,
+    "method": "TAU",
+    "tau": 1.0,
+    "bound": 1000000000
+  },
+  "metrics": [
+    {
+      "J": 12748800,
+      "validation": {
+        "accuracy": 0.8677966101694915,
+        "n": 5900,
+        "correct": 5120,
+        "ties": 0,
+        "prediction_sha256": "f176bfad5a272ab0725d23c1a5466f1ca3c5f35b1cbde6c5371b4932b7db2835"
+      },
+      "samples_seen": 710268,
+      "epoch": 14,
+      "weight_sha256": "df5fd309df8fab9e807a4c1cbac9826c46f20b2714dd25be430894b55b053b0f",
+      "partial_batch": true,
+      "weight_summary": {
+        "max_abs_W": 1297,
+        "bound": 1000000000,
+        "coordinates_at_bound": 0,
+        "W_l1": 938778,
+        "row_L1_max": 111564,
+        "row_sums_zero": true,
+        "stats": {
+          "proposed_pairs": 6375040,
+          "kept_pairs": 6375040,
+          "dropped_pairs": 0,
+          "active_row_steps": 49805,
+          "zero_vote_row_steps": 5705
+        }
+      }
+    }
+  ],
+  "samples_seen": 710268,
+  "vote_calls": 5551,
+  "order_hashes": [
+    "90d645f51fd53e1a1c2623da9f46024ffedf5f770c0d1a721421feb1d8c5943e",
+    "85e5e2fb06cc3e32032cd56be09446162b27d8c87d890d607e52def696b8a0f8",
+    "e9bd4766d56dd948601e3ad2c3e9f532e797ce8a0459385f0c098c6d14afb826",
+    "edf0057ad45b5f44492bb7a070228667ca27f705e09f000a1b38017a735926d0",
+    "2c87849334bca08663771ecc68b6297b4929d72be32d61d80c38c8e06253adee",
+    "6dbd72e678c2debf0863730fa4092e4affd1f77340b3d1b9799e4524727ba806",
+    "1ceb648ef69388cba550d0a37420a59569c6b83c541d57b64177f23af24aaca2",
+    "8334cd9decb458f075ca1eabd56df93012206406294f320127f6c3b24b86fcde",
+    "84f19a47c6e3a72027946617d47dae3b414e4eede67698859d25fb92fdfbc75e",
+    "50e14d7eef71cd7d8cb1b5cd3f4de7545545260a8826500b097be533e9dbe2b4",
+    "6db2ab4bcea581245dd005d3ae13798292a413f45abbbf50b730d9f77f878962",
+    "9c0a72492c7b7eed36b5b488d2605352797f525e9eb2834ce9884e3d5557b776",
+    "16e29b816ce78755309be62893124ec3656590ccc0e496dc42ce5c60f37fa1d9",
+    "0276824b9c06c664d33e612dc23e43c4cdd1eb68ed9772a88181a1f082d63994"
+  ],
+  "elapsed_seconds": 26.568899631500244,
+  "test_calls_in_training": 0,
+  "weight_summary": {
+    "max_abs_W": 1297,
+    "bound": 1000000000,
+    "coordinates_at_bound": 0,
+    "W_l1": 938778,
+    "row_L1_max": 111564,
+    "row_sums_zero": true,
+    "stats": {
+      "proposed_pairs": 6375040,
+      "kept_pairs": 6375040,
+      "dropped_pairs": 0,
+      "active_row_steps": 49805,
+      "zero_vote_row_steps": 5705
+    }
+  },
+  "integer_rowsum_bound_budget_checks_passed": true
+}

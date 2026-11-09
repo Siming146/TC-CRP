@@ -1,0 +1,25 @@
+{
+  "method": "ettfs",
+  "dataset": "mnist",
+  "seed": 2026,
+  "protocol": "smoke",
+  "metric_kind": "strict_ttfs",
+  "not_matched": true,
+  "architecture": "ettfs_784_256_10",
+  "n_params": 203266,
+  "time_steps": 10,
+  "points": [
+    {
+      "epoch": 1,
+      "seconds": 5.538683495330811,
+      "val_acc": 0.15,
+      "metric_kind": "strict_ttfs"
+    },
+    {
+      "epoch": 2,
+      "seconds": 5.793283495330811,
+      "val_acc": 0.15,
+      "metric_kind": "strict_ttfs"
+    }
+  ]
+}

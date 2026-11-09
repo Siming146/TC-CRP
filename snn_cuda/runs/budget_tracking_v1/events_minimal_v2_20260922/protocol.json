@@ -1,0 +1,66 @@
+{
+  "schema": "tc-crp-events-minimal-v2",
+  "methods": [
+    "A",
+    "CUM",
+    "H2"
+  ],
+  "seeds": [
+    101,
+    211,
+    307
+  ],
+  "authorization": "User: 那就执行下一步吧; authorizes the disclosed lower-budget event amendment",
+  "amendment": "J selected after v1 training-budget reachability, before any event accuracy evaluation; v1 remains not_reached",
+  "old_protocol_sha256": "cf49d68f6f988ae70d0c1bc1aa4af5467fed0dce5191be344e633e4c8af61aa2",
+  "old_ledger_sha256": "d0e97f0cbb48992a8b0aa446897b47861b69f0445dbc9f0104998a058a1ac60f",
+  "reuse": {
+    "A/seed_101": {
+      "path": "snn_cuda/runs/budget_tracking_v1/events_minimal_v1_20260922/A/seed_101/budget_168960.pt",
+      "sha256": "3cd7a3c19aadc7da84a53901e64d9b893948bfbf01f39dd0f2f64eb46783f476"
+    },
+    "CUM/seed_101": {
+      "path": "snn_cuda/runs/budget_tracking_v1/events_minimal_v1_20260922/CUM/seed_101/budget_168960.pt",
+      "sha256": "3fbef700fc138cd4169a95104cc608535f2629390fcf8e0a56b67edc23c677a8"
+    }
+  },
+  "new_tc_crp_fits": 7,
+  "reused_tc_crp_endpoints": 2,
+  "max_wall_seconds": 1800,
+  "primary": "fixed largest J test accuracy, descriptive three-seed supplement",
+  "classes": 11,
+  "dim": 2048,
+  "k": 128,
+  "bound": 1000000000,
+  "batch": 128,
+  "margin": 1,
+  "epochs_max": 20,
+  "points": [
+    168960
+  ],
+  "ridge_lambda": 1.0,
+  "ridge_fits": 1,
+  "test_evaluations": 10,
+  "validation_evaluations": 0,
+  "manifest_sha256": "dc2037489f1e91a4bfdd31b2f9ed54cd1ec40b6f9c9091688e90df07a2cb1d2b",
+  "source_sha256": {
+    "snn_cuda/snn_cuda/tc_crp_core.py": "4e044bae85d7b8c111fe42d4520909373faedea41efd846f257203f6ee1ecf6a",
+    "snn_cuda/snn_cuda/pairing.py": "5c8ea1e3d5dd4380831bcdca2b6e299d84bb307e830287def5ed3c9c3571aa59",
+    "snn_cuda/snn_cuda/pairing2.py": "1ab2c387ceba10807e5d6447c9d577e3745a9ed907e73a535b52ba4204e26cf5",
+    "snn_cuda/snn_cuda/experiments/run_publication_v22.py": "42515cbf6ab9657cfb976c29183b9c6227d48e9ea920e3e0ca6415469e9f677e",
+    "snn_cuda/snn_cuda/experiments/run_equal_j_confirmation.py": "3ae960b8dcefb1b7ae521ee2737c6e9de2e8272826f8fe6289ff033273ab80fe",
+    "snn_cuda/snn_cuda/events_first_spike.py": "e7e10d0960a1728b50d2a3c762b743fee3f0c3a27608378082513137f7e6de08",
+    "snn_cuda/snn_cuda/experiments/run_events_minimal.py": "94fe8ab3e93d3b15c336485c48c63499c84113b7ac8ddafe31e51564a15dcd98",
+    "snn_cuda/snn_cuda/experiments/run_events_minimal_v2.py": "2ed0897c4d65d509f1f679b9f12c62fb5c92e07bdfddb8c413d62b4f8eb5a30d",
+    "snn_cuda/tools/download_events_minimal.py": "9035e9e51d49b8c94151a9de3d7cb8c4b7b9d25ae0d9d8c3365acb5917fe53c0",
+    "snn_cuda/tools/prepare_events_minimal.py": "d436fe73f853897d41226b56f72c3b6ea5dbebf682aca36ac48da00579f562ec",
+    "snn_cuda/tests/test_events_minimal.py": "e11bd89699b7444eb98e2f2d26d0705629c235c406a97d6cdcf5fb79b8fcc53c",
+    "docs/budget_tracking_v1/events_minimal_protocol_20260922.md": "43ff0271917cedfceb2d67fbf57255d50aa6b1cde5b4932fb0aecaed1096cda2",
+    "snn_cuda/tests/test_events_minimal_v2.py": "c682c323982c3dc288c98866be940de4b647d7535766a6e3fb1c5bfc2f4ff8a5",
+    "docs/budget_tracking_v1/events_minimal_v2_protocol_20260922.md": "caf0a4a5eb2ccdae0f482837fb8df62ff62ab150d170a7bbf8bd6368ec1c1777"
+  },
+  "data_sha256": {
+    "train": "1b629d98d3df5a5427d119997da3dfb0fb63078e45caedb71bb1dc3ce8dc14bd",
+    "test": "34c18c70946b61c1870d3eaabf1996fcb68760c14f3a37f24a4a241d75ab8864"
+  }
+}

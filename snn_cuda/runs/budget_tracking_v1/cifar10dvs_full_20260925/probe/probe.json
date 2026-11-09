@@ -1,0 +1,46 @@
+{
+  "schema": "tc-crp-cifar10dvs-probe-v1",
+  "seed": 101,
+  "capacity_per_epoch": 181760,
+  "epochs_max": 20,
+  "arms": {
+    "A": {
+      "status": "not_reached",
+      "J": 3634944,
+      "epochs": 20,
+      "samples_seen": 180000,
+      "multiples_of_capacity": 19.9986,
+      "elapsed_seconds": 6.67
+    },
+    "CUM": {
+      "status": "not_reached",
+      "J": 3634432,
+      "epochs": 20,
+      "samples_seen": 180000,
+      "multiples_of_capacity": 19.9958,
+      "elapsed_seconds": 7.04
+    },
+    "H2": {
+      "status": "not_reached",
+      "J": 3634432,
+      "epochs": 20,
+      "samples_seen": 180000,
+      "multiples_of_capacity": 19.9958,
+      "elapsed_seconds": 7.23
+    }
+  },
+  "gpu": {
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "memory_used_mb": 1060.5,
+    "memory_total_mb": 6140.5,
+    "idle_ceiling_mb": 2048,
+    "checked_at_unix": 1790347864.5085306
+  },
+  "note": "reachability only: the test split is never loaded and no accuracy number is computed",
+  "min_reachable_J": 3634432,
+  "approved_multiples": [
+    3,
+    6,
+    12
+  ]
+}

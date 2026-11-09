@@ -1,0 +1,61 @@
+{
+  "english_source_sha256": "50bea99b7e7a6257a54672cb1322dac7b92872adfba5ef34aa899655bb0b4483",
+  "changed_lines": [
+    26,
+    28,
+    30,
+    32
+  ],
+  "bilingual_edits": [
+    {
+      "before_en": "It also preserves valid weights throughout training without a separate corrective update.",
+      "after_en": "By preserving valid weights at each update, this construction also removes the need for a separate corrective update.",
+      "before_zh": "它还使权重在整个训练过程中保持有效，无须另行执行修正更新。",
+      "after_zh": "通过在每次更新时保持权重有效，这一构造也省去了额外的修正更新。"
+    },
+    {
+      "before_en": "This is essential when the resource being limited is the sequence of modifications itself: inspecting only the final weights cannot determine how many writes have already been spent.",
+      "after_en": "Because the resource constraint applies to the sequence of modifications, enforcing it requires the write history alongside the final weights.",
+      "before_zh": "当所限制的资源正是修改序列本身时，这一点尤为必要：只检查最终权重，无法判断已经支出了多少次写入。",
+      "after_zh": "由于资源约束作用于修改序列本身，落实这一约束需要同时掌握最终权重与写入历史。"
+    },
+    {
+      "before_en": "TC-CRP directs these limited writes using class-discriminative votes.",
+      "after_en": "Within this write allowance, TC-CRP uses class-discriminative votes to choose which coordinates to modify.",
+      "before_zh": "TC-CRP 用类别判别投票为这些有限写入确定方向。",
+      "after_zh": "在这份写入额度内，TC-CRP 通过类别判别投票选择需要修改的坐标。"
+    },
+    {
+      "before_en": "The allocation of writes also extends across batches: a quota, a coordinate bound or the remaining budget can restrict how much of a learning signal is expressed immediately.",
+      "after_en": "These per-batch choices also raise a temporal allocation problem: a quota, a coordinate bound or the remaining budget can restrict how much of a learning signal is expressed immediately.",
+      "before_zh": "写入分配还延伸到批次之间：配额、坐标边界或剩余预算都可能限制一批学习信号能够立即表达的程度。",
+      "after_zh": "这些逐批选择还带来跨批次的分配问题：配额、坐标边界或剩余预算都可能限制一批学习信号能够立即表达的程度。"
+    },
+    {
+      "before_en": "This common construction makes it possible to examine separately the value of selecting a direction, retaining past signals and accounting for executed changes, while keeping the allowed parameter modifications fixed",
+      "after_en": "With the permitted parameter modifications held fixed, these rules let us distinguish the contributions of directional selection, retained signals and executed changes",
+      "before_zh": "这一共同构造使我们能够在保持允许的参数修改方式不变的同时，分别考察方向选择、保留历史信号和计入已执行变化的作用",
+      "after_zh": "在允许的参数修改方式保持不变的条件下，这三种规则使我们能够分别考察方向选择、保留历史信号和计入已执行变化的作用"
+    },
+    {
+      "before_en": "Experiments combine matched-write classification comparisons with controlled tests of update selection and memory",
+      "after_en": "We evaluate these choices through matched-write classification comparisons and controlled tests of update selection and memory",
+      "before_zh": "实验结合配平写入次数的分类比较，以及针对更新选择与记忆的受控检验",
+      "after_zh": "我们通过配平写入次数的分类比较，以及针对更新选择与记忆的受控检验，评价上述选择"
+    },
+    {
+      "before_en": "Memory variants attain higher mean accuracy than A on both primary image tasks and DVS Gesture, although the primary simultaneous intervals do not confirm the image-task gains.",
+      "after_en": "Memory variants attain higher mean accuracy than A on both primary image tasks and DVS Gesture; the primary simultaneous intervals for the image-task gains include zero.",
+      "before_zh": "记忆变体在两项主要图像任务及 DVS Gesture 上的平均准确率均高于 A，但主要同时区间尚未确认图像任务上的增益。",
+      "after_zh": "记忆变体在两项主要图像任务及 DVS Gesture 上的平均准确率均高于 A；图像任务增益的主要同时区间均包含零。"
+    },
+    {
+      "before_en": "Shared-vote experiments further isolate how execution subtraction changes action trajectories, connecting the memory rules to their effect on write allocation.",
+      "after_en": "Shared-vote experiments further isolate how execution subtraction changes action trajectories, showing how the memory rules redirect subsequent writes.",
+      "before_zh": "共享投票实验进一步分离出执行扣除对动作轨迹的影响，将记忆规则与其对写入分配的作用联系起来。",
+      "after_zh": "共享投票实验进一步分离出执行扣除对动作轨迹的影响，展示记忆规则如何改变后续写入的分配。"
+    }
+  ],
+  "paragraph_order_unchanged": true,
+  "numbers_math_citations_unchanged": true
+}

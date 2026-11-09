@@ -1,0 +1,515 @@
+{
+  "stage": "BT1",
+  "plan_version": "gpt_plan.md-2026-09-18-V2.5",
+  "date": "2026-09-18 13:56:46",
+  "device": "cpu",
+  "gpu_used": false,
+  "python": "3.8.5 (default, Sep  4 2020, 07:30:14) \n[GCC 7.3.0]",
+  "torch": "2.4.1+cu121",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.10",
+  "source_manifest": {
+    "snn_cuda/snn_cuda/budget_tracking.py": "c70663080482ce3c5e8e3e9bc6e3fa099d4aa7b10952a3edbcb03b16f81532c8",
+    "snn_cuda/snn_cuda/experiments/run_budget_tracking_v1.py": "3a9743455ed508e9f270b2ad33b3dc683400cacc4c0b975593923024293a75ff",
+    "snn_cuda/snn_cuda/pairing.py": "5c8ea1e3d5dd4380831bcdca2b6e299d84bb307e830287def5ed3c9c3571aa59",
+    "snn_cuda/snn_cuda/experiments/run_publication_v22.py": "42515cbf6ab9657cfb976c29183b9c6227d48e9ea920e3e0ca6415469e9f677e"
+  },
+  "all_pass": true,
+  "per_check": {
+    "small_domain": true,
+    "convex_hull_gale": true,
+    "convex_hull_membership": true,
+    "calibration": true,
+    "tracking": true,
+    "hand_example": true,
+    "h2_interface_identity": true,
+    "drop_then_subtract_actual": true,
+    "segmented_commit": true,
+    "resume": true,
+    "no_test_data": true,
+    "edge_cases": true
+  },
+  "elapsed_seconds": 34.534,
+  "results": {
+    "small_domain": {
+      "checks": [
+        {
+          "d": 2,
+          "k": 1,
+          "n_cases": 400,
+          "violations": {
+            "sum_q": 0,
+            "sup_q": 0,
+            "l1_q": 0,
+            "not_optimal": 0,
+            "identity": 0,
+            "tie_arbitrary": 0
+          },
+          "pass": true
+        },
+        {
+          "d": 4,
+          "k": 1,
+          "n_cases": 400,
+          "violations": {
+            "sum_q": 0,
+            "sup_q": 0,
+            "l1_q": 0,
+            "not_optimal": 0,
+            "identity": 0,
+            "tie_arbitrary": 0
+          },
+          "pass": true
+        },
+        {
+          "d": 4,
+          "k": 2,
+          "n_cases": 400,
+          "violations": {
+            "sum_q": 0,
+            "sup_q": 0,
+            "l1_q": 0,
+            "not_optimal": 0,
+            "identity": 0,
+            "tie_arbitrary": 0
+          },
+          "pass": true
+        },
+        {
+          "d": 6,
+          "k": 1,
+          "n_cases": 400,
+          "violations": {
+            "sum_q": 0,
+            "sup_q": 0,
+            "l1_q": 0,
+            "not_optimal": 0,
+            "identity": 0,
+            "tie_arbitrary": 0
+          },
+          "pass": true
+        },
+        {
+          "d": 6,
+          "k": 2,
+          "n_cases": 400,
+          "violations": {
+            "sum_q": 0,
+            "sup_q": 0,
+            "l1_q": 0,
+            "not_optimal": 0,
+            "identity": 0,
+            "tie_arbitrary": 0
+          },
+          "pass": true
+        },
+        {
+          "d": 6,
+          "k": 3,
+          "n_cases": 400,
+          "violations": {
+            "sum_q": 0,
+            "sup_q": 0,
+            "l1_q": 0,
+            "not_optimal": 0,
+            "identity": 0,
+            "tie_arbitrary": 0
+          },
+          "pass": true
+        }
+      ],
+      "all_pass": true,
+      "pass": true
+    },
+    "convex_hull_gale": {
+      "checks": [
+        {
+          "d": 4,
+          "k": 1,
+          "denom": 1,
+          "n_points": 13,
+          "max_pos_l1": "1",
+          "max_units_used": 1,
+          "n_units_exceeding_k": 0,
+          "n_mass_mismatch": 0,
+          "pass": true
+        },
+        {
+          "d": 4,
+          "k": 2,
+          "denom": 1,
+          "n_points": 19,
+          "max_pos_l1": "2",
+          "max_units_used": 1,
+          "n_units_exceeding_k": 0,
+          "n_mass_mismatch": 0,
+          "pass": true
+        }
+      ],
+      "all_pass": true,
+      "pass": true
+    },
+    "convex_hull_membership": {
+      "checks": [
+        {
+          "d": 4,
+          "k": 1,
+          "denom": 2,
+          "n_candidates": 55,
+          "n_not_representable": 0,
+          "certificates": [],
+          "pass": true
+        },
+        {
+          "d": 4,
+          "k": 2,
+          "denom": 2,
+          "n_candidates": 85,
+          "n_not_representable": 0,
+          "certificates": [],
+          "pass": true
+        },
+        {
+          "d": 6,
+          "k": 1,
+          "denom": 2,
+          "n_candidates": 271,
+          "n_not_representable": 0,
+          "certificates": [],
+          "pass": true
+        },
+        {
+          "d": 6,
+          "k": 2,
+          "denom": 2,
+          "n_candidates": 1551,
+          "n_not_representable": 0,
+          "certificates": [],
+          "pass": true
+        },
+        {
+          "d": 6,
+          "k": 3,
+          "denom": 2,
+          "n_candidates": 1751,
+          "n_not_representable": 0,
+          "certificates": [],
+          "pass": true
+        }
+      ],
+      "all_pass": true,
+      "pass": true
+    },
+    "calibration": {
+      "d": 784,
+      "k": 128,
+      "n_samples": 2000,
+      "violations": {
+        "sum_q": 0,
+        "sup": 0,
+        "l1": 0,
+        "sign": 0,
+        "round_err": 0,
+        "feasible": 0
+      },
+      "max_round_err": 8.499394536731764e-06,
+      "bound_1_over_Q": 1.52587890625e-05,
+      "worst": null,
+      "zero_U_q_all_zero": true,
+      "QkU_bits": 53,
+      "int64_headroom_bits": 10,
+      "pass": true
+    },
+    "tracking": {
+      "n_steps": 64,
+      "k": 4,
+      "max_identity_violation": 0,
+      "final_norm_r": 2.1977019853694535,
+      "sqrt_2kn_bound": 22.627416997969522,
+      "refined_bound_uses_sum_2k_minus_znorm": 20.6374665438614,
+      "refined_bound_holds": true,
+      "bound_holds": true,
+      "tightness_ratio_r_over_refined": 0.10649088058840044,
+      "pass": true
+    },
+    "hand_example": {
+      "S-CUM": [
+        {
+          "W": [
+            1,
+            0,
+            0,
+            -1
+          ],
+          "mem": [
+            32768,
+            32768,
+            -32768,
+            -32768
+          ],
+          "action": [
+            1,
+            0,
+            0,
+            -1
+          ],
+          "dev_l2": 1.0
+        },
+        {
+          "W": [
+            2,
+            0,
+            0,
+            -2
+          ],
+          "mem": [
+            65536,
+            65536,
+            -65536,
+            -65536
+          ],
+          "action": [
+            1,
+            0,
+            0,
+            -1
+          ],
+          "dev_l2": 2.0
+        },
+        {
+          "W": [
+            3,
+            0,
+            0,
+            -3
+          ],
+          "mem": [
+            98304,
+            98304,
+            -98304,
+            -98304
+          ],
+          "action": [
+            1,
+            0,
+            0,
+            -1
+          ],
+          "dev_l2": 3.0
+        },
+        {
+          "W": [
+            4,
+            0,
+            0,
+            -4
+          ],
+          "mem": [
+            131072,
+            131072,
+            -131072,
+            -131072
+          ],
+          "action": [
+            1,
+            0,
+            0,
+            -1
+          ],
+          "dev_l2": 4.0
+        }
+      ],
+      "S-H2": [
+        {
+          "W": [
+            1,
+            0,
+            0,
+            -1
+          ],
+          "mem": [
+            -32768,
+            32768,
+            -32768,
+            32768
+          ],
+          "action": [
+            1,
+            0,
+            0,
+            -1
+          ],
+          "dev_l2": 1.0
+        },
+        {
+          "W": [
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "mem": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "action": [
+            0,
+            1,
+            -1,
+            0
+          ],
+          "dev_l2": 0.0
+        },
+        {
+          "W": [
+            2,
+            1,
+            -1,
+            -2
+          ],
+          "mem": [
+            -32768,
+            32768,
+            -32768,
+            32768
+          ],
+          "action": [
+            1,
+            0,
+            0,
+            -1
+          ],
+          "dev_l2": 1.0
+        },
+        {
+          "W": [
+            2,
+            2,
+            -2,
+            -2
+          ],
+          "mem": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "action": [
+            0,
+            1,
+            -1,
+            0
+          ],
+          "dev_l2": 0.0
+        }
+      ],
+      "assertions": {
+        "S-CUM_W_is_(n,0,0,-n)": true,
+        "S-H2_alternates_pairs": true
+      },
+      "pass": true
+    },
+    "h2_interface_identity": {
+      "n_steps": 32,
+      "n_W_diff": 0,
+      "n_mem_diff": 0,
+      "n_steps_where_calibrate_q_equals_U_at_Q1": 0,
+      "note": "扣除使用实际执行 ΔW；Q=1 且标定恒等时与原 apply_H2 逐步相同。真实投票下 D>>1，q 与 U 按设计不同，不得读成 S-H2 == H2",
+      "pass": true
+    },
+    "drop_then_subtract_actual": {
+      "cases": {
+        "no_bound_hit": {
+          "bound": 5,
+          "n_proposed_free": 2,
+          "n_pairs_ok": 2,
+          "n_dropped": 0,
+          "dW_rowsum": 0,
+          "mem_rowsum": 0,
+          "identity_R_equals_sumq_minus_Q_deltaW": true
+        },
+        "plus_saturated": {
+          "bound": 5,
+          "n_proposed_free": 2,
+          "n_pairs_ok": 1,
+          "n_dropped": 1,
+          "dW_rowsum": 0,
+          "mem_rowsum": 0,
+          "identity_R_equals_sumq_minus_Q_deltaW": true
+        },
+        "minus_saturated": {
+          "bound": 5,
+          "n_proposed_free": 2,
+          "n_pairs_ok": 2,
+          "n_dropped": 0,
+          "dW_rowsum": 0,
+          "mem_rowsum": 0,
+          "identity_R_equals_sumq_minus_Q_deltaW": true
+        }
+      },
+      "identity_violated_when_subtracting_proposed": true,
+      "pass": true
+    },
+    "segmented_commit": {
+      "per_method": {
+        "S-CUM": {
+          "W_equal": true,
+          "mem_equal": true,
+          "row_sum_zero": true
+        },
+        "S-H2": {
+          "W_equal": true,
+          "mem_equal": true,
+          "row_sum_zero": true
+        }
+      },
+      "pass": true
+    },
+    "resume": {
+      "per_method": {
+        "S-CUM_rowwise": {},
+        "S-CUM": {
+          "W_equal": true,
+          "mem_equal": true,
+          "seen_equal": true,
+          "rowwise_W_equal": true,
+          "rowwise_mem_equal": true
+        },
+        "S-H2_rowwise": {},
+        "S-H2": {
+          "W_equal": true,
+          "mem_equal": true,
+          "seen_equal": true,
+          "rowwise_W_equal": true,
+          "rowwise_mem_equal": true
+        }
+      },
+      "pass": true
+    },
+    "no_test_data": {
+      "forbidden_tokens_found": [],
+      "pass": true
+    },
+    "edge_cases": {
+      "cases": {
+        "U_zero_q_zero": true,
+        "spike_sum_zero": true,
+        "spike_l1_ok": true,
+        "heavy_tail_l1_ok": true,
+        "heavy_tail_sum_zero": true,
+        "inactive_row_no_action": true,
+        "inactive_row_mem_zero": true,
+        "one_active_row": true,
+        "bound_blocked_pair_counted": true,
+        "bound_blocked_partial_execution": true,
+        "bound_blocked_updates_nonzero": true,
+        "bound_case_rowsum_preserved": true,
+        "bound_case_identity_holds": true,
+        "int64_ok_for_QkUmax": true,
+        "bits_needed_QkUmax": 48
+      },
+      "pass": true
+    }
+  }
+}

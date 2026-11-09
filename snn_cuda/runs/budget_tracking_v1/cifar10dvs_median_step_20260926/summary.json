@@ -1,0 +1,34 @@
+{
+  "schema": "cifar10dvs-median-step-v1",
+  "complete": true,
+  "validation_only": true,
+  "protocol_sha256": "90ed3388f45879c586358ddcc74e41438315f0d049cc6dafee498c8485756434",
+  "step": 13,
+  "rows": {
+    "101": {
+      "baseline_accuracy": 0.18444444444444444,
+      "equal_pairs": 0.18444444444444444,
+      "equal_pairs_correct": 166,
+      "equal_absolute": 0.1922222222222222,
+      "equal_absolute_correct": 173
+    },
+    "211": {
+      "baseline_accuracy": 0.20333333333333334,
+      "equal_pairs": 0.20333333333333334,
+      "equal_pairs_correct": 183,
+      "equal_absolute": 0.2011111111111111,
+      "equal_absolute_correct": 181
+    },
+    "307": {
+      "baseline_accuracy": 0.20777777777777778,
+      "equal_pairs": 0.20777777777777778,
+      "equal_pairs_correct": 187,
+      "equal_absolute": 0.1922222222222222,
+      "equal_absolute_correct": 173
+    }
+  },
+  "equal_pair_exact_prediction_match": true,
+  "mean_baseline": 0.19851851851851854,
+  "mean_equal_absolute": 0.19518518518518516,
+  "note": "Amplitude counterfactual; not an admissible unit-step TC-CRP method"
+}
