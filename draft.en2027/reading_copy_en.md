@@ -1,6 +1,6 @@
 # TC-CRP: Budgeted Integer Learning through Zero-Sum Weight Transfers
 
-English reading copy (22 pages). Formulas and tables lose their layout here; use the PDF for the authoritative version.
+English reading copy (32 pages). Formulas and tables lose their layout here; use the PDF for the authoritative version.
 
 ## Page 1
 
@@ -47,23 +47,25 @@ addresses non-ideal pulse responses in resistive devices (Karimireddy et al., 20
 2025; Wu et al., 2026). These advances motivate a further question when integer unit steps, row
 conservation and a cumulative write limit are required together: how should a learning signal select
 useful parameter changes while satisfying all three requirements throughout training?
-To address these issues, we introduce TC-CRP, a supervised learning rule that allocates a ﬁnite
-write allowance through zero-sum integer weight transfers. We study a classiﬁer that reads integer
-ﬁrst-spike latencies and assigns classes with linear scores. Its elementary update adds one to one
-coordinate and subtracts one from another in the same weight row, preserving the row sum at a
-cost of two unit writes. The rule admits a pair only when both coordinates remain within bounds
-and the remaining budget covers the complete transfer. This construction makes the modiﬁcation
-cost controllable at every update: even a later reversal consumes additional writes, so the budget
+To address these issues, we introduce Task-driven Competition for Constrained Redistribution of
+Parameters (TC-CRP), a supervised learning rule that allocates a ﬁnite write allowance through
+zero-sum integer weight transfers. In the primary setting, we study a classiﬁer that reads integer ﬁrst-
+spike latencies and assigns classes with linear scores, and we further probe preliminary two-layer
+extensions and constrained readouts atop frozen conventional features in Appendix K. Its elementary
+update adds one to one coordinate and subtracts one from another in the same weight row, preserving
+the row sum at a cost of two unit writes. The rule admits a pair only when both coordinates remain
 1
 
 ## Page 2
 
 Under review as a conference paper at ICLR 2027
-accounts for the full learning history. By preserving valid weights at each update, this construction
-also removes the need for a separate corrective update. The guarantee applies along the learning
-trajectory, where each completed update must remain usable for the next decision. Because the
-resource constraint applies to the sequence of modiﬁcations, enforcing it requires the write history
-alongside the ﬁnal weights.
+within bounds and the remaining budget covers the complete transfer. This construction makes the
+modiﬁcation cost controllable at every update: even a later reversal consumes additional writes, so
+the budget accounts for the full learning history. By preserving valid weights at each update, this
+construction also removes the need for a separate corrective update. The guarantee applies along
+the learning trajectory, where each completed update must remain usable for the next decision.
+Because the resource constraint applies to the sequence of modiﬁcations, enforcing it requires the
+write history alongside the ﬁnal weights.
 Within this write allowance, TC-CRP uses class-discriminative votes to choose which coordinates
 to modify. When the true class fails to beat its strongest competitor, the input contributes positively
 to the true-class row and negatively to the competing row; aggregated votes then rank coordinates
@@ -94,10 +96,14 @@ We evaluate these choices through matched-write classiﬁcation comparisons and 
 update selection and memory (Section 5). At the ﬁxed terminal write count, A exceeds the speciﬁed
 random-coordinate control by 76.554 percentage points on MNIST and 66.620 on Fashion-MNIST,
 demonstrating the value of directional selection. Memory variants attain higher mean accuracy than
-A on both primary image tasks, on DVS128 Gesture and on N-MNIST; the primary simultaneous
-intervals for the image-task gains include zero. Shared-vote experiments further isolate how exe-
-cution subtraction changes action trajectories, showing how the memory rules redirect subsequent
-writes.
+A on both primary image tasks, on DVS128 Gesture and on N-MNIST; the primary simultane-
+ous intervals for the image-task gains include zero. Shared-vote experiments further isolate how
+execution subtraction changes action trajectories, showing how the memory rules redirect subse-
+quent writes. Additional experiments in Appendices J–L benchmark TC-CRP at matched cumula-
+tive writes against adapted Manhattan sign updates, threshold-triggered residual accumulation, and
+budgeted integer S4NN, isolate row conservation via an unpaired ±1 ablation, probe two-layer pro-
+totypes and frozen-feature CIFAR10-DVS readouts, and quantify persistent training memory and
+software runtime.
 Our contributions are threefold.
 • Learning with a controllable write cost.
 TC-CRP allocates a ﬁnite parameter-
@@ -106,72 +112,68 @@ lative limit throughout training (Section 3).
 • Constraint-preserving, directed updates. Complete pairs retain integer weights, row bal-
 ance and bounds; ranked selection has an exact alignment objective under full unobstructed
 execution (Section 4).
-• Evidence on direction and memory. Matched-write comparisons and shared-vote tests
-establish the role of directional selection and isolate how historical demand and executed
-actions shape subsequent updates (Section 5).
-2
-RELATED WORK
-Class-discriminative updates. The max-score update of Crammer and Singer adds x to the true
-class and subtracts x from the highest-scoring wrong class (Crammer & Singer, 2003). Our super-
-vised vote follows that direction. We freeze weights within a batch, aggregate votes, and pass the
+• Evidence on direction, memory, and scope. Matched-write comparisons (both internal
+and against adapted external rules), shared-vote tests, unpaired ±1 ablations, and prelimi-
+nary multilayer and frozen-feature probes establish the role of directional selection, isolate
 2
 
 ## Page 3
 
 Under review as a conference paper at ICLR 2027
+how historical demand and executed actions shape subsequent updates, and delineate cur-
+rent scope, storage, and scaling trade-offs (Section 5; Appendices J–L).
+2
+RELATED WORK
+Class-discriminative updates. The max-score update of Crammer and Singer adds x to the true
+class and subtracts x from the highest-scoring wrong class (Crammer & Singer, 2003). Our super-
+vised vote follows that direction. We freeze weights within a batch, aggregate votes, and pass the
 result through a row-wise zero-sum integer unit executor. The analysis therefore addresses batch
 aggregation, a ﬁxed quota and a history of budget truncation.
 Discrete updates and error feedback. signSGD compresses communication by transmitting gra-
-dient signs (Bernstein et al., 2018), and NITRO-D combines local error signals with IntegerSGD for
-integer CNNs (Pirillo et al., 2025). These methods address representation and communication. Our
-action-selection problem couples integer unit steps, a zero row sum and a bound on historical writes;
-a compressed update still needs an execution rule when these three requirements apply together.
+dient signs (Bernstein et al., 2018), coarse-grain Manhattan updates apply ﬁxed-magnitude sign
+steps to memristive crossbars (Prezioso et al., 2015), and NITRO-D combines local error signals
+with IntegerSGD for integer CNNs (Pirillo et al., 2025). These methods address representation,
+pulse granularity, and communication. Our action-selection problem couples integer unit steps, a
+zero row sum and a bound on historical writes; a compressed or sign-based update still needs an
+execution rule when these three requirements apply together.
 Error feedback stores compression error for later updates (Karimireddy et al., 2019); sparsiﬁed SGD
-with memory explicitly accumulates and subtracts transmitted updates (Stich et al., 2018). Safe-
-EF addresses non-smooth constrained optimisation (Islamov et al., 2025), and dual averaging has
-been combined with EControl for composite objectives (Gao et al., 2025). Error diffusion compen-
-sates requested-versus-implemented setpoints in discrete-time control (Bernstein et al., 2016), while
-residual learning has been studied for pulse-updated resistive devices with limited response granu-
-larity (Wu et al., 2026). We examine accumulation and subtraction within an executor with paired
-zero-sum unit actions, a V̸ = 0 gate, bound-induced dropping and a run-wide budget preﬁx. CUM
-isolates accumulation from execution subtraction; the resulting analysis concerns this action set and
-its budget.
+with memory explicitly accumulates and subtracts transmitted updates (Stich et al., 2018). In com-
+putational memory, mixed-precision training accumulates updates in high precision and programs
+the resistive device only when the residual crosses a magnitude threshold (Nandakumar et al., 2020).
+Safe-EF addresses non-smooth constrained optimisation (Islamov et al., 2025), and dual averaging
+has been combined with EControl for composite objectives (Gao et al., 2025). Error diffusion com-
+pensates requested-versus-implemented setpoints in discrete-time control (Bernstein et al., 2016),
+while residual learning has been studied for pulse-updated resistive devices with limited response
+granularity (Wu et al., 2026). We examine accumulation and subtraction within an executor with
+paired zero-sum unit actions, a V̸ = 0 gate, bound-induced dropping and a run-wide budget preﬁx.
+CUM isolates accumulation from execution subtraction; the resulting analysis concerns this action
+set and its budget, and Appendix J compares TC-CRP against adapted Manhattan and threshold-
+accumulation rules at matched cumulative writes.
 Temporal coding and event learning. EventProp computes exact gradients with the adjoint method
-and jump conditions (Wunderlich & Pehle, 2021). We form integer inputs from ﬁrst-spike or ﬁrst-
-event latencies and decide with a single linear score layer, concentrating the study on restricted
-weight learning. In the DVS Gesture experiment (Amir et al., 2017), each pooled channel contributes
-its ﬁrst event within the ﬁrst second. The task tests this compressed latency representation and its
-weight updates.
+and jump conditions (Wunderlich & Pehle, 2021), while S4NN trains multilayer single-spike net-
+works via temporal backpropagation (Kheradpisheh & Masquelier, 2020). Our primary evaluation
+forms integer inputs from ﬁrst-spike or ﬁrst-event latencies and decides with a linear score layer,
+concentrating the study on restricted weight learning; Appendices J–K additionally test a budgeted
+integer S4NN adaptation, two-layer prototypes, and constrained readouts on frozen conventional
+features (analogous in workﬂow to edge readout adaptation (BrainChip Inc., 2026)). In the DVS
+Gesture experiment (Amir et al., 2017), each pooled channel contributes its ﬁrst event within the
+ﬁrst second. The task tests this compressed latency representation and its weight updates.
 Integer training in spiking networks. I-LIF uses integer-valued training activations and spike-
 driven inference (Luo et al., 2024); full-integer online training also addresses convolutional and
 recurrent SNNs (Gomez & Tang, 2025). Integer representation determines numerical values, while
 a historical unit-modiﬁcation budget accounts for executed changes. NeuroTrain surveys training
 signals and locality in SNNs (Caviglia et al., 2026). Our writes stay within a row; vote formation
 uses labels and competing-class scores, and action selection sorts coordinates within that row.
-Cost accounting. The budget J counts committed unit writes, while recorded wall-clock time is
-reported separately. Hardware energy depends on implementation and activity: an analytical com-
-parison of rate-coded SNN inference with quantised networks ﬁnds advantages only in particular
-spike-rate and time-window regimes once data movement is counted (Yan et al., 2026). Our experi-
-ments measure the write count and elapsed time.
+Cost accounting. The budget J counts committed unit writes, while recorded wall-clock time
+is reported separately. Hardware energy depends on implementation and activity: an analytical
+comparison of rate-coded SNN inference with quantised networks ﬁnds advantages only in partic-
+ular spike-rate and time-window regimes once data movement is counted (Yan et al., 2026). Our
+experiments measure the write count and elapsed time, alongside block writeback locality, write
+concentration, and host CPU+GPU platform energy in Appendix L.
 TC-CRP brings class-discriminative votes and historical priorities into one explicitly budgeted ac-
 tion sequence. The executor preserves feasibility at every complete commit and gives each selected
 transfer a known write cost. Ranked selection supplies an exact per-row objective under full un-
 obstructed execution, and shared-vote experiments isolate how execution subtraction changes the
-trajectory. This organisation connects learning signals to the actions a constrained parameter store
-is allowed to execute, while letting the experiments identify which choices improve classiﬁcation.
-3
-PROBLEM SETUP AND TC-CRP
-Figure 1 connects class-discriminative votes, coordinate ranking and paired weight transfers, with
-optional memory supplying priorities across batches.
-3.1
-PARAMETERS, DECISION RULE, AND COST
-Let a sample be (xi, yi) with xi ∈Zd and yi ∈{1, . . . , C}. The model is a single linear layer:
-W ∈ZC×d starts from W0 = 0, every row satisﬁes 1⊤Wc = 0, and |Wcj| ≤Bw. Prediction
-takes the unique maximum of W ⊤
-c xi, counting a tied maximum as an error. TTFS encodes the input
-latencies; the classiﬁer reads linear scores.
-Each action adds one to one coordinate and subtracts one from another coordinate in the same
-row. Training cost is J = 2Npair, where Npair is the number of complete pairs committed in the
 3
 
 ## Page 4
@@ -183,6 +185,22 @@ increment and one decrement each. The executor checks both endpoints and the rem
 before committing a pair. Bound dropping (1) and budget-preﬁx truncation (2) determine which
 proposals survive. The dashed edge traces the effect of committed updates on subsequent votes; the
 grey block shows optional cross-batch memory.
+trajectory. This organisation connects learning signals to the actions a constrained parameter store
+is allowed to execute, while letting the experiments identify which choices improve classiﬁcation.
+3
+PROBLEM SETUP AND TC-CRP
+Figure 1 connects class-discriminative votes, coordinate ranking and paired weight transfers, with
+optional memory supplying priorities across batches.
+3.1
+PARAMETERS, DECISION RULE, AND COST
+Let a sample be (xi, yi) with xi ∈Zd and yi ∈{1, . . . , C}. In the core formulation, the model is
+a single linear layer: W ∈ZC×d starts from W0 = 0, every row satisﬁes 1⊤Wc = 0, and |Wcj| ≤
+Bw; Appendix K additionally probes two-layer prototypes and frozen-frontend linear readouts under
+the same cumulative write ledger. Prediction takes the unique maximum of W ⊤
+c xi, counting a tied
+maximum as an error. TTFS encodes the input latencies; the classiﬁer reads linear scores.
+Each action adds one to one coordinate and subtracts one from another coordinate in the same
+row. Training cost is J = 2Npair, where Npair is the number of complete pairs committed in the
 history, and the even total budget is B. This counts every weight unit modiﬁcation, including writes
 later cancelled by a reverse modiﬁcation. Row-sum conservation allows the weight L1 norm to
 grow: (0, 0) →(1, −1) keeps the row sum and increases L1. Algebraic row sum, terminal weight
@@ -207,6 +225,11 @@ Ties between competing classes take the smallest class index. The memoryless A r
 CUM and H2 set f
 Mt = Mt−1 + Ut and gt = f
 Mt. Only rows with Vt,c̸ = 0 act: the coordinates are
+4
+
+## Page 5
+
+Under review as a conference paper at ICLR 2027
 sorted by g in descending order, with equal values ordered by ascending index, to give πc, and the
 rule proposes
 (pcℓ, ncℓ) = (πc,ℓ, πc,d−k+ℓ),
@@ -233,11 +256,6 @@ Mt of that batch together with the modiﬁcations committed so far.
 THE THREE RULES AND EXECUTION SEMANTICS
 A is the memoryless default rule of the framework. Its ranking may use either V or U, because
 (2) only rescales a row by a positive factor and shifts it by a constant, which leaves the coordinate
-4
-
-## Page 5
-
-Under review as a conference paper at ICLR 2027
 order unchanged. CUM and H2 rank by their own historical memory, and the subtraction in H2 can
 change the relative priority of the next batch and, through W, the future votes. The two rules may
 therefore commit different actions and, in free training, receive different subsequent signals.
@@ -273,6 +291,11 @@ Pk(g) ∈arg
 max
 δ∈{−1,0,1}d, 1⊤δ=0, ∥δ∥1≤2k g⊤δ.
 (5)
+5
+
+## Page 6
+
+Under review as a conference paper at ICLR 2027
 Moving a positive endpoint to a larger g and a negative endpoint to a smaller g weakly increases the
 objective; with k ≤d/2, ﬁlling up to k pairs does likewise. The statement holds for A’s current-
 batch signal and for the respective memory signals of CUM and H2. On the action set with exactly k
@@ -292,11 +315,6 @@ The identity follows by induction: starting a batch adds the same U to D and to 
 every committed action adds δ to W and subtracts δ from H2 memory. Each identity refers to its
 own training trajectory, whose accumulated demand D can differ between CUM and H2. Thus
 subtraction has an exact ledger interpretation; its classiﬁcation effect is measured separately.
-5
-
-## Page 6
-
-Under review as a conference paper at ICLR 2027
 5
 EXPERIMENTS
 5.1
@@ -321,35 +339,18 @@ The inherited cache provides a pool of 59000 samples; each seed then splits it i
 and 5900 validation samples, with a test set of 10000. The ﬁve seeds are 101, 211, 307, 401 and
 503, and they change both the split and the training order, while initialisation stays at zero. Within a
 seed the three methods share the split and the order-generation rule.
-The pre-speciﬁed validation points are J = 3187200, 6374400 and 12748800. The primary result
-uses the ﬁxed test endpoint at the largest J; all 30 training cells reached it, and each was tested once
-after training. The test set was also used in earlier work of this project, so the results are comparisons
-under a ﬁxed protocol.
+With Ntrain = 53,100 and batch size 128 (⌈Ntrain/128⌉= 415 batches per pass), one pass has
+maximum theoretical write capacity 2kC⌈Ntrain/128⌉= 1,062,400. The pre-speciﬁed validation
+points are multipliers q ∈{3, 6, 12} of this capacity, J = 3187200, 6374400 and 12748800; these
+measure capacity multiples rather than actual epochs, since inactive rows alter batch progression.
+The primary result uses the ﬁxed test endpoint at the largest J; all 30 training cells reached it, and
+each was tested once after training. The test set was also used in earlier work of this project, so the
+results are comparisons under a ﬁxed protocol.
 An equal J matches the number of committed weight-unit modiﬁcations. Active rows and legal
 pairs vary across rules, so sample exposure and computation vary by the time each reaches that
 endpoint (Appendix C).
-5.2
-BUDGET VALIDITY AND CAPACITY AUDIT
-Because the bound is part of the model, we also audited the saved weights of all 99 endpoints
-(90 image validation checkpoints from three arms, ﬁve seeds and three budget points, plus 9 event
-endpoints). The conﬁgured bound is Bw = 109. The largest absolute weight anywhere is 5467
-on the image tasks and 61 on the event task, which is 5.5 × 10−6 and 6.1 × 10−8 of the bound
-respectively; no coordinate reaches the bound in any saved state, and every row sum is exactly zero.
-A run-wide argument complements the snapshots: each started batch changes any coordinate by at
-most one unit, and the maximum recorded batch counts are 5554 for images and 66 for events. With
-resumption protected against recommitting a batch by the core’s synthetic checks, the conﬁgured
-bound stays inactive in these runs. Appendix E.3 separately evaluates binding bounds.
-The same audit recomputed all 90 existing validation points from saved predictions and labels. Ap-
-pendix C reports the curve. Memory rules have a positive mean advantage over A at all three points,
-with a shrinking gap. The H2-versus-CUM ordering reverses between tasks at the largest point
-(−0.410, −0.146 and +0.512 pp on MNIST against +1.315, +0.397 and −1.169 pp on Fashion-
-MNIST). The ﬁxed test endpoint remains the primary comparison.
-Appendix E tests selection temperature, CIFAR-10 inputs, smaller weight bounds, new seeds, larger
-write budgets and the less restricted H1 rule. Five fresh seeds give CUM−A differences of +0.532
-and +2.342 pp, with descriptive 95% intervals excluding zero. On CIFAR-10, mean accuracy is
-17.38% for A, 16.15% for CUM and 16.53% for H2. Smaller bounds preserve feasibility while the
-beneﬁt of subtraction varies with conﬁguration. The temperature study probes cumulative memory,
-and H1 supplies an unpaired capability reference.
+Beyond these primary comparisons, Appendix E tests selection temperature, CIFAR-10 inputs,
+smaller weight bounds, new seeds, larger write budgets and the less restricted H1 rule. Five fresh
 6
 
 ## Page 7
@@ -378,23 +379,30 @@ Fashion-MNIST
 +66.620
 5.914
 [57.375, 75.865]
-Table 2: Mechanical comparison under a shared exogenous V . “Different steps” means that the
-weights or the pair list differ at that step; it does not mean that all components of the 31 states differ.
-Task
-Batches
-First step
-Differing steps
-Terminal L1 difference
-MNIST
-32
-identical
-31/32
-4008
-Fashion-MNIST
-32
-identical
-31/32
-604
+seeds give CUM−A differences of +0.532 and +2.342 pp, with descriptive 95% intervals exclud-
+ing zero. On CIFAR-10, mean accuracy is 17.38% for A, 16.15% for CUM and 16.53% for H2.
+Smaller bounds preserve feasibility while the beneﬁt of subtraction varies with conﬁguration. The
+temperature study probes cumulative memory, and H1 supplies an unpaired capability reference.
+5.2
+BUDGET VALIDITY AND CAPACITY AUDIT
+Because the bound is part of the model, we also audited the saved weights of all 99 endpoints
+(90 image validation checkpoints from three arms, ﬁve seeds and three budget points, plus 9 event
+endpoints). The conﬁgured bound is Bw = 109, chosen in the primary runs to isolate priority-
+allocation behaviour without endpoint saturation. The largest absolute weight anywhere is 5467
+on the image tasks and 61 on the event task, which is 5.5 × 10−6 and 6.1 × 10−8 of the bound
+respectively; no coordinate reaches the bound in any saved state, and every row sum is exactly zero.
+A run-wide argument complements the snapshots: each started batch changes any coordinate by at
+most one unit, and the maximum recorded batch counts are 5554 for images and 66 for events. With
+resumption protected against recommitting a batch by the core’s synthetic checks, the conﬁgured
+bound stays inactive in these runs. Appendix E.3 separately evaluates binding bounds (Table 14):
+at Bw = 16 and J = 320,000, MNIST A/CUM/H2 reach 85.56%/86.44%/86.39% (three-seed test
+means) while rejecting 45.1%/90.6%/90.7% of proposed pairs at the bound, with all 54 grid runs
+reaching their budgets and preserving exact zero row sums.
+The same audit recomputed all 90 existing validation points from saved predictions and labels. Ap-
+pendix C reports the curve. Memory rules have a positive mean advantage over A at all three points,
+with a shrinking gap. The H2-versus-CUM ordering reverses between tasks at the largest point
+(−0.410, −0.146 and +0.512 pp on MNIST against +1.315, +0.397 and −1.169 pp on Fashion-
+MNIST). The ﬁxed test endpoint remains the primary comparison.
 5.3
 RANDOM-PAIRING CONTROL
 RAND changes A’s coordinate selection while retaining its vote-generation rule, V̸ = 0 gate, bound
@@ -414,28 +422,28 @@ epochs), compared with A’s mean traversals of 685507.2 and 659702.4 on the two
 matches committed modiﬁcations while exposing the policies to different sample counts. Some
 RAND cells score below 10%. The control was designed after A’s results were known; the six
 primary memory contrasts retain their original protocol.
-5.4
-SHARED VOTES: THE MECHANICAL EFFECT OF SUBTRACTION
-We feed CUM and H2 the same 32-batch vote sequence generated by A with seed 2026. Each task
-uses one sequence of 128-sample batches. Holding V ﬁxed isolates changes in actions and parameter
-states caused by the memory update. Table 2 isolates the mechanical effect of subtraction: identical
-vote inputs and pair counts lead CUM and H2 to different terminal states. Both commit 40832 pairs,
-or J = 81664, on each task. The shared-vote replay therefore establishes a difference in executed
-trajectories, while the free-training experiments assess classiﬁcation.
-5.5
-MEMORY UNDER AN EQUAL WRITE BUDGET
-At the ﬁxed endpoint J = 12,748,800, both memory rules have higher mean accuracy than A on
-both image tasks: CUM−A is +0.342 pp on MNIST and +3.066 pp on Fashion-MNIST, and H2−A
-is +0.764 and +1.870 pp. The four primary simultaneous intervals include zero, while H2−CUM
-changes sign across tasks (+0.422 and −1.196 pp). Appendix C reports the full panel (Table 4)
-and per-seed differences (Figure 2). Five fresh seeds in Appendix E.4 add descriptive CUM−A
-intervals that exclude zero. Together, these results show a task-dependent mean beneﬁt of memory
-and continuing uncertainty under the primary simultaneous analysis.
 7
 
 ## Page 8
 
 Under review as a conference paper at ICLR 2027
+Table 2: Mechanical comparison under a shared exogenous V . “Different steps” means that the
+weights or the pair list differ at that step; it does not mean that all components of the 31 states differ.
+Task
+Batches
+First step
+Differing steps
+Terminal L1 difference
+MNIST
+32
+identical
+31/32
+4008
+Fashion-MNIST
+32
+identical
+31/32
+604
 Table 3: Test accuracy at the ﬁxed endpoint: mean ± sample standard deviation across ﬁve seeds
 (%). MNIST and Fashion-MNIST are image tasks at J = 12,748,800. N-MNIST is an event task
 with d = 2312, evaluated at its own reachable endpoint J = 14,407,680.
@@ -455,6 +463,23 @@ H2
 88.876 ± 0.546
 78.102 ± 0.954
 87.82 ± 0.30
+5.4
+SHARED VOTES: THE MECHANICAL EFFECT OF SUBTRACTION
+We feed CUM and H2 the same 32-batch vote sequence generated by A with seed 2026. Each task
+uses one sequence of 128-sample batches. Holding V ﬁxed isolates changes in actions and parameter
+states caused by the memory update. Table 2 isolates the mechanical effect of subtraction: identical
+vote inputs and pair counts lead CUM and H2 to different terminal states. Both commit 40832 pairs,
+or J = 81664, on each task. The shared-vote replay therefore establishes a difference in executed
+trajectories, while the free-training experiments assess classiﬁcation.
+5.5
+MEMORY UNDER AN EQUAL WRITE BUDGET
+At the ﬁxed endpoint J = 12,748,800, both memory rules have higher mean accuracy than A on
+both image tasks: CUM−A is +0.342 pp on MNIST and +3.066 pp on Fashion-MNIST, and H2−A
+is +0.764 and +1.870 pp. The four primary simultaneous intervals include zero, while H2−CUM
+changes sign across tasks (+0.422 and −1.196 pp). Appendix C reports the full panel (Table 4)
+and per-seed differences (Figure 2). Five fresh seeds in Appendix E.4 add descriptive CUM−A
+intervals that exclude zero. Together, these results show a task-dependent mean beneﬁt of memory
+and continuing uncertainty under the primary simultaneous analysis.
 Table 3 adds N-MNIST, an event task evaluated under the same restricted action set at its own reach-
 able endpoint J = 14,407,680. Every contrast excludes zero there: CUM−A is +10.17 pp with a
 descriptive interval of [8.33, 12.01], H2−A is +10.92 pp [9.45, 12.39], and H2−CUM is +0.75 pp
@@ -475,6 +500,11 @@ rule and a multiclass perceptron. It covers two tasks and three seeds (2026, 1, 
 share features, seed-speciﬁc splits, the unique-maximum decision rule and a single layer with 7840
 parameters. The metric is best validation accuracy within 20 epochs, with 20 validation evaluations
 and zero test evaluations per cell. Historical modiﬁcation counts vary across methods.
+8
+
+## Page 9
+
+Under review as a conference paper at ICLR 2027
 The three-seed means are listed in Appendix F. The zero-sum ﬂoating-point linear reference reaches
 90.22 on MNIST and 82.80 on Fashion-MNIST, and the multiclass perceptron reaches 90.45 and
 84.26. Both exceed the three unit-pairing rules (A 87.98 and 78.69, CUM 88.61 and 81.16, H2
@@ -482,78 +512,117 @@ The three-seed means are listed in Appendix F. The zero-sum ﬂoating-point line
 its weight rows. The panel locates TC-CRP among same-feature alternatives; its different update
 magnitudes, execution rules and write costs motivate the ﬁxed-J analysis of the proposed mecha-
 nism. The calibrated variants, which separate target construction from tracking and classiﬁcation,
-are analysed in Appendix I.
+are analysed in Appendix I; write-matched external comparisons, tight-bound audits, and latency-
+offset probes appear in Appendix J, multilayer and frozen-frontend probes in Appendix K, and
+persistent storage, writeback locality, runtime, and platform energy in Appendix L.
 6
 DISCUSSION AND CONCLUSION
 TC-CRP makes the write allowance an operational part of supervised learning. Each accepted pair
-changes two integer coordinates, preserves their row sum and has a known cost in the cumulative
-ledger. Bounding and budget checks precede commitment, so every completed update keeps the
-model inside its execution constraints. Ranked selection then directs the available transfers accord-
-ing to the learning signal, with an exact per-row alignment result under full unobstructed execution.
-Directional ranking improves accuracy against RAND at equal J, supporting the use of the learn-
-ing signal to allocate limited writes. Cumulative memory and execution subtraction retain the same
-feasible actions while changing their future priorities. Shared-vote experiments verify that subtrac-
-tion changes trajectories, and ﬁxed-budget classiﬁcation comparisons measure the resulting task-
-dependent effects. These results give a concrete framework for studying how a restricted sequence
-of parameter writes can support learning.
-Scope and outlook. The established cost guarantee concerns logical unit writes; the current im-
-plementation also performs scoring, voting and sorting, and no hardware energy or general speed
-8
-
-## Page 9
-
-Under review as a conference paper at ICLR 2027
-advantage has been measured. Signed row balance is a modelling choice for the encoded-input
-score invariant, and a logical pair does not establish physical atomicity on a device. Bound blocking
-and budget preﬁxes retain feasibility but delimit the alignment optimum. The primary intervals do
-not establish consistent additional accuracy gains from execution subtraction, and calibration di-
-agnostics show that closer target tracking need not improve classiﬁcation. The present ﬁrst-event
-linear readout and small event-seed set motivate further work on richer representations, broader task
-coverage, hardware measurement and selectors that adapt to binding bounds and remaining budgets.
-The central outcome is a learning rule in which the permitted cost of parameter modiﬁcation is
-explicit and enforceable throughout training. TC-CRP speciﬁes the legal action, accounts for every
-committed write and uses supervised priorities to choose where that allowance goes. This provides
-a basis for developing learners whose adaptation must operate within a prescribed write budget.
-AI USAGE STATEMENT
-Generative AI tools and coding agents assisted implementation, experimental design, literature re-
-trieval, mathematical analysis, record checking, interpretation, drafting, translation, typesetting and
-ﬁgure-generation code. They also executed authorized experiment scripts and helped recompute
-statistics from saved outputs. Reported empirical measurements derive from recorded program out-
-puts and datasets; this revision preserves the historical raw measurements. The authors reviewed the
-code, evidence, claims and citations and retain responsibility for the submitted content.
-ETHICS STATEMENT
-This work studies constrained learning on public benchmark datasets (MNIST, Fashion-MNIST,
-CIFAR-10, DVS128 Gesture and N-MNIST). The study uses existing recordings of human gestures
-under the published DVS128 Gesture protocol and involves no deployment. Small samples and
-protocol changes call for care when interpreting accuracy differences. We report the budget J as a
-count of committed unit writes and wall-clock time as a separate measurement.
-REPRODUCIBILITY STATEMENT
-The algorithm is fully deﬁned by (1)–(4) together with the gate, the dropping rule, the commit
-order and the resumption rule; Appendices A–B give the proofs, counterexamples, encodings, splits
-and arithmetic conditions. Fixed protocols, source snapshots, per-cell records, checkpoint hashes
-and the audit entries are listed in Appendix D. Synthetic CPU checks cover the invariants, the bound
-dropping, the budget preﬁx, the resumption semantics and the arithmetic guards. The primary image
-comparison uses ﬁve seeds with a shared split per seed, a single ﬁxed test endpoint and one test
-evaluation per cell; the event supplement and the nearest-neighbour panel follow their own frozen
-protocols and are reported separately.
-The accompanying release supplies route-B source, synthetic checks, summary records and cali-
-bration evidence. Together with the paper, the released core speciﬁes the algorithm; each reported
-number traces to a per-cell record and checkpoint hash, and the synthetic CPU checks run with the
-supplied inputs. Datasets, checkpoints and saved predictions remain in the project archive. The
-README documents a portable-loader hash mismatch with the historical training gate that affects
-end-to-end reproduction of the reported accuracies.
-REFERENCES
-Arnon Amir, Brian Taba, David Berg, Timothy Melano, Jeffrey McKinstry, Carmelo Di Nolfo,
-Tapan Nayak, Alexander Andreopoulos, Guillaume Garreau, Marcela Mendoza, Jeff Kusnitz,
-Michael Debole, Steve Esser, Tobi Delbruck, Myron Flickner, and Dharmendra Modha. A low
-power, fully event-based gesture recognition system. In IEEE Conference on Computer Vision
-and Pattern Recognition, pp. 7243–7252, 2017. URL https://openaccess.thecvf.co
-m/content_cvpr_2017/html/Amir_A_Low_Power_CVPR_2017_paper.html.
+changes two integer coordinates, preserves their row sum, and records a ﬁxed cost in the cumulative
+ledger. Bounding and budget checks precede commitment so every completed step keeps the model
+inside its execution constraints, while ranked selection directs feasible transfers along the learning
+signal with an exact per-row alignment result under unobstructed execution.
+Across tasks, directional ranking consistently outperforms random pairing at equal write counts,
+conﬁrming that supervised priorities allocate a ﬁnite budget productively. Cumulative memory and
+execution subtraction alter update trajectories and raise mean accuracy in several settings, though
+their classiﬁcation beneﬁt depends on the task and tighter demand tracking does not guarantee higher
+accuracy (Appendices E, H, and I). Under matched write accounting, TC-CRP is competitive with
+tuned threshold-accumulation rules under both wide and tightly clamped bounds (where residual
+tracking remains exact), though it does not consistently outperform them in accuracy across tasks:
+H2 leads on Fashion-MNIST at J = 750,000 (+1.73 pp across all ﬁve seeds) and attains comparable
+accuracy on N-MNIST at J = 300,000 (78.89% vs. 78.72%) with roughly 54% fewer sample
+exposures (15,437 vs. 33,331) and no per-task threshold tuning, while trailing on N-MNIST at J =
+750,000–2,000,000 and on frozen CIFAR10-DVS features (Appendices J and K). Against a unit-
+quantum integer adaptation of S4NN (317,600 parameters plus separate initialisation writes), at TC-
+CRP-calibrated low-write points on MNIST (J = 109,000, ≈0.34 unit writes per parameter), H2
+reaches 84.23% while S4NN reaches 65.59% under the original authors’ scoring and 3.97% under
+strict scoring (73.62% earliest-spike ties, with ties counted as errors for both models), narrowing
+by J = 277,000 to 86.04% versus 83.25% (74.37% strict); meanwhile, a separate single-seed
+development run (seed 101) of integer S4NN reaches 94.80% strict validation accuracy at J =
+12,748,800 (Appendix J). Row conservation proves critical on raw latency inputs, preserving exact
+uniform-shift invariance and stability across real observation-window offsets, yet narrows on learned
+non-negative features. Preliminary two-layer probes clarify linear splitting failure and hard-clipping
+dead-zones while demonstrating a ﬁve-seed MNIST hidden-layer gain (89.70% vs. 78.86% frozen
+at 2 × 106 writes), a piecewise-linear path, and adaptable frozen-frontend CIFAR10-DVS readouts
+(70.78% at 250,000 readout writes; Appendix K), while Appendix L quantiﬁes history storage,
+writeback locality versus coordinate concentration, shared-target savings, isolated runtime, and host-
+platform energy.
+Scope and limitations. The established guarantee governs logical unit writes rather than device
+physics: peripheral scoring, sorting, discardable training history, and hybrid front-end pretraining
+sit outside J. While Appendix L measures block writeback locality, hotspot concentration, soft-
+ware runtime, and host-platform energy, dedicated neuromorphic chip energy and physical cell en-
+durance remain unmeasured, and fewer reversals do not eliminate hotspot wear. Signed row balance
+and paired transfers serve shift invariance and narrow in beneﬁt on non-negative embeddings, while
+severe bound blocking or budget preﬁxes preserve feasibility yet delimit alignment optimality (Ap-
+pendices E.3 and J). Finally, primary intervals show no uniform accuracy gain from subtraction
+alone, TC-CRP does not consistently outperform tuned threshold accumulation across datasets and
+budgets, and the S4NN comparisons examine TC-CRP-calibrated low-to-moderate budgets where
+S4NN’s 317,600–928,800 parameters receive few unit writes per parameter alongside separate non-
+zero initialisation writes, whereas a separate single-seed development run reaches 94.80% strict val-
+idation accuracy on MNIST at J = 12,748,800 (with scope strictly tied to the tested architectures
+and integer adaptation). Moreover, the two-layer results remain preliminary single-hidden-layer
 9
 
 ## Page 10
 
 Under review as a conference paper at ICLR 2027
+probes using straight-through or exact error propagation rather than deeper architectures or full mul-
+tilayer TTFS spiking dynamics: clipped-ReLU two-layer A collapses on Fashion-MNIST (37.51%
+vs. 69.85% frozen across ﬁve seeds), piecewise-linear two-layer H2 uses a single validation seed,
+frozen-feature readouts exclude front-end training from J (Appendix K), and reused ofﬁcial test
+splits remain ﬁxed-protocol contrasts rather than fresh blind tests.
+Outlook. Next steps centre on scaling preliminary hidden-layer probes to deeper multi-seed integer
+spiking dynamics over broader tasks, designing selectors aware of active bounds and remaining bud-
+gets, and testing resistive-device non-idealities, hotspot endurance, and neuromorphic chip energy.
+By combining legal actions, explicit write accounting, and priority-based allocation in a single up-
+date rule, TC-CRP provides a clear baseline for adaptive learning within a prescribed modiﬁcation
+budget.
+AI USAGE STATEMENT
+Generative AI tools and coding agents assisted implementation, experimental design, literature re-
+trieval, mathematical analysis, record checking, interpretation, drafting, translation, typesetting and
+ﬁgure-generation code. They also executed authorized experiment scripts and helped recompute
+statistics from saved outputs. Reported empirical measurements derive from recorded program out-
+puts and datasets; this revision preserves the historical raw measurements alongside the frozen-
+protocol rebuttal comparisons, tight-bound and window-offset audits, multilayer probes, and stor-
+age, locality, and platform-energy benchmarks added in Appendices J–L. The authors reviewed the
+code, evidence, claims and citations and retain responsibility for the submitted content.
+ETHICS STATEMENT
+This work studies constrained learning on public benchmark datasets (MNIST, Fashion-MNIST,
+CIFAR-10, DVS128 Gesture, N-MNIST, and CIFAR10-DVS). The study uses existing recordings
+of human gestures under the published DVS128 Gesture protocol and involves no deployment. Small
+samples, reused test sets across project stages, and protocol changes call for care when interpreting
+accuracy differences. We report the budget J as a count of committed unit writes and wall-clock
+time as a separate measurement.
+REPRODUCIBILITY STATEMENT
+The algorithm is fully deﬁned by (1)–(4) together with the gate, the dropping rule, the commit order
+and the resumption rule; Appendices A–B give the proofs, counterexamples, encodings, splits and
+arithmetic conditions. Fixed protocols, source snapshots, per-cell records, checkpoint hashes and
+the audit entries are listed in Appendix D, and additional protocols and per-seed records appear in
+Appendices J–L. Synthetic CPU checks cover the invariants, the bound dropping, the budget preﬁx,
+the resumption semantics and the arithmetic guards. The primary image comparison uses ﬁve seeds
+with a shared split per seed, a single ﬁxed test endpoint and one test evaluation per cell; the event,
+external-baseline, multilayer, write-locality, platform-energy, and nearest-neighbour panels follow
+their own frozen protocols and are reported separately.
+The accompanying English-indexed supplement (supplement/README.md) supplies route-B
+source, synthetic checks, external-baseline, multilayer, S4NN, and overhead protocols, per-seed
+records, veriﬁcation digests, and calibration evidence. Together with the paper, the released core
+speciﬁes the algorithm; each reported number traces to a per-cell record and checkpoint hash, and
+the synthetic CPU checks run with the supplied inputs. Datasets, checkpoints and saved predictions
+remain in the project archive, alongside raw-data tensor rebuilds matching historical input digests,
+410 veriﬁed epoch permutations across the 30 primary runs, and portable CPU reproduction receipts
+across six representative Route-B cells.
+REFERENCES
+Arnon Amir, Brian Taba, David Berg, Timothy Melano, Jeffrey McKinstry, Carmelo Di Nolfo,
+Tapan Nayak, Alexander Andreopoulos, Guillaume Garreau, Marcela Mendoza, Jeff Kusnitz,
+10
+
+## Page 11
+
+Under review as a conference paper at ICLR 2027
+Michael Debole, Steve Esser, Tobi Delbruck, Myron Flickner, and Dharmendra Modha. A low
+power, fully event-based gesture recognition system. In IEEE Conference on Computer Vision
+and Pattern Recognition, pp. 7243–7252, 2017. URL https://openaccess.thecvf.co
+m/content_cvpr_2017/html/Amir_A_Low_Power_CVPR_2017_paper.html.
 Andrey Bernstein, Niek J. Bouman, and Jean-Yves Le Boudec. Real-time minimization of average
 error in the presence of uncertainty and convexiﬁcation of feasible sets, 2016. URL https:
 //arxiv.org/abs/1612.07287. arXiv:1612.07287.
@@ -565,6 +634,9 @@ Irem Boybat, Manuel Le Gallo, S. R. Nandakumar, Timoleon Moraitis, Thomas Parnel
 Tuma, Bipin Rajendran, Yusuf Leblebici, Abu Sebastian, and Evangelos Eleftheriou. Neuromor-
 phic computing with multi-memristive synapses. Nature Communications, 9:2514, 2018. doi:
 10.1038/s41467-018-04933-y.
+BrainChip Inc. Edge learning for keyword spotting (Akida documentation example), 2026. URL
+https://doc.brainchipinc.com/examples/edge/plot_1_edge_learnin
+g_kws.html. Consulted 2026-11-15.
 Alessio Caviglia, Filippo Marostica, Roberta Bardini, Alessandro Savino, and Stefano Di Carlo.
 NeuroTrain: Surveying local learning rules for spiking neural networks with an open benchmark-
 ing framework, 2026. URL https://arxiv.org/abs/2605.15058. arXiv:2605.15058.
@@ -586,6 +658,9 @@ Sai Praneeth Karimireddy, Quentin Rebjock, Sebastian Stich, and Martin Jaggi. Er
 ﬁxes SignSGD and other gradient compression schemes. In International Conference on Machine
 Learning, volume 97 of PMLR, pp. 3252–3261, 2019. URL https://proceedings.mlr.
 press/v97/karimireddy19a.html.
+Saeed Reza Kheradpisheh and Timothée Masquelier. Temporal backpropagation for spiking neural
+networks with one spike per neuron. International Journal of Neural Systems, 30(6):2050027,
+2020. doi: 10.1142/S0129065720500276.
 Yann LeCun, Léon Bottou, Yoshua Bengio, and Patrick Haffner. Gradient-based learning applied
 to document recognition. Proceedings of the IEEE, 86(11):2278–2324, 1998. URL https:
 //bottou.org/papers/lecun-98h.
@@ -593,6 +668,15 @@ Xinhao Luo, Man Yao, Yuhong Chou, Bo Xu, and Guoqi Li. Integer-valued training a
 inference spiking neural network for high-performance and energy-efﬁcient object detection. In
 European Conference on Computer Vision, 2024. URL https://arxiv.org/abs/2407
 .20708. arXiv:2407.20708.
+11
+
+## Page 12
+
+Under review as a conference paper at ICLR 2027
+S. R. Nandakumar, M. Le Gallo, C. Piveteau, V. Joshi, G. Mariani, I. Boybat, G. Karunaratne,
+R. Khaddam-Aljameh, U. Egger, A. Petropoulos, T. Antonakopoulos, B. Rajendran, A. Sebastian,
+and E. Eleftheriou. Mixed-precision deep learning based on computational memory. Frontiers in
+Neuroscience, 14:406, 2020. doi: 10.3389/fnins.2020.00406.
 Garrick Orchard, Ajay Jayawant, Gregory K. Cohen, and Nitish Thakor. Converting static image
 datasets to spiking neuromorphic datasets using saccades. Frontiers in Neuroscience, 9:437, 2015.
 doi: 10.3389/fnins.2015.00437.
@@ -600,15 +684,13 @@ Alberto Pirillo, Luca Colombo, and Manuel Roveri. NITRO-D: Native integer-only t
 convolutional neural networks. In European Conference on Artiﬁcial Intelligence, 2025. doi:
 10.3233/FAIA250855. URL https://arxiv.org/abs/2407.11698v3. Author
 version: arXiv:2407.11698v3.
+Mirko Prezioso, Farnood Merrikh-Bayat, Brian D. Hoskins, Gina C. Adam, Konstantin K. Likharev,
+and Dmitri B. Strukov. Training and operation of an integrated neuromorphic network based on
+metal-oxide memristors. Nature, 521(7550):61–64, 2015. doi: 10.1038/nature14441.
 Malte J. Rasch, Fabio Carta, Omobayode Fagbohungbe, and Tayfun Gokmen.
 Fast and robust
 analog in-memory deep neural network training. Nature Communications, 15:7133, 2024. doi:
 10.1038/s41467-024-51221-z.
-10
-
-## Page 11
-
-Under review as a conference paper at ICLR 2027
 Sebastian U. Stich, Jean-Baptiste Cordonnier, and Martin Jaggi. Sparsiﬁed SGD with memory. In
 Advances in Neural Information Processing Systems, 2018. URL https://arxiv.org/ab
 s/1809.07599.
@@ -640,6 +722,11 @@ continues along the same list cursor and cannot repeat a committed pair or incor
 Proposition 1 concerns the API state after each complete pair commit. A physical implementation
 must manage the transient state between its two writes. When active rows, legal actions or available
 epochs are exhausted, J can remain below the budget; the invariant is the upper bound J ≤B.
+12
+
+## Page 13
+
+Under review as a conference paper at ICLR 2027
 A.2
 RANKING OPTIMALITY AND THE EUCLIDEAN READING
 Any feasible δ has the same number m of +1 and −1 entries with m ≤k. For a given m, exchanging
@@ -668,11 +755,6 @@ Use one-based indices and let g = (10, 9, 8, 3, 2, 1), d = 6 and k = 2. The froz
 and (2, 6), and each has linear gain 8.
 Bound-induced dropping. Let Bw = 1 and W = (0, 0, 1, 0, −1, 0), whose row sum is zero. The
 negative endpoint of pair (1, 5) would leave the bound, so it is dropped and only (2, 6) with gain
-11
-
-## Page 12
-
-Under review as a conference paper at ICLR 2027
 8 remains. Pair (1, 6) is legal with gain 9. Over the action set that allows at most two pairs and
 respects this bound, the frozen dropping result is not optimal.
 Budget preﬁx. With one pair of budget remaining and no bound obstruction, the executor commits
@@ -703,6 +785,11 @@ seed produces a fresh training permutation each epoch. The three methods share t
 rule within a seed, and each stops at its own J, giving different preﬁx lengths. The training cap
 is 20 epochs. The 90 validation checkpoints trace the budget curve; the test endpoint was ﬁxed in
 advance.
+13
+
+## Page 14
+
+Under review as a conference paper at ICLR 2027
 B.2
 EVENT FEATURES AND RIDGE
 The training archive contains 98 raw recordings and the test archive 24, and all labelled rows of the
@@ -725,9 +812,36 @@ ARITHMETIC, CHECKPOINTS AND RESOURCE ACCOUNTING
 The reference core checks int64 demand and memory accumulation before execution to prevent
 silent overﬂow. Exact ﬂoat64 dot products follow when inputs and weights are exactly representable
 integers and d max |x| max |W| ≤253. At max |x| = 1024 and Bw = 109, the image and event
-12
+upper bounds are 8.02816 × 1014 and 2.097152 × 1015, both below 253. These checks certify the
+arithmetic conﬁguration used here.
+Saved state includes W, memory, J, the pending pairs and cursor, the data permutation and the
+random number state. If a budget point falls inside a batch, samples_seen already counts every
+sample that formed the votes of that batch even when part of the actions are not yet committed.
+Resumption ﬁrst consumes the pending actions and does not reread that batch. Source snapshots,
+protocols and checkpoint hashes make the algorithm identity of each reported number traceable.
+Run records come from a single NVIDIA GeForce RTX 4050 Laptop GPU with a CPU pairing core,
+in WSL with Python 3.8.5 and PyTorch 2.4.1+cu121. The complete image training, validation and
+test window was 729.155 s; the event v1 stopping window was 2.892 s and the v2 window 5.989 s;
+the random-pairing control used one window of 198.949 s. Their preparation and saving boundaries
+differ, and the event windows include exact reuse. We report these observed durations alongside the
+committed-write counts.
+B.4
+UPDATE RULES OF THE SAME-FEATURE NEIGHBOURS
+The ﬂoating-point linear reference parameterises a zero row sum as Wc = Pc −mean(Pc)1 with
+P starting at zero, uses SGD with learning rate 0.001, and minimises a batch-mean multiclass hinge
+max(0, 1 + maxc̸=y sc −sy). The multiclass perceptron reference starts from zero W, forms the
+same class-discriminative votes, and applies Wc ←Wc +Vc directly on active rows. Both use batch
+size 128 and the best validation within 20 epochs, with no additional tuning for this manuscript.
+Their shared input, architecture and decision rule position TC-CRP against methods with different
+execution rules.
+C
+RAW VALUES, STATISTICS AND COST
+Table 5 lists the per-seed image endpoints, Table 6 the image cost ﬁelds, Table 7 the per-seed event
+values, Table 8 the per-seed nearest-neighbour validation values, Table 9 the capacity audit, Table 10
+the existing validation curve and Table 11 the per-seed random-pairing results.
+14
 
-## Page 13
+## Page 15
 
 Under review as a conference paper at ICLR 2027
 Table 4: All six pre-speciﬁed paired differences, in percentage points. Each entry uses a 99.1667%
@@ -761,49 +875,6 @@ Fashion-MNIST
 H2−CUM
 −1.196
 [−3.067, +0.675]
-upper bounds are 8.02816 × 1014 and 2.097152 × 1015, both below 253. These checks certify the
-arithmetic conﬁguration used here.
-Saved state includes W, memory, J, the pending pairs and cursor, the data permutation and the
-random number state. If a budget point falls inside a batch, samples_seen already counts every
-sample that formed the votes of that batch even when part of the actions are not yet committed.
-Resumption ﬁrst consumes the pending actions and does not reread that batch. Source snapshots,
-protocols and checkpoint hashes make the algorithm identity of each reported number traceable.
-Run records come from a single NVIDIA GeForce RTX 4050 Laptop GPU with a CPU pairing core,
-in WSL with Python 3.8.5 and PyTorch 2.4.1+cu121. The complete image training, validation and
-test window was 729.155 s; the event v1 stopping window was 2.892 s and the v2 window 5.989 s;
-the random-pairing control used one window of 198.949 s. Their preparation and saving boundaries
-differ, and the event windows include exact reuse. We report these observed durations alongside the
-committed-write counts.
-B.4
-UPDATE RULES OF THE SAME-FEATURE NEIGHBOURS
-The ﬂoating-point linear reference parameterises a zero row sum as Wc = Pc −mean(Pc)1 with
-P starting at zero, uses SGD with learning rate 0.001, and minimises a batch-mean multiclass hinge
-max(0, 1 + maxc̸=y sc −sy). The multiclass perceptron reference starts from zero W, forms the
-same class-discriminative votes, and applies Wc ←Wc +Vc directly on active rows. Both use batch
-size 128 and the best validation within 20 epochs, with no additional tuning for this manuscript.
-Their shared input, architecture and decision rule position TC-CRP against methods with different
-execution rules.
-C
-RAW VALUES, STATISTICS AND COST
-Table 5 lists the per-seed image endpoints, Table 6 the image cost ﬁelds, Table 7 the per-seed event
-values, Table 8 the per-seed nearest-neighbour validation values, Table 9 the capacity audit, Table 10
-the existing validation curve and Table 11 the per-seed random-pairing results.
-C.1
-MEMORY VARIANTS IN THE FIXED-BUDGET COMPARISON
-Table 3 reports ﬁxed-endpoint test accuracy. On the two image tasks both memory rules have a
-higher mean than A, and CUM−A is positive in all ten task–seed pairs, with a larger average dif-
-ference on Fashion-MNIST. The event task in the third column is discussed in Section 5.5 and
-Appendix H. Figure 2 shows the paired differences and the pre-speciﬁed simultaneous intervals.
-Figure 2 shows all six contrasts. The four simultaneous memory-versus-A intervals include zero.
-H2−CUM is +0.422 pp on MNIST and −1.196 pp on Fashion-MNIST; both corresponding inter-
-vals extend above +0.5 pp and outside [−0.5, +0.5] pp. The mean pattern favours memory over
-A, while the magnitude and direction of an additional H2 effect remain open under the primary
-analysis.
-13
-
-## Page 14
-
-Under review as a conference paper at ICLR 2027
 CUM−A
 H2−A
 H2−CUM
@@ -826,6 +897,32 @@ Figure 2: The four memory-versus-A simultaneous intervals all contain zero, and 
 in opposite directions on the two tasks. Grey dots show per-seed differences; blue dots and error bars
 show the means and Bonferroni simultaneous intervals of Table 4. The solid line marks zero and the
 dashed line marks the pre-set +0.5 pp feedback-beneﬁt reference. All six contrasts are shown.
+C.1
+MEMORY VARIANTS IN THE FIXED-BUDGET COMPARISON
+Table 3 reports ﬁxed-endpoint test accuracy. On the two image tasks both memory rules have a
+higher mean than A, and CUM−A is positive in all ten task–seed pairs, with a larger average dif-
+ference on Fashion-MNIST. The event task in the third column is discussed in Section 5.5 and
+Appendix H. Figure 2 shows the paired differences and the pre-speciﬁed simultaneous intervals.
+Figure 2 shows all six contrasts. The four simultaneous memory-versus-A intervals include zero.
+H2−CUM is +0.422 pp on MNIST and −1.196 pp on Fashion-MNIST; both corresponding inter-
+vals extend above +0.5 pp and outside [−0.5, +0.5] pp. The mean pattern favours memory over
+A, while the magnitude and direction of an additional H2 effect remain open under the primary
+analysis.
+C.2
+PER-SEED IMAGE ENDPOINTS
+Every cell has denominator 10000 and no tied maximum on the test set. With the paired difference
+ds computed per task and seed, the six primary intervals are
+¯d ± t4, 1−0.05/(2×6)
+sd
+√
+5.
+These are the pre-speciﬁed paired t intervals for all six contrasts. Their interpretation reﬂects ﬁve
+seeds, seed-speciﬁc splits and earlier use of the test set in this project.
+15
+
+## Page 16
+
+Under review as a conference paper at ICLR 2027
 Table 5: Per-seed image test accuracy at the ﬁxed endpoint (%).
 Task
 Seed
@@ -882,33 +979,6 @@ Fashion-MNIST
 76.89
 78.69
 76.74
-C.2
-PER-SEED IMAGE ENDPOINTS
-Every cell has denominator 10000 and no tied maximum on the test set. With the paired difference
-ds computed per task and seed, the six primary intervals are
-¯d ± t4, 1−0.05/(2×6)
-sd
-√
-5.
-These are the pre-speciﬁed paired t intervals for all six contrasts. Their interpretation reﬂects ﬁve
-seeds, seed-speciﬁc splits and earlier use of the test set in this project.
-C.3
-IMAGE COST FIELDS
-Recorded time runs from cell initialisation or restoration to saving. It includes training, earlier vali-
-dation and checks, and save overhead; feature preparation and the later centralised test are recorded
-separately. All three image methods ﬁnish at J = 12748800, with per-seed cost ﬁelds in each cell’s
-result.json.
-C.4
-PER-SEED EVENT VALUES AND EXECUTION VOLUME
-Each row has denominator 288, and the single ridge ﬁt is 92/288. The three intervals use ¯d ±
-t2,0.975sd/
-√
-3 to describe variation across order seeds. All three arms end at J = 168960.
-14
-
-## Page 15
-
-Under review as a conference paper at ICLR 2027
 Table 6: Image cost ﬁelds, ﬁve-seed means. Sample traversals count repeat exposures; vote batches
 count vote_calls. Write counts appear in the J column.
 Task
@@ -946,6 +1016,14 @@ H2
 693013.6
 5416.2
 21.539
+C.3
+IMAGE COST FIELDS
+Recorded time runs from cell initialisation or restoration to saving. It includes training, earlier vali-
+dation and checks, and save overhead; feature preparation and the later centralised test are recorded
+separately. All three image methods ﬁnish at J = 12748800, with per-seed cost ﬁelds in each cell’s
+result.json.
+C.4
+PER-SEED EVENT VALUES AND EXECUTION VOLUME
 Table 7: Per-seed event test values and execution volume. The two reused=true cells report
 elapsed_seconds=0 because no training was rerun in this stage.
 Method
@@ -1008,8 +1086,19 @@ H2
 43.402778
 7440
 63
+Each row has denominator 288, and the single ridge ﬁt is 92/288. The three intervals use ¯d ±
+t2,0.975sd/
+√
+3 to describe variation across order seeds. All three arms end at J = 168960.
 C.5
 PER-SEED BEST VALIDATION VALUES OF THE SAME-FEATURE REFERENCES
+All entries are best validation percentages from the original 20-epoch, three-seed protocol. The
+ﬁve-seed ﬁxed-endpoint test comparison appears separately in Appendix C.2.
+16
+
+## Page 17
+
+Under review as a conference paper at ICLR 2027
 Table 8: Per-seed best validation accuracy (%) of the same-feature panel.
 Task
 Seed
@@ -1060,25 +1149,6 @@ Fashion-MNIST
 82.322037
 83.203393
 84.932202
-All entries are best validation percentages from the original 20-epoch, three-seed protocol. The
-ﬁve-seed ﬁxed-endpoint test comparison appears separately in Appendix C.2.
-C.6
-CAPACITY AUDIT OF THE SAVED ENDPOINTS
-Every state has exactly zero row sums. The per-batch unit-step bound and the recorded batch counts
-certify that Bw = 109 is inactive in these original runs. The separate smaller-bound experiments are
-reported in Appendix E.3.
-C.7
-EXISTING VALIDATION BUDGET CURVE
-All 90 points were recomputed from saved predictions and labels and matched the recorded values.
-The CUM−A mean is +1.495, +1.451 and +0.451 pp on MNIST and +3.580, +2.892 and +2.515
-pp on Fashion-MNIST, while H2−CUM is −0.410, −0.146 and +0.512 pp on MNIST against
-+1.315, +0.397 and −1.169 pp on Fashion-MNIST. The existing curve reveals shrinking memory
-gaps and task-dependent reversal across the three budgets.
-15
-
-## Page 16
-
-Under review as a conference paper at ICLR 2027
 Table 9: Capacity audit over all saved endpoints. “At bound” counts coordinates whose absolute
 value equals Bw = 109, and “max batches” is the largest number of started batches recorded at any
 endpoint of that task.
@@ -1110,6 +1180,13 @@ DVS128 Gesture
 6.10 × 10−8
 0
 66
+C.6
+CAPACITY AUDIT OF THE SAVED ENDPOINTS
+Every state has exactly zero row sums. The per-batch unit-step bound and the recorded batch counts
+certify that Bw = 109 is inactive in these original runs. The separate smaller-bound experiments are
+reported in Appendix E.3.
+C.7
+EXISTING VALIDATION BUDGET CURVE
 Table 10: Existing validation curve, recomputed from saved predictions and labels without new
 model evaluations. Five-seed mean ± sample SD (%), at the three ﬁxed budget points.
 Task
@@ -1147,6 +1224,11 @@ H2
 79.868 ± 1.031
 79.695 ± 0.780
 78.783 ± 1.112
+All 90 points were recomputed from saved predictions and labels and matched the recorded values.
+The CUM−A mean is +1.495, +1.451 and +0.451 pp on MNIST and +3.580, +2.892 and +2.515
+pp on Fashion-MNIST, while H2−CUM is −0.410, −0.146 and +0.512 pp on MNIST against
++1.315, +0.397 and −1.169 pp on Fashion-MNIST. The existing curve reveals shrinking memory
+gaps and task-dependent reversal across the three budgets.
 C.8
 RANDOM-PAIRING CONTROL PER SEED
 D
@@ -1160,32 +1242,9 @@ parison. Events: the revised protocol, the per-cell records of the v2 run and th
 of the original budget. Mechanism: the shared-vote summary. Neighbours: the per-cell records of
 the same-feature panel. The random-pairing control adds a frozen protocol, an approval record, a
 ledger, per-cell results, a summary and an independent artifact audit. The audit veriﬁed ten training
-cells, thirty validation records, ten test records and ten reference endpoints against saved prediction
-tensors and hashes, and reported no problems.
-E
-ROUTE-B CONFIRMATION EXPERIMENTS
-The follow-up experiments added after the ﬁrst draft vary selection temperature, task, weight bound,
-seed and write budget, and include a less restricted H1 reference. All arms use complete-pair com-
-mitment and the same budget accounting, with selectors and memory speciﬁed below. The ﬁnal
-ledgers record 144 completed training cells and 2882 seconds on one RTX 4050. E5 also has at least
-eight earlier attempts, including a recorded 31.179-second ﬁrst window; its second early window is
-absent from the retained summary. The records therefore cover at least 152 attempts. Appendix E.6
-traces E5 endpoint revisions and retained adjustment records.
-E.1
-TEMPERATURE SELECTION WITH CUMULATIVE MEMORY
-The implemented TAU rule accumulates U as cumulative demand and draws positive endpoints
-by Gumbel-top-k on logits g/(τ max |g| + 10−12), then negative endpoints from the remaining
-coordinates using negated logits. Temperature varies stochastic selection within this memory rule.
-For a ﬁxed signal with distinct rankings, small temperature approaches the ranked endpoint sets;
-ties, pairing order, blocked pairs and budget preﬁxes still shape the executed trajectory. The study
-uses two image tasks, seeds 101/211/307, J = 12,748,800 and Bw = 109; all 30 cells reach the
-budget. Within TAU, mean MNIST accuracy changes from 88.03% at τ = 0.01 to 86.53% at τ = 10
-and 38.31% at τ = 100; Fashion-MNIST changes from 79.21% to 77.68% and 44.73%. The broad
-high-accuracy range at lower temperatures and the drop near uniform selection reveal the importance
-of directional priority within cumulative memory.
-16
+17
 
-## Page 17
+## Page 18
 
 Under review as a conference paper at ICLR 2027
 Table 11: Per-seed random-pairing control results at the ﬁxed endpoint J = 12,748,800.
@@ -1244,6 +1303,26 @@ Fashion-MNIST
 76.89
 5.42
 71.47
+cells, thirty validation records, ten test records and ten reference endpoints against saved prediction
+tensors and hashes, and reported no problems.
+E
+ROUTE-B CONFIRMATION EXPERIMENTS
+The follow-up experiments added after the ﬁrst draft vary selection temperature, task, weight bound,
+seed and write budget, and include a less restricted H1 reference. All arms use complete-pair com-
+mitment and the same budget accounting, with selectors and memory speciﬁed below. The ﬁnal
+ledgers record 144 completed training cells and 2882 seconds on one RTX 4050. E5 also has at least
+eight earlier attempts, including a recorded 31.179-second ﬁrst window; its second early window is
+absent from the retained summary. The records therefore cover at least 152 attempts. Appendix E.6
+traces E5 endpoint revisions and retained adjustment records.
+E.1
+TEMPERATURE SELECTION WITH CUMULATIVE MEMORY
+The implemented TAU rule accumulates U as cumulative demand and draws positive endpoints
+by Gumbel-top-k on logits g/(τ max |g| + 10−12), then negative endpoints from the remaining
+coordinates using negated logits. Temperature varies stochastic selection within this memory rule.
+For a ﬁxed signal with distinct rankings, small temperature approaches the ranked endpoint sets;
+ties, pairing order, blocked pairs and budget preﬁxes still shape the executed trajectory. The study
+uses two image tasks, seeds 101/211/307, J = 12,748,800 and Bw = 109; all 30 cells reach the
+budget. Within TAU, mean MNIST accuracy changes from 88.03% at τ = 0.01 to 86.53% at τ = 10
 Table 12: Cumulative-memory TAU: test accuracy (%), three-seed mean ± sample SD. All ﬁve
 columns are temperatures; no A endpoint is included.
 Task
@@ -1264,6 +1343,9 @@ Fashion-MNIST
 77.96 ± 1.79
 77.68 ± 0.96
 44.73 ± 3.93
+and 38.31% at τ = 100; Fashion-MNIST changes from 79.21% to 77.68% and 44.73%. The broad
+high-accuracy range at lower temperatures and the drop near uniform selection reveal the importance
+of directional priority within cumulative memory.
 E.2
 A HARDER TASK REVERSES THE MEMORY RANKING
 CIFAR-10 is converted with the same encoder as the image tasks: RGB, Rec.601 grey scale, 256
@@ -1271,6 +1353,13 @@ levels and a ﬁrst-spike latency per pixel, giving d = 1024. The 50,000 trainin
 pool; each seed holds out 5,000 for validation and trains on the rest; the test set is 10,000. Seeds
 101/211/307; J ∈{3.19, 6.37, 12.75} million with the largest point as the test endpoint; 12 cells,
 all reaching the budget. A exceeds RAND by about 6.6 pp in mean accuracy and exceeds CUM and
+H2 by about 1.2 and 0.9 pp. The CIFAR-10 result reverses the mean memory ranking seen on the
+two simpler image tasks, illustrating the task dependence of historical priorities.
+18
+
+## Page 19
+
+Under review as a conference paper at ICLR 2027
 Table 13: CIFAR-10 ﬁrst-spike task, test accuracy (%), three-seed mean ± sample SD.
 Method
 A
@@ -1282,31 +1371,11 @@ Test accuracy (%)
 16.15 ± 1.13
 16.53 ± 1.76
 10.80 ± 1.57
-H2 by about 1.2 and 0.9 pp. The CIFAR-10 result reverses the mean memory ranking seen on the
-two simpler image tasks, illustrating the task dependence of historical priorities.
 E.3
 WHEN THE WEIGHT BOUND ACTUALLY BINDS
 Here J = 320,000 and Bw ∈{16, 64, 256}; three arms, two tasks and three seeds give 54 completed
 cells. Table 14 reports all 18 task–bound–method conﬁgurations. Accuracy and drop fractions
 summarize the three seeds; max |W| is the maximum across them. All 54 cells reach the budget
-with zero row sums. The bound binds at 16 and in some conﬁgurations at 64; it stays inactive at 256.
-H2−CUM means at bounds 16/64/256 are −0.047/−0.963/+0.760 pp on MNIST and −1.133/+
-0.467/ + 0.043 pp on Fashion-MNIST. Subtraction’s relative accuracy varies non-monotonically as
-the bound tightens. At MNIST bound 64, all three differences are negative (−0.99, −1.00, −0.90
-pp).
-E.4
-FIVE FRESH SEEDS
-Seeds 607/709/811/907/1009 were not used in any earlier protocol. Settings match the equal-J
-comparison; 30 cells, all reaching J = 12,748,800; Bw = 109. The descriptive CUM−A intervals
-exclude zero on both tasks, adding a second seed panel to the original multiplicity-adjusted analysis.
-The new H2−CUM intervals include zero, as do those from the original image comparison and the
-event supplement. Across these settings, CUM’s mean advantage over A is more stable than the
-extra effect of H2.
-17
-
-## Page 18
-
-Under review as a conference paper at ICLR 2027
 Table 14: Weight-bound grid, all conﬁgurations. Drop is the fraction of proposed pairs removed at
 the bound. Bw = 256 produces no dropping.
 Task
@@ -1423,6 +1492,15 @@ H2
 0.000
 78.37
 129
+with zero row sums. The bound binds at 16 and in some conﬁgurations at 64; it stays inactive at 256.
+H2−CUM means at bounds 16/64/256 are −0.047/−0.963/+0.760 pp on MNIST and −1.133/+
+0.467/ + 0.043 pp on Fashion-MNIST. Subtraction’s relative accuracy varies non-monotonically as
+the bound tightens. At MNIST bound 64, all three differences are negative (−0.99, −1.00, −0.90
+pp).
+E.4
+FIVE FRESH SEEDS
+Seeds 607/709/811/907/1009 were not used in any earlier protocol. Settings match the equal-J
+comparison; 30 cells, all reaching J = 12,748,800; Bw = 109. The descriptive CUM−A intervals
 Table 15: Fresh seeds: paired test-accuracy differences (pp) with descriptive 95% paired t intervals;
 the pre-registered Bonferroni family is reported in Table 4.
 Task
@@ -1460,6 +1538,15 @@ H2−CUM
 −0.118
 1.700
 [−2.229, +1.993]
+exclude zero on both tasks, adding a second seed panel to the original multiplicity-adjusted analysis.
+The new H2−CUM intervals include zero, as do those from the original image comparison and the
+19
+
+## Page 20
+
+Under review as a conference paper at ICLR 2027
+event supplement. Across these settings, CUM’s mean advantage over A is more stable than the
+extra effect of H2.
 E.5
 LESS RESTRICTED H1: AN UNPAIRED REFERENCE
 The historical H1 arm relaxes unit-amplitude and support limits and supplies a capability reference
@@ -1495,11 +1582,6 @@ E5 initially requested J = 25,497,600. With 53100 samples, batch size 128, 20 ep
 1280 pairs per batch, the theoretical ceiling is 20⌈53100/128⌉2560 = 21,248,000. The ﬁrst A cell
 stopped at 19,675,904. A second attempt targeted 19,123,200: six A cells completed and one CUM
 cell stopped at 18,964,736. The ﬁnal endpoint was set to 16,000,000, where all 18 cells completed.
-18
-
-## Page 19
-
-Under review as a conference paper at ICLR 2027
 The resulting four-point curve follows a reachability-informed protocol. Memory-minus-A means
 stay positive at all four budgets; from 12.75 to 16.00 million, the gaps decrease by 0.25/0.80 pp for
 CUM/H2 on MNIST and 0.86/0.58 pp on Fashion-MNIST.
@@ -1536,35 +1618,9 @@ G
 REAL-EVENT SUPPLEMENT: DVS128 GESTURE
 DVS128 Gesture (Amir et al., 2017) uses the ofﬁcial subject-disjoint split: 1176 labelled segments
 from 23 training subjects and 288 segments from 6 test subjects. For each segment we use events
-within one second of the start and up to the annotated end; the 128 × 128 space is pooled to 32 ×
-32 with both polarities, and the integer latency of the ﬁrst event in each channel forms a 2048-
-dimensional input. Each channel contributes its ﬁrst event from the real recording.
-The event endpoint was revised once after a training-reachability check. At the original J = 337920,
-A with seed 101 reached the endpoint while CUM with seed 101 reached J = 302080 after 20
-epochs, stopping the queue before event accuracy evaluation. The revised endpoint J = 168960
-reused the two saved states exactly and trained the remaining seven cells. Seeds 101, 211 and 307
-vary training order; a single ridge ﬁt uses ﬁxed λ = 1, and ten test evaluations follow model freezing.
-The ﬁnal event panel is a descriptive supplement under this disclosed revision.
-Table 18 reports
-endpoint accuracies and Figure 3 shows per-seed values. Both memory rules have a higher mean
-than A, and all three H2−CUM seed differences are positive, averaging +1.042 pp. The descriptive
-intervals cross zero. This real-event panel extends the feasibility and memory comparison to ﬁrst-
-event input.
-The ridge reference uses the same input representation, centres features and weight rows, and ﬁts
-once at λ = 1. It obtains 92/288 correct predictions as a real-valued row-zero-sum comparison. The
-paired unit-update rules reach higher mean accuracy on this ﬁrst-event representation.
-H
-N-MNIST EVENT DATASET
-N-MNIST (Orchard et al., 2015) records handwritten digits with a 34 × 34 ATIS sensor. We use
-the ofﬁcial split of 60000 training and 10000 test records and the encoding shared with the other
-event experiments: a one-second window from the ﬁrst event, both polarities on separate planes, no
-pooling, and a per-coordinate earliest-event latency quantised to 0 to 1023 with 1024 for a coordinate
-that stays silent. Each record is therefore a 2312-dimensional integer vector and no ﬂoating-point
-front end is involved. The reachability probe of seed 101 spends 19.15, 16.81 and 16.88 times
-the per-epoch capacity of 1,200,640 for A, CUM and H2, so the endpoint is ﬁxed at twelve times
-19
+20
 
-## Page 20
+## Page 21
 
 Under review as a conference paper at ICLR 2027
 Table 18: Event test accuracy at the ﬁxed endpoint J = 168,960 (%). A/CUM/H2 are three-seed
@@ -1599,6 +1655,32 @@ H2−A
 H2−CUM
 +1.042
 [−0.452, +2.536]
+within one second of the start and up to the annotated end; the 128 × 128 space is pooled to 32 ×
+32 with both polarities, and the integer latency of the ﬁrst event in each channel forms a 2048-
+dimensional input. Each channel contributes its ﬁrst event from the real recording.
+The event endpoint was revised once after a training-reachability check. At the original J = 337920,
+A with seed 101 reached the endpoint while CUM with seed 101 reached J = 302080 after 20
+epochs, stopping the queue before event accuracy evaluation. The revised endpoint J = 168960
+reused the two saved states exactly and trained the remaining seven cells. Seeds 101, 211 and 307
+vary training order; a single ridge ﬁt uses ﬁxed λ = 1, and ten test evaluations follow model freezing.
+The ﬁnal event panel is a descriptive supplement under this disclosed revision.
+Table 18 reports
+endpoint accuracies and Figure 3 shows per-seed values. Both memory rules have a higher mean
+than A, and all three H2−CUM seed differences are positive, averaging +1.042 pp. The descriptive
+intervals cross zero. This real-event panel extends the feasibility and memory comparison to ﬁrst-
+event input.
+The ridge reference uses the same input representation, centres features and weight rows, and ﬁts
+once at λ = 1. It obtains 92/288 correct predictions as a real-valued row-zero-sum comparison. The
+paired unit-update rules reach higher mean accuracy on this ﬁrst-event representation.
+H
+N-MNIST EVENT DATASET
+N-MNIST (Orchard et al., 2015) records handwritten digits with a 34 × 34 ATIS sensor. We use
+the ofﬁcial split of 60000 training and 10000 test records and the encoding shared with the other
+event experiments: a one-second window from the ﬁrst event, both polarities on separate planes, no
+pooling, and a per-coordinate earliest-event latency quantised to 0 to 1023 with 1024 for a coordinate
+that stays silent. Each record is therefore a 2312-dimensional integer vector and no ﬂoating-point
+front end is involved. The reachability probe of seed 101 spends 19.15, 16.81 and 16.88 times
+the per-epoch capacity of 1,200,640 for A, CUM and H2, so the endpoint is ﬁxed at twelve times
 capacity, J = 14,407,680. Seeds 101, 211, 307, 401 and 503 give 15 cells, all reaching the endpoint
 before any test row was read, and each cell was tested once. The saved weights are integer with
 exactly zero row sums, and the accuracy values in Table 3 are the ﬁve-seed means of these cells.
@@ -1608,6 +1690,27 @@ The calibration analyses examine how demand rescaling changes class margins, tem
 lation and tracking, using validation data or ﬁxed external vote streams. The primary A/CUM/H2
 rules and ﬁxed-J test comparison remain as deﬁned above. This revision reuses saved results from
 those analyses.
+21
+
+## Page 22
+
+Under review as a conference paper at ICLR 2027
+A
+CUM
+H2
+32
+34
+36
+38
+40
+42
+Test accuracy (%)
+ridge 31.944%
+DVS Gesture, fixed first-event features, three order seeds, J = 168,960
+Figure 3: Both memory rules lie above A on the real event endpoint, while all three intervals cross
+zero. The panels show per-seed test accuracy for the three integer rules with a mean line for each
+method; the dashed line is the single ridge result of 31.944%. No interval error bars are drawn here,
+and the statistical intervals are given in Table 19.
 I.1
 DEFINITION AND SIGNAL GEOMETRY
 For a nonzero zero-sum row U, deﬁne D = max(k∥U∥∞, ∥U∥1/2) and z∗= kU/D; set z∗= 0
@@ -1630,27 +1733,6 @@ quence generated by A from zero over 32 batches, the cumulative raw-versus-calib
 0.5401 after subtracting the vector common to all class rows. The class-common component can-
 cels in score differences. This ﬁxed sequence isolates a mechanism that the closed-loop experiment
 examines separately.
-20
-
-## Page 21
-
-Under review as a conference paper at ICLR 2027
-A
-CUM
-H2
-32
-34
-36
-38
-40
-42
-Test accuracy (%)
-ridge 31.944%
-DVS Gesture, fixed first-event features, three order seeds, J = 168,960
-Figure 3: Both memory rules lie above A on the real event endpoint, while all three intervals cross
-zero. The panels show per-seed test accuracy for the three integer rules with a mean line for each
-method; the dashed line is the single ridge result of 31.944%. No interval error bars are drawn here,
-and the statistical intervals are given in Table 19.
 I.2
 TRACKING VERSUS CLASSIFICATION
 Let S = P q/Q include demands incorporated so far and E = S −W. For a ﬁxed comparison
@@ -1663,6 +1745,11 @@ reference. These ﬁxed-state results quantify the tracking target alongside the
 For constant calibrated demand z = (1, 1, −1, −1)/2, k = 1, zero initialization, stable index ties
 and unblocked execution, S-CUM repeatedly selects endpoints 0 and 3 and has tracking error ∥nz −
 Wn∥2 = n. S-H2 alternates endpoint sets (0, 3) and (1, 2), with error 1 at odd steps and 0 at even
+22
+
+## Page 23
+
+Under review as a conference paper at ICLR 2027
 steps. The tie example exposes their different tracking dynamics; Table 20 gives the ﬁxed-stream
 measurement. The closed-loop conﬁrmation compares H2, S-CUM and S-H2 at seeds 17/29/43 and
 Table 20: Calibrated tracking on ﬁxed external 32-batch vote streams, measured in weight units.
@@ -1684,18 +1771,6 @@ and order. Table 21 reports every task and arm. On Fashion-MNIST, S-H2 minus H2 
 all three seeds (mean −2.2429 pp), as is S-H2 minus S-CUM (mean −2.5819 pp). Both predeﬁned
 improvement gates fail, stopping further resources for this extension. The conﬁrmation remains
 separate from the positive development runs.
-I.3
-DEMAND SCALE AND FIXED QUOTA
-A ﬁxed shared-scale diagnostic uses the ﬁrst eight batches to select Dref and the remaining 24 with
-Dt = max(Dref, maxc Dtc). Every sufﬁx batch stays within that reference. The continuous demand
-therefore preserves cumulative direction by construction, and its rounded class-centred cosine is
-0.9999999965. Mean demand L1 is 11.5103% of row capacity, while the ﬁxed-k executor spends
-J = 61440, 8.69 times the observed cumulative L1 path length.
-21
-
-## Page 22
-
-Under review as a conference paper at ICLR 2027
 Table 21: Separate closed-loop calibration conﬁrmation: three-seed mean validation accuracy (%)
 at ﬁxed J = 3187200; Table 20 reports the external-stream tracking trajectories.
 Task
@@ -1710,6 +1785,13 @@ Fashion-MNIST
 78.6328
 78.9718
 76.3898
+I.3
+DEMAND SCALE AND FIXED QUOTA
+A ﬁxed shared-scale diagnostic uses the ﬁrst eight batches to select Dref and the remaining 24 with
+Dt = max(Dref, maxc Dtc). Every sufﬁx batch stays within that reference. The continuous demand
+therefore preserves cumulative direction by construction, and its rounded class-centred cosine is
+0.9999999965. Mean demand L1 is 11.5103% of row capacity, while the ﬁxed-k executor spends
+J = 61440, 8.69 times the observed cumulative L1 path length.
 For one legal pair with residual-coordinate gap g, the exact change of integer residual squared norm
 is 2Q(Q −g). Under the ﬁxed shared-scale stream, 49.87% of pairs leave this norm unchanged
 or higher, and 88.97% of unit actions reverse the preceding action at the same coordinate. In 240
@@ -1734,6 +1816,11 @@ decreases by at most 2ϵ. Complete unblocked commits therefore have identical ne
 ing order can still differ, and blocked or preﬁx-truncated commits follow the executor’s order. At
 tied selection boundaries, direct inspection resolves whether subtraction changes the action. This
 sufﬁcient condition characterises one precise regime of action agreement.
+23
+
+## Page 24
+
+Under review as a conference paper at ICLR 2027
 I.5
 EVIDENCE PROVENANCE AND LIMITATIONS
 The source records are the saved calibration-geometry v2 analysis, frozen-sequence replay, de-
@@ -1741,4 +1828,766 @@ mand/execution analysis, three-seed conﬁrmation, ﬁxed-shared-scale and execu
 corrected same-state replay, and adaptive-quota stage-one summary. Their hashes accompany the
 revision supplement. The identities, counterexamples and observations above provide the arguments
 used for the calibration results.
-22
+24
+
+## Page 25
+
+Under review as a conference paper at ICLR 2027
+J
+EXTERNAL WRITE-MATCHED BASELINES AND UNPAIRED ABLATION
+We position TC-CRP against neuromorphic and spiking update rules from the literature under iden-
+tical cumulative write accounting, and isolate row conservation via an unpaired ±1 ablation.
+J.1
+MANHATTAN AND THRESHOLD ADAPTATIONS ON FASHION-MNIST AND N-MNIST
+All eight arms on Fashion-MNIST (53,000 train, 6,000 internal validation, 10,000 test; split seed
+61111) and N-MNIST (54,000 / 6,000 / 10,000) share integer latency inputs, a single linear score
+layer, zero initialisation, Bw = 109, batch size 128, k = 128, class-discriminative votes V , centred
+demand U = dV −(1⊤V )1, the V̸ = 0 active-row gate, and order seeds 101/211/307/401/503 (up
+to 8 epochs). Ofﬁcial test sets were previously used across earlier stages of this project.
+Manhattan-pair adapts sign-based ﬁxed-step updates (Prezioso et al., 2015) to sign(U) with
+equal-length paired ±1 writes (at most k pairs per active row, PCG64 coordinate permutation
+for tie-breaking), whereas Manhattan-single applies up to 2k independent ±1 steps per
+active row without row conservation.
+Threshold-pair and Threshold-single adapt
+mixed-precision residual accumulation (Nandakumar et al., 2020) by accumulating raw int64
+U, triggering updates when |residual| ≥hS, and subtracting ±S per committed ±1 write;
+the scale and hysteresis (S, h) ∈{210, 214, 218, 222, 226} × {1, 2} are selected on validation
+seeds 17 and 29 by mean accuracy over J ∈{0.1, 0.25, 0.5, 0.75, 1.0} × 106 (augmented with
+{224, 225, 227, 228} for N-MNIST Threshold-single). Selected conﬁgurations are (S, h) =
+(16,384, 1) for Threshold-pair and (4,194,304, 1) for Threshold-single on Fashion-
+MNIST, and (4,194,304, 2) and (67,108,864, 2) on N-MNIST. Unpaired-topabs ranks non-
+zero Ucj by |Ucj| (ascending index ties) and commits up to 2k independent sign(Ucj) steps per
+active row, checked individually against Bw without replacement.
+Table 22: Write-matched test accuracy and sample exposures at J = 750,000 unit writes (ﬁve-seed
+mean ± sample SD, %). Equal J permits different sample exposures.
+Fashion-MNIST
+N-MNIST
+Rule
+Test (%)
+Exposures
+Test (%)
+Exposures
+TC-CRP A (paired)
+72.75 ± 2.16
+38,272
+78.33 ± 1.91
+38,195
+TC-CRP CUM (paired)
+77.66 ± 1.16
+39,091
+82.17 ± 1.68
+38,989
+TC-CRP H2 (paired)
+78.75 ± 0.62
+39,142
+83.04 ± 0.71
+38,886
+Manhattan-pair
+72.64 ± 3.79
+38,579
+71.08 ± 1.48
+37,914
+Manhattan-single
+67.20 ± 1.76
+37,837
+67.19 ± 4.68
+37,990
+Threshold-pair (tuned)
+77.02 ± 0.63
+39,066
+85.92 ± 1.26
+108,035
+Threshold-single (tuned)
+76.13 ± 6.31
+280,821
+66.29 ± 20.58
+113,616
+Unpaired-topabs
+38.97 ± 6.89
+37,555
+17.30 ± 4.25
+37,504
+At J = 750,000 (Table 22), A exceeds Manhattan-pair by +7.26 pp on N-MNIST (de-
+scriptive 95% paired t interval [+4.41, +10.11]) and is comparable on Fashion-MNIST (+0.11
+pp, [−5.81, +6.03]).
+H2 exceeds tuned Threshold-pair on Fashion-MNIST by +1.73 pp
+([+0.79, +2.66], positive in all ﬁve seeds) and trails it on N-MNIST by −2.88 pp ([−4.98, −0.77]),
+where Threshold-pair traverses 108,035 mean exposures versus 38,886 for H2. In an exact in-
+sertion checkpoint at J = 300,000 under the same wide-bound protocol (matching all 100 archived
+250,000- and 500,000-write weights, ledgers, exposures, and test counts, with all 50 validation
+and 50 test endpoints veriﬁed by independent int64 evaluation), N-MNIST ﬁve-seed test means
+are H2 78.89 ± 1.99% (15,437 exposures) versus Threshold-pair 78.72 ± 2.67% (33,331
+exposures; paired 95% interval [−3.05, +3.38] pp, 53.7% fewer sample presentations for H2),
+alongside CUM 79.75 ± 0.98% (15,437), A 68.25 ± 1.32% (15,181), and Threshold-single
+39.28 ± 13.82% (33,843); on Fashion-MNIST at J = 300,000, H2 reaches 76.58 ± 0.41% (15,488)
+versus Threshold-pair 75.85 ± 2.58% (15,462; [−2.33, +3.78] pp), CUM 77.35 ± 1.97%, A
+67.14 ± 3.62%, and Threshold-single 78.25 ± 2.31% (94,139 exposures). At J = 3,000,000
+on Fashion-MNIST and N-MNIST (5/5 seeds reached except threshold arms, which stop be-
+fore 3,000,000 on N-MNIST, where Threshold-pair reaches 86.33% at J = 2,000,000),
+test means on Fashion-MNIST / N-MNIST are: A 76.38% / 79.69%, CUM 78.59% / 84.82%,
+25
+
+## Page 26
+
+Under review as a conference paper at ICLR 2027
+H2 78.70% / 84.93%, Manhattan-pair 76.47% / 77.75%, Manhattan-single 75.18% /
+76.76%, Unpaired-topabs 59.61% / 17.01%, and Threshold-pair 78.25% on Fashion-
+MNIST. In the wide-bound N-MNIST J = 2,000,000 comparison (Bw = 109, ﬁve seeds),
+Threshold-pair (S = 4,194,304, h = 2) reaches 86.33 ± 1.28% over 392,720 exposures
+(ending at J = 2,137,946–2,172,412) versus H2 85.25 ± 0.58% (105,712), CUM 83.87 ± 0.62%
+(106,045), and A 80.13±1.41% (102,870). Because these adaptations share our linear architecture,
+votes, bounds, and write accounting, they represent algorithmic comparisons rather than tests of
+original hardware systems.
+J.2
+TIGHT PARAMETER BOUNDS (Bw = 4) AND RESIDUAL-ACCOUNTING VERIFICATION
+Under severe conductance clamping (Bw = 4, J = 100,000, ﬁve seeds), feasible candidate ﬁl-
+tering and exact integer residual accounting become critical. Fixed external-demand ledger checks
+(419 preﬁx, subtraction, and ledger assertions pass) conﬁrm that explicit residual tracking in H2
+keeps demand-residual ℓ1 error at 0 both at tight-bound completion (J = 26, versus 10 for CUM and
+6 for proposal-subtraction) and at mid-batch budget truncation (J = 2, versus 2 and 6). Table 23
+summarises the ﬁve-seed Bw = 4 test results (thresholds tuned at S = 4,194,304, h = 1 on Fashion-
+MNIST and h = 2 for Threshold-pair on N-MNIST). H2 preserves zero row sums through-
+out and stays statistically comparable to Threshold-pair (paired 95% t interval for H2 minus
+Threshold-pair: +1.63 pp [−4.66, +7.92] on Fashion-MNIST and −0.06 pp [−0.35, +0.22]
+on N-MNIST; H2 minus CUM: −1.14 pp [−2.60, +0.32] and −0.44 pp [−0.82, −0.07]). By con-
+trast, Threshold-single breaks row balance on Fashion-MNIST (max abs. row sum 576) and
+stalls early on original N-MNIST Bw = 4 (17.80 ± 4.52%, stopping at J = 11,898–15,033 under
+S = 1,024, h = 1 vs. 39.13% for Threshold-pair at J = 10,000, and reaching 21.32% vs.
+80.11% at J = 50,000 under an expanded S = 67,108,864, h = 1 grid).
+Table 23: Severe bound blocking (Bw = 4, J = 100,000): ﬁve-seed test accuracy (%), exposures,
+rejected pair fraction, and mean saturated coordinates.
+Dataset
+Rule
+Test acc. (%)
+Exposures
+Rejected
+Sat. coords
+Fashion-MNIST
+TC-CRP A
+58.52 ± 2.75
+6,912
+26.4%
+2,127.0
+TC-CRP CUM
+77.67 ± 0.75
+158,690
+96.7%
+5,778.4
+TC-CRP H2
+76.53 ± 1.28
+158,150
+96.7%
+5,806.8
+Threshold-pair
+74.90 ± 5.59
+53,715
+44.9%
+411.2
+Threshold-single
+66.62 ± 6.69
+24,064
+62.7%
+2,433.4
+N-MNIST
+TC-CRP A
+52.45 ± 9.32
+10,906
+53.8%
+4,116.4
+TC-CRP CUM
+84.44 ± 0.19
+328,589
+98.4%
+10,793.6
+TC-CRP H2
+83.99 ± 0.35
+320,758
+98.3%
+10,726.8
+Threshold-pair
+84.05 ± 0.31
+62,909
+91.6%
+6,428.6
+J.3
+ROW CONSERVATION, WRITE COST, AND COMMON LATENCY SHIFTS
+Device endurance and conductance bounds alone do not mandate zero row sums; rather, row
+conservation gives exact linear-score invariance to a common additive shift of encoded latencies
+(W ⊤
+c (x + ∆1) = W ⊤
+c x). A complete pair costs two unit writes, whereas an independent step costs
+one. Removing pairing in Unpaired-topabs reduces accuracy at J = 750,000 by −33.77 pp
+on Fashion-MNIST ([−43.27, −24.28]) and −61.04 pp on N-MNIST ([−67.56, −54.51]). Adding
+a uniform ±128 shift to encoded test inputs at J = 750,000 (Table 24) leaves all predictions of A
+invariant (0.00% ﬂips) while ﬂipping 25.08%–77.88% of Unpaired-topabs predictions. Mean-
+while, Threshold-single reaches 76.13% on Fashion-MNIST and Unpaired-topabs
+reaches 71.22% vs. A’s 70.84% on frozen non-negative CNN features at J = 500,000 (Appendix K),
+showing that the effect of row conservation depends on representation and update rule.
+Beyond uniform shifts, we re-encoded all 10,000 raw N-MNIST test streams under phys-
+ical observation-window start offsets ∆t
+∈
+{−10, −5, −1, +1, +5, +10} ms using frozen
+ﬁve-seed models from wide-bound J
+= 750,000 (baselines:
+Threshold-pair 85.916%,
+Threshold-single 66.288%, and input-centered Threshold-single 62.466%; all 105 ac-
+26
+
+## Page 27
+
+Under review as a conference paper at ICLR 2027
+Table 24: Common encoded-input shift probe (±128 latency units without truncation) at J =
+750,000, ﬁve-seed means.
+Dataset
+Rule
+Baseline (%)
+Shift −128 (ﬂip / acc.)
+Shift +128 (ﬂip / acc.)
+Fashion-MNIST
+TC-CRP A
+72.75
+0.00%/72.75%
+0.00%/72.75%
+Fashion-MNIST
+Unpaired-topabs
+38.97
+33.09%/43.39%
+25.62%/31.24%
+N-MNIST
+TC-CRP A
+78.33
+0.00%/78.33%
+0.00%/78.33%
+N-MNIST
+Unpaired-topabs
+17.30
+77.88%/61.19%
+25.08%/14.56%
+curacy, ﬂip, and tie counts veriﬁed). Negative shifts preserve all 42,036,067 events (≤314.89 ms),
+whereas +10 ms excludes 235,287 earliest events and turns 35,808 active channels silent (1024).
+Across all tested offsets, accuracy changes stay within 0.13 pp (Table 25); input centering lowers
+un-centred Threshold-single ﬂip rates at +10 ms (0.852% vs. 1.116%) at the cost of a 3.82 pp
+lower baseline.
+Table 25: Physical observation-window offsets ∆t on raw N-MNIST test streams (frozen J =
+750,000 models, ﬁve-seed means: ﬂip rate % / ∆acc. pp).
+Offset ∆t
+Threshold-pair
+Threshold-single
+Centered Threshold-single
+−10 ms
+0.122%/ + 0.048
+0.624%/ −0.124
+0.060%/ + 0.014
+−5 ms
+0.080%/ + 0.020
+0.294%/ −0.040
+0.034%/ + 0.004
+−1 ms
+0.006%/ −0.002
+0.076%/0.000
+0.006%/0.000
++1 ms
+0.608%/ + 0.018
+0.198%/ + 0.016
+0.214%/ −0.012
++5 ms
+1.276%/ + 0.018
+0.572%/ + 0.064
+0.516%/ −0.048
++10 ms
+2.058%/ + 0.004
+1.116%/ + 0.112
+0.852%/ −0.020
+J.4
+BUDGETED INTEGER S4NN AT LOW-TO-MODERATE EXPLORATION BUDGETS
+Table 26 compares TC-CRP against a unit-quantum integer adaptation of S4NN (Kheradpisheh &
+Masquelier, 2020) (400 hidden units, T = 256, ﬁring threshold 100, γ = 3, learning rate 0.2,
+regularisation 10−6, bound 109, accounting all integer weight changes from gradient, regularisa-
+tion, and dead-neuron resets) across nine budgets anchored by a 1,000-write grid scan (121 audited
+records) to 95% of historical single-run peak accuracy, with stability veriﬁed over the subsequent
++100,000 writes (101 checkpoints): MNIST CUM J = 109,000 (84.55% at 84.55% threshold,
+101/101 passing), H2 131,000 (85.39% vs. 85.38%, 75/101), and A 277,000 (84.72% vs. 84.69%,
+8/101); Fashion-MNIST CUM 180,000 (75.91% vs. 75.87%, 77/101), H2 241,000 (76.74% vs.
+76.69%, 67/101), and A 717,000 (75.16% vs. 74.91%, 3/101); N-MNIST A 271,000 (74.47%
+vs. 73.96%, 55/101), CUM 895,000 (83.24% vs. 83.23%, 47/101), and H2 1,043,000 (83.77% vs.
+83.75%, 39/101). Experiments use ﬁve seeds (101/211/307/401/503) on previously used test sets;
+N-MNIST inputs are compressed from 1024 to 256 temporal bins for S4NN compatibility. S4NN
+uses 317,600 weights on images (928,800 on N-MNIST) versus TC-CRP’s 7,840 (23,120), and its
+non-zero integer initialisation (Jinit = 879,414.6 on images, 2,407,323 on N-MNIST) is accounted
+separately from training J. Both S4NN author scoring (permitting tied earliest spikes and fallback)
+and strict earliest-spike scoring are reported. Although both layers of integer S4NN receive updates
+in all ﬁve runs at MNIST J = 109,000 (28,422–29,699 hidden and 79,301–80,578 output unit
+writes across 546–574 exposures, averaging 565.8), this budget averages only ≈0.34 unit writes
+per weight across 317,600 parameters, yielding 65.59% author-scored accuracy and 3.97% strict ac-
+curacy with 73.62% earliest-spike ties (Table 26). In a separate single-seed development run (seed
+101, 5,900-sample internal validation split) up to J = 12,748,800, integer S4NN reaches 94.80%
+strict validation accuracy on MNIST after 1,022 epochs (≈54.23M exposures), and 66.39% strict
+validation accuracy on Fashion-MNIST in 24 epochs (≈1.22M exposures), showing that S4NN’s
+MNIST shortfall in Table 26 reﬂects budget regime rather than asymptotic incapacity. EventProp
+(Wunderlich & Pehle, 2021) remains untested under J.
+27
+
+## Page 28
+
+Under review as a conference paper at ICLR 2027
+Table 26: Budgeted integer S4NN adaptation vs. TC-CRP across nine pre-selected low-to-moderate
+budgets (ﬁve-seed test means, %).
+Dataset
+Training J
+A (%)
+CUM (%)
+H2 (%)
+S4NN Author (%)
+S4NN Strict (%)
+MNIST
+109,000
+77.82
+84.55
+84.23
+65.59
+3.97
+MNIST
+131,000
+79.51
+85.45
+85.39
+47.61
+6.07
+MNIST
+277,000
+84.72
+86.43
+86.04
+83.25
+74.37
+Fashion-MNIST
+180,000
+65.65
+75.91
+73.97
+51.27
+31.96
+Fashion-MNIST
+241,000
+67.53
+75.78
+76.74
+57.71
+44.23
+Fashion-MNIST
+717,000
+75.16
+78.10
+77.51
+57.04
+46.51
+N-MNIST (256-bin)
+271,000
+74.47
+80.15
+79.35
+65.47
+48.28
+N-MNIST (256-bin)
+895,000
+78.65
+83.24
+82.72
+58.34
+48.26
+N-MNIST (256-bin)
+1,043,000
+80.55
+82.54
+83.77
+60.81
+48.06
+28
+
+## Page 29
+
+Under review as a conference paper at ICLR 2027
+K
+TWO-LAYER PROTOTYPES AND FROZEN CIFAR10-DVS READOUTS
+We evaluate a pure-linear two-layer decomposition alongside two preliminary 784 →128 →10
+nonlinear prototypes and constrained readouts trained on frozen conventionally learned convolu-
+tional features.
+K.1
+FIVE-SEED TWO-LAYER A EXTENSION
+Across ﬁve seeds (211/307/401/503/607; 53,100/5,900/10,000 split), both layers use Bw = 127,
+zero-sum integer rows, and complete ±1 pairs sharing one training ledger (Jtrain = 2,000,000,
+hidden-ﬁrst commit, khid = 1, kout = 12, with Jinit = 101,632 charged separately).
+The
+hidden state is clip(round(W1x/256), 0, 1024), with mistake votes propagated via a straight-
+through hidden gate (dot products use float64). Table 27 summarises the ﬁxed-endpoint test
+results: on MNIST, two-layer A beats identically initialised frozen hidden weights by +10.84 pp
+(99.1667% Bonferroni simultaneous interval [7.90, 13.77]; 5/5 seeds positive) and beats single-layer
+zero-init A (+3.93 pp, [2.60, 5.26]); non-write-matched 20-epoch float64 Adam STE reaches
+95.13 ± 0.36%. On Fashion-MNIST, two-layer A collapses to 37.51% versus 69.85% frozen be-
+cause 52.54%–57.42% (3,100–3,388 of 5,900) validation inputs yield all-zero hidden activations
+at Jtrain = 2,000,000. Mean layer writes are 1,103,291 hidden / 896,709 output on MNIST and
+947,330 / 1,052,670 on Fashion-MNIST.
+Table 27: Two-layer A (784 →128 →10) at Jtrain = 2,000,000: ﬁve-seed test accuracy (mean ±
+sample SD, %).
+Variant
+Budget / Regime
+MNIST (%)
+Fashion-MNIST (%)
+Two-layer A
+Jtrain = 2M, Bw = 127
+89.70 ± 0.44
+37.51 ± 1.26
+Frozen hidden + A
+Jtrain = 2M, same init
+78.86 ± 0.97
+69.85 ± 1.29
+Single-layer A
+Jtrain = 2M, zero init, Bw = 127
+85.77 ± 0.89
+73.58 ± 2.07
+Two-layer random pairing
+Jtrain = 2M, Bw = 127
+9.37 ± 1.36
+13.24 ± 4.72
+Float STE reference
+20 epochs (not write-matched)
+95.13 ± 0.36
+85.53 ± 0.21
+K.2
+SINGLE-SEED PIECEWISE-LINEAR TWO-LAYER H2 VALIDATION
+A separate H2 prototype (784 →128 →10, single seed 101, 5,900-sample internal validation split,
+Bw = 109, Jinit = 100,352, khid = 5, kout = 64, alternating priority layer) replaces clipped ReLU
+with a piecewise-linear hidden activation (slope +8 for z > 0, +1 for z < 0, and 1 at z = 0) and
+maintains layer-speciﬁc H2 memories that subtract committed updates. As shown in Table 28, learn-
+ing the hidden layer improves validation accuracy over the identically initialised frozen-hidden con-
+trol on both MNIST and Fashion-MNIST at equal training writes (12.75M layer writes: 7,180,864
+hidden / 5,567,936 output on MNIST; 6,644,992 / 6,103,808 on Fashion-MNIST). Both two-layer
+prototypes remain preliminary single-hidden-layer probes using exact signal propagation rather than
+full multilayer TTFS spiking dynamics.
+Table 28: Single-seed two-layer H2 prototype (784 →128 →10): internal validation accuracy (%)
+across matched training writes.
+MNIST val. (%)
+Fashion-MNIST val. (%)
+Training J
+Learned hidden
+Frozen hidden
+Learned hidden
+Frozen hidden
+3,187,200
+90.73
+83.02
+75.31
+75.20
+6,374,400
+91.98
+83.90
+78.05
+73.36
+12,748,800
+93.76
+83.44
+77.88
+76.00
+Why nonlinear hidden activations are necessary. Under a pure linear two-layer decomposition
+h = x + Ux, s = Wh (seed 101, 53,100/5,900 split, k = 128, Bw = 109, J = 12,748,800;
+70,800 validation predictions veriﬁed in int64), the composite map W(I + U)x remains in the
+29
+
+## Page 30
+
+Under review as a conference paper at ICLR 2027
+linear hypothesis class while directing 98.60%–98.75% of budget writes to the 784-row hidden ma-
+trix U, restricting output-row updates to 71/72/67 batches versus 5,361/5,554/5,547 on MNIST
+(64/66/66 vs. 5,163/5,419/5,430 on Fashion-MNIST) across A/CUM/H2. Validation accuracy
+consequently drops 5.69–12.27 pp below single-layer baselines (MNIST: A 76.69% vs. 86.86%,
+CUM 78.69% vs. 87.78%, H2 78.59% vs. 88.36%; Fashion-MNIST: A 66.51% vs. 78.78%, CUM
+74.49% vs. 80.19%, H2 69.78% vs. 78.34%), explaining why nonlinear hidden activations in Sec-
+tions K.1 and K.2 are essential.
+K.3
+CONSTRAINED READOUTS ON FROZEN CIFAR10-DVS FEATURES
+Following edge-learning workﬂows that pair pretrained representations with adaptable classiﬁers
+(BrainChip Inc., 2026), we evaluate constrained linear readouts atop a frozen conventionally
+trained 3,281,290-parameter residual CNN (EventResNetFrontend), trained for 40 epochs
+with AdamW on 20-channel 64 × 64 log1p event-count volumes using the 9,000/1,000 ofﬁcial
+split (8,100/900 internal train/val; test set previously used across the project). Training embeddings
+are quantised using the 99.9th training percentile to [0, 1024] int32 (d = 2048). Front-end train-
+ing lies outside the readout write budget J; this hybrid setting neither preserves integer/zero-sum
+constraints in the front end nor demonstrates native chip compatibility or hardware energy savings.
+Table 29 reports ﬁve-seed test means (up to 20 readout epochs, 1000 test clips) across eight
+constrained readouts.
+Both threshold arms select (S, h) = (262,144, 1) on validation seeds
+17/29.
+At the common reachable point J
+=
+250,000 (mean exposures:
+A 14,986, H2
+16,595, Manhattan-pair 12,810, Threshold-pair 30,670, Threshold-single 23,562,
+Unpaired-topabs 14,218), A exceeds Manhattan-pair by +5.26 pp ([+3.01, +7.51]), H2
+differs from Threshold-pair by −1.16 pp ([−2.50, +0.18]), and Unpaired-topabs trails
+A by −1.20 pp ([−2.26, −0.14]) before reaching 71.22% vs. 70.84% at J = 500,000. Deterministic
+ﬂoat L2 logistic regression (C = 0.1) on the same quantised features reaches 76.50%.
+Table 29: Constrained readouts on frozen CIFAR10-DVS ResNet features: ﬁve-seed test accuracy
+(%, mean ± SD) and reach counts (n/5); ﬂoat L2 linear reference is 76.50%.
+Readout rule
+J = 100,000
+J = 250,000
+J = 500,000
+J = 700,000
+TC-CRP A
+67.10 ± 0.98 (5/5)
+69.92 ± 0.29 (5/5)
+70.84 ± 0.71 (5/5)
+70.50 ± 0.54 (5/5)
+TC-CRP CUM
+67.86 ± 0.90 (5/5)
+70.68 ± 1.35 (5/5)
+— (0/5)
+— (0/5)
+TC-CRP H2
+67.56 ± 0.66 (5/5)
+70.78 ± 0.60 (5/5)
+— (0/5)
+— (0/5)
+Manhattan-pair
+63.36 ± 0.92 (5/5)
+64.66 ± 1.52 (5/5)
+66.46 ± 0.42 (5/5)
+67.24 ± 0.95 (5/5)
+Manhattan-single
+53.28 ± 1.36 (5/5)
+53.76 ± 1.18 (5/5)
+53.38 ± 1.54 (5/5)
+52.10 ± 1.64 (5/5)
+Threshold-pair
+68.60 ± 0.98 (5/5)
+71.94 ± 0.70 (5/5)
+— (0/5)
+— (0/5)
+Threshold-single
+69.32 ± 0.96 (5/5)
+71.94 ± 0.79 (5/5)
+— (0/5)
+— (0/5)
+Unpaired-topabs
+66.02 ± 2.66 (5/5)
+68.72 ± 0.99 (5/5)
+71.22 ± 0.48 (5/5)
+72.70 (1/5)
+30
+
+## Page 31
+
+Under review as a conference paper at ICLR 2027
+L
+PERSISTENT STORAGE, WRITEBACK LOCALITY, AND PLATFORM ENERGY
+L.1
+PERSISTENT ALGORITHMIC TENSORS AND ISOLATED TRAINING RUNTIME
+Table 30 quantiﬁes the persistent algorithmic memory footprint and isolated equal-J training time
+under the frozen core execution path (weights in CPU int32, histories in CPU int64, GPU
+float64 scoring and int64 votes, 1 thread) on an Intel Core i7-13620H CPU with an NVIDIA
+RTX 4050 Laptop GPU. Unlike Table 6 (which includes periodic validation and checkpoint over-
+head), timings here exclude loading, warmup, evaluation, and saving. Across tasks, CUM and H2
+store an 8Cd-byte training history (62,720 B = 61.25 KiB on image tasks with 31,360 B weights;
+184,960 B on N-MNIST with 92,480 B weights), while A uses zero history bytes. Inference dis-
+cards training histories (veriﬁed by exact prediction agreement with stripped checkpoints). On-
+device training of CUM/H2 therefore requires auxiliary controller RAM and arithmetic support for
+the history ledger.
+Table 30: Persistent algorithmic tensors and isolated equal-J training wall-clock time (ﬁve-seed
+mean ± sample SD).
+Dataset (J)
+Arm
+Weights (B)
+History (B)
+Train time (s)
+vs. A
+Exposures
+MNIST (12,748,800)
+A
+31,360
+0
+14.141 ± 0.354
++0.0%
+685,507
+CUM
+31,360
+62,720
+15.398 ± 0.308
++8.9%
+709,807
+H2
+31,360
+62,720
+15.662 ± 0.386
++10.8%
+708,681
+FMNIST (12,748,800)
+A
+31,360
+0
+14.507 ± 0.448
++0.0%
+659,702
+CUM
+31,360
+62,720
+15.912 ± 0.516
++9.7%
+692,527
+H2
+31,360
+62,720
+15.686 ± 0.144
++8.1%
+693,014
+N-MNIST (14,407,680)
+A
+92,480
+0
+20.090 ± 0.599
++0.0%
+752,666
+CUM
+92,480
+184,960
+23.359 ± 0.043
++16.3%
+835,910
+H2
+92,480
+184,960
+24.084 ± 0.150
++19.9%
+832,960
+L.2
+WRITEBACK LOCALITY, COORDINATE CONCENTRATION, AND SHARED-TARGET
+SAVINGS
+Because equal unit-write counts J do not determine memory-system trafﬁc or spatial wear, we re-
+played 50 training trajectories at J = 750,000 across Fashion-MNIST and N-MNIST (Table 31).
+Relative to A, CUM and H2 suppress bidirectional reversals (1.34%–1.37% vs. 56.18% on Fashion-
+MNIST; 0.41%–0.42% vs. 40.94% on N-MNIST) and lower int32 bit ﬂips per write (2.284 vs.
+3.292 and 2.335–2.339 vs. 4.030). However, this temporal smoothing increases coordinate concen-
+tration: on N-MNIST, top-1% coordinate share rises from 5.04% (A) to 7.59% (CUM) and 7.56%
+(H2) with peak coordinate load growing from 205.4 to 292.2 / 291.6, and 32B-to-4B block write-
+back ratios rise (2.508–2.517 vs. 2.210 on FMNIST; 3.893–3.921 vs. 3.112 on N-MNIST). Reduced
+reversals therefore do not automatically imply uniform cell endurance.
+At matched validation accuracy targets (75% on Fashion-MNIST and 80% on N-MNIST), H2
+saves 87.5% of committed weight writes on Fashion-MNIST (250k vs. A’s 2,000k; 12,902 vs.
+102,562 exposures, plus 1,040,272 int64 state writes) and 50% on N-MNIST (500k vs. 1,000k;
+25,856 vs. 51,072 exposures, plus 5,170,240 int64 state writes). Under a parametric cost model
+Emodel/ew = J + ρF + µM + λN (accounting committed writes J, bit ﬂips F, state writes M,
+and exposures N), at (ρ, µ, λ) = (0, 0.1, 0) on the 80% N-MNIST target H2 totals 1,017,024 ver-
+sus 1,000,000 for A (+1.7%), breaking even once λ > 0.675. Against budgeted integer S4NN on
+Fashion-MNIST at J = 241,000 (ﬁve-seed means, decimal MB/GB), every rule records 0.964 MB
+of 4B word writes, while 32B coalesced block writebacks are 2.112/2.366/2.359/6.515 MB across
+A/CUM/H2/S4NN (64B blocks: 2.505/2.760/2.752/11.507 MB; S4NN-to-H2 32B ratios 2.72–2.87
+across all three Fashion-MNIST budgets), dense state-element writes are 0/760,480/1,003,048 (≈
+8.02 MB) versus 3,298,665,120 (≈26.39 GB) for S4NN, int32 bit ﬂips are 643,396 (H2) vs.
+673,401 (S4NN), and S4NN incurs 879,415 initialisation writes (≈286,203 non-zero int32 loads)
+versus 0 for TC-CRP.
+31
+
+## Page 32
+
+Under review as a conference paper at ICLR 2027
+Table 31: Replayed writeback locality and coordinate concentration at J = 750,000 (50 trajectories
+across ﬁve seeds).
+Dataset
+Rule
+Max load Top-1% share Reversals Flips / write 32B / 4B
+Fashion-MNIST TC-CRP A
+236.6
+2.34%
+56.18%
+3.292
+2.210
+TC-CRP CUM
+300.4
+2.93%
+1.34%
+2.284
+2.508
+TC-CRP H2
+303.2
+2.93%
+1.37%
+2.284
+2.517
+Threshold-pair
+298.4
+2.80%
+1.73%
+2.311
+2.494
+Manhattan-pair
+157.2
+1.53%
+55.36%
+3.925
+2.913
+N-MNIST
+TC-CRP A
+205.4
+5.04%
+40.94%
+4.030
+3.112
+TC-CRP CUM
+292.2
+7.59%
+0.42%
+2.335
+3.921
+TC-CRP H2
+291.6
+7.56%
+0.41%
+2.339
+3.893
+Threshold-pair
+131.4
+3.23%
+34.35%
+4.218
+5.333
+Manhattan-pair
+68.2
+1.70%
+49.84%
+5.026
+5.455
+L.3
+HOST CPU AND DISCRETE GPU PLATFORM ENERGY MEASUREMENTS
+To measure end-to-end energy on host CMOS hardware, Table 32 reports continuous 30s and 60s
+execution-window measurements on the Intel Core i7-13620H CPU package plus NVIDIA RTX
+4050 Laptop GPU for Fashion-MNIST seed 101 at J = 241,000 (12 windows: three 30s and three
+60s windows per algorithm; 1,029 total runs, 36 endpoint checks passing). At 60s, TC-CRP H2
+consumes 85.0% less combined CPU+GPU energy per run than budgeted integer S4NN (16.24 vs.
+108.38 J/run). Because this workload runs host PyTorch/CUDA kernels with differing parameter
+counts, state trafﬁc, and epoch schedules, these telemetry readings characterise host software execu-
+tion rather than dedicated neuromorphic chip or resistive-memory device physics.
+Table 32: Host CPU-package and discrete GPU continuous window energy on Fashion-MNIST
+(seed 101, J = 241,000, J/run).
+Rule
+Window
+CPU (J/run)
+GPU (J/run)
+Total (J/run, mean ± SD)
+TC-CRP H2
+30s
+11.19
+5.35
+16.53 ± 0.50
+60s
+10.89
+5.35
+16.24 ± 0.59
+Integer S4NN
+30s
+58.71
+51.17
+109.88 ± 1.82
+60s
+57.52
+50.86
+108.38 ± 0.39
+32
