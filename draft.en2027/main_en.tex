@@ -8,6 +8,10 @@
 \usepackage{tabularx}
 \usepackage{array}
 \usepackage{etoolbox}
+\usepackage{microtype}
+\usepackage[tableposition=top,figureposition=bottom]{caption}
+\captionsetup{skip=6pt}
+\usepackage{enumitem}
 \usepackage{xcolor}
 \DeclareRobustCommand{\rev}[1]{#1}
 \AtBeginEnvironment{tabular}{\small}
@@ -36,7 +40,10 @@ These per-batch choices also raise a temporal allocation problem: a quota, a coo
 
 We evaluate these choices through matched-write classification comparisons and controlled tests of update selection and memory (Section~\ref{sec:exp}). At the fixed terminal write count, A exceeds the specified random-coordinate control by 76.554 percentage points on MNIST and 66.620 on Fashion-MNIST, demonstrating the value of directional selection. Memory variants attain higher mean accuracy than A on both primary image tasks, on DVS128 Gesture and on N-MNIST; the primary simultaneous intervals for the image-task gains include zero. Shared-vote experiments further isolate how execution subtraction changes action trajectories, showing how the memory rules redirect subsequent writes. \rev{Additional experiments in Appendices~\ref{app:external}--\ref{app:overhead} benchmark TC-CRP at matched cumulative writes against adapted Manhattan sign updates, threshold-triggered residual accumulation, and budgeted integer S4NN, isolate row conservation via an unpaired $\pm 1$ ablation, probe two-layer prototypes and frozen-feature CIFAR10-DVS readouts, and quantify persistent training memory and software runtime.}
 
-Our contributions are threefold. \begin{itemize}\item \textbf{Learning with a controllable write cost.} TC-CRP allocates a finite parameter-modification allowance through supervised zero-sum unit transfers, enforcing the cumulative limit throughout training (Section~\ref{sec:setup}).\item \textbf{Constraint-preserving, directed updates.} Complete pairs retain integer weights, row balance and bounds; ranked selection has an exact alignment objective under full unobstructed execution (Section~\ref{sec:theory}).\item \textbf{Evidence on direction, memory\rev{, and scope}.} Matched-write comparisons \rev{(both internal and against adapted external rules)}, shared-vote tests, \rev{unpaired $\pm 1$ ablations, and preliminary multilayer and frozen-feature probes} establish the role of directional selection, isolate how historical demand and executed actions shape subsequent updates\rev{, and delineate current scope, storage, and scaling trade-offs} (Section~\ref{sec:exp}\rev{; Appendices~\ref{app:external}--\ref{app:overhead}}).\end{itemize}
+Our contributions are threefold.
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt,topsep=4pt,parsep=0pt]
+\item \textbf{Learning with a controllable write cost.} TC-CRP allocates a finite parameter-modification allowance through supervised zero-sum unit transfers, enforcing the cumulative limit throughout training (Section~\ref{sec:setup}).\item \textbf{Constraint-preserving, directed updates.} Complete pairs retain integer weights, row balance and bounds; ranked selection has an exact alignment objective under full unobstructed execution (Section~\ref{sec:theory}).\item \textbf{Evidence on direction, memory\rev{, and scope}.} Matched-write comparisons \rev{(both internal and against adapted external rules)}, shared-vote tests, \rev{unpaired $\pm 1$ ablations, and preliminary multilayer and frozen-feature probes} establish the role of directional selection, isolate how historical demand and executed actions shape subsequent updates\rev{, and delineate current scope, storage, and scaling trade-offs} (Section~\ref{sec:exp}\rev{; Appendices~\ref{app:external}--\ref{app:overhead}}).
+\end{itemize}
 \section{Related Work}\label{sec:related}
 \textbf{Class-discriminative updates.} The max-score update of Crammer and Singer adds $x$ to the true class and subtracts $x$ from the highest-scoring wrong class \citep{CS03}. Our supervised vote follows that direction. We freeze weights within a batch, aggregate votes, and pass the result through a row-wise zero-sum integer unit executor. The analysis therefore addresses batch aggregation, a fixed quota and a history of budget truncation.
 
@@ -209,16 +216,17 @@ Across tasks, directional ranking consistently outperforms random pairing at equ
 \textbf{Scope and limitations.} The established guarantee governs logical unit writes rather than device physics: peripheral scoring, sorting, discardable training history, and hybrid front-end pretraining sit outside $J$. \rev{While Appendix~\ref{app:overhead} measures block writeback locality, hotspot concentration, software runtime, and host-platform energy, dedicated neuromorphic chip energy and physical cell endurance remain unmeasured, and fewer reversals do not eliminate hotspot wear.} Signed row balance and paired transfers serve shift invariance \rev{and narrow in benefit on non-negative embeddings}, while severe bound blocking or budget prefixes preserve feasibility yet delimit alignment optimality (Appendices~\ref{app:bound} and~\ref{app:external}). Finally, primary intervals show no uniform accuracy gain from subtraction alone, \rev{TC-CRP does not consistently outperform tuned threshold accumulation across datasets and budgets, and the S4NN comparisons examine TC-CRP-calibrated low-to-moderate budgets where S4NN's $317{,}600$--$928{,}800$ parameters receive few unit writes per parameter alongside separate non-zero initialisation writes, whereas a separate single-seed development run reaches $94.80\%$ strict validation accuracy on MNIST at $J=12{,}748{,}800$ (with scope strictly tied to the tested architectures and integer adaptation). Moreover, the two-layer results remain preliminary single-hidden-layer probes using straight-through or exact error propagation rather than deeper architectures or full multilayer TTFS spiking dynamics: clipped-ReLU two-layer A collapses on Fashion-MNIST ($37.51\%$ vs.\ $69.85\%$ frozen across five seeds), piecewise-linear two-layer H2 uses a single validation seed, frozen-feature readouts exclude front-end training from $J$ (Appendix~\ref{app:multilayer}), and reused official test splits remain fixed-protocol contrasts rather than fresh blind tests.}
 
 \textbf{Outlook.} \rev{Next steps centre on scaling preliminary hidden-layer probes to deeper multi-seed integer spiking dynamics over broader tasks, designing selectors aware of active bounds and remaining budgets, and testing resistive-device non-idealities, hotspot endurance, and neuromorphic chip energy.} By combining legal actions, explicit write accounting, and priority-based allocation in a single update rule, TC-CRP provides a clear baseline for adaptive learning within a prescribed modification budget.
-\section*{AI use statement}
+\subsection*{AI use statement}
 Generative AI tools and coding agents assisted implementation, experimental design, literature retrieval, mathematical analysis, record checking, interpretation, drafting, translation, typesetting and figure-generation code. They also executed authorized experiment scripts and helped recompute statistics from saved outputs. Reported empirical measurements derive from recorded program outputs and datasets; this revision preserves the historical raw measurements \rev{alongside the frozen-protocol rebuttal comparisons, tight-bound and window-offset audits, multilayer probes, and storage, locality, and platform-energy benchmarks added in Appendices~\ref{app:external}--\ref{app:overhead}}. The authors reviewed the code, evidence, claims and citations and retain responsibility for the submitted content.
-\section*{Ethics statement}
+\subsection*{Ethics statement}
 This work studies constrained learning on public benchmark datasets (MNIST, Fashion-MNIST, CIFAR-10, DVS128 Gesture\rev{, N-MNIST, and CIFAR10-DVS}). The study uses existing recordings of human gestures under the published DVS128 Gesture protocol and involves no deployment. Small samples\rev{, reused test sets across project stages,} and protocol changes call for care when interpreting accuracy differences. We report the budget $J$ as a count of committed unit writes and wall-clock time as a separate measurement.
-\section*{Reproducibility statement}
+\subsection*{Reproducibility statement}
 The algorithm is fully defined by (1)--(4) together with the gate, the dropping rule, the commit order and the resumption rule; Appendices~\ref{app:proofs}--\ref{app:encoding} give the proofs, counterexamples, encodings, splits and arithmetic conditions. Fixed protocols, source snapshots, per-cell records, checkpoint hashes and the audit entries are listed in Appendix~\ref{app:files}\rev{, and additional protocols and per-seed records appear in Appendices~\ref{app:external}--\ref{app:overhead}}. Synthetic CPU checks cover the invariants, the bound dropping, the budget prefix, the resumption semantics and the arithmetic guards. The primary image comparison uses five seeds with a shared split per seed, a single fixed test endpoint and one test evaluation per cell; \rev{the event, external-baseline, multilayer, write-locality, platform-energy,} and nearest-neighbour panels follow their own frozen protocols and are reported separately.
 
 The accompanying \rev{English-indexed supplement (\texttt{supplement/README.md})} supplies route-B source, synthetic checks, \rev{external-baseline, multilayer, S4NN, and overhead protocols, per-seed records, verification digests, and} calibration evidence. Together with the paper, the released core specifies the algorithm; each reported number traces to a per-cell record and checkpoint hash, and the synthetic CPU checks run with the supplied inputs. Datasets, checkpoints and saved predictions remain in the project archive\rev{, alongside raw-data tensor rebuilds matching historical input digests, 410 verified epoch permutations across the 30 primary runs, and portable CPU reproduction receipts across six representative Route-B cells}.
 \bibliographystyle{iclr2027_conference}
 \bibliography{references}
+\clearpage
 \appendix
 \section{Proofs and Counterexamples}\label{app:proofs}
 \subsection{Feasibility}\label{app:feas}
@@ -287,7 +295,7 @@ Fashion-MNIST & H2$-$CUM & $-1.196$ & $[-3.067, +0.675]$ \\
 \end{figure}
 Figure~\ref{fig:primary} shows all six contrasts. The four simultaneous memory-versus-A intervals include zero. H2$-$CUM is $+0.422$ pp on MNIST and $-1.196$ pp on Fashion-MNIST; both corresponding intervals extend above $+0.5$ pp and outside $[-0.5,+0.5]$ pp. The mean pattern favours memory over A, while the magnitude and direction of an additional H2 effect remain open under the primary analysis.
 \subsection{Per-seed image endpoints}\label{app:raw-img}
-\begin{table}[h]
+\begin{table}[htbp]
 \caption{Per-seed image test accuracy at the fixed endpoint (\%).}
 \label{tab:raw-img}
 \centering
@@ -314,7 +322,7 @@ Every cell has denominator 10000 and no tied maximum on the test set. With the p
 \]
 These are the pre-specified paired $t$ intervals for all six contrasts. Their interpretation reflects five seeds, seed-specific splits and earlier use of the test set in this project.
 \subsection{Image cost fields}\label{app:cost}
-\begin{table}[h]
+\begin{table}[htbp]
 \caption{Image cost fields, five-seed means. Sample traversals count repeat exposures; vote batches count \texttt{vote\_calls}. Write counts appear in the $J$ column.}
 \label{tab:cost}
 \centering
@@ -333,7 +341,7 @@ Fashion-MNIST & H2 & 693013.6 & 5416.2 & 21.539 \\
 \end{table}
 Recorded time runs from cell initialisation or restoration to saving. It includes training, earlier validation and checks, and save overhead; feature preparation and the later centralised test are recorded separately. All three image methods finish at $J=12748800$, with per-seed cost fields in each cell's \texttt{result.json}.
 \subsection{Per-seed event values and execution volume}\label{app:raw-event}
-\begin{table}[h]
+\begin{table}[htbp]
 \caption{Per-seed event test values and execution volume. The two \texttt{reused=true} cells report \texttt{elapsed\_seconds}=0 because no training was rerun in this stage.}
 \label{tab:raw-event}
 \centering
@@ -355,7 +363,7 @@ H2 & 307 & 125/288 & 43.402778 & 7440 & 63 \\
 \end{table}
 Each row has denominator 288, and the single ridge fit is 92/288. The three intervals use $\bar d\pm t_{2,0.975}s_d/\sqrt3$ to describe variation across order seeds. All three arms end at $J=168960$.
 \subsection{Per-seed best validation values of the same-feature references}\label{app:raw-nn}
-\begin{table}[h]
+\begin{table}[htbp]
 \caption{Per-seed best validation accuracy (\%) of the same-feature panel.}
 \label{tab:raw-nn}
 \centering
@@ -375,7 +383,7 @@ Fashion-MNIST & 2 & 79.372883 & 81.813562 & 82.322037 & 83.203393 & 84.932202 \\
 \end{table}
 All entries are best validation percentages from the original 20-epoch, three-seed protocol. The five-seed fixed-endpoint test comparison appears separately in Appendix~\ref{app:raw-img}.
 \subsection{Capacity audit of the saved endpoints}\label{app:capacity}
-\begin{table}[h]
+\begin{table}[htbp]
 \caption{Capacity audit over all saved endpoints. ``At bound'' counts coordinates whose absolute value equals $B_w=10^9$, and ``max batches'' is the largest number of started batches recorded at any endpoint of that task.}
 \label{tab:capacity}
 \centering
@@ -391,7 +399,7 @@ DVS128 Gesture & 9 & 61 & $10^9$ & $6.10\times10^{-8}$ & 0 & 66 \\
 \end{table}
 Every state has exactly zero row sums. The per-batch unit-step bound and the recorded batch counts certify that $B_w=10^9$ is inactive in these original runs. The separate smaller-bound experiments are reported in Appendix~\ref{app:bound}.
 \subsection{Existing validation budget curve}\label{app:curve}
-\begin{table}[h]
+\begin{table}[htbp]
 \caption{Existing validation curve, recomputed from saved predictions and labels without new model evaluations. Five-seed mean $\pm$ sample SD (\%), at the three fixed budget points.}
 \label{tab:curve}
 \centering
@@ -410,7 +418,7 @@ Fashion-MNIST & H2 & $79.868\pm1.031$ & $79.695\pm0.780$ & $78.783\pm1.112$ \\
 \end{table}
 All 90 points were recomputed from saved predictions and labels and matched the recorded values. The CUM$-$A mean is $+1.495$, $+1.451$ and $+0.451$ pp on MNIST and $+3.580$, $+2.892$ and $+2.515$ pp on Fashion-MNIST, while H2$-$CUM is $-0.410$, $-0.146$ and $+0.512$ pp on MNIST against $+1.315$, $+0.397$ and $-1.169$ pp on Fashion-MNIST. The existing curve reveals shrinking memory gaps and task-dependent reversal across the three budgets.
 \subsection{Random-pairing control per seed}\label{app:raw-rand}
-\begin{table}[h]
+\begin{table}[htbp]
 \caption{Per-seed random-pairing control results at the fixed endpoint $J=12{,}748{,}800$.}
 \label{tab:raw-rand}
 \centering
@@ -432,12 +440,12 @@ Fashion-MNIST & 503 & 76.89 & 5.42 & 71.47 \\
 \end{tabular}
 \end{table}
 \section{Traceable Reproduction Entries}\label{app:files}
-Algorithm: core definition and proofs, reference implementation and pairing implementation are archived with the project records under \texttt{docs/budget\_tracking\_v1/} and \texttt{snn\_cuda/snn\_cuda/}. Images: the fixed protocol and the per-cell records of the equal-$J$ comparison. Events: the revised protocol, the per-cell records of the v2 run and the stopping record of the original budget. Mechanism: the shared-vote summary. Neighbours: the per-cell records of the same-feature panel. The random-pairing control adds a frozen protocol, an approval record, a ledger, per-cell results, a summary and an independent artifact audit. The audit verified ten training cells, thirty validation records, ten test records and ten reference endpoints against saved prediction tensors and hashes, and reported no problems.
+Algorithm: core definition and proofs, reference implementation and pairing implementation are archived with the project records under \path{docs/budget_tracking_v1/} and \path{snn_cuda/snn_cuda/}. Images: the fixed protocol and the per-cell records of the equal-$J$ comparison. Events: the revised protocol, the per-cell records of the v2 run and the stopping record of the original budget. Mechanism: the shared-vote summary. Neighbours: the per-cell records of the same-feature panel. The random-pairing control adds a frozen protocol, an approval record, a ledger, per-cell results, a summary and an independent artifact audit. The audit verified ten training cells, thirty validation records, ten test records and ten reference endpoints against saved prediction tensors and hashes, and reported no problems.
 \section{Route-B Confirmation Experiments}\label{app:routeb}
 The follow-up experiments added after the first draft vary selection temperature, task, weight bound, seed and write budget, and include a less restricted H1 reference. All arms use complete-pair commitment and the same budget accounting, with selectors and memory specified below. The final ledgers record 144 completed training cells and 2882 seconds on one RTX 4050. E5 also has at least eight earlier attempts, including a recorded 31.179-second first window; its second early window is absent from the retained summary. The records therefore cover at least 152 attempts. Appendix~\ref{app:ceiling} traces E5 endpoint revisions and retained adjustment records.
 \subsection{Temperature selection with cumulative memory}\label{app:temp}
 The implemented TAU rule accumulates $U$ as cumulative demand and draws positive endpoints by Gumbel-top-$k$ on logits $g/(\tau\max|g|+10^{-12})$, then negative endpoints from the remaining coordinates using negated logits. Temperature varies stochastic selection within this memory rule. For a fixed signal with distinct rankings, small temperature approaches the ranked endpoint sets; ties, pairing order, blocked pairs and budget prefixes still shape the executed trajectory. The study uses two image tasks, seeds 101/211/307, $J=12{,}748{,}800$ and $B_w=10^9$; all 30 cells reach the budget.
-\begin{table}[h]
+\begin{table}[htbp]
 \caption{Cumulative-memory TAU: test accuracy (\%), three-seed mean $\pm$ sample SD. All five columns are temperatures; no A endpoint is included.}\label{tab:app-temp}
 \centering
 \begin{tabular}{lccccc}
@@ -452,7 +460,7 @@ Fashion-MNIST & $79.21\pm0.57$ & $78.70\pm0.40$ & $77.96\pm1.79$ & $77.68\pm0.96
 Within TAU, mean MNIST accuracy changes from 88.03\% at $\tau=0.01$ to 86.53\% at $\tau=10$ and 38.31\% at $\tau=100$; Fashion-MNIST changes from 79.21\% to 77.68\% and 44.73\%. The broad high-accuracy range at lower temperatures and the drop near uniform selection reveal the importance of directional priority within cumulative memory.
 \subsection{A harder task reverses the memory ranking}\label{app:cifar}
 CIFAR-10 is converted with the same encoder as the image tasks: RGB, Rec.601 grey scale, 256 levels and a first-spike latency per pixel, giving $d=1024$. The 50{,}000 training images form the pool; each seed holds out 5{,}000 for validation and trains on the rest; the test set is 10{,}000. Seeds 101/211/307; $J\in\{3.19,6.37,12.75\}$ million with the largest point as the test endpoint; 12 cells, all reaching the budget.
-\begin{table}[h]
+\begin{table}[htbp]
 \caption{CIFAR-10 first-spike task, test accuracy (\%), three-seed mean $\pm$ sample SD.}\label{tab:app-cifar}
 \centering
 \begin{tabular}{lcccc}
@@ -466,7 +474,7 @@ Test accuracy (\%) & $17.38\pm0.97$ & $16.15\pm1.13$ & $16.53\pm1.76$ & $10.80\p
 A exceeds RAND by about 6.6 pp in mean accuracy and exceeds CUM and H2 by about 1.2 and 0.9 pp. The CIFAR-10 result reverses the mean memory ranking seen on the two simpler image tasks, illustrating the task dependence of historical priorities.
 \subsection{When the weight bound actually binds}\label{app:bound}
 Here $J=320{,}000$ and $B_w\in\{16,64,256\}$; three arms, two tasks and three seeds give 54 completed cells. Table~\ref{tab:app-bound} reports all 18 task--bound--method configurations. Accuracy and drop fractions summarize the three seeds; max $|W|$ is the maximum across them.
-\begin{table}[h]
+\begin{table}[htbp]
 \caption{Weight-bound grid, all configurations. Drop is the fraction of proposed pairs removed at the bound. $B_w=256$ produces no dropping.}\label{tab:app-bound}
 \centering
 \begin{tabular}{llcccr}
@@ -497,7 +505,7 @@ Fashion-MNIST & H2 & 256 & 0.000 & 78.37 & 129 \\
 All 54 cells reach the budget with zero row sums. The bound binds at 16 and in some configurations at 64; it stays inactive at 256. H2$-$CUM means at bounds 16/64/256 are $-0.047/-0.963/+0.760$ pp on MNIST and $-1.133/+0.467/+0.043$ pp on Fashion-MNIST. Subtraction's relative accuracy varies non-monotonically as the bound tightens. At MNIST bound 64, all three differences are negative ($-0.99,-1.00,-0.90$ pp).
 \subsection{Five fresh seeds}\label{app:seeds}
 Seeds 607/709/811/907/1009 were not used in any earlier protocol. Settings match the equal-$J$ comparison; 30 cells, all reaching $J=12{,}748{,}800$; $B_w=10^9$.
-\begin{table}[h]
+\begin{table}[htbp]
 \caption{Fresh seeds: paired test-accuracy differences (pp) with descriptive 95\% paired $t$ intervals; the pre-registered Bonferroni family is reported in Table~\ref{tab:main-contrasts}.}\label{tab:app-seeds}
 \centering
 \begin{tabular}{llccc}
@@ -516,7 +524,7 @@ Fashion-MNIST & H2$-$CUM & $-0.118$ & 1.700 & $[-2.229,+1.993]$ \\
 The descriptive CUM$-$A intervals exclude zero on both tasks, adding a second seed panel to the original multiplicity-adjusted analysis. The new H2$-$CUM intervals include zero, as do those from the original image comparison and the event supplement. Across these settings, CUM's mean advantage over A is more stable than the extra effect of H2.
 \subsection{Less restricted H1: an unpaired reference}\label{app:costref}
 The historical H1 arm relaxes unit-amplitude and support limits and supplies a capability reference under different seeds and protocol. Its saved artifacts supply the comparison.
-\begin{table}[h]
+\begin{table}[htbp]
 \caption{Historical H1 reference and fixed-budget A (mean $\pm$ sample SD), shown with their respective seeds, epoch protocols and execution restrictions.}\label{tab:app-h1}
 \centering
 \begin{tabular}{llcc}
@@ -536,7 +544,7 @@ E5 initially requested $J=25{,}497{,}600$. With 53100 samples, batch size 128, 2
 
 The resource record comprises the final-run counts and windows above together with the retained early-attempt summaries. This manuscript revision reuses those records.
 \section{Same-feature best-validation panel}\label{app:nn}
-\begin{table}[h]
+\begin{table}[htbp]
 \caption{Same-feature nearest neighbours: three-seed mean of the best validation accuracy within 20 epochs (\%). The panel reports validation outcomes under each method's own historical modification count.}
 \label{tab:nn}
 \centering
@@ -614,7 +622,7 @@ Let $S=\sum q/Q$ include demands incorporated so far and $E=S-W$. For a fixed co
 This identity exactly decomposes the state along each training trajectory. The resulting target $S$ depends on that trajectory. On four saved Fashion-MNIST endpoint states, $S$ has 0.136--0.373 pp higher validation accuracy than $W$, while the worst configuration's $S$ remains 2.254 pp below its H2 reference. These fixed-state results quantify the tracking target alongside the closed-loop outcomes.
 
 For constant calibrated demand $z=(1,1,-1,-1)/2$, $k=1$, zero initialization, stable index ties and unblocked execution, S-CUM repeatedly selects endpoints 0 and 3 and has tracking error $\|nz-W_n\|_2=n$. S-H2 alternates endpoint sets $(0,3)$ and $(1,2)$, with error 1 at odd steps and 0 at even steps. The tie example exposes their different tracking dynamics; Table~\ref{tab:cal-track} gives the fixed-stream measurement.
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \caption{Calibrated tracking on fixed external 32-batch vote streams, measured in weight units. Each rule commits 40832 pairs per task ($J=81664$); the ratio compares terminal errors.}\label{tab:cal-track}
 \begin{tabular}{lrrr}
@@ -627,7 +635,7 @@ Fashion-MNIST & 1183.2089 & 25.5644 & 46.28 \\
 \end{tabular}
 \end{table}
 The closed-loop confirmation compares H2, S-CUM and S-H2 at seeds 17/29/43 and $J=3187200$ on two image tasks: 18 runs and 54 validation checkpoints. Seeds vary both split and order. Table~\ref{tab:cal-confirm} reports every task and arm. On Fashion-MNIST, S-H2 minus H2 is negative on all three seeds (mean $-2.2429$ pp), as is S-H2 minus S-CUM (mean $-2.5819$ pp). Both predefined improvement gates fail, stopping further resources for this extension. The confirmation remains separate from the positive development runs.
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \caption{Separate closed-loop calibration confirmation: three-seed mean validation accuracy (\%) at fixed $J=3187200$; Table~\ref{tab:cal-track} reports the external-stream tracking trajectories.}\label{tab:cal-confirm}
 \begin{tabular}{lrrr}
@@ -654,7 +662,6 @@ then subtracting $W$ preserves both endpoint sets: each selected-versus-unselect
 \subsection{Evidence provenance and limitations}
 The source records are the saved calibration-geometry v2 analysis, frozen-sequence replay, demand/execution analysis, three-seed confirmation, fixed-shared-scale and execution-quota analyses, corrected same-state replay, and adaptive-quota stage-one summary. Their hashes accompany the revision supplement. The identities, counterexamples and observations above provide the arguments used for the calibration results.
 
-\clearpage
 \section{\rev{External Write-Matched Baselines and Unpaired Ablation}}\label{app:external}
 \rev{We position TC-CRP against neuromorphic and spiking update rules from the literature under identical cumulative write accounting, and isolate row conservation via an unpaired $\pm 1$ ablation.}
 
@@ -666,7 +673,7 @@ The source records are the saved calibration-geometry v2 analysis, frozen-sequen
 \begin{table}[ht]
 \caption{\rev{Write-matched test accuracy and sample exposures at $J=750{,}000$ unit writes (five-seed mean $\pm$ sample SD, \%). Equal $J$ permits different sample exposures.}}
 \label{tab:ext-matched}
-\begin{center}
+\centering
 \setlength{\tabcolsep}{5pt}
 \begin{tabular}{lcccc}
 \toprule
@@ -684,7 +691,6 @@ The source records are the saved calibration-geometry v2 analysis, frozen-sequen
 \rev{Unpaired-topabs} & \rev{$38.97 \pm 6.89$} & \rev{37{,}555} & \rev{$17.30 \pm 4.25$} & \rev{37{,}504} \\
 \bottomrule
 \end{tabular}
-\end{center}
 \end{table}
 
 \rev{At $J=750{,}000$ (Table~\ref{tab:ext-matched}), A exceeds \texttt{Manhattan-pair} by $+7.26$ pp on N-MNIST (descriptive 95\% paired $t$ interval $[+4.41, +10.11]$) and is comparable on Fashion-MNIST ($+0.11$ pp, $[-5.81, +6.03]$). H2 exceeds tuned \texttt{Threshold-pair} on Fashion-MNIST by $+1.73$ pp ($[+0.79, +2.66]$, positive in all five seeds) and trails it on N-MNIST by $-2.88$ pp ($[-4.98, -0.77]$), where \texttt{Threshold-pair} traverses $108{,}035$ mean exposures versus $38{,}886$ for H2. In an exact insertion checkpoint at $J=300{,}000$ under the same wide-bound protocol (matching all $100$ archived $250{,}000$- and $500{,}000$-write weights, ledgers, exposures, and test counts, with all $50$ validation and $50$ test endpoints verified by independent \texttt{int64} evaluation), N-MNIST five-seed test means are H2 $78.89 \pm 1.99\%$ ($15{,}437$ exposures) versus \texttt{Threshold-pair} $78.72 \pm 2.67\%$ ($33{,}331$ exposures; paired 95\% interval $[-3.05, +3.38]$ pp, $53.7\%$ fewer sample presentations for H2), alongside CUM $79.75 \pm 0.98\%$ ($15{,}437$), A $68.25 \pm 1.32\%$ ($15{,}181$), and \texttt{Threshold-single} $39.28 \pm 13.82\%$ ($33{,}843$); on Fashion-MNIST at $J=300{,}000$, H2 reaches $76.58 \pm 0.41\%$ ($15{,}488$) versus \texttt{Threshold-pair} $75.85 \pm 2.58\%$ ($15{,}462$; $[-2.33, +3.78]$ pp), CUM $77.35 \pm 1.97\%$, A $67.14 \pm 3.62\%$, and \texttt{Threshold-single} $78.25 \pm 2.31\%$ ($94{,}139$ exposures). At $J=3{,}000{,}000$ on Fashion-MNIST and N-MNIST (5/5 seeds reached except threshold arms, which stop before $3{,}000{,}000$ on N-MNIST, where \texttt{Threshold-pair} reaches $86.33\%$ at $J=2{,}000{,}000$), test means on Fashion-MNIST / N-MNIST are: A $76.38\%$ / $79.69\%$, CUM $78.59\%$ / $84.82\%$, H2 $78.70\%$ / $84.93\%$, \texttt{Manhattan-pair} $76.47\%$ / $77.75\%$, \texttt{Manhattan-single} $75.18\%$ / $76.76\%$, \texttt{Unpaired-topabs} $59.61\%$ / $17.01\%$, and \texttt{Threshold-pair} $78.25\%$ on Fashion-MNIST. In the wide-bound N-MNIST $J=2{,}000{,}000$ comparison ($B_w=10^9$, five seeds), \texttt{Threshold-pair} ($S=4{,}194{,}304, h=2$) reaches $86.33 \pm 1.28\%$ over $392{,}720$ exposures (ending at $J=2{,}137{,}946$--$2{,}172{,}412$) versus H2 $85.25 \pm 0.58\%$ ($105{,}712$), CUM $83.87 \pm 0.62\%$ ($106{,}045$), and A $80.13 \pm 1.41\%$ ($102{,}870$). Because these adaptations share our linear architecture, votes, bounds, and write accounting, they represent algorithmic comparisons rather than tests of original hardware systems.}
@@ -695,8 +701,7 @@ The source records are the saved calibration-geometry v2 analysis, frozen-sequen
 \begin{table}[ht]
 \caption{\rev{Severe bound blocking ($B_w=4$, $J=100{,}000$): five-seed test accuracy (\%), exposures, rejected pair fraction, and mean saturated coordinates.}}
 \label{tab:bw4-tight}
-\begin{center}
-\small
+\centering
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{llcccc}
 \toprule
@@ -714,7 +719,6 @@ The source records are the saved calibration-geometry v2 analysis, frozen-sequen
  & \rev{Threshold-pair} & \rev{$84.05 \pm 0.31$} & \rev{62{,}909} & \rev{91.6\%} & \rev{6{,}428.6} \\
 \bottomrule
 \end{tabular}
-\end{center}
 \end{table}
 
 \subsection{\rev{Row conservation, write cost, and common latency shifts}}\label{app:ext-shift}
@@ -723,7 +727,7 @@ The source records are the saved calibration-geometry v2 analysis, frozen-sequen
 \begin{table}[ht]
 \caption{\rev{Common encoded-input shift probe ($\pm 128$ latency units without truncation) at $J=750{,}000$, five-seed means.}}
 \label{tab:shift-probe}
-\begin{center}
+\centering
 \setlength{\tabcolsep}{5pt}
 \begin{tabular}{llccc}
 \toprule
@@ -735,7 +739,6 @@ The source records are the saved calibration-geometry v2 analysis, frozen-sequen
 \rev{N-MNIST} & \rev{Unpaired-topabs} & \rev{17.30} & \rev{$77.88\% / 61.19\%$} & \rev{$25.08\% / 14.56\%$} \\
 \bottomrule
 \end{tabular}
-\end{center}
 \end{table}
 
 \rev{Beyond uniform shifts, we re-encoded all $10{,}000$ raw N-MNIST test streams under physical observation-window start offsets $\Delta t \in \{-10,-5,-1,+1,+5,+10\}\text{ ms}$ using frozen five-seed models from wide-bound $J=750{,}000$ (baselines: \texttt{Threshold-pair} $85.916\%$, \texttt{Threshold-single} $66.288\%$, and input-centered \texttt{Threshold-single} $62.466\%$; all $105$ accuracy, flip, and tie counts verified). Negative shifts preserve all $42{,}036{,}067$ events ($\le 314.89\text{ ms}$), whereas $+10\text{ ms}$ excludes $235{,}287$ earliest events and turns $35{,}808$ active channels silent ($1024$). Across all tested offsets, accuracy changes stay within $0.13\text{ pp}$ (Table~\ref{tab:nmnist-window}); input centering lowers un-centred \texttt{Threshold-single} flip rates at $+10\text{ ms}$ ($0.852\%$ vs.\ $1.116\%$) at the cost of a $3.82\text{ pp}$ lower baseline.}
@@ -743,8 +746,7 @@ The source records are the saved calibration-geometry v2 analysis, frozen-sequen
 \begin{table}[ht]
 \caption{\rev{Physical observation-window offsets $\Delta t$ on raw N-MNIST test streams (frozen $J=750{,}000$ models, five-seed means: flip rate \% / $\Delta$ acc.\ pp).}}
 \label{tab:nmnist-window}
-\begin{center}
-\small
+\centering
 \setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{lccc}
 \toprule
@@ -758,7 +760,6 @@ The source records are the saved calibration-geometry v2 analysis, frozen-sequen
 \rev{$+10\text{ ms}$} & \rev{$2.058\% / +0.004$} & \rev{$1.116\% / +0.112$} & \rev{$0.852\% / -0.020$} \\
 \bottomrule
 \end{tabular}
-\end{center}
 \end{table}
 
 \subsection{\rev{Budgeted integer S4NN at low-to-moderate exploration budgets}}\label{app:ext-s4nn}
@@ -767,7 +768,7 @@ The source records are the saved calibration-geometry v2 analysis, frozen-sequen
 \begin{table}[ht]
 \caption{\rev{Budgeted integer S4NN adaptation vs.\ TC-CRP across nine pre-selected low-to-moderate budgets (five-seed test means, \%).}}
 \label{tab:s4nn-all}
-\begin{center}
+\centering
 \setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{lrccccc}
 \toprule
@@ -786,10 +787,8 @@ The source records are the saved calibration-geometry v2 analysis, frozen-sequen
 \rev{N-MNIST (256-bin)} & \rev{1{,}043{,}000} & \rev{80.55} & \rev{82.54} & \rev{83.77} & \rev{60.81} & \rev{48.06} \\
 \bottomrule
 \end{tabular}
-\end{center}
 \end{table}
 
-\clearpage
 \section{\rev{Two-Layer Prototypes and Frozen CIFAR10-DVS Readouts}}\label{app:multilayer}
 \rev{We evaluate a pure-linear two-layer decomposition alongside two preliminary $784\to128\to10$ nonlinear prototypes and constrained readouts trained on frozen conventionally learned convolutional features.}
 
@@ -799,7 +798,7 @@ The source records are the saved calibration-geometry v2 analysis, frozen-sequen
 \begin{table}[ht]
 \caption{\rev{Two-layer A ($784\to128\to10$) at $J_{\rm train}=2{,}000{,}000$: five-seed test accuracy (mean $\pm$ sample SD, \%).}}
 \label{tab:two-layer-a}
-\begin{center}
+\centering
 \setlength{\tabcolsep}{5pt}
 \begin{tabular}{lccc}
 \toprule
@@ -812,7 +811,6 @@ The source records are the saved calibration-geometry v2 analysis, frozen-sequen
 \rev{Float STE reference} & \rev{20 epochs (not write-matched)} & \rev{$95.13 \pm 0.36$} & \rev{$85.53 \pm 0.21$} \\
 \bottomrule
 \end{tabular}
-\end{center}
 \end{table}
 
 \subsection{\rev{Single-seed piecewise-linear two-layer H2 validation}}\label{app:two-layer-h2}
@@ -821,7 +819,7 @@ The source records are the saved calibration-geometry v2 analysis, frozen-sequen
 \begin{table}[ht]
 \caption{\rev{Single-seed two-layer H2 prototype ($784\to128\to10$): internal validation accuracy (\%) across matched training writes.}}
 \label{tab:two-layer-h2}
-\begin{center}
+\centering
 \setlength{\tabcolsep}{5pt}
 \begin{tabular}{lcccc}
 \toprule
@@ -834,7 +832,6 @@ The source records are the saved calibration-geometry v2 analysis, frozen-sequen
 \rev{12{,}748{,}800} & \rev{93.76} & \rev{83.44} & \rev{77.88} & \rev{76.00} \\
 \bottomrule
 \end{tabular}
-\end{center}
 \end{table}
 
 \rev{\textbf{Why nonlinear hidden activations are necessary.} Under a pure linear two-layer decomposition $h = x + U x,\; s = W h$ (seed $101$, $53{,}100/5{,}900$ split, $k=128$, $B_w=10^9$, $J=12{,}748{,}800$; $70{,}800$ validation predictions verified in \texttt{int64}), the composite map $W(I+U)x$ remains in the linear hypothesis class while directing $98.60\%$--$98.75\%$ of budget writes to the $784$-row hidden matrix $U$, restricting output-row updates to $71/72/67$ batches versus $5{,}361/5{,}554/5{,}547$ on MNIST ($64/66/66$ vs.\ $5{,}163/5{,}419/5{,}430$ on Fashion-MNIST) across A/CUM/H2. Validation accuracy consequently drops $5.69$--$12.27\text{ pp}$ below single-layer baselines (MNIST: A $76.69\%$ vs.\ $86.86\%$, CUM $78.69\%$ vs.\ $87.78\%$, H2 $78.59\%$ vs.\ $88.36\%$; Fashion-MNIST: A $66.51\%$ vs.\ $78.78\%$, CUM $74.49\%$ vs.\ $80.19\%$, H2 $69.78\%$ vs.\ $78.34\%$), explaining why nonlinear hidden activations in Sections~\ref{app:two-layer-a} and~\ref{app:two-layer-h2} are essential.}
@@ -847,7 +844,7 @@ The source records are the saved calibration-geometry v2 analysis, frozen-sequen
 \begin{table}[ht]
 \caption{\rev{Constrained readouts on frozen CIFAR10-DVS ResNet features: five-seed test accuracy (\%, mean $\pm$ SD) and reach counts $(n/5)$; float L2 linear reference is $76.50\%$.}}
 \label{tab:cifar-frozen}
-\begin{center}
+\centering
 \setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{lcccc}
 \toprule
@@ -863,10 +860,8 @@ The source records are the saved calibration-geometry v2 analysis, frozen-sequen
 \rev{Unpaired-topabs} & \rev{$66.02 \pm 2.66$ (5/5)} & \rev{$68.72 \pm 0.99$ (5/5)} & \rev{$71.22 \pm 0.48$ (5/5)} & \rev{$72.70$ (1/5)} \\
 \bottomrule
 \end{tabular}
-\end{center}
 \end{table}
 
-\clearpage
 \section{\rev{Persistent Storage, Writeback Locality, and Platform Energy}}\label{app:overhead}
 \subsection{\rev{Persistent algorithmic tensors and isolated training runtime}}\label{app:overhead-runtime}
 \rev{Table~\ref{tab:overhead} quantifies the persistent algorithmic memory footprint and isolated equal-$J$ training time under the frozen core execution path (weights in CPU \texttt{int32}, histories in CPU \texttt{int64}, GPU \texttt{float64} scoring and \texttt{int64} votes, 1 thread) on an Intel Core i7-13620H CPU with an NVIDIA RTX 4050 Laptop GPU. Unlike Table~\ref{tab:cost} (which includes periodic validation and checkpoint overhead), timings here exclude loading, warmup, evaluation, and saving. Across tasks, CUM and H2 store an $8Cd$-byte training history ($62{,}720$ B $=$ $61.25$ KiB on image tasks with $31{,}360$ B weights; $184{,}960$ B on N-MNIST with $92{,}480$ B weights), while A uses zero history bytes. Inference discards training histories (verified by exact prediction agreement with stripped checkpoints). On-device training of CUM/H2 therefore requires auxiliary controller RAM and arithmetic support for the history ledger.}
@@ -874,7 +869,7 @@ The source records are the saved calibration-geometry v2 analysis, frozen-sequen
 \begin{table}[ht]
 \caption{\rev{Persistent algorithmic tensors and isolated equal-$J$ training wall-clock time (five-seed mean $\pm$ sample SD).}}
 \label{tab:overhead}
-\begin{center}
+\centering
 \setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{llccccc}
 \toprule
@@ -893,7 +888,6 @@ The source records are the saved calibration-geometry v2 analysis, frozen-sequen
  & \rev{H2} & \rev{92{,}480} & \rev{184{,}960} & \rev{$24.084 \pm 0.150$} & \rev{$+19.9\%$} & \rev{832{,}960} \\
 \bottomrule
 \end{tabular}
-\end{center}
 \end{table}
 
 \subsection{\rev{Writeback locality, coordinate concentration, and shared-target savings}}\label{app:overhead-locality}
@@ -902,8 +896,7 @@ The source records are the saved calibration-geometry v2 analysis, frozen-sequen
 \begin{table}[ht]
 \caption{\rev{Replayed writeback locality and coordinate concentration at $J=750{,}000$ ($50$ trajectories across five seeds).}}
 \label{tab:write-locality}
-\begin{center}
-\small
+\centering
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{llccccc}
 \toprule
@@ -922,7 +915,6 @@ The source records are the saved calibration-geometry v2 analysis, frozen-sequen
  & \rev{Manhattan-pair} & \rev{68.2} & \rev{1.70\%} & \rev{49.84\%} & \rev{5.026} & \rev{5.455} \\
 \bottomrule
 \end{tabular}
-\end{center}
 \end{table}
 
 \rev{At matched validation accuracy targets ($75\%$ on Fashion-MNIST and $80\%$ on N-MNIST), \texttt{H2} saves $87.5\%$ of committed weight writes on Fashion-MNIST ($250\text{k}$ vs.\ \texttt{A}'s $2{,}000\text{k}$; $12{,}902$ vs.\ $102{,}562$ exposures, plus $1{,}040{,}272$ \texttt{int64} state writes) and $50\%$ on N-MNIST ($500\text{k}$ vs.\ $1{,}000\text{k}$; $25{,}856$ vs.\ $51{,}072$ exposures, plus $5{,}170{,}240$ \texttt{int64} state writes). Under a parametric cost model $E_{\mathrm{model}}/e_w = J + \rho F + \mu M + \lambda N$ (accounting committed writes $J$, bit flips $F$, state writes $M$, and exposures $N$), at $(\rho,\mu,\lambda)=(0,0.1,0)$ on the $80\%$ N-MNIST target \texttt{H2} totals $1{,}017{,}024$ versus $1{,}000{,}000$ for \texttt{A} ($+1.7\%$), breaking even once $\lambda > 0.675$. Against budgeted integer S4NN on Fashion-MNIST at $J=241{,}000$ (five-seed means, decimal MB/GB), every rule records $0.964\text{ MB}$ of $4\text{B}$ word writes, while $32\text{B}$ coalesced block writebacks are $2.112 / 2.366 / 2.359 / 6.515\text{ MB}$ across \texttt{A}/\texttt{CUM}/\texttt{H2}/S4NN ($64\text{B}$ blocks: $2.505 / 2.760 / 2.752 / 11.507\text{ MB}$; S4NN-to-H2 $32\text{B}$ ratios $2.72$--$2.87$ across all three Fashion-MNIST budgets), dense state-element writes are $0 / 760{,}480 / 1{,}003{,}048\ (\approx 8.02\text{ MB})$ versus $3{,}298{,}665{,}120\ (\approx 26.39\text{ GB})$ for S4NN, \texttt{int32} bit flips are $643{,}396$ (\texttt{H2}) vs.\ $673{,}401$ (S4NN), and S4NN incurs $879{,}415$ initialisation writes ($\approx 286{,}203$ non-zero \texttt{int32} loads) versus $0$ for TC-CRP.}
@@ -933,8 +925,7 @@ The source records are the saved calibration-geometry v2 analysis, frozen-sequen
 \begin{table}[ht]
 \caption{\rev{Host CPU-package and discrete GPU continuous window energy on Fashion-MNIST (seed 101, $J=241{,}000$, J/run).}}
 \label{tab:laptop-energy}
-\begin{center}
-\small
+\centering
 \setlength{\tabcolsep}{5pt}
 \begin{tabular}{llccc}
 \toprule
@@ -946,7 +937,6 @@ The source records are the saved calibration-geometry v2 analysis, frozen-sequen
  & \rev{60s} & \rev{57.52} & \rev{50.86} & \rev{$108.38 \pm 0.39$} \\
 \bottomrule
 \end{tabular}
-\end{center}
 \end{table}
 
 \end{document}

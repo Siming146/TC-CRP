@@ -1,6 +1,8 @@
 # 英文稿（ICLR 2027 终稿 camera-ready 版，投稿 #26866 已录用）
 
-**2026-12-20 终稿形式修改（最新）：**仅做形式修改，正文与附录内容未改：启用 `\iclrfinalcopy`（页眉改为 “Published as a conference paper at ICLR 2027”，去掉审稿行号）；按 OpenReview 投稿 #26866 的作者顺序与单位填写作者栏（Siming Wu, Siyang Wang, Aoyang Liu, Zhiyi Gao, Pengju Ren；Xi'an Jiaotong University）；`\rev{}` 改为不着色（551 处 rebuttal 蓝色标记仅去色，文字不变）；PDF 元数据去匿名；声明标题按模板改为 “AI use statement”。MiKTeX pdflatex→bibtex→pdflatex×2 编译：US Letter，全文 32 页，正文结束于第 10 页（≤10 页终稿上限），0 个未定义引用、0 个溢出框。未加入邮箱、致谢、公开代码链接；AI use statement 中审稿阶段措辞（“this revision”“submitted content”）待作者决定。
+**2026-12-20 终稿排版美化（最新）：**未改 `iclr2027_conference.sty` 格式参数，未改正文/附录文字、公式、数值与引用。仅做合规版式优化：加载 `microtype` 优化字距与行末对齐；加载 `caption`（`tableposition=top,figureposition=bottom,skip=6pt`）规范表题与表格顶线间距；加载 `enumitem` 收紧引言贡献列表缩进与间距；三项文末声明标题由 `\section*` 改为模板规定的 `\subsection*`；在 `\appendix` 前加 `\clearpage` 使附录独立起页，同时移除附录内部 J/K/L 前三处多余 `\clearpage` 消除两个近空页（I.5 与 Table 26 孤页）；全部 15 处 `[h]` 改为 `[htbp]` 消除浮动警告；附录 J–L 中 11 处表格内 `\begin{center}` 改为 `\centering` 并移除冗余 `\small`；附录 D 路径改用 `\path{}` 避免断行留白。重新编译：US Letter，全文由 32 页优化为 **31 页**，正文仍结束于第 10 页（≤10 页），0 个 `Overfull \hbox`、0 个浮动警告、0 个未定义引用。
+
+**2026-12-20 终稿形式修改：**仅做形式修改，正文与附录内容未改：启用 `\iclrfinalcopy`（页眉改为 “Published as a conference paper at ICLR 2027”，去掉审稿行号）；按 OpenReview 投稿 #26866 的作者顺序与单位填写作者栏（Siming Wu, Siyang Wang, Aoyang Liu, Zhiyi Gao, Pengju Ren；Xi'an Jiaotong University）；`\rev{}` 改为不着色（551 处 rebuttal 蓝色标记仅去色，文字不变）；PDF 元数据去匿名；声明标题按模板改为 “AI use statement”。MiKTeX pdflatex→bibtex→pdflatex×2 编译：US Letter，全文 32 页，正文结束于第 10 页（≤10 页终稿上限），0 个未定义引用、0 个溢出框。未加入邮箱、致谢、公开代码链接；AI use statement 中审稿阶段措辞（“this revision”“submitted content”）待作者决定。
 
 **2026-09-26 标题排版修正（最新）：**中英文标题按语义显式分为两行，修复中文“学习”被拆开、末字孤立，以及英文首行词间距过大的问题。题目文字、字号和官方模板样式保持原样。英文 22 页，中文 19 页；第二页起逐页渲染与上一版完全一致。[修订记录](../docs/budget_tracking_v1/title_layout_20260926/README.md)。
 
