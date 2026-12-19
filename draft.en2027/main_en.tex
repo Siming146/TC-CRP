@@ -1,5 +1,6 @@
 \documentclass{article}
 \usepackage{iclr2027_conference,times}
+\iclrfinalcopy
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
@@ -8,13 +9,15 @@
 \usepackage{array}
 \usepackage{etoolbox}
 \usepackage{xcolor}
-\DeclareRobustCommand{\rev}[1]{\texorpdfstring{\textcolor{blue}{#1}}{#1}}
+\DeclareRobustCommand{\rev}[1]{#1}
 \AtBeginEnvironment{tabular}{\small}
 \usepackage[unicode,hidelinks]{hyperref}
 \usepackage{xurl}
-\hypersetup{pdftitle={TC-CRP: Budgeted Integer Learning through Zero-Sum Weight Transfers},pdfauthor={},pdfsubject={Anonymous submission, ICLR 2027 style}}
+\hypersetup{pdftitle={TC-CRP: Budgeted Integer Learning through Zero-Sum Weight Transfers},pdfauthor={Siming Wu, Siyang Wang, Aoyang Liu, Zhiyi Gao, Pengju Ren},pdfsubject={Published as a conference paper at ICLR 2027}}
 \title{TC-CRP: Budgeted Integer Learning\\through Zero-Sum Weight Transfers}
-\author{Anonymous authors}
+\author{Siming Wu, Siyang Wang, Aoyang Liu, Zhiyi Gao \& Pengju Ren\\
+Xi'an Jiaotong University\\
+Xi'an, China}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -206,7 +209,7 @@ Across tasks, directional ranking consistently outperforms random pairing at equ
 \textbf{Scope and limitations.} The established guarantee governs logical unit writes rather than device physics: peripheral scoring, sorting, discardable training history, and hybrid front-end pretraining sit outside $J$. \rev{While Appendix~\ref{app:overhead} measures block writeback locality, hotspot concentration, software runtime, and host-platform energy, dedicated neuromorphic chip energy and physical cell endurance remain unmeasured, and fewer reversals do not eliminate hotspot wear.} Signed row balance and paired transfers serve shift invariance \rev{and narrow in benefit on non-negative embeddings}, while severe bound blocking or budget prefixes preserve feasibility yet delimit alignment optimality (Appendices~\ref{app:bound} and~\ref{app:external}). Finally, primary intervals show no uniform accuracy gain from subtraction alone, \rev{TC-CRP does not consistently outperform tuned threshold accumulation across datasets and budgets, and the S4NN comparisons examine TC-CRP-calibrated low-to-moderate budgets where S4NN's $317{,}600$--$928{,}800$ parameters receive few unit writes per parameter alongside separate non-zero initialisation writes, whereas a separate single-seed development run reaches $94.80\%$ strict validation accuracy on MNIST at $J=12{,}748{,}800$ (with scope strictly tied to the tested architectures and integer adaptation). Moreover, the two-layer results remain preliminary single-hidden-layer probes using straight-through or exact error propagation rather than deeper architectures or full multilayer TTFS spiking dynamics: clipped-ReLU two-layer A collapses on Fashion-MNIST ($37.51\%$ vs.\ $69.85\%$ frozen across five seeds), piecewise-linear two-layer H2 uses a single validation seed, frozen-feature readouts exclude front-end training from $J$ (Appendix~\ref{app:multilayer}), and reused official test splits remain fixed-protocol contrasts rather than fresh blind tests.}
 
 \textbf{Outlook.} \rev{Next steps centre on scaling preliminary hidden-layer probes to deeper multi-seed integer spiking dynamics over broader tasks, designing selectors aware of active bounds and remaining budgets, and testing resistive-device non-idealities, hotspot endurance, and neuromorphic chip energy.} By combining legal actions, explicit write accounting, and priority-based allocation in a single update rule, TC-CRP provides a clear baseline for adaptive learning within a prescribed modification budget.
-\section*{AI usage statement}
+\section*{AI use statement}
 Generative AI tools and coding agents assisted implementation, experimental design, literature retrieval, mathematical analysis, record checking, interpretation, drafting, translation, typesetting and figure-generation code. They also executed authorized experiment scripts and helped recompute statistics from saved outputs. Reported empirical measurements derive from recorded program outputs and datasets; this revision preserves the historical raw measurements \rev{alongside the frozen-protocol rebuttal comparisons, tight-bound and window-offset audits, multilayer probes, and storage, locality, and platform-energy benchmarks added in Appendices~\ref{app:external}--\ref{app:overhead}}. The authors reviewed the code, evidence, claims and citations and retain responsibility for the submitted content.
 \section*{Ethics statement}
 This work studies constrained learning on public benchmark datasets (MNIST, Fashion-MNIST, CIFAR-10, DVS128 Gesture\rev{, N-MNIST, and CIFAR10-DVS}). The study uses existing recordings of human gestures under the published DVS128 Gesture protocol and involves no deployment. Small samples\rev{, reused test sets across project stages,} and protocol changes call for care when interpreting accuracy differences. We report the budget $J$ as a count of committed unit writes and wall-clock time as a separate measurement.

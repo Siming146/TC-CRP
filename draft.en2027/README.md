@@ -1,4 +1,6 @@
-# 英文稿（ICLR 2027 匿名投稿版）
+# 英文稿（ICLR 2027 终稿 camera-ready 版，投稿 #26866 已录用）
+
+**2026-12-20 终稿形式修改（最新）：**仅做形式修改，正文与附录内容未改：启用 `\iclrfinalcopy`（页眉改为 “Published as a conference paper at ICLR 2027”，去掉审稿行号）；按 OpenReview 投稿 #26866 的作者顺序与单位填写作者栏（Siming Wu, Siyang Wang, Aoyang Liu, Zhiyi Gao, Pengju Ren；Xi'an Jiaotong University）；`\rev{}` 改为不着色（551 处 rebuttal 蓝色标记仅去色，文字不变）；PDF 元数据去匿名；声明标题按模板改为 “AI use statement”。MiKTeX pdflatex→bibtex→pdflatex×2 编译：US Letter，全文 32 页，正文结束于第 10 页（≤10 页终稿上限），0 个未定义引用、0 个溢出框。未加入邮箱、致谢、公开代码链接；AI use statement 中审稿阶段措辞（“this revision”“submitted content”）待作者决定。
 
 **2026-09-26 标题排版修正（最新）：**中英文标题按语义显式分为两行，修复中文“学习”被拆开、末字孤立，以及英文首行词间距过大的问题。题目文字、字号和官方模板样式保持原样。英文 22 页，中文 19 页；第二页起逐页渲染与上一版完全一致。[修订记录](../docs/budget_tracking_v1/title_layout_20260926/README.md)。
 
@@ -66,7 +68,7 @@ pdflatex -interaction=nonstopmode main_en.tex
 | `references.bib` | `aabb02a3597055d9` |
 正文结束在第 8 页，参考文献起于第 9 页，符合 ICLR 初投稿 9 页上限。
 2026-09-26 起 AI 使用、伦理、可复现性三个声明按 ICLR 组织方式移到参考文献之前。
-投稿前还需要作者补全作者信息。
+投稿前还需要作者补全作者信息。（2026-12-20：终稿已按 OpenReview 补全作者信息。）
 
 ## 这一版改了什么
 **2026-09-26 加入 N-MNIST（最新）：**按用户要求撤回 CIFAR10-DVS 的全部内容（含浮点前端表示诊断），只保留 N-MNIST。N-MNIST 的三方法结果已并入 MNIST、Fashion-MNIST 的汇总表，并且该表已从附录 A.1 移到正文 5.5 节（现为 Table 3，第 8 页），正文即可直接看到；因三任务终点不同，表题分别注明各任务终点。正文 5.5 节报告其五种子结果与三个描述性区间（$+10.17$、$+10.92$、$+0.75$ pp，全部不跨零，附顺序随机性与无多重比较校正的限定）。附录保留 N-MNIST 的编码、划分、预算与种子。新增引用只有 Orchard 2015（N-MNIST），参考文献 20 条。
