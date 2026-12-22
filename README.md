@@ -6,7 +6,7 @@
 
 With just two writes left, which two weights should a spike-timing classifier change? TC-CRP uses votes from misclassified examples to rank weights within each class. It then transfers one unit from a lower-ranked weight to a higher-ranked weight in the same row. **Each pair costs two writes and keeps the row sum at zero.**
 
-The default branch, [`tc_crp_clean`](https://gitee.com/xjtu_iair_cag_drone/hebbevent/tree/tc_crp_clean), contains the paper, code, and experiment records. The `tc_crp` branch preserves an earlier prototype.
+This repository contains the paper, code, and experiment records for TC-CRP.
 
 ## How an update works
 
@@ -24,10 +24,10 @@ TC-CRP applies a pair only if both weights will stay within bounds and at least 
 
 ## Quick start on CPU
 
-The repository URL retains the original name, `hebbevent`. This command clones the default branch into a local directory named `TC-CRP`.
+Clone the repository and enter its directory:
 
 ```bash
-git clone --branch tc_crp_clean --single-branch https://gitee.com/xjtu_iair_cag_drone/hebbevent.git TC-CRP
+git clone https://github.com/Siming146/TC-CRP.git
 cd TC-CRP
 ```
 
@@ -76,12 +76,6 @@ Each row compares the three rules at the same write count. The table reports mea
 
 `J` counts unit changes to weights. It does not measure training time or energy consumption. See the linked protocols for the data, caches, and environment each experiment requires.
 
-## Branch guide
+## Scope of this release
 
-| Branch | Contents |
-| --- | --- |
-| [`tc_crp_clean`](https://gitee.com/xjtu_iair_cag_drone/hebbevent/tree/tc_crp_clean) | **Default branch** · Paper, zero-sum integer updates, and experiments at matched write budgets. |
-| [`tc_crp`](https://gitee.com/xjtu_iair_cag_drone/hebbevent/tree/tc_crp) | Early TC-CRP prototype that predicts the class of the first output neuron to spike. |
-| [`hebbevent3`](https://gitee.com/xjtu_iair_cag_drone/hebbevent/tree/hebbevent3) | LTTL experiments with local timing targets and multiple spikes per input. |
-| [`hebbevent2`](https://gitee.com/xjtu_iair_cag_drone/hebbevent/tree/hebbevent2) | HSTL experiments on first-spike timing in multilayer networks. |
-| [`master`](https://gitee.com/xjtu_iair_cag_drone/hebbevent/tree/master) | Early STA-HTSL and `spike_rt` experiments on three-factor Hebbian learning and rate coding. |
+This repository publishes the curated TC-CRP line from the original Gitee repository (`tc_crp_clean`). Earlier prototypes and related experiments are not part of this release.
