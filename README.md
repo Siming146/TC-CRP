@@ -79,3 +79,7 @@ Each row compares the three rules at the same write count. The table reports mea
 ## Scope of this release
 
 This repository publishes the curated TC-CRP line from the original Gitee repository (`tc_crp_clean`). Earlier prototypes and related experiments are not part of this release.
+
+## License
+
+Released under the [MIT License](LICENSE).
